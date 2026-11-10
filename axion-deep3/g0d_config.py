@@ -25,13 +25,26 @@ The DSL is the frozen human-authored 12-operator binary DSL over Z_16; the
 8-motif library is the frozen human-authored atom library.
 
 All numeric values below are *draft* values copied from the pre-registration
-and the implementation brief.  They are frozen only once the final
+and the owner's implementation briefs.  They are frozen only once the final
 pre-registration and manifest are written; no value here may be moved after
 seeing gate results.
+
+FAMILY VERSIONS (config switch ``FAMILY_VERSION``; gate override
+``--family-version``):
+  * ``G0d-v1`` -- the committed v1 draft family: every task is the fixed
+    left-comb chain ``op3(op2(op1(m_i,m_j),m_k),m_l)``; admission required C2 at
+    the GATE budget.  Kept verbatim for reruns; the v1 dev pilot showed it is
+    still template-forced (see ``G0D-V1-DEV-PILOT-NOTES.md``).
+  * ``G0d-v2`` -- the default: variable-shape family (any full binary tree over
+    4 motif leaves and 3 composition ops, all 5 shapes); admission is a
+    budget-TIER existence filter (C2 at 4x the gate budget, not the gate
+    budget), so C2@gate is measured rather than guaranteed; C2 is the
+    strengthened generic tree search with guess-and-check for non-invertible
+    positions; the P1 chain-template probe is a structural check (P1 < 0.95).
 """
 
-PACKAGE_VERSION = "0.1.0"
-HARNESS_VERSION = "G0d-draft-harness-v0.1"
+PACKAGE_VERSION = "0.2.0"
+HARNESS_VERSION = "G0d-draft-harness-v0.2"
 
 # ---------------------------------------------------------------------------
 # Frozen read-only dependency imports (paths relative to the workspace root).
@@ -45,22 +58,41 @@ FROZEN_DEPENDENCY_PATHS = (
 )
 
 # ---------------------------------------------------------------------------
-# Family: depth-3 chain over the frozen 12-op DSL and the 8-motif library.
-#   T = op3(op2(op1(m_i, m_j), m_k), m_l)
-#   11 internal nodes, program depth 5, 24 visible examples, Z_16 inputs.
+# Family: depth-3 composition over the frozen 12-op DSL and the 8-motif
+# library, 4 motif leaves, 11 internal nodes (4 motifs x 2 + 3 ops), 24 visible
+# examples, Z_16 inputs.
+#
+# v1 (``G0d-v1``) fixed shape:   T = op3(op2(op1(m_i, m_j), m_k), m_l)
+# v2 (``G0d-v2``) variable shape: any full binary tree with 4 leaves / 3 ops:
+#   left_comb    (((a,b),c),d)      root=depth0, middle=depth1, inner=depth2
+#   mixed_left   ((a,(b,c)),d)      root=depth0, middle=depth1, inner=depth2
+#   balanced     ((a,b),(c,d))      root=depth0, middles=depth1 (two nodes)
+#   mixed_right  (a,((b,c),d))      root=depth0, middle=depth1, inner=depth2
+#   right_comb   (a,(b,(c,d)))      root=depth0, middle=depth1, inner=depth2
+# In v2 the 3 composition operators are drawn UNIFORMLY from the full 12-op set
+# for every shape, and the shape is drawn uniformly from the 5 shapes; there is
+# NO invertibility restriction anywhere in generation.
 # IMPORTANT (non-forcedness condition (b) of the draft): operators are drawn
-# uniformly from the FULL 12-operator set at all three levels.  There is NO
-# invertibility restriction anywhere in generation or filtering.
+# uniformly from the FULL 12-operator set at all composition positions.
 # ---------------------------------------------------------------------------
-FAMILY_NAME = "G0d-depth3-chain-full-12op"
-CHAIN_DEPTH = 3
+FAMILY_VERSION = "G0d-v2"
+SUPPORTED_FAMILY_VERSIONS = ("G0d-v1", "G0d-v2")
+V1_FAMILY_NAME = "G0d-depth3-chain-full-12op"   # v1 committed family name (back-compatible)
+V2_FAMILY_NAME = "G0d-v2-variable-shape-depth3-full-12op"
+FAMILY_NAME = V2_FAMILY_NAME        # resolved from FAMILY_VERSION at runtime
+SHAPES = ("left_comb", "mixed_left", "balanced", "mixed_right", "right_comb")
+N_SHAPES = len(SHAPES)
 N_MOTIFS = 8
 N_OPERATORS = 12
 N_LEAVES = 2
 OPERATOR_SET = tuple(range(N_OPERATORS))
 EXAMPLE_COUNT = 24
-PROGRAM_NODES = 11        # 1 + (1 + 2 + 2) + 2 + 2
-PROGRAM_DEPTH = 5         # over the leaf-level DSL tree
+PROGRAM_NODES = 11        # 4 motifs x 2 nodes + 3 composition ops
+CHAIN_DEPTH = 3           # composition levels (all 5 shapes have 3 internal nodes)
+V1_CHAIN_DEPTH = 3
+V1_PROGRAM_DEPTH = 5      # v1 left-comb chain over the leaf-level DSL tree
+# v2 program_depth (over the leaf-level DSL tree) varies by shape: 3..5
+PROGRAM_DEPTH_RANGE = (3, 5)
 
 # ---------------------------------------------------------------------------
 # Seeds (fresh per draft section 4; disjoint from G0/G0c/L1/L2 and their dev
@@ -97,8 +129,14 @@ CANDIDATE_STRIDE = 1000             # candidate_id = index*stride + attempt
 #            levels above the frozen atom library (a collapsed depth-3 chain).
 #   2. brute-resistant: brute-force composition at BRUTE_FILTER_OP_BUDGET
 #      (4x the gate budget) cannot solve it;
-#   3. structured-solvable: the hand-coded generic structured-search arm (C2)
-#      solves it at the gate budget (headroom requirement).
+#   3. structured-solvable at a BUDGET TIER:
+#        - v1: C2 solves it at the GATE budget (headroom requirement; this made
+#          C2@gate filter-guaranteed and concentrated admission on invertible
+#          outer operators -- the documented v1 pilot failure);
+#        - v2: C2 solves it at C2_FILTER_OP_BUDGET = 4x the gate budget.  C2 at
+#          the gate budget is then MEASURED, not guaranteed, and the admitted
+#          set is not restricted to gate-budget-solvable tasks.  There is no
+#          coverage/consistency precondition and no setup gate.
 # Admission is the conjunction; the filter evaluation ORDER is
 # FILTER_EVALUATION_ORDER below (cheapest/most selective first).  Reordering a
 # conjunction cannot change the admitted set; it is done for runtime and the
@@ -112,22 +150,51 @@ DEGENERACY_CHECK_MODES = (
 BRUTE_FILTER_OP_BUDGET = 2_000_000          # 4x gate budget
 BRUTE_FILTER_MAX_ROUNDS = 3                 # same composition arm as eval C1
 BRUTE_FILTER_SECONDS = 3.0
+C2_FILTER_OP_BUDGET = 4 * OP_BUDGET_PER_TASK    # v2: 1,920,000 ops existence tier
+C2_FILTER_SECONDS = 5.0                          # generation-time time cap, C2 tier
+V1_C2_FILTER_OP_BUDGET = OP_BUDGET_PER_TASK      # v1: gate budget (preserved)
 FILTER_EVALUATION_ORDER = (
     "degenerate_full_domain",               # full 256-input shallowness checks
-    "structured_unsolvable",                # C2 at gate budget
+    "structured_unsolvable",                # C2 at the version's filter tier
     "brute_solvable",                       # C1 at 4x gate budget
 )
 
 # ---------------------------------------------------------------------------
 # Generic solver bounds.
-# C2 is a generic bounded search with a compound-depth bound measured in
-# "operator levels above the atom library"; 3 is the bound needed to reach the
-# 11-node tasks without the chain template being supplied (the solver is not
-# told the shape, op positions, or motif roles; it only receives the frozen
+# C2 is a generic bounded TREE search with a compound-depth bound measured in
+# "composition levels above the atom library"; 3 is the bound needed to reach
+# the 11-node tasks without the shape/template being supplied (the solver is
+# not told the shape, op positions, or motif roles; it only receives the frozen
 # atom library behaviors, as every G0c/C arm did).
+# v2 C2 move classes (all template-free):
+#   M1: atom-peel with an exact inverse table (either argument position);
+#   M2: guessed one-level operand from the charged K1 atom-composition pool +
+#       exact inverse of the other argument position (covers balanced shapes);
+#   M3: guess-and-check for positions where the operator is not invertible in
+#       either argument: guess one one-level operand from the bounded K1
+#       forward-candidate pool, then test whether a completing operand exists
+#       using exact 16x16 preimage masks and the K1 behavior index.
 # ---------------------------------------------------------------------------
 C2_MAX_COMPOUND_DEPTH = 3
 P1_MAX_COMPOUND_DEPTH = 3           # template-given probe (report-only)
+
+# ---------------------------------------------------------------------------
+# v2 pre-registered-style STRUCTURAL checks on the admitted set (report, and
+# FAIL the family if violated on a dev pilot; thresholds must not be moved
+# after seeing pilot results -- the owner decides, not the harness).
+#   (i)   fraction of admitted tasks whose ROOT composition op is NOT
+#         first-argument-invertible >= 0.25;
+#   (ii)  all 12 operators appear at composition positions across admitted
+#         tasks;
+#   (iii) all 5 shapes appear among admitted tasks;
+#   (iv)  P1 (template-given + complete tables) solve rate < 0.95;
+#   (v)   C2@gate solve rate >= 0.80   (measured; the v1 "headroom" gate check);
+#   (vi)  C0 <= 0.20;   (vii) C1 <= 0.10   (unchanged gate checks).
+# ---------------------------------------------------------------------------
+STRUCT_MIN_NON_FIRST_INVERTIBLE_ROOT_FRACTION = 0.25
+STRUCT_REQUIRE_ALL_12_OPS = True
+STRUCT_REQUIRE_ALL_5_SHAPES = True
+STRUCT_P1_MAX_SOLVE_RATE = 0.95     # strict: P1 must be < this value
 
 # ---------------------------------------------------------------------------
 # Frozen-once gate thresholds (proposed in draft section 2; NOT movable after
@@ -147,8 +214,10 @@ P1_TEMPLATE_FORCED_THRESHOLD = 0.95
 DEFAULT_CAP_SECONDS = 1800.0        # --cap-seconds default (confirmatory)
 DEV_CAP_SECONDS = 300.0             # dev-mode ceiling (small smoke)
 DEFAULT_OUTPUT_DIR = "g0d-output"
-REPORT_PREFIX = "g0d-gate"
+REPORT_PREFIX = "g0d-gate"                 # v1 report prefix (back-compatible)
 DEV_REPORT_PREFIX = "g0d-gate-dev"
+V2_REPORT_PREFIX = "g0d-v2-gate"
+V2_DEV_REPORT_PREFIX = "g0d-v2-gate-dev"
 
 # ---------------------------------------------------------------------------
 # Freeze / manifest machinery.  The confirmatory run REQUIRES both markers and
@@ -187,6 +256,8 @@ OP_ACCOUNTING = {
     "charged": {
         "created_node": EXAMPLE_COUNT,
         "inverse_table_application": EXAMPLE_COUNT,
+        "guessed_one_level_operand_inversion_m2": EXAMPLE_COUNT,
+        "noninvertible_guess_and_check_m3_per_guess": 2 * EXAMPLE_COUNT,
         "candidate_verification": "program_size * %d" % EXAMPLE_COUNT,
         "atom_composition_table_build": (N_LEAVES + N_MOTIFS) ** 2 * N_OPERATORS * EXAMPLE_COUNT,
     },
@@ -201,10 +272,13 @@ OP_ACCOUNTING = {
 # Non-claims / status markers repeated in every report.
 # ---------------------------------------------------------------------------
 STATUS_NOTE = (
-    "DRAFT harness v0.1 implementing the G0d design of "
-    "axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md. The draft is NOT frozen, "
-    "no confirmatory run is authorized, and a dev smoke is disclosed dev-only "
-    "evidence (never a gate verdict). No learning arm (NF1) is implemented."
+    "DRAFT harness v0.2 implementing the G0d design of "
+    "axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md plus the v2 variable-shape "
+    "family (FAMILY_VERSION switch) after the v1 dev pilot showed the fixed "
+    "chain family was still template-forced. The draft is NOT frozen, no "
+    "confirmatory run is authorized, no manifest is written, and a dev smoke "
+    "is disclosed dev-only evidence (never a gate verdict). No learning arm "
+    "(NF1) is implemented."
 )
 NON_CLAIMS = (
     "No learning, guidance, transfer, capability, novelty, efficiency, "

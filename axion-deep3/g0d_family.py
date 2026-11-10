@@ -1,15 +1,24 @@
-"""G0d deterministic depth-3 chain family generator + admission filter
-(draft harness v0.1).
+"""G0d deterministic depth-3 family generator + admission filter
+(draft harness v0.2; FAMILY_VERSION switch for v1/v2).
 
-Family (draft pre-registration section 2):
+v1 (``G0d-v1``) fixed chain (kept verbatim for reruns):
 
-    T = op3(op2(op1(m_i, m_j), m_k), m_l)
+    T = op3(op2(op1(m_i, m_j), m_k), m_l)     -- 11 nodes, DSL depth 5
 
-11 internal nodes, program depth 5, 24 visible examples over Z_16, operators
-drawn from the FULL frozen 12-operator DSL set at all three levels (NO
-invertibility restriction), motifs drawn from the frozen 8-motif library.
-Human-authored DSL / motif library / composition grammar; no external data, no
-pretrained components, no learning.
+v2 (``G0d-v2``, default) variable shape: any full binary tree over 4 motif
+leaves and 3 composition ops (5 shapes: left_comb, mixed_left, balanced,
+mixed_right, right_comb).  11 internal nodes (4 motifs x 2 + 3 ops), 24
+visible examples over Z_16; the shape is drawn uniformly from the 5 shapes and
+all 3 composition operators are drawn uniformly from the FULL frozen
+12-operator set (NO invertibility restriction at any position); motifs are
+drawn from the frozen 8-motif library.  Human-authored DSL / motif library /
+composition grammar; no external data, no pretrained components, no learning.
+
+Deterministic candidate draw (same scheme in both versions): candidate
+``candidate_id = index * CANDIDATE_STRIDE + attempt`` for attempts
+0..MAX_GENERATION_ATTEMPTS-1; the first candidate that passes every admission
+filter is used.  No per-seed cherry-picking; repeated calls return identical
+tasks.
 
 Deterministic candidate draw (draft section 2, item 4): for logical task
 ``index`` the candidates are ``candidate_id = index * CANDIDATE_STRIDE +
@@ -23,10 +32,12 @@ Admission filters (draft section 2; conjunctive):
      generic full-domain brute check over all such programs; mirrors the G0c-v2
      degeneracy lesson at full-domain level).
   2. ``structured_unsolvable`` -- reject unless the hand-coded generic
-     structured-search arm (C2) solves the candidate at the equal gate budget
-     (480,000 elementary ops).  This is a family headroom requirement, not a
-     setup gate for any learned arm; it is a construction fact that C2's
-     measured solve rate on admitted tasks is then 1.000.
+     structured-search arm (C2) solves the candidate at the version's filter
+     tier: v1 = the equal gate budget (480,000 ops; this made C2@gate
+     filter-guaranteed -- a documented v1 pilot failure), v2 = 4x the gate
+     budget (1,920,000 ops).  In v2 the tier is an existence filter only, so
+     C2's solve rate at the gate budget is MEASURED, not guaranteed, and the
+     admitted set is not restricted to gate-budget-solvable tasks.
   3. ``brute_solvable`` -- reject when the brute-force composition arm at 4x the
      gate budget (2,000,000 elementary ops) solves the candidate (this is the
      same solver as evaluation arm C1, so C1's gate-budget rate on admitted
@@ -74,14 +85,72 @@ def _rng(seed: int, index: int, salt: int) -> random.Random:
     return random.Random((seed * 1_000_003) ^ (index * 9_176) ^ (salt * 65_537))
 
 
-def make_candidate(seed: int, candidate_id: int) -> dict:
+def _build_v1_chain(motifs, ops):
+    """v1 fixed left-comb chain: op[2](op[1](op[0](m0,m1),m2),m3)."""
+    level1 = node(ops[0], motifs[0], motifs[1])
+    level2 = node(ops[1], level1, motifs[2])
+    program = node(ops[2], level2, motifs[3])
+    return program, {
+        "root": [ops[2]],
+        "middle": [ops[1]],
+        "inner": [ops[0]],
+    }
+
+
+def _build_v2_tree(shape: str, motifs, ops):
+    """Build one of the five full-binary-tree shapes over 4 motif leaves.
+
+    Operator roles by shape (a=ops[0], b=ops[1], c=ops[2]; tree depth from root):
+      left_comb    (((m0 a m1) b m2) c m3)  root=c, middle(d1)=b, inner(d2)=a
+      mixed_left   ((m0 a (m1 b m2)) c m3)  root=c, middle(d1)=a, inner(d2)=b
+      balanced     ((m0 a m1) b (m2 c m3))  root=b, middle(d1)={a,c}
+      mixed_right  (m0 a ((m1 b m2) c m3))  root=a, middle(d1)=c, inner(d2)=b
+      right_comb   (m0 a (m1 b (m2 c m3)))  root=a, middle(d1)=b, inner(d2)=c
+    """
+    a, b, c = ops
+    m0, m1, m2, m3 = motifs
+    if shape == "left_comb":
+        program = node(c, node(b, node(a, m0, m1), m2), m3)
+        positions = {"root": [c], "middle": [b], "inner": [a]}
+    elif shape == "mixed_left":
+        program = node(c, node(a, m0, node(b, m1, m2)), m3)
+        positions = {"root": [c], "middle": [a], "inner": [b]}
+    elif shape == "balanced":
+        program = node(b, node(a, m0, m1), node(c, m2, m3))
+        positions = {"root": [b], "middle": [a, c], "inner": []}
+    elif shape == "mixed_right":
+        program = node(a, m0, node(c, node(b, m1, m2), m3))
+        positions = {"root": [a], "middle": [c], "inner": [b]}
+    elif shape == "right_comb":
+        program = node(a, m0, node(b, m1, node(c, m2, m3)))
+        positions = {"root": [a], "middle": [b], "inner": [c]}
+    else:
+        raise ValueError(f"unknown shape {shape!r}")
+    return program, positions
+
+
+def make_candidate(
+    seed: int, candidate_id: int, family_version: str = C.FAMILY_VERSION
+) -> dict:
     """Create one deterministic candidate task (no filters applied)."""
+    if family_version not in C.SUPPORTED_FAMILY_VERSIONS:
+        raise ValueError(f"unknown family_version {family_version!r}")
     rng = _rng(seed, candidate_id, 0x60D)
-    motif_indices = [rng.randrange(N_MOTIFS) for _ in range(4)]
-    ops = [rng.randrange(len(C.OPERATOR_SET)) for _ in range(3)]
-    level1 = node(ops[0], MOTIFS[motif_indices[0]], MOTIFS[motif_indices[1]])
-    level2 = node(ops[1], level1, MOTIFS[motif_indices[2]])
-    program = node(ops[2], level2, MOTIFS[motif_indices[3]])
+    if family_version == "G0d-v1":
+        # Kept VERBATIM (v1 committed draw order: motifs, then ops, then data).
+        shape = "left_comb"
+        motif_indices = [rng.randrange(N_MOTIFS) for _ in range(4)]
+        ops = [rng.randrange(len(C.OPERATOR_SET)) for _ in range(3)]
+        program, ops_by_position = _build_v1_chain(
+            [MOTIFS[index] for index in motif_indices], ops
+        )
+    else:
+        shape = C.SHAPES[rng.randrange(C.N_SHAPES)]
+        motif_indices = [rng.randrange(N_MOTIFS) for _ in range(4)]
+        ops = [rng.randrange(len(C.OPERATOR_SET)) for _ in range(3)]
+        program, ops_by_position = _build_v2_tree(
+            shape, [MOTIFS[index] for index in motif_indices], ops
+        )
 
     data_rng = _rng(seed, candidate_id, 0x6D9)
     pairs = data_rng.sample(INPUT_PAIRS, C.EXAMPLE_COUNT)
@@ -90,8 +159,11 @@ def make_candidate(seed: int, candidate_id: int) -> dict:
     return {
         "seed": seed,
         "candidate_index": candidate_id,
+        "family_version": family_version,
+        "shape": shape,
         "motif_indices": motif_indices,
         "ops": ops,
+        "ops_by_position": {position: list(values) for position, values in ops_by_position.items()},
         "program": program,
         "program_repr": program_repr(program),
         "program_size": program_size(program),
@@ -268,10 +340,18 @@ def _sha256_bytes(payload: bytes) -> str:
 
 def task_canonical(task: dict) -> str:
     examples = ";".join(f"{x},{y},{out}" for x, y, out in task["examples"])
+    family_version = task.get("family_version", C.FAMILY_VERSION)
+    if family_version == "G0d-v1":
+        # v1 canonical form kept verbatim (back-compatible hashes for reruns).
+        return (
+            f"family={C.V1_FAMILY_NAME};seed={task['seed']};index={task['index']};"
+            f"candidate={task['candidate_index']};program={task['program_repr']};"
+            f"examples={examples}"
+        )
     return (
-        f"family={C.FAMILY_NAME};seed={task['seed']};index={task['index']};"
-        f"candidate={task['candidate_index']};program={task['program_repr']};"
-        f"examples={examples}"
+        f"family={family_version};shape={task['shape']};seed={task['seed']};"
+        f"index={task['index']};candidate={task['candidate_index']};"
+        f"program={task['program_repr']};examples={examples}"
     )
 
 
@@ -282,7 +362,21 @@ def task_sha256(task: dict) -> str:
 # ---------------------------------------------------------------------------
 # Admission filter for one logical task index.
 # ---------------------------------------------------------------------------
-def make_admissible_task(seed: int, index: int, deadline=None) -> dict:
+def structured_filter_op_budget(family_version: str) -> int:
+    """Admission-tier counted budget for the structured-solvability filter."""
+    if family_version == "G0d-v1":
+        return C.V1_C2_FILTER_OP_BUDGET
+    return C.C2_FILTER_OP_BUDGET
+
+
+def make_admissible_task(
+    seed: int, index: int, family_version: str = C.FAMILY_VERSION, deadline=None
+) -> dict:
+    if family_version not in C.SUPPORTED_FAMILY_VERSIONS:
+        raise ValueError(f"unknown family_version {family_version!r}")
+    tier_budget = structured_filter_op_budget(family_version)
+    structured_solver = E.structured_solver_for(family_version)
+    brute_solver = E.brute_solver_for(family_version)
     rejections = {reason: 0 for reason in C.FILTER_EVALUATION_ORDER}
     degenerate_detail = {DEGENERACY_REASON_DSL: 0, DEGENERACY_REASON_COMPOUND: 0}
     attempted_ids = []
@@ -292,7 +386,7 @@ def make_admissible_task(seed: int, index: int, deadline=None) -> dict:
                 f"wall-clock cap reached while generating seed={seed} index={index}"
             )
         candidate_id = index * C.CANDIDATE_STRIDE + attempt
-        candidate = make_candidate(seed, candidate_id)
+        candidate = make_candidate(seed, candidate_id, family_version)
         attempted_ids.append(candidate_id)
 
         # Filter 1: full-domain degeneracy, generic full-domain brute checks
@@ -304,16 +398,18 @@ def make_admissible_task(seed: int, index: int, deadline=None) -> dict:
             degenerate_detail[degenerate_reason] += 1
             continue
 
-        # Filter 2: structured-solvable at the equal gate budget (headroom).
-        structured_program, structured_ops, structured_reason = E.structured_search(
-            candidate, C.OP_BUDGET_PER_TASK, C.SECONDS_PER_TASK
+        # Filter 2: structured-solvable at the version's budget TIER
+        # (v1: gate budget -> filter-guaranteed; v2: 4x gate budget -> existence
+        # only, so C2@gate is measured rather than guaranteed).
+        structured_program, structured_ops, structured_reason = structured_solver(
+            candidate, tier_budget, C.C2_FILTER_SECONDS
         )
         if structured_program is None:
             rejections["structured_unsolvable"] += 1
             continue
 
-        # Filter 3: brute-resistant at 4x the gate budget.
-        brute_program, brute_ops, brute_reason = E.brute_composition(
+        # Filter 3: brute-resistant at 4x the gate budget (same solver as C1).
+        brute_program, brute_ops, brute_reason = brute_solver(
             candidate, C.BRUTE_FILTER_OP_BUDGET, C.BRUTE_FILTER_SECONDS
         )
         if brute_program is not None:
@@ -325,12 +421,14 @@ def make_admissible_task(seed: int, index: int, deadline=None) -> dict:
         candidate["index"] = index
         candidate["target_function_sha256"] = _sha256_bytes(full_behavior)
         candidate["filter"] = {
+            "family_version": family_version,
             "attempts": attempt + 1,
             "evaluation_order": list(C.FILTER_EVALUATION_ORDER),
             "candidate_ids_attempted": attempted_ids,
             "rejections": dict(rejections),
             "degenerate_detail": dict(degenerate_detail),
             "gate_op_budget": C.OP_BUDGET_PER_TASK,
+            "structured_filter_op_budget": tier_budget,
             "brute_filter_op_budget": C.BRUTE_FILTER_OP_BUDGET,
             "degeneracy_checks": list(C.DEGENERACY_CHECK_MODES),
             "degeneracy_depth_limit": C.DEGENERACY_DEPTH_LIMIT,
@@ -345,14 +443,21 @@ def make_admissible_task(seed: int, index: int, deadline=None) -> dict:
     )
 
 
-def make_eval_tasks(seed: int, count: int, deadline=None) -> tuple:
+def make_eval_tasks(
+    seed: int,
+    count: int,
+    family_version: str = C.FAMILY_VERSION,
+    deadline=None,
+) -> tuple:
     """Build ``count`` admitted tasks for one seed + aggregate filter stats."""
     tasks = []
     attempts_total = 0
     rejection_totals = {reason: 0 for reason in C.FILTER_EVALUATION_ORDER}
     degenerate_detail_totals = {DEGENERACY_REASON_DSL: 0, DEGENERACY_REASON_COMPOUND: 0}
     for index in range(count):
-        task = make_admissible_task(seed, index, deadline=deadline)
+        task = make_admissible_task(
+            seed, index, family_version=family_version, deadline=deadline
+        )
         tasks.append(task)
         attempts_total += task["filter"]["attempts"]
         for reason, value in task["filter"]["rejections"].items():
@@ -362,6 +467,8 @@ def make_eval_tasks(seed: int, count: int, deadline=None) -> tuple:
     drawn = len(tasks) + sum(rejection_totals.values())
     stats = {
         "seed": seed,
+        "family_version": family_version,
+        "structured_filter_op_budget": structured_filter_op_budget(family_version),
         "tasks": len(tasks),
         "generation_attempts": attempts_total,
         "mean_attempts_per_task": attempts_total / len(tasks) if tasks else 0.0,
@@ -404,6 +511,49 @@ def op_histograms(tasks) -> dict:
         "op_counts": histograms,
         "first_invertible_ops": list(E.FIRST_INVERTIBLE_OPS),
         "invertible_counts": invertible_counts,
+    }
+
+
+def structural_stats(tasks) -> dict:
+    """Structural distribution of the ADMITTED set (v2 non-forcedness audit)."""
+    shapes = {}
+    root_ops = {}
+    middle_ops = {}
+    inner_ops = {}
+    all_composition_ops = set()
+    first_invertible = set(E.FIRST_INVERTIBLE_OPS)
+    non_first_inv_root = 0
+    for task in tasks:
+        shapes[task["shape"]] = shapes.get(task["shape"], 0) + 1
+        positions = task["ops_by_position"]
+        for position, histogram in (
+            ("root", root_ops),
+            ("middle", middle_ops),
+            ("inner", inner_ops),
+        ):
+            for op in positions[position]:
+                histogram[str(op)] = histogram.get(str(op), 0) + 1
+                all_composition_ops.add(op)
+        if positions["root"][0] not in first_invertible:
+            non_first_inv_root += 1
+    count = len(tasks)
+    return {
+        "tasks": count,
+        "shapes": shapes,
+        "shapes_seen": sorted(shapes),
+        "shapes_expected": list(C.SHAPES),
+        "all_shapes_present": sorted(shapes) == sorted(C.SHAPES),
+        "root_ops": root_ops,
+        "middle_ops": middle_ops,
+        "inner_ops": inner_ops,
+        "ops_at_composition_positions": sorted(all_composition_ops),
+        "all_12_ops_at_composition_positions": sorted(all_composition_ops)
+        == list(C.OPERATOR_SET),
+        "first_invertible_ops": list(E.FIRST_INVERTIBLE_OPS),
+        "non_first_invertible_root_count": non_first_inv_root,
+        "non_first_invertible_root_fraction": (
+            non_first_inv_root / count if count else 0.0
+        ),
     }
 
 
