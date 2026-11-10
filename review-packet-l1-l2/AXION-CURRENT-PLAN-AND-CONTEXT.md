@@ -408,7 +408,7 @@ The project instruction says all files in `sources/` are read-only. This new con
 ```json
 {
   "project": "AXION",
-  "repository_state": "All current workspace artifacts committed locally 2026-11-10 at 5b42abd (branch main; tracking policy: docs, packages, pre-registrations, manifests, results records, raw run reports, review packets). No remote push has been performed; earlier 'uncommitted' wording in dated records describes run/review-time state.",
+  "repository_state": "All current workspace artifacts committed locally 2026-11-10 at 5b42abd (branch main; tracking policy: docs, packages, pre-registrations, manifests, results records, raw run reports, review packets). Subsequent handoff/documentation commits carry the reconciled docs; HEAD is the current handoff commit. No remote push has been performed; earlier 'uncommitted' wording in dated records describes run/review-time state.",
   "document_status": "working_context_not_final",
   "central_hypothesis": "A randomly initialized, non-pretrained learning engine can acquire/reuse capabilities across task families with less compute than strong scratch-trained baselines.",
   "current_candidate": "none of the retired candidates. AXION-LGS is stopped at its K10 stop/pivot rule pending owner decision (E1 FAIL; E2/E2b structurally forced mechanism demonstration; E2c HOLD; E2d reuse_composition_only). Current line is AXION-deep: G0c-v2 family admissible; L1/L1b and L2/L2b executed and independent-context reviewed, narrowed to an architecture-forced tabular-mechanism demonstration (L2 is mechanism re-instantiation, not knowledge transfer). Plan: root AXION-NEXT-GENERATION-PLAN.md; results §25-§32",

@@ -12,8 +12,7 @@ strict evaluator, null results template, and design notes; the closed **AXION-LG
 runs), all with their frozen pre-registrations, manifests, and run reports.
 
 The screening package has now been executed once in a bounded local run (26 s wall, fixed seeds,
-frozen thresholds). No trained model or checkpoint is included in this repository, and the run's
-payload is not committed here. The protocol, thresholds, and schema were frozen before the run and
+frozen thresholds). No trained model or checkpoint is included in this repository; the run's payload is tracked here. The protocol, thresholds, and schema were frozen before the run and
 were not changed afterwards; `run-results.json` remains the null `not_run` template. An identical rerun reproduced the numeric payload exactly, and a
 same-artifact audit reconfirmed the verdict; neither is the project's designated external
 independent review.
@@ -187,7 +186,7 @@ locally at `5b42abd` and is not part of the template).
 | [`benchmark-protocol.md`](axion-engine-next/benchmark-protocol.md) | Pre-run specification; thresholds frozen before and after the run |
 | [`run-results.json`](axion-engine-next/run-results.json) | Null template (`execution_status: not_run`); not overwritten by the run |
 | Empirical results | One bounded local run (committed locally 2026-11-10; not pushed, `executed_by_invoker_not_independently_reviewed`); runtime `not_monitored_at_runtime` |
-| Repository state | Full local snapshot committed 2026-11-10 (`5b42abd`, branch `main`); **not pushed to any remote** |
+| Repository state | Full local snapshot committed 2026-11-10 (`5b42abd`, plus subsequent handoff commits; branch `main`); **not pushed to any remote** |
 | [`axion-lgs/`](axion-lgs/) | Closed line (K10 stop pending owner decision): frozen pre-registrations, manifests, engine, and executed G0/E1/E2/E2b/E2c/E2d runs (committed locally 2026-11-10; not pushed, invoker-run) |
 | [`axion-deep/`](axion-deep/) | Current line: G0c/G0c2 admissibility and executed L1/L1b learned-decomposition runs (committed locally 2026-11-10; not pushed, invoker-run; review-corrected to architecture-forced) |
 | [`axion-deep2/`](axion-deep2/) | Same mechanism re-instantiated in a Z₁₃ domain; executed L2/L2b runs (committed locally 2026-11-10; not pushed, invoker-run; review-corrected: re-instantiation, not transfer) |
