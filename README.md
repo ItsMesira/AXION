@@ -1,6 +1,6 @@
 # AXION
 
-**Status: BSRN-Joint retired as lead (2026-11-09); AXION-LGS was the active narrow line (2026-11-09 → 2026-11-10) and is now stopped by its own K10 rule. A new AXION-deep line (2026-11-10) has passed its G0c admissibility gate for a depth-3 composition family (plain search 0.013, brute composition 0.000, hand-coded decomposition planner 1.000 at equal 480k-op budget); its follow-up learned-decomposition test **L1** then passed and replicated: per-operator inverse tables learned from the system's own solved shallow tasks reached **1.000** on depth-3 tasks where plain search (0.013) and brute composition (0.000) fail, matching the hand-coded ceiling, with a randomized-table control at 0.000. A 2026-11-10 independent-context review narrowed the L1/L2 claims to an **architecture-forced tabular-mechanism demonstration**: non-forcedness holds only against brute composition (filter-guaranteed), and L2 is a mechanism re-instantiation, not knowledge transfer; the clean learned-content contrast is C3−C4 = +1.000. It remains narrow, synthetic, tabular per-operator knowledge — not a capability or frontier claim. The BSRN screen ran once and its frozen verdict was `FAIL`, localized to C5/H5 primitive recovery. The LGS structured-skill screen E2/E2b passed (+0.725 / +0.700), but a 2026-11-10 independent-context audit narrowed that to a mechanism demonstration (the 1.000 is structurally forced once the latent motifs are recovered); the pre-registered composition-only follow-up E2c returned HOLD (gain +0.0867, coverage 4/8); and the pre-registered reuse-pass ablation E2d resolved `reuse_composition_only` — with the exhaustive composition pass disabled, learned macros + prior give +0.0000 gain (C0=C1=C2=C3=0.3233) while the reuse-ON reference is 1.000, so E2's effect is the composition table, not learned search guidance. The LGS engine-search line therefore meets its own K10 stop/pivot rule and is stopped pending owner decision. All results are local, invoker-run, committed locally and pushed to `origin/main` (2026-11-10), and runtime `not_monitored_at_runtime`; L1/L2 had independent-context model review, not external/human review. Nothing here is a capability, efficiency, or frontier claim.**
+**Status: BSRN-Joint retired as lead (2026-11-09); AXION-LGS was the active narrow line (2026-11-09 → 2026-11-10) and is now stopped by its own K10 rule. A new AXION-deep line (2026-11-10) has passed its G0c admissibility gate for a depth-3 composition family (plain search 0.013, brute composition 0.000, hand-coded decomposition planner 1.000 at equal 480k-op budget); its follow-up learned-decomposition test **L1** then passed and replicated: per-operator inverse tables learned from the system's own solved shallow tasks reached **1.000** on depth-3 tasks where plain search (0.013) and brute composition (0.000) fail, matching the hand-coded ceiling, with a randomized-table control at 0.000. A 2026-11-10 independent-context review narrowed the L1/L2 claims to an **architecture-forced tabular-mechanism demonstration**: non-forcedness holds only against brute composition (filter-guaranteed), and L2 is a mechanism re-instantiation, not knowledge transfer; the clean learned-content contrast is C3−C4 = +1.000. It remains narrow, synthetic, tabular per-operator knowledge — not a capability or frontier claim. The BSRN screen ran once and its frozen verdict was `FAIL`, localized to C5/H5 primitive recovery. The LGS structured-skill screen E2/E2b passed (+0.725 / +0.700), but a 2026-11-10 independent-context audit narrowed that to a mechanism demonstration (the 1.000 is structurally forced once the latent motifs are recovered); the pre-registered composition-only follow-up E2c returned HOLD (gain +0.0867, coverage 4/8); and the pre-registered reuse-pass ablation E2d resolved `reuse_composition_only` — with the exhaustive composition pass disabled, learned macros + prior give +0.0000 gain (C0=C1=C2=C3=0.3233) while the reuse-ON reference is 1.000, so E2's effect is the composition table, not learned search guidance. The LGS engine-search line therefore meets its own K10 stop/pivot rule and is stopped pending owner decision. All results are local, invoker-run, committed locally and pushed to `origin/main` (2026-11-10), and runtime `not_monitored_at_runtime`; L1/L2 had independent-context model review, not external/human review. A follow-up genuinely non-forced test (**AXION-deep3**) is in design phase: two admissibility designs were rejected by dev-only pilots (v1 template-forced; v2 insufficient headroom and structural checks), and no confirmatory run has occurred. Nothing here is a capability, efficiency, or frontier claim.**
 
 AXION is a research effort to build a **from-scratch learning engine** that acquires and reuses
 capabilities across task families with less compute than conventional approaches. This repository
@@ -117,6 +117,29 @@ The learner again discovered per-argument invertibility from its own data (first
 
 **Audit correction (2026-11-10):** an independent-context review narrowed the L1/L2 claims. The 1.000 is **architecture-forced** (the family restricts outer ops to the hand-coded invertible set, the eval-time template mirrors the family grammar, and the setup gate requires near-complete tables; L1's hand-coded and learned arms had identical mean op counts). Non-forcedness holds only against brute composition (filter-guaranteed). L2 is a **mechanism re-instantiation** in a different synthetic domain of the same algebraic class — tables re-learned, no knowledge transfer. The clean learned-content contrast is C3−C4 = +1.000, and fresh-seed reruns are deterministic-pipeline reruns. No learned search guidance, transfer, capability, or frontier claim is supported.
 
+## AXION-deep3 — a genuinely non-forced test (design phase, 2026-11-10)
+
+The 2026-11-10 review said that a *stronger* claim needs a new pre-registration satisfying four conditions: **(a)** an
+evaluation template that is not given, **(b)** an outer-operator set that is not the hand-coded invertible set, **(c)** no setup
+gate that guarantees the solve, and **(d)** fresh seeds. AXION-deep3 is that attempt, in two stages: a **G0d** family-admissibility
+gate (measurements only) followed by an **NF1** learned-decomposition test (not yet registered).
+
+This is a *forcedness audit*, and it is intentionally hard to pass. Two admissibility designs were built and piloted **on dev seeds
+only** — never confirmatory seeds:
+
+| Design | Dev pilot (3 seeds × 20 tasks) | Why it was rejected |
+|---|---|---|
+| **G0d v1** — fixed depth-3 chain, full 12-op draws, admit only tasks the generic structured solver solves at the gate budget | C0 plain 0.00 · C1 brute 0.00 · C2 structured 1.00 (filter-guaranteed) · **P1 template probe 0.983** | Template still fits (P1 ≥ 0.95), and the admission filter quietly re-imposed the invertible-outer-operator restriction (admitted op3 first-invertible fraction **1.00**) — condition (b) fails in effect |
+| **G0d v2** — variable-shape family (5 binary-tree shapes), 4×-budget admission | C0 0.00 · C1 0.00 · **C2@gate 0.633 (< 0.80)** · P1 0.467 (< 0.95) · **non-first-invertible root 0.233 (< 0.25)** | Template dominance is broken, but the equal-budget headroom is missing (tasks admitted at 4× budget are not reachable at the gate budget) and structural non-forcedness is short; new risk: example-level shallow representations are not caught by the degeneracy filters |
+
+**Status:** design phase only. **No pre-registration was frozen, no confirmatory seeds (11201–11203) were run, no NF1 learning arm
+exists, and no threshold was moved.** Both pilots are recorded as a **negative design finding** in
+[`G0D-V1-DEV-PILOT-NOTES.md`](axion-deep3/G0D-V1-DEV-PILOT-NOTES.md) and
+[`G0D-V2-DEV-PILOT-NOTES.md`](axion-deep3/G0D-V2-DEV-PILOT-NOTES.md), with the harness in [`axion-deep3/`](axion-deep3/).
+Under the owner's standing approval the G0d line is **paused**; the next pre-registered step is a cheaper descriptive
+**data-efficiency curve** for the existing (architecture-forced) learned-table mechanism, which makes no non-forcedness or
+capability claim.
+
 ## Models
 
 | Key | Kind | Role |
@@ -191,6 +214,8 @@ locally at `5b42abd` and is not part of the template).
 | [`axion-deep/`](axion-deep/) | Current line: G0c/G0c2 admissibility and executed L1/L1b learned-decomposition runs (committed locally 2026-11-10 and pushed to `origin/main`, invoker-run; review-corrected to architecture-forced) |
 | [`axion-deep2/`](axion-deep2/) | Same mechanism re-instantiated in a Z₁₃ domain; executed L2/L2b runs (committed locally 2026-11-10 and pushed to `origin/main`, invoker-run; review-corrected: re-instantiation, not transfer) |
 | [`review-packet-l1-l2/`](review-packet-l1-l2/) | Independent-context review packet v2 for L1/L1b + L2/L2b (audit record + bundle); external/human review still absent |
+| [`axion-deep3/`](axion-deep3/) | Non-forced test design phase: G0d admissibility harness + two dev-only pilots (both designs rejected); no frozen pre-registration, no confirmatory run, no claim |
+| [`g0d-output/`](g0d-output/) | Dev-only G0d pilot reports (`dev_mode: true`) — design diagnostics, not gate evidence |
 | LGS empirical results | E2/E2b PASS narrowed by audit to a mechanism demonstration; E2c HOLD; E2d `reuse_composition_only` (learned guidance gives +0.0000 without the reuse pass); line stopped by K10 pending owner decision; thresholds unmoved; external/human independent review absent |
 
 Static review found and fixed implementation issues (a Phase-1 backward-callback arity mismatch
@@ -213,6 +238,8 @@ flag is not runtime monitoring.
   latent motifs are recovered, and the pre-registered composition-only E2c test returned HOLD.
 - Not a non-forced or transfer result: the L1/L2 1.000 is architecture-forced, and L2
   re-instantiates the mechanism rather than transferring learned knowledge.
+- Not yet a non-forced result: the AXION-deep3 non-forced test is in design phase; two
+  admissibility designs were rejected by dev-only pilots, and no confirmatory run exists.
 
 ## Constraints
 
@@ -237,7 +264,8 @@ flag is not runtime monitoring.
    `axion-lgs/PHASE2D-PRE-REGISTRATION.md`, `axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md`,
    `axion-deep/L1-PRE-REGISTRATION.md`, `axion-deep2/L2-PRE-REGISTRATION.md`,
    `review-packet-l1-l2/AUDIT-RECORD-2026-11-10.md`,
-   `axion-engine-next/decision.md` (ADR-008–ADR-015), and project context §25–§32.
+   `axion-deep3/G0D-V1-DEV-PILOT-NOTES.md`, `axion-deep3/G0D-V2-DEV-PILOT-NOTES.md`,
+   `axion-engine-next/decision.md` (ADR-008–ADR-015), and project context §25–§33.
 
 ---
 
@@ -262,7 +290,7 @@ flag is not runtime monitoring.
 | 3 | Admissible deep family + learned-decomposition demonstration — G0c-v2, L1/L1b, L2/L2b | 10 | 10 | ✅ executed · claims narrowed |
 | 4 | Independent-context model review + claim correction — packet v2, ADR-015, context §32 | 7 | 7 | ✅ complete |
 | 5 | Designated external/human independent review | 15 | 0 | ⏳ not started · owner designates reviewer |
-| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⏳ not started · new pre-registration + owner authorization |
+| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⏳ design phase · two G0d admissibility designs rejected in dev; no confirmatory run |
 | 7 | Learned guidance / transfer evidence | 10 | 0 | ⛔ no supporting signal — E2d: +0.0000 without the reuse pass |
 | 8 | Capability or efficiency claim at a matched budget | 10 | 0 | ⛔ none supported by current evidence |
 | 9 | Scale-up / frontier comparison | 5 | 0 | ⛔ not authorized |
@@ -271,4 +299,4 @@ flag is not runtime monitoring.
 
 <sub>The `??` placeholder resolves through this ledger: **35 / 100** weighted points. Progress counts documented programme milestones — not capability, novelty, or efficiency. The meter moves only when a weighted row is evidenced, and an independent-context model review does **not** satisfy the external/human-review row.</sub>
 
-<sub>**Next waypoints:** external/human review **+15** → genuinely non-forced validation **+20** → learned guidance/transfer evidence **+10**. None is authorized yet.</sub>
+<sub>**Next waypoints:** external/human review **+15** → genuinely non-forced validation **+20** → learned guidance/transfer evidence **+10**. The non-forced design is paused after two rejected dev designs; a descriptive data-efficiency curve (no non-forcedness or capability claim) is the next pre-registered step.</sub>
