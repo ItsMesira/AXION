@@ -1,6 +1,6 @@
 # AXION
 
-**Status: BSRN-Joint retired as lead (2026-11-09); AXION-LGS was the active narrow line (2026-11-09 → 2026-11-10) and is now stopped by its own K10 rule. A new AXION-deep line (2026-11-10) has passed its G0c admissibility gate for a depth-3 composition family (plain search 0.013, brute composition 0.000, hand-coded decomposition planner 1.000 at equal 480k-op budget); its follow-up learned-decomposition test **L1** then passed and replicated: per-operator inverse tables learned from the system's own solved shallow tasks reached **1.000** on depth-3 tasks where plain search (0.013) and brute composition (0.000) fail, matching the hand-coded ceiling, with a randomized-table control at 0.000. A 2026-11-10 independent-context review narrowed the L1/L2 claims to an **architecture-forced tabular-mechanism demonstration**: non-forcedness holds only against brute composition (filter-guaranteed), and L2 is a mechanism re-instantiation, not knowledge transfer; the clean learned-content contrast is C3−C4 = +1.000. It remains narrow, synthetic, tabular per-operator knowledge — not a capability or frontier claim. The BSRN screen ran once and its frozen verdict was `FAIL`, localized to C5/H5 primitive recovery. The LGS structured-skill screen E2/E2b passed (+0.725 / +0.700), but a 2026-11-10 independent-context audit narrowed that to a mechanism demonstration (the 1.000 is structurally forced once the latent motifs are recovered); the pre-registered composition-only follow-up E2c returned HOLD (gain +0.0867, coverage 4/8); and the pre-registered reuse-pass ablation E2d resolved `reuse_composition_only` — with the exhaustive composition pass disabled, learned macros + prior give +0.0000 gain (C0=C1=C2=C3=0.3233) while the reuse-ON reference is 1.000, so E2's effect is the composition table, not learned search guidance. The LGS engine-search line therefore meets its own K10 stop/pivot rule and is stopped pending owner decision. All results are local, invoker-run, uncommitted, and runtime `not_monitored_at_runtime`; L1/L2 had independent-context model review, not external/human review. Nothing here is a capability, efficiency, or frontier claim.**
+**Status: BSRN-Joint retired as lead (2026-11-09); AXION-LGS was the active narrow line (2026-11-09 → 2026-11-10) and is now stopped by its own K10 rule. A new AXION-deep line (2026-11-10) has passed its G0c admissibility gate for a depth-3 composition family (plain search 0.013, brute composition 0.000, hand-coded decomposition planner 1.000 at equal 480k-op budget); its follow-up learned-decomposition test **L1** then passed and replicated: per-operator inverse tables learned from the system's own solved shallow tasks reached **1.000** on depth-3 tasks where plain search (0.013) and brute composition (0.000) fail, matching the hand-coded ceiling, with a randomized-table control at 0.000. A 2026-11-10 independent-context review narrowed the L1/L2 claims to an **architecture-forced tabular-mechanism demonstration**: non-forcedness holds only against brute composition (filter-guaranteed), and L2 is a mechanism re-instantiation, not knowledge transfer; the clean learned-content contrast is C3−C4 = +1.000. It remains narrow, synthetic, tabular per-operator knowledge — not a capability or frontier claim. The BSRN screen ran once and its frozen verdict was `FAIL`, localized to C5/H5 primitive recovery. The LGS structured-skill screen E2/E2b passed (+0.725 / +0.700), but a 2026-11-10 independent-context audit narrowed that to a mechanism demonstration (the 1.000 is structurally forced once the latent motifs are recovered); the pre-registered composition-only follow-up E2c returned HOLD (gain +0.0867, coverage 4/8); and the pre-registered reuse-pass ablation E2d resolved `reuse_composition_only` — with the exhaustive composition pass disabled, learned macros + prior give +0.0000 gain (C0=C1=C2=C3=0.3233) while the reuse-ON reference is 1.000, so E2's effect is the composition table, not learned search guidance. The LGS engine-search line therefore meets its own K10 stop/pivot rule and is stopped pending owner decision. All results are local, invoker-run, committed locally (2026-11-10; not pushed), and runtime `not_monitored_at_runtime`; L1/L2 had independent-context model review, not external/human review. Nothing here is a capability, efficiency, or frontier claim.**
 
 AXION is a research effort to build a **from-scratch learning engine** that acquires and reuses
 capabilities across task families with less compute than conventional approaches. This repository
@@ -32,7 +32,7 @@ independent review.
 | Seeds | 101, 102, 103 |
 | Protocol version | `axion-bsrn-screen/0.2-learning` |
 | Framing | **Matched schedule, not matched compute.** Equal step counts do not imply equal FLOPs, memory traffic, or wall-clock time. |
-| Verdict | Checked-in template: `NOT_RUN`. First local run (uncommitted): **`FAIL`** — C5/H5 primitive recovery; all other gates passed |
+| Verdict | Checked-in template: `NOT_RUN`. First local run (committed locally 2026-11-10; not pushed): **`FAIL`** — C5/H5 primitive recovery; all other gates passed |
 | Disposition | **BSRN-Joint retired as lead candidate (2026-11-09)**; retained as exploratory evidence. No scaling; frozen thresholds unchanged |
 
 The research question is deliberately narrow: *can a bank of bilinear skill tables acquire and
@@ -74,7 +74,7 @@ is stopped by its own K10 rule. They are not evidence of uncurated discovery, un
 transfer, learned search guidance, robustness, efficiency, novelty, general capability, or any
 frontier comparison, and they do **not** support a “better than Claude/ChatGPT” claim. External/human
 independent review remains absent; everything is single-machine, invoker-run, runtime-unmonitored,
-and uncommitted. No thresholds were moved. The line is stopped pending an explicit owner decision,
+and committed locally (2026-11-10; not pushed). No thresholds were moved. The line is stopped pending an explicit owner decision,
 and no further LGS run is authorized.
 
 ## AXION-deep (new line, 2026-11-10): admissible deep-composition family
@@ -100,7 +100,7 @@ On the G0c-v2 family, the hand-coded planner's knowledge was replaced with **lea
 | **learned decomposition (3,000 self-solved depth-1 tasks/seed)** | **1.0000** | **1.0000** |
 | randomized learned tables (control) | 0.0000 | 0.0000 |
 
-The learner acquired per-operator `(target, right) → left` tables from its own solved shallow tasks and **discovered invertibility from data** (usable operators were exactly the six first-argument-invertible ones; the six non-invertible ones were flagged contradictory). This is depth extrapolation with a randomized-table control, replicated on fresh seeds. A 2026-11-10 independent-context review narrowed the result to an **architecture-forced tabular-mechanism demonstration** — non-forcedness holds only against brute composition — so it is not a general or guidance claim. It remains narrow: human-designed decomposition architecture, level-1 table, DSL, motif library, task grammar, and budget; the learned knowledge is a 16×16 per-operator lookup of a simple algebraic relation; synthetic, single-machine, invoker-run, runtime-unmonitored, uncommitted. No capability, novelty, efficiency, robustness, language, or frontier claim.
+The learner acquired per-operator `(target, right) → left` tables from its own solved shallow tasks and **discovered invertibility from data** (usable operators were exactly the six first-argument-invertible ones; the six non-invertible ones were flagged contradictory). This is depth extrapolation with a randomized-table control, replicated on fresh seeds. A 2026-11-10 independent-context review narrowed the result to an **architecture-forced tabular-mechanism demonstration** — non-forcedness holds only against brute composition — so it is not a general or guidance claim. It remains narrow: human-designed decomposition architecture, level-1 table, DSL, motif library, task grammar, and budget; the learned knowledge is a 16×16 per-operator lookup of a simple algebraic relation; synthetic, single-machine, invoker-run, runtime-unmonitored, committed locally (2026-11-10; not pushed). No capability, novelty, efficiency, robustness, language, or frontier claim.
 
 ### L2: mechanism re-instantiation in a new synthetic domain (2026-11-10)
 
@@ -114,7 +114,7 @@ To test whether the L1 result was specific to its designed DSL, the same mechani
 | **learned decomposition (self-solved shallow tasks)** | **1.0000** | **1.0000** |
 | randomized learned tables (control) | 0.0000 | 0.0000 |
 
-The learner again discovered per-argument invertibility from its own data (first-argument usable = exactly the eight invertible ops; second-argument usable = those eight plus `square`, correctly second-argument-only invertible). The review corrected the interpretation: this is a **mechanism re-instantiation** in a different synthetic domain of the same algebraic class — tables are re-learned from scratch, so no learned knowledge transfers between L1 and L2 — and the result is architecture-forced like L1. Limits are unchanged: human-designed architecture/domains/grammars/budgets, tabular per-operator knowledge, synthetic, single-machine, invoker-run, runtime-unmonitored, uncommitted. No capability, novelty, efficiency, robustness, language, or frontier claim.
+The learner again discovered per-argument invertibility from its own data (first-argument usable = exactly the eight invertible ops; second-argument usable = those eight plus `square`, correctly second-argument-only invertible). The review corrected the interpretation: this is a **mechanism re-instantiation** in a different synthetic domain of the same algebraic class — tables are re-learned from scratch, so no learned knowledge transfers between L1 and L2 — and the result is architecture-forced like L1. Limits are unchanged: human-designed architecture/domains/grammars/budgets, tabular per-operator knowledge, synthetic, single-machine, invoker-run, runtime-unmonitored, committed locally (2026-11-10; not pushed). No capability, novelty, efficiency, robustness, language, or frontier claim.
 
 **Audit correction (2026-11-10):** an independent-context review narrowed the L1/L2 claims. The 1.000 is **architecture-forced** (the family restricts outer ops to the hand-coded invertible set, the eval-time template mirrors the family grammar, and the setup gate requires near-complete tables; L1's hand-coded and learned arms had identical mean op counts). Non-forcedness holds only against brute composition (filter-guaranteed). L2 is a **mechanism re-instantiation** in a different synthetic domain of the same algebraic class — tables re-learned, no knowledge transfer. The clean learned-content contrast is C3−C4 = +1.000, and fresh-seed reruns are deterministic-pipeline reruns. No learned search guidance, transfer, capability, or frontier claim is supported.
 
@@ -146,8 +146,10 @@ readouts, not MLP/Transformer baselines. They appear only as `removed_models` pr
 | [`limitations.md`](axion-engine-next/limitations.md) | Scale, structural-prior, compute, and unmonitored-runtime disclosures |
 | [`IMPLEMENTATION-NOTES.md`](axion-engine-next/IMPLEMENTATION-NOTES.md) | Implementation, schedule parity, static reconciliation notes, and blockers |
 
-Root planning/context and agent-handoff documents are intentionally not tracked by this repository;
-see [`.gitignore`](.gitignore).
+All project documentation, pre-registrations, manifests, results records, raw run reports, and review
+packets are tracked in this repository; only local-machine noise (`.DS_Store`, `__pycache__/`,
+`*.pyc`) is ignored. The full local snapshot was committed on 2026-11-10 (`5b42abd`) and has **not**
+been pushed to any remote; see [`.gitignore`](.gitignore).
 
 ## Running (authorized runs only)
 
@@ -173,8 +175,8 @@ Useful flags:
 - `--format json` on the evaluator — machine-readable verdict and gate details.
 
 Evaluating the checked-in `run-results.json` template returns `NOT_RUN`; it cannot produce a
-PASS/HOLD/FAIL verdict because the template carries no data (the executed payload is uncommitted
-and is not part of the template).
+PASS/HOLD/FAIL verdict because the template carries no data (the executed payload is committed
+locally at `5b42abd` and is not part of the template).
 
 ## Status and evidence discipline
 
@@ -184,10 +186,11 @@ and is not part of the template).
 | [`evaluate_results.py`](axion-engine-next/evaluate_results.py) | Implemented; validated the executed payload; thresholds unchanged |
 | [`benchmark-protocol.md`](axion-engine-next/benchmark-protocol.md) | Pre-run specification; thresholds frozen before and after the run |
 | [`run-results.json`](axion-engine-next/run-results.json) | Null template (`execution_status: not_run`); not overwritten by the run |
-| Empirical results | One bounded local run (uncommitted, `executed_by_invoker_not_independently_reviewed`); runtime `not_monitored_at_runtime` |
-| [`axion-lgs/`](axion-lgs/) | Closed line (K10 stop pending owner decision): frozen pre-registrations, manifests, engine, and executed G0/E1/E2/E2b/E2c/E2d runs (local, uncommitted, invoker-run) |
-| [`axion-deep/`](axion-deep/) | Current line: G0c/G0c2 admissibility and executed L1/L1b learned-decomposition runs (local, uncommitted, invoker-run; review-corrected to architecture-forced) |
-| [`axion-deep2/`](axion-deep2/) | Same mechanism re-instantiated in a Z₁₃ domain; executed L2/L2b runs (local, uncommitted, invoker-run; review-corrected: re-instantiation, not transfer) |
+| Empirical results | One bounded local run (committed locally 2026-11-10; not pushed, `executed_by_invoker_not_independently_reviewed`); runtime `not_monitored_at_runtime` |
+| Repository state | Full local snapshot committed 2026-11-10 (`5b42abd`, branch `main`); **not pushed to any remote** |
+| [`axion-lgs/`](axion-lgs/) | Closed line (K10 stop pending owner decision): frozen pre-registrations, manifests, engine, and executed G0/E1/E2/E2b/E2c/E2d runs (committed locally 2026-11-10; not pushed, invoker-run) |
+| [`axion-deep/`](axion-deep/) | Current line: G0c/G0c2 admissibility and executed L1/L1b learned-decomposition runs (committed locally 2026-11-10; not pushed, invoker-run; review-corrected to architecture-forced) |
+| [`axion-deep2/`](axion-deep2/) | Same mechanism re-instantiated in a Z₁₃ domain; executed L2/L2b runs (committed locally 2026-11-10; not pushed, invoker-run; review-corrected: re-instantiation, not transfer) |
 | [`review-packet-l1-l2/`](review-packet-l1-l2/) | Independent-context review packet v2 for L1/L1b + L2/L2b (audit record + bundle); external/human review still absent |
 | LGS empirical results | E2/E2b PASS narrowed by audit to a mechanism demonstration; E2c HOLD; E2d `reuse_composition_only` (learned guidance gives +0.0000 without the reuse pass); line stopped by K10 pending owner decision; thresholds unmoved; external/human independent review absent |
 
@@ -230,7 +233,7 @@ flag is not runtime monitoring.
    actually does and what remains unverified.
 3. [engine-design.md](axion-engine-next/engine-design.md) — how BSRN/AMSR are formulated.
 4. [limitations.md](axion-engine-next/limitations.md) — what the screen cannot establish.
-5. Local LGS/deep records (gitignored `.md`): `axion-lgs/PHASE2-PRE-REGISTRATION.md`,
+5. Local LGS/deep records (tracked `.md` files): `axion-lgs/PHASE2-PRE-REGISTRATION.md`,
    `axion-lgs/PHASE2B-REPLICATION-PRE-REGISTRATION.md`, `axion-lgs/PHASE2C-PRE-REGISTRATION.md`,
    `axion-lgs/PHASE2D-PRE-REGISTRATION.md`, `axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md`,
    `axion-deep/L1-PRE-REGISTRATION.md`, `axion-deep2/L2-PRE-REGISTRATION.md`,

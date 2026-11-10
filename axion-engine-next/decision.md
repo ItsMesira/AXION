@@ -1,6 +1,6 @@
 # AXION Engineering Decisions: Architecture, Benchmarks, and Controls
 
-**Document Status:** Architectural decision record, 2026-11-09. Historical ADR-001/ADR-002 observations are not re-run or verified by this package. ADR-007 records the executed screening result and the retirement of BSRN-Joint as lead candidate; ADR-008 records the AXION-LGS E1 negative result and the closure of the lightweight LGS direction; ADR-009–ADR-015 record the structured-skill transfer screens, E2c/E2d, the AXION-deep G0c/L1/L2 line, and the 2026-11-10 independent-review correction (ADR-015 is authoritative on the corrected boundary).  
+**Document Status:** Architectural decision record, 2026-11-09. Historical ADR-001/ADR-002 observations are not re-run or verified by this package. ADR-007 records the executed screening result and the retirement of BSRN-Joint as lead candidate; ADR-008 records the AXION-LGS E1 negative result and the closure of the lightweight LGS direction; ADR-009–ADR-015 record the structured-skill transfer screens, E2c/E2d, the AXION-deep G0c/L1/L2 line, and the 2026-11-10 independent-review correction (ADR-015 is authoritative on the corrected boundary). Repository handoff (2026-11-10): the full local snapshot is committed at `5b42abd` (branch `main`); no remote push; `uncommitted` wording inside an individual ADR records its decision-time state.  
 **Decisions Covered:** ADR-001 through ADR-015.
 
 ---
