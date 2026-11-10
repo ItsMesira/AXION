@@ -238,3 +238,37 @@ flag is not runtime monitoring.
    `axion-deep/L1-PRE-REGISTRATION.md`, `axion-deep2/L2-PRE-REGISTRATION.md`,
    `review-packet-l1-l2/AUDIT-RECORD-2026-11-10.md`,
    `axion-engine-next/decision.md` (ADR-008–ADR-015), and project context §25–§32.
+
+---
+
+<br>
+
+<div align="center">
+
+### ◈ Program progress
+
+`=================================================> 35% DONE`
+
+`█████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 35%`
+
+<sub>milestone-weighted research progress · updated 2026-11-10 · **not** capability evidence</sub>
+
+</div>
+
+| # | Programme milestone | Weight | Done | State |
+|:--:|---|--:|--:|---|
+| 1 | Foundations — constraints, principles, evidence discipline, reproducible handoff | 8 | 8 | ✅ complete |
+| 2 | Candidate screening — KRΔ/VPR retired, BSRN retired (frozen FAIL), LGS closed by K10 | 10 | 10 | ✅ closed |
+| 3 | Admissible deep family + learned-decomposition demonstration — G0c-v2, L1/L1b, L2/L2b | 10 | 10 | ✅ executed · claims narrowed |
+| 4 | Independent-context model review + claim correction — packet v2, ADR-015, context §32 | 7 | 7 | ✅ complete |
+| 5 | Designated external/human independent review | 15 | 0 | ⏳ not started · owner designates reviewer |
+| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⏳ not started · new pre-registration + owner authorization |
+| 7 | Learned guidance / transfer evidence | 10 | 0 | ⛔ no supporting signal — E2d: +0.0000 without the reuse pass |
+| 8 | Capability or efficiency claim at a matched budget | 10 | 0 | ⛔ none supported by current evidence |
+| 9 | Scale-up / frontier comparison | 5 | 0 | ⛔ not authorized |
+| 10 | Robustness and independent replication | 5 | 0 | ⛔ single machine, invoker-run, runtime unmonitored |
+| | **Total** | **100** | **35** | **35% Done** |
+
+<sub>The `??` placeholder resolves through this ledger: **35 / 100** weighted points. Progress counts documented programme milestones — not capability, novelty, or efficiency. The meter moves only when a weighted row is evidenced, and an independent-context model review does **not** satisfy the external/human-review row.</sub>
+
+<sub>**Next waypoints:** external/human review **+15** → genuinely non-forced validation **+20** → learned guidance/transfer evidence **+10**. None is authorized yet.</sub>
