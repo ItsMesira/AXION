@@ -250,3 +250,25 @@ L1/L1b (ADR-013) and L2/L2b (ADR-014) were presented as replicated, non-forced, 
 ### Evidence paths
 
 `review-packet-l1-l2/AUDIT-RECORD-2026-11-10.md`, `review-packet-l1-l2/review-manifest.json`, `review-packet-l1-l2/axion-l1-l2-review-bundle-20261110.zip`, `axion-deep/L1-RESULTS-2026-11-10.md` §7, `axion-deep2/L2-RESULTS-2026-11-10.md` §6, `review-output/l1l2-rerun/REPLAY-REPORT.md`, project context §32.
+
+---
+
+## ADR-016: Descriptive Data-Efficiency Curve of the Learned Inverse-Table Mechanism
+
+### Context
+
+After the L1/L2 independent-review correction (ADR-015) narrowed the claims to an architecture-forced tabular-mechanism demonstration, and after the G0d genuinely-non-forced design line was paused following two rejected dev-only admissibility designs, the project moved to an audit-listed cheaper option: a **descriptive** data-efficiency curve for the same frozen mechanism (project context §33–§34).
+
+### Executed result (verified local execution; invoker-run, single machine, not independently reviewed)
+
+Frozen registration `axion-deep4/DATAEFF-PRE-REGISTRATION.md` (SHA-256 `5fc44319…`) and freeze manifest `axion-deep4/manifest-dataeff.json` (status `frozen`; 12/12 file hashes matched; pre-registration hash bound) were frozen before the single confirmatory run on fresh seeds 12001–12003 (`dataeff-output/dataeff-20261110T131541Z.json`; 263.6 s; 3/3 seeds; freeze verified; 6/6 sanity checks). Design: frozen G0c-v2 family reused read-only, 100 eval tasks/seed at 480,000 elementary ops; training = N self-solved depth-1 tasks/seed (nested prefix); arms C0 plain, C2 hand-coded headroom, C3 learned inverse tables, C4 randomized tables.
+
+Pooled C3: 0.000 at N ≤ 100, 0.017 at N = 250, 0.343 at N = 500, **0.887 at N = 1000**, **1.000 at N = 2000 and 3000**; per-seed C3 at N = 1000 = 0.93 / 0.89 / 0.84; C4 = 0.000 at every N; C0 = 0.010; C2 = 1.000; mean outer-op coverage 0.2407 → 1.000. Descriptive endpoints: **N50 = 1000**, **N90 = 2000**; mean cumulative training ops ≈ 7.93 M at N = 1000 and ≈ 16.17 M at N = 2000 (outside the eval budget).
+
+### Decision
+
+Record the curve as a **narrow descriptive result**: within this frozen synthetic family and mechanism, near-complete learned tables become sufficient for the frozen decomposition template at roughly 1,000–2,000 self-solved shallow tasks per seed, with the randomized-table control at 0 and plain search ≈ 0.01. **No non-forcedness, capability, learned-guidance, transfer, novelty, or compute-efficiency claim follows**; the L1/L2 audit correction remains authoritative (architecture-forced; non-forced only against brute composition; training compute is outside the eval budget). No threshold exists or was moved; no scaling; no follow-up run is authorized without a new pre-registration and owner authorization.
+
+### Evidence paths
+
+`axion-deep4/DATAEFF-PRE-REGISTRATION.md`, `axion-deep4/manifest-dataeff.json`, `axion-deep4/DATAEFF-RESULTS-2026-11-10.md`, `dataeff-output/dataeff-20261110T131541Z.json`, project context §34.

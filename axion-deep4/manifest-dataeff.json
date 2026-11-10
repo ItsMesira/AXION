@@ -1,0 +1,378 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-deep4",
+  "package_version": "0.1.0",
+  "kind": "descriptive_data_efficiency_curve_harness",
+  "generated_at_utc": "2026-11-10T13:15:36.913966+00:00",
+  "config": {
+    "package_version": "0.1.0",
+    "study": "descriptive_data_efficiency_curve",
+    "dev_mode": false,
+    "seeds": [
+      12001,
+      12002,
+      12003
+    ],
+    "seed_role": "confirmatory",
+    "dev_seeds_all": [
+      11901,
+      11902,
+      11903
+    ],
+    "confirmatory_seeds_all": [
+      12001,
+      12002,
+      12003
+    ],
+    "n_schedule": [
+      50,
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000
+    ],
+    "max_train_tasks": 3000,
+    "eval_task_count": 100,
+    "eval_op_budget": 480000,
+    "node_budget_per_task": 20000,
+    "example_count": 24,
+    "eval_seconds_per_task": 2.0,
+    "degeneracy_filter_op_budget": 2000000,
+    "degeneracy_filter_seconds": 2.0,
+    "max_generation_attempts": 1000,
+    "candidate_stride": 1000,
+    "train_op_budget": 480000,
+    "train_seconds_per_task": 2.0,
+    "train_index_start": 200000,
+    "outer_ops": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      11
+    ],
+    "table_key_space": 256,
+    "arms": [
+      "C0_plain",
+      "C2_handcoded",
+      "C3_learned",
+      "C4_random_tables"
+    ],
+    "constant_arms": [
+      "C0_plain",
+      "C2_handcoded"
+    ],
+    "curve_arms": [
+      "C3_learned",
+      "C4_random_tables"
+    ],
+    "caps": {
+      "default_seconds": 1800.0,
+      "dev_ceiling_seconds": 300.0,
+      "requested_seconds": 1800.0,
+      "effective_seconds": 1800.0,
+      "semantics": "single internal wall-clock deadline = run start + effective cap; covers eval-task generation, sanity checks, self-solved training, and all arm evaluation; exceeding it raises TimeoutError -> status incomplete, exit 3"
+    },
+    "output_dir_default": "dataeff-output",
+    "report_prefixes": {
+      "confirmatory": "dataeff",
+      "dev": "dataeff-dev"
+    },
+    "design": {
+      "eval_tasks": "100 G0c-v2 degeneracy-filtered depth-3 tasks per seed, generated once with the frozen g0c_filter.make_admissible_task (identical parameters to g0c2_gate.make_eval_tasks; hash-equality sanity-checked); the SAME tasks are used by every arm and every N",
+      "training_sequence": "learned_decomp.make_depth1_task(seed, TRAIN_INDEX_START + i) for i in range(3000), solved once with the frozen bounded search; model at N learns from the nested prefix of the first N tasks (vote aggregation makes prefix == self-solve N and rebuild)",
+      "table_learner": "learned_decomp.learn_inverse_tables (frozen L1 learner)",
+      "randomized_control": "learned_decomp.shuffle_tables(model_N, seed): same usable-op set, table keys, coverage and counted cost as C3; random predicted values; deterministic RNG",
+      "constants": "C0 and C2 are budget-independent and evaluated once per seed",
+      "decision_rule": null
+    },
+    "frozen_reuse": {
+      "read_only": true,
+      "note": "axion-deep/ and axion-lgs/ are imported read-only; no frozen file is edited",
+      "copied_values_checked_at_runtime": true
+    }
+  },
+  "pre_registration": "axion-deep4/DATAEFF-PRE-REGISTRATION.md",
+  "pre_registration_sha256": "5fc44319733cbd7e061a66fce33b7a1ae55b6973a39f015f1bf7483c09a3e8fe",
+  "files": [
+    {
+      "path": "axion-deep4/dataeff_config.py",
+      "sha256": "8976baee483bfba27fb241d854f2140aeae968579c13fb9309cd4976dbbf9bef",
+      "bytes": 12968
+    },
+    {
+      "path": "axion-deep4/dataeff_experiment.py",
+      "sha256": "abd25ee69e5fe17b1a8dd042bbb4f9779423e7bb73075563f13cf4f5ed43956d",
+      "bytes": 55156
+    },
+    {
+      "path": "axion-deep/g0c2_config.py",
+      "sha256": "bff84c73a53f8f6119b3aa8e71c28264f9f39719d8744bd394c7073612418a7f",
+      "bytes": 1853
+    },
+    {
+      "path": "axion-deep/l1_config.py",
+      "sha256": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "bytes": 2475
+    },
+    {
+      "path": "axion-deep/deep_family.py",
+      "sha256": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "bytes": 3288
+    },
+    {
+      "path": "axion-deep/deep_engine.py",
+      "sha256": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "bytes": 9882
+    },
+    {
+      "path": "axion-deep/g0c_filter.py",
+      "sha256": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "bytes": 1652
+    },
+    {
+      "path": "axion-deep/g0c2_gate.py",
+      "sha256": "d86eb858d62a29e0c7f652a0caade07a338e35414e4af035ff70da5fd4c65547",
+      "bytes": 14426
+    },
+    {
+      "path": "axion-deep/learned_decomp.py",
+      "sha256": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "bytes": 7614
+    },
+    {
+      "path": "axion-lgs/config.py",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    }
+  ],
+  "missing_files": [],
+  "frozen_alignment": {
+    "checks": {
+      "eval_task_count": {
+        "passed": true,
+        "expected": 100,
+        "actual": 100
+      },
+      "node_budget_per_task": {
+        "passed": true,
+        "expected": 20000,
+        "actual": 20000
+      },
+      "eval_op_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000,
+        "note": "480,000 = 20,000 nodes x 24 examples"
+      },
+      "eval_op_budget_arithmetic": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000
+      },
+      "eval_seconds_per_task": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "degeneracy_filter_op_budget": {
+        "passed": true,
+        "expected": 2000000,
+        "actual": 2000000
+      },
+      "degeneracy_filter_seconds": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "max_generation_attempts": {
+        "passed": true,
+        "expected": 1000,
+        "actual": 1000
+      },
+      "candidate_stride": {
+        "passed": true,
+        "expected": 1000,
+        "actual": 1000
+      },
+      "example_count": {
+        "passed": true,
+        "expected": 24,
+        "actual": 24
+      },
+      "train_op_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000
+      },
+      "train_seconds_per_task": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "train_index_start": {
+        "passed": true,
+        "expected": 200000,
+        "actual": 200000
+      },
+      "train_budget_equals_eval_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000,
+        "note": "L1 used the same 480,000-op bounded search for self-solving"
+      },
+      "family_depth": {
+        "passed": true,
+        "expected": 3,
+        "actual": 3
+      },
+      "family_example_count": {
+        "passed": true,
+        "expected": 24,
+        "actual": 24
+      },
+      "family_n_motifs": {
+        "passed": true,
+        "expected": 8,
+        "actual": 8
+      },
+      "family_outer_ops": {
+        "passed": true,
+        "expected": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "actual": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "note": "outer ops of the frozen depth-3 family"
+      },
+      "deep_engine_max_program_size": {
+        "passed": true,
+        "expected": 11,
+        "actual": 11
+      },
+      "n_ops": {
+        "passed": true,
+        "expected": 12,
+        "actual": 12
+      },
+      "input_pair_count": {
+        "passed": true,
+        "expected": 256,
+        "actual": 256,
+        "note": "Z_16 x Z_16 input domain; table key space"
+      },
+      "seed_disjointness": {
+        "passed": true,
+        "expected": true,
+        "actual": true,
+        "note": "prior_blocks=20; ours=[11901, 11902, 11903, 12001, 12002, 12003]"
+      },
+      "dev_confirmatory_disjoint": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "seed_counts": {
+        "passed": true,
+        "expected": [
+          3,
+          3
+        ],
+        "actual": [
+          3,
+          3
+        ]
+      },
+      "dev_seed_count": {
+        "passed": true,
+        "expected": 1,
+        "actual": 1
+      },
+      "sweep_schedule_sorted": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "max_train_tasks": {
+        "passed": true,
+        "expected": 3000,
+        "actual": 3000
+      },
+      "dev_sweep_subset": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "dev_sweep_sorted": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "default_cap_seconds": {
+        "passed": true,
+        "expected": 1800.0,
+        "actual": 1800.0
+      },
+      "dev_cap_seconds": {
+        "passed": true,
+        "expected": 300.0,
+        "actual": 300.0
+      },
+      "dev_cap_below_default": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "manifest_paths_cover_code_and_frozen": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "required_files_present": {
+        "passed": true,
+        "expected": [],
+        "actual": []
+      },
+      "frozen_reuse_callables": {
+        "passed": true,
+        "expected": [],
+        "actual": []
+      }
+    },
+    "failed": [],
+    "passed": true
+  },
+  "status": "frozen",
+  "note": "Written by the --write-manifest helper. NOT run by the current dev-smoke task. A confirmatory run also requires explicit owner authorization naming interpreter, cap, output directory, and stop conditions, and a frozen pre-registration if the owner ever creates one.",
+  "non_claims": [
+    "No non-forcedness claim: the L1 audit correction applies -- the family is non-forced only against brute-force composition (generation-filter-guaranteed), and the complete-table depth-3 solve rate is architecture-forced.",
+    "No capability, learned-guidance, novelty, efficiency, robustness, language, or frontier claim is made or implied by the curve.",
+    "C3 - C4 is the clean learned-content contrast convention from the L1/L2 audit; C3 - C0 and C3 - C4 are reported as descriptive arithmetic only, never as a decision rule.",
+    "The curve is a deterministic-pipeline measurement on a human-designed synthetic family; fresh seeds would be reruns of a deterministic pipeline, not independent evidence of a contingent effect.",
+    "No PASS/FAIL/HOLD rule is defined; no threshold exists or is moved; the dev smoke is not confirmatory evidence and cannot be promoted to one."
+  ]
+}

@@ -1,0 +1,3566 @@
+{
+  "experiment": "AXION-deep4_descriptive_data_efficiency_curve",
+  "package_version": "0.1.0",
+  "study": "descriptive_data_efficiency_curve",
+  "started_at_utc_note": "all fields outside this top-level 'timing' object are deterministic for the same command/config; two runs differ only in timestamps and elapsed/wall times",
+  "dev_mode": false,
+  "status": "completed",
+  "decision": "descriptive_no_decision_rule",
+  "claim_boundary": {
+    "status_note": "DESCRIPTIVE data-efficiency curve for the existing L1 learned inverse-table mechanism on the frozen G0c-v2 admissible family. This is dev-scope output unless explicitly labelled confirmatory; it establishes no non-forcedness, capability, guidance, novelty, or efficiency result. The 2026-11-10 L1/L2 audit correction (architecture-forced 1.000; C3-C4 is the clean learned-content contrast) remains authoritative. No confirmatory seed is run here, no manifest is written, and nothing is frozen by this study.",
+    "non_claims": [
+      "No non-forcedness claim: the L1 audit correction applies -- the family is non-forced only against brute-force composition (generation-filter-guaranteed), and the complete-table depth-3 solve rate is architecture-forced.",
+      "No capability, learned-guidance, novelty, efficiency, robustness, language, or frontier claim is made or implied by the curve.",
+      "C3 - C4 is the clean learned-content contrast convention from the L1/L2 audit; C3 - C0 and C3 - C4 are reported as descriptive arithmetic only, never as a decision rule.",
+      "The curve is a deterministic-pipeline measurement on a human-designed synthetic family; fresh seeds would be reruns of a deterministic pipeline, not independent evidence of a contingent effect.",
+      "No PASS/FAIL/HOLD rule is defined; no threshold exists or is moved; the dev smoke is not confirmatory evidence and cannot be promoted to one."
+    ],
+    "decision_rule": null,
+    "evidence_class": "confirmatory-scope run (requires freeze manifest + owner authorization)"
+  },
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "requested_cap_seconds": 900.0,
+    "effective_cap_seconds": 900.0,
+    "output_dir": "/Users/blue/Projects/AXION/dataeff-output",
+    "note": "Owner standing approval (2026-11-10) for bounded local, network-free, time-capped synthetic research. This is a descriptive measurement only; no confirmatory seed, no manifest write, no freeze, no frozen file edit."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false,
+    "confirmatory": true
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "numpy_used": false,
+    "stdlib_only": true,
+    "bytecode_cache_writes_disabled": true
+  },
+  "artifacts": {
+    "code_sha256": {
+      "axion-deep4/dataeff_config.py": "8976baee483bfba27fb241d854f2140aeae968579c13fb9309cd4976dbbf9bef",
+      "axion-deep4/dataeff_experiment.py": "abd25ee69e5fe17b1a8dd042bbb4f9779423e7bb73075563f13cf4f5ed43956d"
+    },
+    "frozen_dependency_sha256": {
+      "axion-deep/g0c2_config.py": "bff84c73a53f8f6119b3aa8e71c28264f9f39719d8744bd394c7073612418a7f",
+      "axion-deep/l1_config.py": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "axion-deep/deep_family.py": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "axion-deep/deep_engine.py": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "axion-deep/g0c_filter.py": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "axion-deep/g0c2_gate.py": "d86eb858d62a29e0c7f652a0caade07a338e35414e4af035ff70da5fd4c65547",
+      "axion-deep/learned_decomp.py": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c"
+    },
+    "manifest_sha256": "aba81905062a82454c3be84c35c12e5d10db92b637e60fcb4c3c4e31e2465548"
+  },
+  "freeze_integrity": {
+    "manifest_path": "axion-deep4/manifest-dataeff.json",
+    "manifest_present": true,
+    "required_for_confirmatory": true,
+    "note": "A confirmatory run is refused without a manifest whose file hashes all match. Dev smoke (dev_mode true) is permitted without one and is not evidence.",
+    "manifest_sha256": "aba81905062a82454c3be84c35c12e5d10db92b637e60fcb4c3c4e31e2465548",
+    "status": "manifest_verified",
+    "manifest_status": "frozen",
+    "pre_registration_path": "axion-deep4/DATAEFF-PRE-REGISTRATION.md",
+    "pre_registration_sha256": "5fc44319733cbd7e061a66fce33b7a1ae55b6973a39f015f1bf7483c09a3e8fe",
+    "pre_registration_match": true,
+    "files_checked": 12,
+    "files_matched": 12,
+    "mismatches": [],
+    "passed": true
+  },
+  "config": {
+    "package_version": "0.1.0",
+    "study": "descriptive_data_efficiency_curve",
+    "dev_mode": false,
+    "seeds": [
+      12001,
+      12002,
+      12003
+    ],
+    "seed_role": "confirmatory",
+    "dev_seeds_all": [
+      11901,
+      11902,
+      11903
+    ],
+    "confirmatory_seeds_all": [
+      12001,
+      12002,
+      12003
+    ],
+    "n_schedule": [
+      50,
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000
+    ],
+    "max_train_tasks": 3000,
+    "eval_task_count": 100,
+    "eval_op_budget": 480000,
+    "node_budget_per_task": 20000,
+    "example_count": 24,
+    "eval_seconds_per_task": 2.0,
+    "degeneracy_filter_op_budget": 2000000,
+    "degeneracy_filter_seconds": 2.0,
+    "max_generation_attempts": 1000,
+    "candidate_stride": 1000,
+    "train_op_budget": 480000,
+    "train_seconds_per_task": 2.0,
+    "train_index_start": 200000,
+    "outer_ops": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      11
+    ],
+    "table_key_space": 256,
+    "arms": [
+      "C0_plain",
+      "C2_handcoded",
+      "C3_learned",
+      "C4_random_tables"
+    ],
+    "constant_arms": [
+      "C0_plain",
+      "C2_handcoded"
+    ],
+    "curve_arms": [
+      "C3_learned",
+      "C4_random_tables"
+    ],
+    "caps": {
+      "default_seconds": 1800.0,
+      "dev_ceiling_seconds": 300.0,
+      "requested_seconds": 900.0,
+      "effective_seconds": 900.0,
+      "semantics": "single internal wall-clock deadline = run start + effective cap; covers eval-task generation, sanity checks, self-solved training, and all arm evaluation; exceeding it raises TimeoutError -> status incomplete, exit 3"
+    },
+    "output_dir_default": "dataeff-output",
+    "report_prefixes": {
+      "confirmatory": "dataeff",
+      "dev": "dataeff-dev"
+    },
+    "design": {
+      "eval_tasks": "100 G0c-v2 degeneracy-filtered depth-3 tasks per seed, generated once with the frozen g0c_filter.make_admissible_task (identical parameters to g0c2_gate.make_eval_tasks; hash-equality sanity-checked); the SAME tasks are used by every arm and every N",
+      "training_sequence": "learned_decomp.make_depth1_task(seed, TRAIN_INDEX_START + i) for i in range(3000), solved once with the frozen bounded search; model at N learns from the nested prefix of the first N tasks (vote aggregation makes prefix == self-solve N and rebuild)",
+      "table_learner": "learned_decomp.learn_inverse_tables (frozen L1 learner)",
+      "randomized_control": "learned_decomp.shuffle_tables(model_N, seed): same usable-op set, table keys, coverage and counted cost as C3; random predicted values; deterministic RNG",
+      "constants": "C0 and C2 are budget-independent and evaluated once per seed",
+      "decision_rule": null
+    },
+    "frozen_reuse": {
+      "read_only": true,
+      "note": "axion-deep/ and axion-lgs/ are imported read-only; no frozen file is edited",
+      "copied_values_checked_at_runtime": true
+    }
+  },
+  "frozen_alignment": {
+    "checks": {
+      "eval_task_count": {
+        "passed": true,
+        "expected": 100,
+        "actual": 100
+      },
+      "node_budget_per_task": {
+        "passed": true,
+        "expected": 20000,
+        "actual": 20000
+      },
+      "eval_op_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000,
+        "note": "480,000 = 20,000 nodes x 24 examples"
+      },
+      "eval_op_budget_arithmetic": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000
+      },
+      "eval_seconds_per_task": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "degeneracy_filter_op_budget": {
+        "passed": true,
+        "expected": 2000000,
+        "actual": 2000000
+      },
+      "degeneracy_filter_seconds": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "max_generation_attempts": {
+        "passed": true,
+        "expected": 1000,
+        "actual": 1000
+      },
+      "candidate_stride": {
+        "passed": true,
+        "expected": 1000,
+        "actual": 1000
+      },
+      "example_count": {
+        "passed": true,
+        "expected": 24,
+        "actual": 24
+      },
+      "train_op_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000
+      },
+      "train_seconds_per_task": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "train_index_start": {
+        "passed": true,
+        "expected": 200000,
+        "actual": 200000
+      },
+      "train_budget_equals_eval_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000,
+        "note": "L1 used the same 480,000-op bounded search for self-solving"
+      },
+      "family_depth": {
+        "passed": true,
+        "expected": 3,
+        "actual": 3
+      },
+      "family_example_count": {
+        "passed": true,
+        "expected": 24,
+        "actual": 24
+      },
+      "family_n_motifs": {
+        "passed": true,
+        "expected": 8,
+        "actual": 8
+      },
+      "family_outer_ops": {
+        "passed": true,
+        "expected": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "actual": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "note": "outer ops of the frozen depth-3 family"
+      },
+      "deep_engine_max_program_size": {
+        "passed": true,
+        "expected": 11,
+        "actual": 11
+      },
+      "n_ops": {
+        "passed": true,
+        "expected": 12,
+        "actual": 12
+      },
+      "input_pair_count": {
+        "passed": true,
+        "expected": 256,
+        "actual": 256,
+        "note": "Z_16 x Z_16 input domain; table key space"
+      },
+      "seed_disjointness": {
+        "passed": true,
+        "expected": true,
+        "actual": true,
+        "note": "prior_blocks=20; ours=[11901, 11902, 11903, 12001, 12002, 12003]"
+      },
+      "dev_confirmatory_disjoint": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "seed_counts": {
+        "passed": true,
+        "expected": [
+          3,
+          3
+        ],
+        "actual": [
+          3,
+          3
+        ]
+      },
+      "dev_seed_count": {
+        "passed": true,
+        "expected": 1,
+        "actual": 1
+      },
+      "sweep_schedule_sorted": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "max_train_tasks": {
+        "passed": true,
+        "expected": 3000,
+        "actual": 3000
+      },
+      "dev_sweep_subset": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "dev_sweep_sorted": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "default_cap_seconds": {
+        "passed": true,
+        "expected": 1800.0,
+        "actual": 1800.0
+      },
+      "dev_cap_seconds": {
+        "passed": true,
+        "expected": 300.0,
+        "actual": 300.0
+      },
+      "dev_cap_below_default": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "manifest_paths_cover_code_and_frozen": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "required_files_present": {
+        "passed": true,
+        "expected": [],
+        "actual": []
+      },
+      "frozen_reuse_callables": {
+        "passed": true,
+        "expected": [],
+        "actual": []
+      }
+    },
+    "failed": [],
+    "passed": true
+  },
+  "sanity": {
+    "probe_seed": 12001,
+    "dev_mode": false,
+    "checks": {
+      "depth1_generator_ok": {
+        "passed": true
+      },
+      "depth1_regeneration_ok": {
+        "passed": true
+      },
+      "motifs_ok": {
+        "passed": true,
+        "distinct_motif_behaviors": 8,
+        "motif_count": 8
+      },
+      "family_shape_ok": {
+        "passed": true,
+        "probes": 3
+      },
+      "eval_generation_matches_frozen_wrapper": {
+        "passed": true,
+        "probe_tasks": 2,
+        "task_sha256": [
+          "a7d4fe5df7115238a3f2848ee841f57f8d9e8fae3e278476451bab7b15016f41",
+          "acf2e09f6f194fa70a0d848189e432e8c4e45d98436587be13bb3b230e00fcee"
+        ],
+        "frozen_task_sha256": [
+          "a7d4fe5df7115238a3f2848ee841f57f8d9e8fae3e278476451bab7b15016f41",
+          "acf2e09f6f194fa70a0d848189e432e8c4e45d98436587be13bb3b230e00fcee"
+        ]
+      },
+      "cap_sanity_ok": {
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "op_accounting": {
+    "unit": "one DSL primitive applied to one visible example (24 examples)",
+    "eval_budget_per_task_per_arm": 480000,
+    "training": "actual search ops returned by the frozen bounded composition search (created nodes * 24) for each self-solved depth-1 task; per-N value is the cumulative sum over the first N tasks (nested prefix). Training ops are OUTSIDE the 480k eval budget, as in L1.",
+    "C0_plain": "frozen deep_engine.plain_solve: every created enumeration node costs 24 ops (same arm/accounting as G0c-v2 and L1)",
+    "C2_handcoded": "frozen deep_engine.inversion_planner_solve: 768-entry level-1 table build (18,432 ops) + 24 ops per hand-coded inversion + program_size*24 per candidate verification (same arm/accounting as G0c-v2 and L1)",
+    "C3_learned": "frozen learned_decomp.solve_learned / table_planner_solve: 768-entry level-1 table build (18,432 ops) + 24 ops per learned-table application + program_size*24 per candidate verification (identical architecture and accounting to C2 and to L1's C3)",
+    "C4_random_tables": "frozen learned_decomp.solve_random_tables: identical code path and counted-op accounting to C3; only the table values are randomized",
+    "uncharged": "precomputed motif-atom behaviors (same convention as every G0c/L1 arm: equal for every arm); table construction/lookups and control flow",
+    "determinism_note": "no arm is expected to hit its 2.0 s/task time cap at these budgets; any time_cap reason is reported verbatim so a degraded run is visible"
+  },
+  "dataeff": {
+    "study": "descriptive_data_efficiency_curve",
+    "dev_mode": false,
+    "n_schedule": [
+      50,
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000
+    ],
+    "seeds_requested": [
+      12001,
+      12002,
+      12003
+    ],
+    "seeds_completed": [
+      12001,
+      12002,
+      12003
+    ],
+    "per_seed": {
+      "12001": {
+        "seed": 12001,
+        "eval_task_snapshot_sha256": "a6dbf10a1b8c8716804dceef7404dc5b8f64d08145a46df02318a45ce779f456",
+        "generation": {
+          "tasks": 100,
+          "generation_attempts": 117,
+          "rejected_degenerate_candidates": 17,
+          "degenerate_candidate_rate": 0.145299,
+          "filter_reasons": {
+            "op_cap": 100
+          },
+          "distinct_task_hashes": 100,
+          "eval_task_snapshot_sha256": "a6dbf10a1b8c8716804dceef7404dc5b8f64d08145a46df02318a45ce779f456",
+          "shape_checks": {
+            "all_program_size_11": true,
+            "all_program_depth_5": true,
+            "all_example_count_24": true,
+            "all_outer_ops_invertible": true,
+            "all_filter_reasons_not_solved": true
+          }
+        },
+        "training": {
+          "train_task_count_max": 3000,
+          "train_tasks_solved": 3000,
+          "train_tasks_failed": [],
+          "reasons": {
+            "solved": 3000
+          },
+          "ops_total_max_n": 23910792,
+          "mean_ops_per_task_max_n": 7970.264,
+          "task_snapshot": {
+            "max_train_tasks": 3000,
+            "task_digest_list_sha256": "c5505f9d307784594bf60c7e43c7436ef7049c6e3beeeb42f07effacd302edb6",
+            "first_task_digest": "baac117b3cbc96b8cf0d9281837112139bf37b6ee97bf6d7d99065ff7abf829f",
+            "prefix_chain_digest_by_N": {
+              "50": "c693ddd982bf7b194dce1e7e4c7f6bd4d6a3b4106b911f019d429a389e281405",
+              "100": "d7b08ac6a58387f785af5fc44bdd5469ae303bca2c7c3c76293fdd3201dc1d13",
+              "250": "e8426f8bed1f9ed65f0e1874ad95e6119d55b58736ede7690eac9b97b06f546d",
+              "500": "50b90fdd244db2f15f4c01d97cd846210023ab7b22660085b62f6aec4b94b134",
+              "1000": "2a8dd5265ac23fa6922375c482c93c25b397a495e8fc2d718d7a81fe17e9cbc6",
+              "2000": "ac2bfce7a4c4ec2036e249cf2132051367d2e73d40e59383a02b5d8c13521b6c",
+              "3000": "12635e839a0c5d04473e8328dabdc26d32a0a1df0fe1e9b839280a646f9af4b6"
+            }
+          },
+          "cumulative_ops_by_N": {
+            "50": 350952,
+            "100": 719928,
+            "250": 1908936,
+            "500": 3815496,
+            "1000": 7836024,
+            "2000": 16098888,
+            "3000": 23910792
+          }
+        },
+        "constants": {
+          "C0_plain": {
+            "tasks": 100,
+            "solved": 1,
+            "solve_rate": 0.01,
+            "mean_ops": 476608.56,
+            "reasons": {
+              "op_cap": 99,
+              "solved": 1
+            }
+          },
+          "C2_handcoded": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0,
+            "mean_ops": 40772.16,
+            "reasons": {
+              "solved": 100
+            }
+          }
+        },
+        "curve": {
+          "50": {
+            "N": 50,
+            "train_tasks_used": 50,
+            "train_tasks_prefix_solved": 50,
+            "train_ops_cumulative": 350952,
+            "train_ops_mean_per_task": 7019.04,
+            "train_prefix_sha256": "c693ddd982bf7b194dce1e7e4c7f6bd4d6a3b4106b911f019d429a389e281405",
+            "table": {
+              "N": 50,
+              "train_tasks_used": 50,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.195312,
+                "1": 0.195312,
+                "3": 0.171875,
+                "8": 0.226562,
+                "9": 0.09375,
+                "11": 0.175781
+              },
+              "mean_outer_op_coverage": 0.176432,
+              "min_outer_op_coverage": 0.09375,
+              "outer_op_observed_pairs": {
+                "0": 50,
+                "1": 50,
+                "3": 44,
+                "8": 58,
+                "9": 24,
+                "11": 45
+              },
+              "coverage_all_ops": {
+                "0": 0.195312,
+                "1": 0.195312,
+                "2": 0.265625,
+                "3": 0.171875,
+                "4": 0.238281,
+                "5": 0.160156,
+                "6": 0.136719,
+                "7": 0.285156,
+                "8": 0.226562,
+                "9": 0.09375,
+                "10": 0.289062,
+                "11": 0.175781
+              },
+              "table_sha256": "b7ea05fbedc6e1604f80c384b96aa2b52bdf6e34a54d3cf7a9a089b8e9e86d8d",
+              "random_table_sha256": "d31d08b0e072c3cc6aafdf50d749efab6ded0ce45d64b7bd34742bde69c17bea"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "100": {
+            "N": 100,
+            "train_tasks_used": 100,
+            "train_tasks_prefix_solved": 100,
+            "train_ops_cumulative": 719928,
+            "train_ops_mean_per_task": 7199.28,
+            "train_prefix_sha256": "d7b08ac6a58387f785af5fc44bdd5469ae303bca2c7c3c76293fdd3201dc1d13",
+            "table": {
+              "N": 100,
+              "train_tasks_used": 100,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.355469,
+                "1": 0.425781,
+                "3": 0.480469,
+                "8": 0.40625,
+                "9": 0.421875,
+                "11": 0.363281
+              },
+              "mean_outer_op_coverage": 0.408854,
+              "min_outer_op_coverage": 0.355469,
+              "outer_op_observed_pairs": {
+                "0": 91,
+                "1": 109,
+                "3": 123,
+                "8": 104,
+                "9": 108,
+                "11": 93
+              },
+              "coverage_all_ops": {
+                "0": 0.355469,
+                "1": 0.425781,
+                "2": 0.394531,
+                "3": 0.480469,
+                "4": 0.257812,
+                "5": 0.234375,
+                "6": 0.148438,
+                "7": 0.320312,
+                "8": 0.40625,
+                "9": 0.421875,
+                "10": 0.363281,
+                "11": 0.363281
+              },
+              "table_sha256": "2e120dc70a6925d6163e6c645ca7afc57e72df92284b58a3869686d2dfc680a8",
+              "random_table_sha256": "d68f5cebc3de3b373f791dd587a402abf5189bdc8f96c5d1d2b7cdbbd1383941"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "250": {
+            "N": 250,
+            "train_tasks_used": 250,
+            "train_tasks_prefix_solved": 250,
+            "train_ops_cumulative": 1908936,
+            "train_ops_mean_per_task": 7635.744,
+            "train_prefix_sha256": "e8426f8bed1f9ed65f0e1874ad95e6119d55b58736ede7690eac9b97b06f546d",
+            "table": {
+              "N": 250,
+              "train_tasks_used": 250,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.738281,
+                "1": 0.871094,
+                "3": 0.679688,
+                "8": 0.746094,
+                "9": 0.824219,
+                "11": 0.621094
+              },
+              "mean_outer_op_coverage": 0.746745,
+              "min_outer_op_coverage": 0.621094,
+              "outer_op_observed_pairs": {
+                "0": 189,
+                "1": 223,
+                "3": 174,
+                "8": 191,
+                "9": 211,
+                "11": 159
+              },
+              "coverage_all_ops": {
+                "0": 0.738281,
+                "1": 0.871094,
+                "2": 0.535156,
+                "3": 0.679688,
+                "4": 0.289062,
+                "5": 0.289062,
+                "6": 0.394531,
+                "7": 0.441406,
+                "8": 0.746094,
+                "9": 0.824219,
+                "10": 0.441406,
+                "11": 0.621094
+              },
+              "table_sha256": "fd8ed29f6926568f9e29987499b39369a4b2f978a6e2822ad9b4017b34a33845",
+              "random_table_sha256": "a408c804fc616e77f02ae6b00afcdc48578c7324a35ae490fb4dcbb5f5d987e7"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 1,
+              "solve_rate": 0.01,
+              "mean_ops": 20974.08,
+              "reasons": {
+                "exhausted": 99,
+                "solved": 1
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 20989.44,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "500": {
+            "N": 500,
+            "train_tasks_used": 500,
+            "train_tasks_prefix_solved": 500,
+            "train_ops_cumulative": 3815496,
+            "train_ops_mean_per_task": 7630.992,
+            "train_prefix_sha256": "50b90fdd244db2f15f4c01d97cd846210023ab7b22660085b62f6aec4b94b134",
+            "table": {
+              "N": 500,
+              "train_tasks_used": 500,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.898438,
+                "1": 0.964844,
+                "3": 0.914062,
+                "8": 0.929688,
+                "9": 0.910156,
+                "11": 0.917969
+              },
+              "mean_outer_op_coverage": 0.922526,
+              "min_outer_op_coverage": 0.898438,
+              "outer_op_observed_pairs": {
+                "0": 230,
+                "1": 247,
+                "3": 234,
+                "8": 238,
+                "9": 233,
+                "11": 235
+              },
+              "coverage_all_ops": {
+                "0": 0.898438,
+                "1": 0.964844,
+                "2": 0.628906,
+                "3": 0.914062,
+                "4": 0.304688,
+                "5": 0.3125,
+                "6": 0.488281,
+                "7": 0.484375,
+                "8": 0.929688,
+                "9": 0.910156,
+                "10": 0.5,
+                "11": 0.917969
+              },
+              "table_sha256": "0f57508d8a6a4567159e9f59e6a2765b3e18e0fdb6c595a2e4a041b896c04462",
+              "random_table_sha256": "d452ac4a1fcdf4d481013a23ffc124ff02f96ef44eabb262502b4e3d54d05df3"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 28,
+              "solve_rate": 0.28,
+              "mean_ops": 30870.96,
+              "reasons": {
+                "solved": 28,
+                "exhausted": 72
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 33926.4,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "1000": {
+            "N": 1000,
+            "train_tasks_used": 1000,
+            "train_tasks_prefix_solved": 1000,
+            "train_ops_cumulative": 7836024,
+            "train_ops_mean_per_task": 7836.024,
+            "train_prefix_sha256": "2a8dd5265ac23fa6922375c482c93c25b397a495e8fc2d718d7a81fe17e9cbc6",
+            "table": {
+              "N": 1000,
+              "train_tasks_used": 1000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.992188,
+                "1": 0.996094,
+                "3": 0.992188,
+                "8": 0.980469,
+                "9": 1.0,
+                "11": 0.996094
+              },
+              "mean_outer_op_coverage": 0.992839,
+              "min_outer_op_coverage": 0.980469,
+              "outer_op_observed_pairs": {
+                "0": 254,
+                "1": 255,
+                "3": 254,
+                "8": 251,
+                "9": 256,
+                "11": 255
+              },
+              "coverage_all_ops": {
+                "0": 0.992188,
+                "1": 0.996094,
+                "2": 0.660156,
+                "3": 0.992188,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.527344,
+                "8": 0.980469,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 0.996094
+              },
+              "table_sha256": "e0d21c67a70906235aa47a13a3e75078fa1e7ad6ce6215c3900692fff811bbb7",
+              "random_table_sha256": "f72777872b457a5f3c13bc2c96b908f629c0e51fbbec6c29e2f559d7c068e564"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 93,
+              "solve_rate": 0.93,
+              "mean_ops": 40973.52,
+              "reasons": {
+                "solved": 93,
+                "exhausted": 7
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 69166.08,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "2000": {
+            "N": 2000,
+            "train_tasks_used": 2000,
+            "train_tasks_prefix_solved": 2000,
+            "train_ops_cumulative": 16098888,
+            "train_ops_mean_per_task": 8049.444,
+            "train_prefix_sha256": "ac2bfce7a4c4ec2036e249cf2132051367d2e73d40e59383a02b5d8c13521b6c",
+            "table": {
+              "N": 2000,
+              "train_tasks_used": 2000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 1.0,
+                "1": 1.0,
+                "3": 1.0,
+                "8": 0.996094,
+                "9": 1.0,
+                "11": 1.0
+              },
+              "mean_outer_op_coverage": 0.999349,
+              "min_outer_op_coverage": 0.996094,
+              "outer_op_observed_pairs": {
+                "0": 256,
+                "1": 256,
+                "3": 256,
+                "8": 255,
+                "9": 256,
+                "11": 256
+              },
+              "coverage_all_ops": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.667969,
+                "3": 1.0,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.53125,
+                "8": 0.996094,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 1.0
+              },
+              "table_sha256": "b96a5a2e51cbfd99bf4702e72a751cd9f6ff0accf5a9fe70714344fb6d2fbae7",
+              "random_table_sha256": "2e5ecb93eb455d3ecdef36dede5b20a034fd403437b2b334133fc913c5887433"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 100,
+              "solve_rate": 1.0,
+              "mean_ops": 40899.36,
+              "reasons": {
+                "solved": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 74396.16,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "3000": {
+            "N": 3000,
+            "train_tasks_used": 3000,
+            "train_tasks_prefix_solved": 3000,
+            "train_ops_cumulative": 23910792,
+            "train_ops_mean_per_task": 7970.264,
+            "train_prefix_sha256": "12635e839a0c5d04473e8328dabdc26d32a0a1df0fe1e9b839280a646f9af4b6",
+            "table": {
+              "N": 3000,
+              "train_tasks_used": 3000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 1.0,
+                "1": 1.0,
+                "3": 1.0,
+                "8": 1.0,
+                "9": 1.0,
+                "11": 1.0
+              },
+              "mean_outer_op_coverage": 1.0,
+              "min_outer_op_coverage": 1.0,
+              "outer_op_observed_pairs": {
+                "0": 256,
+                "1": 256,
+                "3": 256,
+                "8": 256,
+                "9": 256,
+                "11": 256
+              },
+              "coverage_all_ops": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.667969,
+                "3": 1.0,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.53125,
+                "8": 1.0,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 1.0
+              },
+              "table_sha256": "63b410fd0367d23810e60a947265f728220b711c5daa8041853c4833c2f7c054",
+              "random_table_sha256": "127e87c8f84f447506e15864da4d879ddc03d133c64fa4531ddfb78416a610b8"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 100,
+              "solve_rate": 1.0,
+              "mean_ops": 40772.16,
+              "reasons": {
+                "solved": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 74880.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          }
+        }
+      },
+      "12002": {
+        "seed": 12002,
+        "eval_task_snapshot_sha256": "809ca0da83415589fb1b7207d11f5bb91010d336e2c3530986137c1559cbc6e5",
+        "generation": {
+          "tasks": 100,
+          "generation_attempts": 110,
+          "rejected_degenerate_candidates": 10,
+          "degenerate_candidate_rate": 0.090909,
+          "filter_reasons": {
+            "op_cap": 100
+          },
+          "distinct_task_hashes": 100,
+          "eval_task_snapshot_sha256": "809ca0da83415589fb1b7207d11f5bb91010d336e2c3530986137c1559cbc6e5",
+          "shape_checks": {
+            "all_program_size_11": true,
+            "all_program_depth_5": true,
+            "all_example_count_24": true,
+            "all_outer_ops_invertible": true,
+            "all_filter_reasons_not_solved": true
+          }
+        },
+        "training": {
+          "train_task_count_max": 3000,
+          "train_tasks_solved": 3000,
+          "train_tasks_failed": [],
+          "reasons": {
+            "solved": 3000
+          },
+          "ops_total_max_n": 24758472,
+          "mean_ops_per_task_max_n": 8252.824,
+          "task_snapshot": {
+            "max_train_tasks": 3000,
+            "task_digest_list_sha256": "c7bf417c6bcd6fe89a6a9d6ee6c7055e79e39afe23552270cb086f6d3c3e8106",
+            "first_task_digest": "30af6347a8b42c412552586d0843d6984f11ee94107ff9647f7beaafcbd387ad",
+            "prefix_chain_digest_by_N": {
+              "50": "8cc33ec68877508afded0732eaf50d1c812f5720669532d7014461546380a078",
+              "100": "3636e2b9c6f29359107afe9ccfb886b46fbe9efebcf7d2a3610c8714b3e962dd",
+              "250": "827e5623b3cb03332c8df0b74a20aef6cf0e8727bc326211d4fbd91c672a6ad9",
+              "500": "53800eea42f4dbb7db8b73acafabf89b00302634f04358597b283d420a92077e",
+              "1000": "bd6de4e1ab3f8e647f8a0e55e38c7e594a7485327aae5f26bebe52d5a96dd5fd",
+              "2000": "ac744ac53ede471ace8edfd45db1c05abadd2c71e484a66c7f84fd3b261ba4e7",
+              "3000": "6fad58bba1b56cdf82f4173e02d74f123f29db6f665f89949f25ebd5b0ed1d4a"
+            }
+          },
+          "cumulative_ops_by_N": {
+            "50": 355536,
+            "100": 700080,
+            "250": 1780800,
+            "500": 3749064,
+            "1000": 7837176,
+            "2000": 16253880,
+            "3000": 24758472
+          }
+        },
+        "constants": {
+          "C0_plain": {
+            "tasks": 100,
+            "solved": 2,
+            "solve_rate": 0.02,
+            "mean_ops": 471779.04,
+            "reasons": {
+              "op_cap": 98,
+              "solved": 2
+            }
+          },
+          "C2_handcoded": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0,
+            "mean_ops": 40512.0,
+            "reasons": {
+              "solved": 100
+            }
+          }
+        },
+        "curve": {
+          "50": {
+            "N": 50,
+            "train_tasks_used": 50,
+            "train_tasks_prefix_solved": 50,
+            "train_ops_cumulative": 355536,
+            "train_ops_mean_per_task": 7110.72,
+            "train_prefix_sha256": "8cc33ec68877508afded0732eaf50d1c812f5720669532d7014461546380a078",
+            "table": {
+              "N": 50,
+              "train_tasks_used": 50,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.402344,
+                "1": 0.335938,
+                "3": 0.160156,
+                "8": 0.316406,
+                "9": 0.136719,
+                "11": 0.316406
+              },
+              "mean_outer_op_coverage": 0.277995,
+              "min_outer_op_coverage": 0.136719,
+              "outer_op_observed_pairs": {
+                "0": 103,
+                "1": 86,
+                "3": 41,
+                "8": 81,
+                "9": 35,
+                "11": 81
+              },
+              "coverage_all_ops": {
+                "0": 0.402344,
+                "1": 0.335938,
+                "2": 0.183594,
+                "3": 0.160156,
+                "4": 0.164062,
+                "5": 0.167969,
+                "6": 0.191406,
+                "7": 0.210938,
+                "8": 0.316406,
+                "9": 0.136719,
+                "10": 0.140625,
+                "11": 0.316406
+              },
+              "table_sha256": "45c68f8c42ef35606258b7f47de204f96343a51ef2fc4f740b113e640bd39841",
+              "random_table_sha256": "8d64a10012f53eedfb880a8216d72722dd3a8fd95794c70fcd072114c1c7970a"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "100": {
+            "N": 100,
+            "train_tasks_used": 100,
+            "train_tasks_prefix_solved": 100,
+            "train_ops_cumulative": 700080,
+            "train_ops_mean_per_task": 7000.8,
+            "train_prefix_sha256": "3636e2b9c6f29359107afe9ccfb886b46fbe9efebcf7d2a3610c8714b3e962dd",
+            "table": {
+              "N": 100,
+              "train_tasks_used": 100,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.480469,
+                "1": 0.648438,
+                "3": 0.382812,
+                "8": 0.589844,
+                "9": 0.222656,
+                "11": 0.445312
+              },
+              "mean_outer_op_coverage": 0.461588,
+              "min_outer_op_coverage": 0.222656,
+              "outer_op_observed_pairs": {
+                "0": 123,
+                "1": 166,
+                "3": 98,
+                "8": 151,
+                "9": 57,
+                "11": 114
+              },
+              "coverage_all_ops": {
+                "0": 0.480469,
+                "1": 0.648438,
+                "2": 0.339844,
+                "3": 0.382812,
+                "4": 0.199219,
+                "5": 0.253906,
+                "6": 0.261719,
+                "7": 0.3125,
+                "8": 0.589844,
+                "9": 0.222656,
+                "10": 0.210938,
+                "11": 0.445312
+              },
+              "table_sha256": "1a26cce2c2e3803531a85168f509eee83ee8e92288c25041b0e4358c91787e02",
+              "random_table_sha256": "4d2024356873e2a962fe40561b67cd93de76263e4f444795a6191b23f57ca8fa"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19595.52,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19595.52,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "250": {
+            "N": 250,
+            "train_tasks_used": 250,
+            "train_tasks_prefix_solved": 250,
+            "train_ops_cumulative": 1780800,
+            "train_ops_mean_per_task": 7123.2,
+            "train_prefix_sha256": "827e5623b3cb03332c8df0b74a20aef6cf0e8727bc326211d4fbd91c672a6ad9",
+            "table": {
+              "N": 250,
+              "train_tasks_used": 250,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.792969,
+                "1": 0.859375,
+                "3": 0.78125,
+                "8": 0.78125,
+                "9": 0.667969,
+                "11": 0.777344
+              },
+              "mean_outer_op_coverage": 0.776693,
+              "min_outer_op_coverage": 0.667969,
+              "outer_op_observed_pairs": {
+                "0": 203,
+                "1": 220,
+                "3": 200,
+                "8": 200,
+                "9": 171,
+                "11": 199
+              },
+              "coverage_all_ops": {
+                "0": 0.792969,
+                "1": 0.859375,
+                "2": 0.488281,
+                "3": 0.78125,
+                "4": 0.269531,
+                "5": 0.300781,
+                "6": 0.421875,
+                "7": 0.421875,
+                "8": 0.78125,
+                "9": 0.667969,
+                "10": 0.390625,
+                "11": 0.777344
+              },
+              "table_sha256": "2b84dce89f4a2dd70e65e7b611708a6e8691bc0056481c8f5be2f408cabd88e2",
+              "random_table_sha256": "deb4b75098a7acf22c0c3d9757ca5e6fc105e06b53d66223b5f9461753325430"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 4,
+              "solve_rate": 0.04,
+              "mean_ops": 20742.48,
+              "reasons": {
+                "exhausted": 96,
+                "solved": 4
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 20816.64,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "500": {
+            "N": 500,
+            "train_tasks_used": 500,
+            "train_tasks_prefix_solved": 500,
+            "train_ops_cumulative": 3749064,
+            "train_ops_mean_per_task": 7498.128,
+            "train_prefix_sha256": "53800eea42f4dbb7db8b73acafabf89b00302634f04358597b283d420a92077e",
+            "table": {
+              "N": 500,
+              "train_tasks_used": 500,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.960938,
+                "1": 0.964844,
+                "3": 0.945312,
+                "8": 0.898438,
+                "9": 0.894531,
+                "11": 0.933594
+              },
+              "mean_outer_op_coverage": 0.932943,
+              "min_outer_op_coverage": 0.894531,
+              "outer_op_observed_pairs": {
+                "0": 246,
+                "1": 247,
+                "3": 242,
+                "8": 230,
+                "9": 229,
+                "11": 239
+              },
+              "coverage_all_ops": {
+                "0": 0.960938,
+                "1": 0.964844,
+                "2": 0.613281,
+                "3": 0.945312,
+                "4": 0.308594,
+                "5": 0.316406,
+                "6": 0.488281,
+                "7": 0.464844,
+                "8": 0.898438,
+                "9": 0.894531,
+                "10": 0.480469,
+                "11": 0.933594
+              },
+              "table_sha256": "ca5ed69c815e8335d7692fa0115e48d5836d7ac0ef3a87f34f96d9731bb4b473",
+              "random_table_sha256": "b475b601005ea540dc745a27cb9284fb47f48fcad2e86852c81beef3cf9efee0"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 37,
+              "solve_rate": 0.37,
+              "mean_ops": 33087.6,
+              "reasons": {
+                "exhausted": 63,
+                "solved": 37
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 37382.4,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "1000": {
+            "N": 1000,
+            "train_tasks_used": 1000,
+            "train_tasks_prefix_solved": 1000,
+            "train_ops_cumulative": 7837176,
+            "train_ops_mean_per_task": 7837.176,
+            "train_prefix_sha256": "bd6de4e1ab3f8e647f8a0e55e38c7e594a7485327aae5f26bebe52d5a96dd5fd",
+            "table": {
+              "N": 1000,
+              "train_tasks_used": 1000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.992188,
+                "1": 0.992188,
+                "3": 0.980469,
+                "8": 0.984375,
+                "9": 0.992188,
+                "11": 0.992188
+              },
+              "mean_outer_op_coverage": 0.988933,
+              "min_outer_op_coverage": 0.980469,
+              "outer_op_observed_pairs": {
+                "0": 254,
+                "1": 254,
+                "3": 251,
+                "8": 252,
+                "9": 254,
+                "11": 254
+              },
+              "coverage_all_ops": {
+                "0": 0.992188,
+                "1": 0.992188,
+                "2": 0.660156,
+                "3": 0.980469,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.527344,
+                "7": 0.515625,
+                "8": 0.984375,
+                "9": 0.992188,
+                "10": 0.5,
+                "11": 0.992188
+              },
+              "table_sha256": "a7de6b73e7010699df43ec5e98da63f229c87b1e40cecd558997f45dcba20301",
+              "random_table_sha256": "afbf1c4db07d47a43c647cd7ce5237e247b7a19d35bd0b1782caf8e9252d1ffb"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 89,
+              "solve_rate": 0.89,
+              "mean_ops": 40371.12,
+              "reasons": {
+                "solved": 89,
+                "exhausted": 11
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 65894.4,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "2000": {
+            "N": 2000,
+            "train_tasks_used": 2000,
+            "train_tasks_prefix_solved": 2000,
+            "train_ops_cumulative": 16253880,
+            "train_ops_mean_per_task": 8126.94,
+            "train_prefix_sha256": "ac744ac53ede471ace8edfd45db1c05abadd2c71e484a66c7f84fd3b261ba4e7",
+            "table": {
+              "N": 2000,
+              "train_tasks_used": 2000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.996094,
+                "1": 1.0,
+                "3": 1.0,
+                "8": 1.0,
+                "9": 1.0,
+                "11": 1.0
+              },
+              "mean_outer_op_coverage": 0.999349,
+              "min_outer_op_coverage": 0.996094,
+              "outer_op_observed_pairs": {
+                "0": 255,
+                "1": 256,
+                "3": 256,
+                "8": 256,
+                "9": 256,
+                "11": 256
+              },
+              "coverage_all_ops": {
+                "0": 0.996094,
+                "1": 1.0,
+                "2": 0.664062,
+                "3": 1.0,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.53125,
+                "8": 1.0,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 1.0
+              },
+              "table_sha256": "b2a359c1c6723a92a5d54f3400be561e823659192c9c2a83fe273006b9f00c67",
+              "random_table_sha256": "4f5cae6df72fd49163676e9353246fc4e93a7e8849e6ccb22d1b3610408fffc4"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 100,
+              "solve_rate": 1.0,
+              "mean_ops": 40040.64,
+              "reasons": {
+                "solved": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 74327.04,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "3000": {
+            "N": 3000,
+            "train_tasks_used": 3000,
+            "train_tasks_prefix_solved": 3000,
+            "train_ops_cumulative": 24758472,
+            "train_ops_mean_per_task": 8252.824,
+            "train_prefix_sha256": "6fad58bba1b56cdf82f4173e02d74f123f29db6f665f89949f25ebd5b0ed1d4a",
+            "table": {
+              "N": 3000,
+              "train_tasks_used": 3000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 1.0,
+                "1": 1.0,
+                "3": 1.0,
+                "8": 1.0,
+                "9": 1.0,
+                "11": 1.0
+              },
+              "mean_outer_op_coverage": 1.0,
+              "min_outer_op_coverage": 1.0,
+              "outer_op_observed_pairs": {
+                "0": 256,
+                "1": 256,
+                "3": 256,
+                "8": 256,
+                "9": 256,
+                "11": 256
+              },
+              "coverage_all_ops": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.667969,
+                "3": 1.0,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.53125,
+                "8": 1.0,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 1.0
+              },
+              "table_sha256": "fb5ac956a3b4e30053da2211975795637596976f77e49491a1be299d72318208",
+              "random_table_sha256": "fdc652e899f2c0ef71511337a9e4219dfc92be92a66a9b293ba3b063cf762912"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 100,
+              "solve_rate": 1.0,
+              "mean_ops": 40512.0,
+              "reasons": {
+                "solved": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 74880.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          }
+        }
+      },
+      "12003": {
+        "seed": 12003,
+        "eval_task_snapshot_sha256": "95520696fd6a3cbaf2e63bf69e7bd61aacc7a8828afdc39e5014601298a48f68",
+        "generation": {
+          "tasks": 100,
+          "generation_attempts": 121,
+          "rejected_degenerate_candidates": 21,
+          "degenerate_candidate_rate": 0.173554,
+          "filter_reasons": {
+            "op_cap": 100
+          },
+          "distinct_task_hashes": 100,
+          "eval_task_snapshot_sha256": "95520696fd6a3cbaf2e63bf69e7bd61aacc7a8828afdc39e5014601298a48f68",
+          "shape_checks": {
+            "all_program_size_11": true,
+            "all_program_depth_5": true,
+            "all_example_count_24": true,
+            "all_outer_ops_invertible": true,
+            "all_filter_reasons_not_solved": true
+          }
+        },
+        "training": {
+          "train_task_count_max": 3000,
+          "train_tasks_solved": 3000,
+          "train_tasks_failed": [],
+          "reasons": {
+            "solved": 3000
+          },
+          "ops_total_max_n": 24492744,
+          "mean_ops_per_task_max_n": 8164.248,
+          "task_snapshot": {
+            "max_train_tasks": 3000,
+            "task_digest_list_sha256": "ef74f1ee4aa7af4718fbc26296a79176a47b62bdee7422101ca3e0d0d489a35f",
+            "first_task_digest": "2ee737449736e98cf2d3b8017c3e5787d885bef0b4a3bdf36a37895c5f269a47",
+            "prefix_chain_digest_by_N": {
+              "50": "fd9cc4f9c43e10b840fff3a6e6dadacbf758c06234def60246996cb4b90e5fec",
+              "100": "d7081917c933aa21d0006c1f36c319bcb76511281a51e0693870ff11e316b5b2",
+              "250": "799a60a18c4ce9f9d6519b3e097f01748329ba90e847c33860601d4d8df470be",
+              "500": "86eda744a983a5032e5ed3852dda6dcff034c86333ff7c9f2ac2cb138a929a05",
+              "1000": "b2f3a3e0f46988ce7a0710bac8d5f09bb182e537153b1537b576d3a886d9d47f",
+              "2000": "34fe1207e1a467e71b84510d55c193d66562659c8c3f4e107b46bc51a0b91046",
+              "3000": "1a18aefa8d3997429a63580e446bd642ec6e8411c87fc0cb1db3fec189cda5a6"
+            }
+          },
+          "cumulative_ops_by_N": {
+            "50": 437544,
+            "100": 807984,
+            "250": 1998096,
+            "500": 4164288,
+            "1000": 8120976,
+            "2000": 16144032,
+            "3000": 24492744
+          }
+        },
+        "constants": {
+          "C0_plain": {
+            "tasks": 100,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "mean_ops": 480024.0,
+            "reasons": {
+              "op_cap": 100
+            }
+          },
+          "C2_handcoded": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0,
+            "mean_ops": 42855.84,
+            "reasons": {
+              "solved": 100
+            }
+          }
+        },
+        "curve": {
+          "50": {
+            "N": 50,
+            "train_tasks_used": 50,
+            "train_tasks_prefix_solved": 50,
+            "train_ops_cumulative": 437544,
+            "train_ops_mean_per_task": 8750.88,
+            "train_prefix_sha256": "fd9cc4f9c43e10b840fff3a6e6dadacbf758c06234def60246996cb4b90e5fec",
+            "table": {
+              "N": 50,
+              "train_tasks_used": 50,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.234375,
+                "1": 0.378906,
+                "3": 0.394531,
+                "8": 0.34375,
+                "9": 0.160156,
+                "11": 0.09375
+              },
+              "mean_outer_op_coverage": 0.267578,
+              "min_outer_op_coverage": 0.09375,
+              "outer_op_observed_pairs": {
+                "0": 60,
+                "1": 97,
+                "3": 101,
+                "8": 88,
+                "9": 41,
+                "11": 24
+              },
+              "coverage_all_ops": {
+                "0": 0.234375,
+                "1": 0.378906,
+                "2": 0.25,
+                "3": 0.394531,
+                "4": 0.15625,
+                "5": 0.203125,
+                "6": 0.121094,
+                "7": 0.140625,
+                "8": 0.34375,
+                "9": 0.160156,
+                "10": 0.136719,
+                "11": 0.09375
+              },
+              "table_sha256": "f14e11aa730428ebded394381f2cbbe91cb8c480199619068552e2417850df8e",
+              "random_table_sha256": "38a6b7623828203551e00013bf491db77eb91fe8739c9b457f20de3ade5f6361"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "100": {
+            "N": 100,
+            "train_tasks_used": 100,
+            "train_tasks_prefix_solved": 100,
+            "train_ops_cumulative": 807984,
+            "train_ops_mean_per_task": 8079.84,
+            "train_prefix_sha256": "d7081917c933aa21d0006c1f36c319bcb76511281a51e0693870ff11e316b5b2",
+            "table": {
+              "N": 100,
+              "train_tasks_used": 100,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.375,
+                "1": 0.421875,
+                "3": 0.53125,
+                "8": 0.558594,
+                "9": 0.21875,
+                "11": 0.136719
+              },
+              "mean_outer_op_coverage": 0.373698,
+              "min_outer_op_coverage": 0.136719,
+              "outer_op_observed_pairs": {
+                "0": 96,
+                "1": 108,
+                "3": 136,
+                "8": 143,
+                "9": 56,
+                "11": 35
+              },
+              "coverage_all_ops": {
+                "0": 0.375,
+                "1": 0.421875,
+                "2": 0.351562,
+                "3": 0.53125,
+                "4": 0.242188,
+                "5": 0.265625,
+                "6": 0.246094,
+                "7": 0.308594,
+                "8": 0.558594,
+                "9": 0.21875,
+                "10": 0.3125,
+                "11": 0.136719
+              },
+              "table_sha256": "3c093c35de92018ad2314bb0d2cee9f812d619c39a001b0be316899c7b1f73e8",
+              "random_table_sha256": "f2319930f3c914d0af094cfa36580ca49d60c9a9b774048c3268fe7f7b4ddd00"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "250": {
+            "N": 250,
+            "train_tasks_used": 250,
+            "train_tasks_prefix_solved": 250,
+            "train_ops_cumulative": 1998096,
+            "train_ops_mean_per_task": 7992.384,
+            "train_prefix_sha256": "799a60a18c4ce9f9d6519b3e097f01748329ba90e847c33860601d4d8df470be",
+            "table": {
+              "N": 250,
+              "train_tasks_used": 250,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.753906,
+                "1": 0.753906,
+                "3": 0.742188,
+                "8": 0.855469,
+                "9": 0.785156,
+                "11": 0.59375
+              },
+              "mean_outer_op_coverage": 0.747396,
+              "min_outer_op_coverage": 0.59375,
+              "outer_op_observed_pairs": {
+                "0": 193,
+                "1": 193,
+                "3": 190,
+                "8": 219,
+                "9": 201,
+                "11": 152
+              },
+              "coverage_all_ops": {
+                "0": 0.753906,
+                "1": 0.753906,
+                "2": 0.480469,
+                "3": 0.742188,
+                "4": 0.277344,
+                "5": 0.3125,
+                "6": 0.429688,
+                "7": 0.414062,
+                "8": 0.855469,
+                "9": 0.785156,
+                "10": 0.460938,
+                "11": 0.59375
+              },
+              "table_sha256": "000329671673884ae5cc30c39e6de160b90bc6cd8b83c9e8d963030f7e00500a",
+              "random_table_sha256": "eb36b55d11b67e1ee968bfb48b3e4712a7b86129bf0cfb12fe14b16b055d23fa"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 20586.24,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 20586.24,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "500": {
+            "N": 500,
+            "train_tasks_used": 500,
+            "train_tasks_prefix_solved": 500,
+            "train_ops_cumulative": 4164288,
+            "train_ops_mean_per_task": 8328.576,
+            "train_prefix_sha256": "86eda744a983a5032e5ed3852dda6dcff034c86333ff7c9f2ac2cb138a929a05",
+            "table": {
+              "N": 500,
+              "train_tasks_used": 500,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.929688,
+                "1": 0.945312,
+                "3": 0.859375,
+                "8": 0.949219,
+                "9": 0.945312,
+                "11": 0.894531
+              },
+              "mean_outer_op_coverage": 0.920573,
+              "min_outer_op_coverage": 0.859375,
+              "outer_op_observed_pairs": {
+                "0": 238,
+                "1": 242,
+                "3": 220,
+                "8": 243,
+                "9": 242,
+                "11": 229
+              },
+              "coverage_all_ops": {
+                "0": 0.929688,
+                "1": 0.945312,
+                "2": 0.625,
+                "3": 0.859375,
+                "4": 0.292969,
+                "5": 0.316406,
+                "6": 0.496094,
+                "7": 0.484375,
+                "8": 0.949219,
+                "9": 0.945312,
+                "10": 0.5,
+                "11": 0.894531
+              },
+              "table_sha256": "d840752c1e974311390cfe2e7820d96f049045fca92e32142c033f55698eec77",
+              "random_table_sha256": "38d4666f23244cce48aaba8db7d74f5ed73a0aeeff00eb61cbaeb88cefc3e21c"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 38,
+              "solve_rate": 0.38,
+              "mean_ops": 31525.68,
+              "reasons": {
+                "exhausted": 62,
+                "solved": 38
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 34824.96,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "1000": {
+            "N": 1000,
+            "train_tasks_used": 1000,
+            "train_tasks_prefix_solved": 1000,
+            "train_ops_cumulative": 8120976,
+            "train_ops_mean_per_task": 8120.976,
+            "train_prefix_sha256": "b2f3a3e0f46988ce7a0710bac8d5f09bb182e537153b1537b576d3a886d9d47f",
+            "table": {
+              "N": 1000,
+              "train_tasks_used": 1000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.996094,
+                "1": 0.988281,
+                "3": 0.980469,
+                "8": 0.988281,
+                "9": 0.996094,
+                "11": 0.984375
+              },
+              "mean_outer_op_coverage": 0.988932,
+              "min_outer_op_coverage": 0.980469,
+              "outer_op_observed_pairs": {
+                "0": 255,
+                "1": 253,
+                "3": 251,
+                "8": 253,
+                "9": 255,
+                "11": 252
+              },
+              "coverage_all_ops": {
+                "0": 0.996094,
+                "1": 0.988281,
+                "2": 0.65625,
+                "3": 0.980469,
+                "4": 0.308594,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.507812,
+                "8": 0.988281,
+                "9": 0.996094,
+                "10": 0.5,
+                "11": 0.984375
+              },
+              "table_sha256": "492482dd665bbc8e4fff3e8825bb96c83274ef6fda712a503d11713ab27e401f",
+              "random_table_sha256": "a2b75c11e59d42553276aa0c54855dfcc65f1c4524f282c7f4db7d39bbb84294"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 84,
+              "solve_rate": 0.84,
+              "mean_ops": 42235.92,
+              "reasons": {
+                "solved": 84,
+                "exhausted": 16
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 65790.72,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "2000": {
+            "N": 2000,
+            "train_tasks_used": 2000,
+            "train_tasks_prefix_solved": 2000,
+            "train_ops_cumulative": 16144032,
+            "train_ops_mean_per_task": 8072.016,
+            "train_prefix_sha256": "34fe1207e1a467e71b84510d55c193d66562659c8c3f4e107b46bc51a0b91046",
+            "table": {
+              "N": 2000,
+              "train_tasks_used": 2000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 1.0,
+                "1": 1.0,
+                "3": 1.0,
+                "8": 1.0,
+                "9": 1.0,
+                "11": 1.0
+              },
+              "mean_outer_op_coverage": 1.0,
+              "min_outer_op_coverage": 1.0,
+              "outer_op_observed_pairs": {
+                "0": 256,
+                "1": 256,
+                "3": 256,
+                "8": 256,
+                "9": 256,
+                "11": 256
+              },
+              "coverage_all_ops": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.667969,
+                "3": 1.0,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.53125,
+                "8": 1.0,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 1.0
+              },
+              "table_sha256": "019e1e55af549b6fcc4109a15be4155ba652edb4477afbf52479d468a961baf7",
+              "random_table_sha256": "081ff9d82929f08166ad7c3ae3be6e9bff16b2a53931c5b65b4ca67b984d7784"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 100,
+              "solve_rate": 1.0,
+              "mean_ops": 42855.84,
+              "reasons": {
+                "solved": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 74880.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "3000": {
+            "N": 3000,
+            "train_tasks_used": 3000,
+            "train_tasks_prefix_solved": 3000,
+            "train_ops_cumulative": 24492744,
+            "train_ops_mean_per_task": 8164.248,
+            "train_prefix_sha256": "1a18aefa8d3997429a63580e446bd642ec6e8411c87fc0cb1db3fec189cda5a6",
+            "table": {
+              "N": 3000,
+              "train_tasks_used": 3000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 1.0,
+                "1": 1.0,
+                "3": 1.0,
+                "8": 1.0,
+                "9": 1.0,
+                "11": 1.0
+              },
+              "mean_outer_op_coverage": 1.0,
+              "min_outer_op_coverage": 1.0,
+              "outer_op_observed_pairs": {
+                "0": 256,
+                "1": 256,
+                "3": 256,
+                "8": 256,
+                "9": 256,
+                "11": 256
+              },
+              "coverage_all_ops": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.667969,
+                "3": 1.0,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.53125,
+                "8": 1.0,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 1.0
+              },
+              "table_sha256": "701a5ece3ece5fb8c4c1309f6afcd71a095cec6d807168b9c671fc5374b5f3ea",
+              "random_table_sha256": "081ff9d82929f08166ad7c3ae3be6e9bff16b2a53931c5b65b4ca67b984d7784"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 100,
+              "solve_rate": 1.0,
+              "mean_ops": 42855.84,
+              "reasons": {
+                "solved": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 74880.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    "aggregate": {
+      "n_schedule": [
+        50,
+        100,
+        250,
+        500,
+        1000,
+        2000,
+        3000
+      ],
+      "seeds": [
+        "12001",
+        "12002",
+        "12003"
+      ],
+      "arms": [
+        "C0_plain",
+        "C2_handcoded",
+        "C3_learned",
+        "C4_random_tables"
+      ],
+      "per_n": {
+        "50": {
+          "C0_plain": {
+            "tasks": 300,
+            "solved": 3,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "C4_random_tables": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "12001": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            },
+            "12002": {
+              "C0_plain": 0.02,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            },
+            "12003": {
+              "C0_plain": 0.0,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.240668,
+            "min_outer_op_coverage_across_seeds": 0.09375,
+            "pooled_outer_op_coverage": {
+              "0": 0.277344,
+              "1": 0.303385,
+              "3": 0.242187,
+              "8": 0.295573,
+              "9": 0.130208,
+              "11": 0.195312
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 3,
+            "table_sha256_by_seed": {
+              "12001": "b7ea05fbedc6e1604f80c384b96aa2b52bdf6e34a54d3cf7a9a089b8e9e86d8d",
+              "12002": "45c68f8c42ef35606258b7f47de204f96343a51ef2fc4f740b113e640bd39841",
+              "12003": "f14e11aa730428ebded394381f2cbbe91cb8c480199619068552e2417850df8e"
+            },
+            "random_table_sha256_by_seed": {
+              "12001": "d31d08b0e072c3cc6aafdf50d749efab6ded0ce45d64b7bd34742bde69c17bea",
+              "12002": "8d64a10012f53eedfb880a8216d72722dd3a8fd95794c70fcd072114c1c7970a",
+              "12003": "38a6b7623828203551e00013bf491db77eb91fe8739c9b457f20de3ade5f6361"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "12001": 350952,
+              "12002": 355536,
+              "12003": 437544
+            },
+            "mean_cumulative_ops": 381344.0,
+            "mean_ops_per_task": 7626.88,
+            "prefix_sha256_by_seed": {
+              "12001": "c693ddd982bf7b194dce1e7e4c7f6bd4d6a3b4106b911f019d429a389e281405",
+              "12002": "8cc33ec68877508afded0732eaf50d1c812f5720669532d7014461546380a078",
+              "12003": "fd9cc4f9c43e10b840fff3a6e6dadacbf758c06234def60246996cb4b90e5fec"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": -0.01,
+            "C3_minus_C4_pooled": 0.0,
+            "C3_minus_C0_per_seed": {
+              "12001": -0.01,
+              "12002": -0.02,
+              "12003": 0.0
+            },
+            "C3_minus_C4_per_seed": {
+              "12001": 0.0,
+              "12002": 0.0,
+              "12003": 0.0
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "100": {
+          "C0_plain": {
+            "tasks": 300,
+            "solved": 3,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "C4_random_tables": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "12001": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            },
+            "12002": {
+              "C0_plain": 0.02,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            },
+            "12003": {
+              "C0_plain": 0.0,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.414713,
+            "min_outer_op_coverage_across_seeds": 0.136719,
+            "pooled_outer_op_coverage": {
+              "0": 0.403646,
+              "1": 0.498698,
+              "3": 0.464844,
+              "8": 0.518229,
+              "9": 0.28776,
+              "11": 0.315104
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 3,
+            "table_sha256_by_seed": {
+              "12001": "2e120dc70a6925d6163e6c645ca7afc57e72df92284b58a3869686d2dfc680a8",
+              "12002": "1a26cce2c2e3803531a85168f509eee83ee8e92288c25041b0e4358c91787e02",
+              "12003": "3c093c35de92018ad2314bb0d2cee9f812d619c39a001b0be316899c7b1f73e8"
+            },
+            "random_table_sha256_by_seed": {
+              "12001": "d68f5cebc3de3b373f791dd587a402abf5189bdc8f96c5d1d2b7cdbbd1383941",
+              "12002": "4d2024356873e2a962fe40561b67cd93de76263e4f444795a6191b23f57ca8fa",
+              "12003": "f2319930f3c914d0af094cfa36580ca49d60c9a9b774048c3268fe7f7b4ddd00"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "12001": 719928,
+              "12002": 700080,
+              "12003": 807984
+            },
+            "mean_cumulative_ops": 742664.0,
+            "mean_ops_per_task": 7426.64,
+            "prefix_sha256_by_seed": {
+              "12001": "d7b08ac6a58387f785af5fc44bdd5469ae303bca2c7c3c76293fdd3201dc1d13",
+              "12002": "3636e2b9c6f29359107afe9ccfb886b46fbe9efebcf7d2a3610c8714b3e962dd",
+              "12003": "d7081917c933aa21d0006c1f36c319bcb76511281a51e0693870ff11e316b5b2"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": -0.01,
+            "C3_minus_C4_pooled": 0.0,
+            "C3_minus_C0_per_seed": {
+              "12001": -0.01,
+              "12002": -0.02,
+              "12003": 0.0
+            },
+            "C3_minus_C4_per_seed": {
+              "12001": 0.0,
+              "12002": 0.0,
+              "12003": 0.0
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "250": {
+          "C0_plain": {
+            "tasks": 300,
+            "solved": 3,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 300,
+            "solved": 5,
+            "solve_rate": 0.016666666666666666
+          },
+          "C4_random_tables": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "12001": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.01,
+              "C4_random_tables": 0.0
+            },
+            "12002": {
+              "C0_plain": 0.02,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.04,
+              "C4_random_tables": 0.0
+            },
+            "12003": {
+              "C0_plain": 0.0,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.756945,
+            "min_outer_op_coverage_across_seeds": 0.59375,
+            "pooled_outer_op_coverage": {
+              "0": 0.761719,
+              "1": 0.828125,
+              "3": 0.734375,
+              "8": 0.794271,
+              "9": 0.759115,
+              "11": 0.664063
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 3,
+            "table_sha256_by_seed": {
+              "12001": "fd8ed29f6926568f9e29987499b39369a4b2f978a6e2822ad9b4017b34a33845",
+              "12002": "2b84dce89f4a2dd70e65e7b611708a6e8691bc0056481c8f5be2f408cabd88e2",
+              "12003": "000329671673884ae5cc30c39e6de160b90bc6cd8b83c9e8d963030f7e00500a"
+            },
+            "random_table_sha256_by_seed": {
+              "12001": "a408c804fc616e77f02ae6b00afcdc48578c7324a35ae490fb4dcbb5f5d987e7",
+              "12002": "deb4b75098a7acf22c0c3d9757ca5e6fc105e06b53d66223b5f9461753325430",
+              "12003": "eb36b55d11b67e1ee968bfb48b3e4712a7b86129bf0cfb12fe14b16b055d23fa"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "12001": 1908936,
+              "12002": 1780800,
+              "12003": 1998096
+            },
+            "mean_cumulative_ops": 1895944.0,
+            "mean_ops_per_task": 7583.776,
+            "prefix_sha256_by_seed": {
+              "12001": "e8426f8bed1f9ed65f0e1874ad95e6119d55b58736ede7690eac9b97b06f546d",
+              "12002": "827e5623b3cb03332c8df0b74a20aef6cf0e8727bc326211d4fbd91c672a6ad9",
+              "12003": "799a60a18c4ce9f9d6519b3e097f01748329ba90e847c33860601d4d8df470be"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": 0.006666666666666666,
+            "C3_minus_C4_pooled": 0.016666666666666666,
+            "C3_minus_C0_per_seed": {
+              "12001": 0.0,
+              "12002": 0.02,
+              "12003": 0.0
+            },
+            "C3_minus_C4_per_seed": {
+              "12001": 0.01,
+              "12002": 0.04,
+              "12003": 0.0
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "500": {
+          "C0_plain": {
+            "tasks": 300,
+            "solved": 3,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 300,
+            "solved": 103,
+            "solve_rate": 0.3433333333333333
+          },
+          "C4_random_tables": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "12001": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.28,
+              "C4_random_tables": 0.0
+            },
+            "12002": {
+              "C0_plain": 0.02,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.37,
+              "C4_random_tables": 0.0
+            },
+            "12003": {
+              "C0_plain": 0.0,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.38,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.925347,
+            "min_outer_op_coverage_across_seeds": 0.859375,
+            "pooled_outer_op_coverage": {
+              "0": 0.929688,
+              "1": 0.958333,
+              "3": 0.90625,
+              "8": 0.925782,
+              "9": 0.916666,
+              "11": 0.915365
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 3,
+            "table_sha256_by_seed": {
+              "12001": "0f57508d8a6a4567159e9f59e6a2765b3e18e0fdb6c595a2e4a041b896c04462",
+              "12002": "ca5ed69c815e8335d7692fa0115e48d5836d7ac0ef3a87f34f96d9731bb4b473",
+              "12003": "d840752c1e974311390cfe2e7820d96f049045fca92e32142c033f55698eec77"
+            },
+            "random_table_sha256_by_seed": {
+              "12001": "d452ac4a1fcdf4d481013a23ffc124ff02f96ef44eabb262502b4e3d54d05df3",
+              "12002": "b475b601005ea540dc745a27cb9284fb47f48fcad2e86852c81beef3cf9efee0",
+              "12003": "38d4666f23244cce48aaba8db7d74f5ed73a0aeeff00eb61cbaeb88cefc3e21c"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "12001": 3815496,
+              "12002": 3749064,
+              "12003": 4164288
+            },
+            "mean_cumulative_ops": 3909616.0,
+            "mean_ops_per_task": 7819.232,
+            "prefix_sha256_by_seed": {
+              "12001": "50b90fdd244db2f15f4c01d97cd846210023ab7b22660085b62f6aec4b94b134",
+              "12002": "53800eea42f4dbb7db8b73acafabf89b00302634f04358597b283d420a92077e",
+              "12003": "86eda744a983a5032e5ed3852dda6dcff034c86333ff7c9f2ac2cb138a929a05"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": 0.3333333333333333,
+            "C3_minus_C4_pooled": 0.3433333333333333,
+            "C3_minus_C0_per_seed": {
+              "12001": 0.27,
+              "12002": 0.35,
+              "12003": 0.38
+            },
+            "C3_minus_C4_per_seed": {
+              "12001": 0.28,
+              "12002": 0.37,
+              "12003": 0.38
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "1000": {
+          "C0_plain": {
+            "tasks": 300,
+            "solved": 3,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 300,
+            "solved": 266,
+            "solve_rate": 0.8866666666666667
+          },
+          "C4_random_tables": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "12001": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.93,
+              "C4_random_tables": 0.0
+            },
+            "12002": {
+              "C0_plain": 0.02,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.89,
+              "C4_random_tables": 0.0
+            },
+            "12003": {
+              "C0_plain": 0.0,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.84,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.990235,
+            "min_outer_op_coverage_across_seeds": 0.980469,
+            "pooled_outer_op_coverage": {
+              "0": 0.99349,
+              "1": 0.992188,
+              "3": 0.984375,
+              "8": 0.984375,
+              "9": 0.996094,
+              "11": 0.990886
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 3,
+            "table_sha256_by_seed": {
+              "12001": "e0d21c67a70906235aa47a13a3e75078fa1e7ad6ce6215c3900692fff811bbb7",
+              "12002": "a7de6b73e7010699df43ec5e98da63f229c87b1e40cecd558997f45dcba20301",
+              "12003": "492482dd665bbc8e4fff3e8825bb96c83274ef6fda712a503d11713ab27e401f"
+            },
+            "random_table_sha256_by_seed": {
+              "12001": "f72777872b457a5f3c13bc2c96b908f629c0e51fbbec6c29e2f559d7c068e564",
+              "12002": "afbf1c4db07d47a43c647cd7ce5237e247b7a19d35bd0b1782caf8e9252d1ffb",
+              "12003": "a2b75c11e59d42553276aa0c54855dfcc65f1c4524f282c7f4db7d39bbb84294"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "12001": 7836024,
+              "12002": 7837176,
+              "12003": 8120976
+            },
+            "mean_cumulative_ops": 7931392.0,
+            "mean_ops_per_task": 7931.392,
+            "prefix_sha256_by_seed": {
+              "12001": "2a8dd5265ac23fa6922375c482c93c25b397a495e8fc2d718d7a81fe17e9cbc6",
+              "12002": "bd6de4e1ab3f8e647f8a0e55e38c7e594a7485327aae5f26bebe52d5a96dd5fd",
+              "12003": "b2f3a3e0f46988ce7a0710bac8d5f09bb182e537153b1537b576d3a886d9d47f"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": 0.8766666666666667,
+            "C3_minus_C4_pooled": 0.8866666666666667,
+            "C3_minus_C0_per_seed": {
+              "12001": 0.92,
+              "12002": 0.87,
+              "12003": 0.84
+            },
+            "C3_minus_C4_per_seed": {
+              "12001": 0.93,
+              "12002": 0.89,
+              "12003": 0.84
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "2000": {
+          "C0_plain": {
+            "tasks": 300,
+            "solved": 3,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C4_random_tables": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "12001": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 1.0,
+              "C4_random_tables": 0.0
+            },
+            "12002": {
+              "C0_plain": 0.02,
+              "C2_handcoded": 1.0,
+              "C3_learned": 1.0,
+              "C4_random_tables": 0.0
+            },
+            "12003": {
+              "C0_plain": 0.0,
+              "C2_handcoded": 1.0,
+              "C3_learned": 1.0,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.999566,
+            "min_outer_op_coverage_across_seeds": 0.996094,
+            "pooled_outer_op_coverage": {
+              "0": 0.998698,
+              "1": 1.0,
+              "3": 1.0,
+              "8": 0.998698,
+              "9": 1.0,
+              "11": 1.0
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 3,
+            "table_sha256_by_seed": {
+              "12001": "b96a5a2e51cbfd99bf4702e72a751cd9f6ff0accf5a9fe70714344fb6d2fbae7",
+              "12002": "b2a359c1c6723a92a5d54f3400be561e823659192c9c2a83fe273006b9f00c67",
+              "12003": "019e1e55af549b6fcc4109a15be4155ba652edb4477afbf52479d468a961baf7"
+            },
+            "random_table_sha256_by_seed": {
+              "12001": "2e5ecb93eb455d3ecdef36dede5b20a034fd403437b2b334133fc913c5887433",
+              "12002": "4f5cae6df72fd49163676e9353246fc4e93a7e8849e6ccb22d1b3610408fffc4",
+              "12003": "081ff9d82929f08166ad7c3ae3be6e9bff16b2a53931c5b65b4ca67b984d7784"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "12001": 16098888,
+              "12002": 16253880,
+              "12003": 16144032
+            },
+            "mean_cumulative_ops": 16165600.0,
+            "mean_ops_per_task": 8082.8,
+            "prefix_sha256_by_seed": {
+              "12001": "ac2bfce7a4c4ec2036e249cf2132051367d2e73d40e59383a02b5d8c13521b6c",
+              "12002": "ac744ac53ede471ace8edfd45db1c05abadd2c71e484a66c7f84fd3b261ba4e7",
+              "12003": "34fe1207e1a467e71b84510d55c193d66562659c8c3f4e107b46bc51a0b91046"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": 0.99,
+            "C3_minus_C4_pooled": 1.0,
+            "C3_minus_C0_per_seed": {
+              "12001": 0.99,
+              "12002": 0.98,
+              "12003": 1.0
+            },
+            "C3_minus_C4_per_seed": {
+              "12001": 1.0,
+              "12002": 1.0,
+              "12003": 1.0
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "3000": {
+          "C0_plain": {
+            "tasks": 300,
+            "solved": 3,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 300,
+            "solved": 300,
+            "solve_rate": 1.0
+          },
+          "C4_random_tables": {
+            "tasks": 300,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "12001": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 1.0,
+              "C4_random_tables": 0.0
+            },
+            "12002": {
+              "C0_plain": 0.02,
+              "C2_handcoded": 1.0,
+              "C3_learned": 1.0,
+              "C4_random_tables": 0.0
+            },
+            "12003": {
+              "C0_plain": 0.0,
+              "C2_handcoded": 1.0,
+              "C3_learned": 1.0,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 1.0,
+            "min_outer_op_coverage_across_seeds": 1.0,
+            "pooled_outer_op_coverage": {
+              "0": 1.0,
+              "1": 1.0,
+              "3": 1.0,
+              "8": 1.0,
+              "9": 1.0,
+              "11": 1.0
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 3,
+            "table_sha256_by_seed": {
+              "12001": "63b410fd0367d23810e60a947265f728220b711c5daa8041853c4833c2f7c054",
+              "12002": "fb5ac956a3b4e30053da2211975795637596976f77e49491a1be299d72318208",
+              "12003": "701a5ece3ece5fb8c4c1309f6afcd71a095cec6d807168b9c671fc5374b5f3ea"
+            },
+            "random_table_sha256_by_seed": {
+              "12001": "127e87c8f84f447506e15864da4d879ddc03d133c64fa4531ddfb78416a610b8",
+              "12002": "fdc652e899f2c0ef71511337a9e4219dfc92be92a66a9b293ba3b063cf762912",
+              "12003": "081ff9d82929f08166ad7c3ae3be6e9bff16b2a53931c5b65b4ca67b984d7784"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "12001": 23910792,
+              "12002": 24758472,
+              "12003": 24492744
+            },
+            "mean_cumulative_ops": 24387336.0,
+            "mean_ops_per_task": 8129.112,
+            "prefix_sha256_by_seed": {
+              "12001": "12635e839a0c5d04473e8328dabdc26d32a0a1df0fe1e9b839280a646f9af4b6",
+              "12002": "6fad58bba1b56cdf82f4173e02d74f123f29db6f665f89949f25ebd5b0ed1d4a",
+              "12003": "1a18aefa8d3997429a63580e446bd642ec6e8411c87fc0cb1db3fec189cda5a6"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": 0.99,
+            "C3_minus_C4_pooled": 1.0,
+            "C3_minus_C0_per_seed": {
+              "12001": 0.99,
+              "12002": 0.98,
+              "12003": 1.0
+            },
+            "C3_minus_C4_per_seed": {
+              "12001": 1.0,
+              "12002": 1.0,
+              "12003": 1.0
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        }
+      },
+      "curves_by_seed": {
+        "12001": {
+          "50": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "100": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "250": {
+            "C3_learned": 0.01,
+            "C4_random_tables": 0.0
+          },
+          "500": {
+            "C3_learned": 0.28,
+            "C4_random_tables": 0.0
+          },
+          "1000": {
+            "C3_learned": 0.93,
+            "C4_random_tables": 0.0
+          },
+          "2000": {
+            "C3_learned": 1.0,
+            "C4_random_tables": 0.0
+          },
+          "3000": {
+            "C3_learned": 1.0,
+            "C4_random_tables": 0.0
+          }
+        },
+        "12002": {
+          "50": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "100": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "250": {
+            "C3_learned": 0.04,
+            "C4_random_tables": 0.0
+          },
+          "500": {
+            "C3_learned": 0.37,
+            "C4_random_tables": 0.0
+          },
+          "1000": {
+            "C3_learned": 0.89,
+            "C4_random_tables": 0.0
+          },
+          "2000": {
+            "C3_learned": 1.0,
+            "C4_random_tables": 0.0
+          },
+          "3000": {
+            "C3_learned": 1.0,
+            "C4_random_tables": 0.0
+          }
+        },
+        "12003": {
+          "50": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "100": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "250": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "500": {
+            "C3_learned": 0.38,
+            "C4_random_tables": 0.0
+          },
+          "1000": {
+            "C3_learned": 0.84,
+            "C4_random_tables": 0.0
+          },
+          "2000": {
+            "C3_learned": 1.0,
+            "C4_random_tables": 0.0
+          },
+          "3000": {
+            "C3_learned": 1.0,
+            "C4_random_tables": 0.0
+          }
+        }
+      },
+      "constants_by_seed": {
+        "12001": {
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0
+        },
+        "12002": {
+          "C0_plain": 0.02,
+          "C2_handcoded": 1.0
+        },
+        "12003": {
+          "C0_plain": 0.0,
+          "C2_handcoded": 1.0
+        }
+      },
+      "curve_summary_rows": [
+        {
+          "N": 50,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 0.0,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.240668,
+          "mean_cumulative_training_ops": 381344.0
+        },
+        {
+          "N": 100,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 0.0,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.414713,
+          "mean_cumulative_training_ops": 742664.0
+        },
+        {
+          "N": 250,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 0.016666666666666666,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.756945,
+          "mean_cumulative_training_ops": 1895944.0
+        },
+        {
+          "N": 500,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 0.3433333333333333,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.925347,
+          "mean_cumulative_training_ops": 3909616.0
+        },
+        {
+          "N": 1000,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 0.8866666666666667,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.990235,
+          "mean_cumulative_training_ops": 7931392.0
+        },
+        {
+          "N": 2000,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 1.0,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.999566,
+          "mean_cumulative_training_ops": 16165600.0
+        },
+        {
+          "N": 3000,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 1.0,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 1.0,
+          "mean_cumulative_training_ops": 24387336.0
+        }
+      ]
+    },
+    "design_notes": {
+      "eval_tasks_shared": "each seed's 100 eval tasks are shared by every arm and every N",
+      "nested_prefix_training": "model at N uses the first N self-solved depth-1 tasks; cumulative training ops at N are the exact search ops spent on that prefix",
+      "constants_once": "C0 and C2 are evaluated once per seed",
+      "descriptive_only": "no decision rule; see claim_boundary"
+    },
+    "status": "completed"
+  },
+  "timing": {
+    "started_at_utc": "2026-11-10T13:15:41.984176+00:00",
+    "finished_at_utc": "2026-11-10T13:20:05.612929+00:00",
+    "elapsed_seconds": 263.626,
+    "requested_cap_seconds": 900.0,
+    "effective_cap_seconds": 900.0,
+    "deadline_seconds_from_start": 900.0,
+    "per_seed": {
+      "12001": {
+        "generation_seconds": 61.823,
+        "training_seconds": 2.971,
+        "train_seconds_cumulative_by_N": {
+          "50": 0.02493,
+          "100": 0.051568,
+          "250": 0.145815,
+          "500": 0.303719,
+          "1000": 0.781909,
+          "2000": 1.545312,
+          "3000": 2.964534
+        },
+        "constants_seconds": 7.311,
+        "seed_total_seconds": 75.846
+      },
+      "12002": {
+        "generation_seconds": 59.233,
+        "training_seconds": 6.771,
+        "train_seconds_cumulative_by_N": {
+          "50": 0.081465,
+          "100": 0.149065,
+          "250": 0.453495,
+          "500": 1.010684,
+          "1000": 2.176344,
+          "2000": 4.387079,
+          "3000": 6.76376
+        },
+        "constants_seconds": 13.554,
+        "seed_total_seconds": 92.228
+      },
+      "12003": {
+        "generation_seconds": 58.897,
+        "training_seconds": 7.005,
+        "train_seconds_cumulative_by_N": {
+          "50": 0.126741,
+          "100": 0.230323,
+          "250": 0.548545,
+          "500": 1.1625,
+          "1000": 2.304122,
+          "2000": 4.641388,
+          "3000": 6.99839
+        },
+        "constants_seconds": 13.667,
+        "seed_total_seconds": 92.99
+      }
+    },
+    "per_n_eval_seconds": {
+      "50": {
+        "12001": {
+          "model_seconds": 0.003,
+          "eval_seconds": 0.267,
+          "train_ops_cumulative": 350952,
+          "train_seconds_cumulative": 0.02493
+        },
+        "12002": {
+          "model_seconds": 0.008,
+          "eval_seconds": 0.944,
+          "train_ops_cumulative": 355536,
+          "train_seconds_cumulative": 0.081465
+        },
+        "12003": {
+          "model_seconds": 0.005,
+          "eval_seconds": 1.0,
+          "train_ops_cumulative": 437544,
+          "train_seconds_cumulative": 0.126741
+        }
+      },
+      "100": {
+        "12001": {
+          "model_seconds": 0.003,
+          "eval_seconds": 0.274,
+          "train_ops_cumulative": 719928,
+          "train_seconds_cumulative": 0.051568
+        },
+        "12002": {
+          "model_seconds": 0.012,
+          "eval_seconds": 0.975,
+          "train_ops_cumulative": 700080,
+          "train_seconds_cumulative": 0.149065
+        },
+        "12003": {
+          "model_seconds": 0.01,
+          "eval_seconds": 0.96,
+          "train_ops_cumulative": 807984,
+          "train_seconds_cumulative": 0.230323
+        }
+      },
+      "250": {
+        "12001": {
+          "model_seconds": 0.007,
+          "eval_seconds": 0.286,
+          "train_ops_cumulative": 1908936,
+          "train_seconds_cumulative": 0.145815
+        },
+        "12002": {
+          "model_seconds": 0.025,
+          "eval_seconds": 1.004,
+          "train_ops_cumulative": 1780800,
+          "train_seconds_cumulative": 0.453495
+        },
+        "12003": {
+          "model_seconds": 0.024,
+          "eval_seconds": 1.001,
+          "train_ops_cumulative": 1998096,
+          "train_seconds_cumulative": 0.548545
+        }
+      },
+      "500": {
+        "12001": {
+          "model_seconds": 0.01,
+          "eval_seconds": 0.456,
+          "train_ops_cumulative": 3815496,
+          "train_seconds_cumulative": 0.303719
+        },
+        "12002": {
+          "model_seconds": 0.036,
+          "eval_seconds": 1.327,
+          "train_ops_cumulative": 3749064,
+          "train_seconds_cumulative": 1.010684
+        },
+        "12003": {
+          "model_seconds": 0.045,
+          "eval_seconds": 1.463,
+          "train_ops_cumulative": 4164288,
+          "train_seconds_cumulative": 1.1625
+        }
+      },
+      "1000": {
+        "12001": {
+          "model_seconds": 0.021,
+          "eval_seconds": 0.723,
+          "train_ops_cumulative": 7836024,
+          "train_seconds_cumulative": 0.781909
+        },
+        "12002": {
+          "model_seconds": 0.068,
+          "eval_seconds": 2.444,
+          "train_ops_cumulative": 7837176,
+          "train_seconds_cumulative": 2.176344
+        },
+        "12003": {
+          "model_seconds": 0.062,
+          "eval_seconds": 2.398,
+          "train_ops_cumulative": 8120976,
+          "train_seconds_cumulative": 2.304122
+        }
+      },
+      "2000": {
+        "12001": {
+          "model_seconds": 0.034,
+          "eval_seconds": 0.737,
+          "train_ops_cumulative": 16098888,
+          "train_seconds_cumulative": 1.545312
+        },
+        "12002": {
+          "model_seconds": 0.118,
+          "eval_seconds": 2.447,
+          "train_ops_cumulative": 16253880,
+          "train_seconds_cumulative": 4.387079
+        },
+        "12003": {
+          "model_seconds": 0.127,
+          "eval_seconds": 2.87,
+          "train_ops_cumulative": 16144032,
+          "train_seconds_cumulative": 4.641388
+        }
+      },
+      "3000": {
+        "12001": {
+          "model_seconds": 0.046,
+          "eval_seconds": 0.725,
+          "train_ops_cumulative": 23910792,
+          "train_seconds_cumulative": 2.964534
+        },
+        "12002": {
+          "model_seconds": 0.178,
+          "eval_seconds": 2.79,
+          "train_ops_cumulative": 24758472,
+          "train_seconds_cumulative": 6.76376
+        },
+        "12003": {
+          "model_seconds": 0.185,
+          "eval_seconds": 2.921,
+          "train_ops_cumulative": 24492744,
+          "train_seconds_cumulative": 6.99839
+        }
+      }
+    }
+  }
+}

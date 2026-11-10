@@ -1,0 +1,1095 @@
+{
+  "experiment": "AXION-deep4_descriptive_data_efficiency_curve",
+  "package_version": "0.1.0",
+  "study": "descriptive_data_efficiency_curve",
+  "started_at_utc_note": "all fields outside this top-level 'timing' object are deterministic for the same command/config; two runs differ only in timestamps and elapsed/wall times",
+  "dev_mode": true,
+  "status": "completed",
+  "decision": "descriptive_no_decision_rule",
+  "claim_boundary": {
+    "status_note": "DESCRIPTIVE data-efficiency curve for the existing L1 learned inverse-table mechanism on the frozen G0c-v2 admissible family. This is dev-scope output unless explicitly labelled confirmatory; it establishes no non-forcedness, capability, guidance, novelty, or efficiency result. The 2026-11-10 L1/L2 audit correction (architecture-forced 1.000; C3-C4 is the clean learned-content contrast) remains authoritative. No confirmatory seed is run here, no manifest is written, and nothing is frozen by this study.",
+    "non_claims": [
+      "No non-forcedness claim: the L1 audit correction applies -- the family is non-forced only against brute-force composition (generation-filter-guaranteed), and the complete-table depth-3 solve rate is architecture-forced.",
+      "No capability, learned-guidance, novelty, efficiency, robustness, language, or frontier claim is made or implied by the curve.",
+      "C3 - C4 is the clean learned-content contrast convention from the L1/L2 audit; C3 - C0 and C3 - C4 are reported as descriptive arithmetic only, never as a decision rule.",
+      "The curve is a deterministic-pipeline measurement on a human-designed synthetic family; fresh seeds would be reruns of a deterministic pipeline, not independent evidence of a contingent effect.",
+      "No PASS/FAIL/HOLD rule is defined; no threshold exists or is moved; the dev smoke is not confirmatory evidence and cannot be promoted to one."
+    ],
+    "decision_rule": null,
+    "evidence_class": "dev smoke (dev_mode true) - not confirmatory evidence"
+  },
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "requested_cap_seconds": 300.0,
+    "effective_cap_seconds": 300.0,
+    "output_dir": "/Users/blue/Projects/AXION/dataeff-output",
+    "note": "Owner standing approval (2026-11-10) for bounded local, network-free, time-capped synthetic research. This is a descriptive measurement only; no confirmatory seed, no manifest write, no freeze, no frozen file edit."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false,
+    "confirmatory": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "numpy_used": false,
+    "stdlib_only": true,
+    "bytecode_cache_writes_disabled": true
+  },
+  "artifacts": {
+    "code_sha256": {
+      "axion-deep4/dataeff_config.py": "fb252f2949538775e3ab24d651c688af9339aad3ea1f7096aa9ba0116c60dffa",
+      "axion-deep4/dataeff_experiment.py": "a09578d21f28b47f3193349fdfd4c8e3466bb7fe089a6c35fc9cf8f6b8cfb2ee"
+    },
+    "frozen_dependency_sha256": {
+      "axion-deep/g0c2_config.py": "bff84c73a53f8f6119b3aa8e71c28264f9f39719d8744bd394c7073612418a7f",
+      "axion-deep/l1_config.py": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "axion-deep/deep_family.py": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "axion-deep/deep_engine.py": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "axion-deep/g0c_filter.py": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "axion-deep/g0c2_gate.py": "d86eb858d62a29e0c7f652a0caade07a338e35414e4af035ff70da5fd4c65547",
+      "axion-deep/learned_decomp.py": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c"
+    },
+    "manifest_sha256": null
+  },
+  "freeze_integrity": {
+    "manifest_path": "axion-deep4/manifest-dataeff.json",
+    "manifest_present": false,
+    "required_for_confirmatory": true,
+    "note": "A confirmatory run is refused without a manifest whose file hashes all match. Dev smoke (dev_mode true) is permitted without one and is not evidence.",
+    "status": "manifest_absent",
+    "passed": false,
+    "missing_manifest_note": "No freeze manifest exists; confirmatory seeds 12001-12003 are refused by design. This task does not run/write a manifest."
+  },
+  "config": {
+    "package_version": "0.1.0",
+    "study": "descriptive_data_efficiency_curve",
+    "dev_mode": true,
+    "seeds": [
+      11901
+    ],
+    "seed_role": "dev",
+    "dev_seeds_all": [
+      11901,
+      11902,
+      11903
+    ],
+    "confirmatory_seeds_all": [
+      12001,
+      12002,
+      12003
+    ],
+    "n_schedule": [
+      50,
+      500,
+      3000
+    ],
+    "max_train_tasks": 3000,
+    "eval_task_count": 100,
+    "eval_op_budget": 480000,
+    "node_budget_per_task": 20000,
+    "example_count": 24,
+    "eval_seconds_per_task": 2.0,
+    "degeneracy_filter_op_budget": 2000000,
+    "degeneracy_filter_seconds": 2.0,
+    "max_generation_attempts": 1000,
+    "candidate_stride": 1000,
+    "train_op_budget": 480000,
+    "train_seconds_per_task": 2.0,
+    "train_index_start": 200000,
+    "outer_ops": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      11
+    ],
+    "table_key_space": 256,
+    "arms": [
+      "C0_plain",
+      "C2_handcoded",
+      "C3_learned",
+      "C4_random_tables"
+    ],
+    "constant_arms": [
+      "C0_plain",
+      "C2_handcoded"
+    ],
+    "curve_arms": [
+      "C3_learned",
+      "C4_random_tables"
+    ],
+    "caps": {
+      "default_seconds": 1800.0,
+      "dev_ceiling_seconds": 300.0,
+      "requested_seconds": 300.0,
+      "effective_seconds": 300.0,
+      "semantics": "single internal wall-clock deadline = run start + effective cap; covers eval-task generation, sanity checks, self-solved training, and all arm evaluation; exceeding it raises TimeoutError -> status incomplete, exit 3"
+    },
+    "output_dir_default": "dataeff-output",
+    "report_prefixes": {
+      "confirmatory": "dataeff",
+      "dev": "dataeff-dev"
+    },
+    "design": {
+      "eval_tasks": "100 G0c-v2 degeneracy-filtered depth-3 tasks per seed, generated once with the frozen g0c_filter.make_admissible_task (identical parameters to g0c2_gate.make_eval_tasks; hash-equality sanity-checked); the SAME tasks are used by every arm and every N",
+      "training_sequence": "learned_decomp.make_depth1_task(seed, TRAIN_INDEX_START + i) for i in range(3000), solved once with the frozen bounded search; model at N learns from the nested prefix of the first N tasks (vote aggregation makes prefix == self-solve N and rebuild)",
+      "table_learner": "learned_decomp.learn_inverse_tables (frozen L1 learner)",
+      "randomized_control": "learned_decomp.shuffle_tables(model_N, seed): same usable-op set, table keys, coverage and counted cost as C3; random predicted values; deterministic RNG",
+      "constants": "C0 and C2 are budget-independent and evaluated once per seed",
+      "decision_rule": null
+    },
+    "frozen_reuse": {
+      "read_only": true,
+      "note": "axion-deep/ and axion-lgs/ are imported read-only; no frozen file is edited",
+      "copied_values_checked_at_runtime": true
+    }
+  },
+  "frozen_alignment": {
+    "checks": {
+      "eval_task_count": {
+        "passed": true,
+        "expected": 100,
+        "actual": 100
+      },
+      "node_budget_per_task": {
+        "passed": true,
+        "expected": 20000,
+        "actual": 20000
+      },
+      "eval_op_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000,
+        "note": "480,000 = 20,000 nodes x 24 examples"
+      },
+      "eval_op_budget_arithmetic": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000
+      },
+      "eval_seconds_per_task": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "degeneracy_filter_op_budget": {
+        "passed": true,
+        "expected": 2000000,
+        "actual": 2000000
+      },
+      "degeneracy_filter_seconds": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "max_generation_attempts": {
+        "passed": true,
+        "expected": 1000,
+        "actual": 1000
+      },
+      "candidate_stride": {
+        "passed": true,
+        "expected": 1000,
+        "actual": 1000
+      },
+      "example_count": {
+        "passed": true,
+        "expected": 24,
+        "actual": 24
+      },
+      "train_op_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000
+      },
+      "train_seconds_per_task": {
+        "passed": true,
+        "expected": 2.0,
+        "actual": 2.0
+      },
+      "train_index_start": {
+        "passed": true,
+        "expected": 200000,
+        "actual": 200000
+      },
+      "train_budget_equals_eval_budget": {
+        "passed": true,
+        "expected": 480000,
+        "actual": 480000,
+        "note": "L1 used the same 480,000-op bounded search for self-solving"
+      },
+      "family_depth": {
+        "passed": true,
+        "expected": 3,
+        "actual": 3
+      },
+      "family_example_count": {
+        "passed": true,
+        "expected": 24,
+        "actual": 24
+      },
+      "family_n_motifs": {
+        "passed": true,
+        "expected": 8,
+        "actual": 8
+      },
+      "family_outer_ops": {
+        "passed": true,
+        "expected": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "actual": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "note": "outer ops of the frozen depth-3 family"
+      },
+      "deep_engine_max_program_size": {
+        "passed": true,
+        "expected": 11,
+        "actual": 11
+      },
+      "n_ops": {
+        "passed": true,
+        "expected": 12,
+        "actual": 12
+      },
+      "input_pair_count": {
+        "passed": true,
+        "expected": 256,
+        "actual": 256,
+        "note": "Z_16 x Z_16 input domain; table key space"
+      },
+      "seed_disjointness": {
+        "passed": true,
+        "expected": true,
+        "actual": true,
+        "note": "prior_blocks=20; ours=[11901, 11902, 11903, 12001, 12002, 12003]"
+      },
+      "dev_confirmatory_disjoint": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "seed_counts": {
+        "passed": true,
+        "expected": [
+          3,
+          3
+        ],
+        "actual": [
+          3,
+          3
+        ]
+      },
+      "dev_seed_count": {
+        "passed": true,
+        "expected": 1,
+        "actual": 1
+      },
+      "sweep_schedule_sorted": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "max_train_tasks": {
+        "passed": true,
+        "expected": 3000,
+        "actual": 3000
+      },
+      "dev_sweep_subset": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "dev_sweep_sorted": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "default_cap_seconds": {
+        "passed": true,
+        "expected": 1800.0,
+        "actual": 1800.0
+      },
+      "dev_cap_seconds": {
+        "passed": true,
+        "expected": 300.0,
+        "actual": 300.0
+      },
+      "dev_cap_below_default": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "manifest_paths_cover_code_and_frozen": {
+        "passed": true,
+        "expected": true,
+        "actual": true
+      },
+      "required_files_present": {
+        "passed": true,
+        "expected": [],
+        "actual": []
+      },
+      "frozen_reuse_callables": {
+        "passed": true,
+        "expected": [],
+        "actual": []
+      }
+    },
+    "failed": [],
+    "passed": true
+  },
+  "sanity": {
+    "probe_seed": 11901,
+    "dev_mode": true,
+    "checks": {
+      "depth1_generator_ok": {
+        "passed": true
+      },
+      "depth1_regeneration_ok": {
+        "passed": true
+      },
+      "motifs_ok": {
+        "passed": true,
+        "distinct_motif_behaviors": 8,
+        "motif_count": 8
+      },
+      "family_shape_ok": {
+        "passed": true,
+        "probes": 3
+      },
+      "eval_generation_matches_frozen_wrapper": {
+        "passed": true,
+        "probe_tasks": 2,
+        "task_sha256": [
+          "853acfcff845e5b3a9347d476fe2fb80548058384f405c9f36521e8fb5a992a7",
+          "84f7488d911eb369a607d665fa5a8cc70c26e6e55f5119204238c8c4b0a637c1"
+        ],
+        "frozen_task_sha256": [
+          "853acfcff845e5b3a9347d476fe2fb80548058384f405c9f36521e8fb5a992a7",
+          "84f7488d911eb369a607d665fa5a8cc70c26e6e55f5119204238c8c4b0a637c1"
+        ]
+      },
+      "cap_sanity_ok": {
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "op_accounting": {
+    "unit": "one DSL primitive applied to one visible example (24 examples)",
+    "eval_budget_per_task_per_arm": 480000,
+    "training": "actual search ops returned by the frozen bounded composition search (created nodes * 24) for each self-solved depth-1 task; per-N value is the cumulative sum over the first N tasks (nested prefix). Training ops are OUTSIDE the 480k eval budget, as in L1.",
+    "C0_plain": "frozen deep_engine.plain_solve: every created enumeration node costs 24 ops (same arm/accounting as G0c-v2 and L1)",
+    "C2_handcoded": "frozen deep_engine.inversion_planner_solve: 768-entry level-1 table build (18,432 ops) + 24 ops per hand-coded inversion + program_size*24 per candidate verification (same arm/accounting as G0c-v2 and L1)",
+    "C3_learned": "frozen learned_decomp.solve_learned / table_planner_solve: 768-entry level-1 table build (18,432 ops) + 24 ops per learned-table application + program_size*24 per candidate verification (identical architecture and accounting to C2 and to L1's C3)",
+    "C4_random_tables": "frozen learned_decomp.solve_random_tables: identical code path and counted-op accounting to C3; only the table values are randomized",
+    "uncharged": "precomputed motif-atom behaviors (same convention as every G0c/L1 arm: equal for every arm); table construction/lookups and control flow",
+    "determinism_note": "no arm is expected to hit its 2.0 s/task time cap at these budgets; any time_cap reason is reported verbatim so a degraded run is visible"
+  },
+  "dataeff": {
+    "study": "descriptive_data_efficiency_curve",
+    "dev_mode": true,
+    "n_schedule": [
+      50,
+      500,
+      3000
+    ],
+    "seeds_requested": [
+      11901
+    ],
+    "seeds_completed": [
+      11901
+    ],
+    "per_seed": {
+      "11901": {
+        "seed": 11901,
+        "eval_task_snapshot_sha256": "59422ceb1c95b96bdcc6ce7f35239effbdae4aaf2000ca5ba6ffb2284a5b5b80",
+        "generation": {
+          "tasks": 100,
+          "generation_attempts": 128,
+          "rejected_degenerate_candidates": 28,
+          "degenerate_candidate_rate": 0.21875,
+          "filter_reasons": {
+            "op_cap": 100
+          },
+          "distinct_task_hashes": 100,
+          "eval_task_snapshot_sha256": "59422ceb1c95b96bdcc6ce7f35239effbdae4aaf2000ca5ba6ffb2284a5b5b80",
+          "shape_checks": {
+            "all_program_size_11": true,
+            "all_program_depth_5": true,
+            "all_example_count_24": true,
+            "all_outer_ops_invertible": true,
+            "all_filter_reasons_not_solved": true
+          }
+        },
+        "training": {
+          "train_task_count_max": 3000,
+          "train_tasks_solved": 3000,
+          "train_tasks_failed": [],
+          "reasons": {
+            "solved": 3000
+          },
+          "ops_total_max_n": 24384048,
+          "mean_ops_per_task_max_n": 8128.016,
+          "task_snapshot": {
+            "max_train_tasks": 3000,
+            "task_digest_list_sha256": "b342f7dc219aaff636a3f56dd3e93751db87063ccadc2d275d625adf1f388bdc",
+            "first_task_digest": "1a86740da88a3cf70110c197e6e5f75c4eecd91fb621a7794d5f6aceeca4b663",
+            "prefix_chain_digest_by_N": {
+              "50": "72dedce815f5245586ed49d94c022e0468756fb5d29cef8c43634b1e4da2112f",
+              "500": "1888e3923063e5a1056431ad551fb78160a12bcba656ec8fb28e79943c61c20a",
+              "3000": "be894de232be846cf13bef60d58288a232f940c6734192884bc051f2a852063d"
+            }
+          },
+          "cumulative_ops_by_N": {
+            "50": 419520,
+            "500": 3924240,
+            "3000": 24384048
+          }
+        },
+        "constants": {
+          "C0_plain": {
+            "tasks": 100,
+            "solved": 1,
+            "solve_rate": 0.01,
+            "mean_ops": 476608.56,
+            "reasons": {
+              "op_cap": 99,
+              "solved": 1
+            }
+          },
+          "C2_handcoded": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0,
+            "mean_ops": 41100.48,
+            "reasons": {
+              "solved": 100
+            }
+          }
+        },
+        "curve": {
+          "50": {
+            "N": 50,
+            "train_tasks_used": 50,
+            "train_tasks_prefix_solved": 50,
+            "train_ops_cumulative": 419520,
+            "train_ops_mean_per_task": 8390.4,
+            "train_prefix_sha256": "72dedce815f5245586ed49d94c022e0468756fb5d29cef8c43634b1e4da2112f",
+            "table": {
+              "N": 50,
+              "train_tasks_used": 50,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.332031,
+                "1": 0.304688,
+                "3": 0.152344,
+                "8": 0.207031,
+                "9": 0.386719,
+                "11": 0.292969
+              },
+              "mean_outer_op_coverage": 0.279297,
+              "min_outer_op_coverage": 0.152344,
+              "outer_op_observed_pairs": {
+                "0": 85,
+                "1": 78,
+                "3": 39,
+                "8": 53,
+                "9": 99,
+                "11": 75
+              },
+              "coverage_all_ops": {
+                "0": 0.332031,
+                "1": 0.304688,
+                "2": 0.164062,
+                "3": 0.152344,
+                "4": 0.15625,
+                "5": 0.144531,
+                "6": 0.253906,
+                "7": 0.113281,
+                "8": 0.207031,
+                "9": 0.386719,
+                "10": 0.117188,
+                "11": 0.292969
+              },
+              "table_sha256": "dd1e1ccd99035842c7d738c4c33e0af9c569ebe8eddfa2b0d9cbad5ece87a21f",
+              "random_table_sha256": "c4c8d2f2df9eb143426a66361187e9df90d678e8920e60b56fc92bd696489ae5"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 19584.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "500": {
+            "N": 500,
+            "train_tasks_used": 500,
+            "train_tasks_prefix_solved": 500,
+            "train_ops_cumulative": 3924240,
+            "train_ops_mean_per_task": 7848.48,
+            "train_prefix_sha256": "1888e3923063e5a1056431ad551fb78160a12bcba656ec8fb28e79943c61c20a",
+            "table": {
+              "N": 500,
+              "train_tasks_used": 500,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 0.933594,
+                "1": 0.941406,
+                "3": 0.953125,
+                "8": 0.867188,
+                "9": 0.964844,
+                "11": 0.886719
+              },
+              "mean_outer_op_coverage": 0.924479,
+              "min_outer_op_coverage": 0.867188,
+              "outer_op_observed_pairs": {
+                "0": 239,
+                "1": 241,
+                "3": 244,
+                "8": 222,
+                "9": 247,
+                "11": 227
+              },
+              "coverage_all_ops": {
+                "0": 0.933594,
+                "1": 0.941406,
+                "2": 0.640625,
+                "3": 0.953125,
+                "4": 0.296875,
+                "5": 0.316406,
+                "6": 0.515625,
+                "7": 0.457031,
+                "8": 0.867188,
+                "9": 0.964844,
+                "10": 0.5,
+                "11": 0.886719
+              },
+              "table_sha256": "aee6b72dc554653fbda7b91703e43018269cc3fadce2c04c2f1c106e70398396",
+              "random_table_sha256": "a4d4b3b71669313394923f460f2e5acae09d0ddffc478020b55fe061649c6bc7"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 22,
+              "solve_rate": 0.22,
+              "mean_ops": 32942.64,
+              "reasons": {
+                "exhausted": 78,
+                "solved": 22
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 35297.28,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          },
+          "3000": {
+            "N": 3000,
+            "train_tasks_used": 3000,
+            "train_tasks_prefix_solved": 3000,
+            "train_ops_cumulative": 24384048,
+            "train_ops_mean_per_task": 8128.016,
+            "train_prefix_sha256": "be894de232be846cf13bef60d58288a232f940c6734192884bc051f2a852063d",
+            "table": {
+              "N": 3000,
+              "train_tasks_used": 3000,
+              "usable_ops": [
+                0,
+                1,
+                3,
+                8,
+                9,
+                11
+              ],
+              "usable_op_count": 6,
+              "conflict_ops": [
+                2,
+                4,
+                5,
+                6,
+                7,
+                10
+              ],
+              "conflict_op_count": 6,
+              "observed_op_count": 12,
+              "consistent_op_count": 6,
+              "usable_ops_outside_outer_ops": [],
+              "outer_ops_all_usable": true,
+              "outer_op_coverage": {
+                "0": 1.0,
+                "1": 1.0,
+                "3": 1.0,
+                "8": 1.0,
+                "9": 1.0,
+                "11": 1.0
+              },
+              "mean_outer_op_coverage": 1.0,
+              "min_outer_op_coverage": 1.0,
+              "outer_op_observed_pairs": {
+                "0": 256,
+                "1": 256,
+                "3": 256,
+                "8": 256,
+                "9": 256,
+                "11": 256
+              },
+              "coverage_all_ops": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.667969,
+                "3": 1.0,
+                "4": 0.316406,
+                "5": 0.316406,
+                "6": 0.53125,
+                "7": 0.53125,
+                "8": 1.0,
+                "9": 1.0,
+                "10": 0.5,
+                "11": 1.0
+              },
+              "table_sha256": "5b999d7749102ffd8d52662ef60ab4271c35e1cb5efc1edde1bb507acde75937",
+              "random_table_sha256": "e1a28aa05ab2987df18e45a628616fef1ab2fac514dd8b5bbb0f89b85225783e"
+            },
+            "C3_learned": {
+              "tasks": 100,
+              "solved": 100,
+              "solve_rate": 1.0,
+              "mean_ops": 41100.48,
+              "reasons": {
+                "solved": 100
+              }
+            },
+            "C4_random_tables": {
+              "tasks": 100,
+              "solved": 0,
+              "solve_rate": 0.0,
+              "mean_ops": 74880.0,
+              "reasons": {
+                "exhausted": 100
+              }
+            }
+          }
+        }
+      }
+    },
+    "aggregate": {
+      "n_schedule": [
+        50,
+        500,
+        3000
+      ],
+      "seeds": [
+        "11901"
+      ],
+      "arms": [
+        "C0_plain",
+        "C2_handcoded",
+        "C3_learned",
+        "C4_random_tables"
+      ],
+      "per_n": {
+        "50": {
+          "C0_plain": {
+            "tasks": 100,
+            "solved": 1,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 100,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "C4_random_tables": {
+            "tasks": 100,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "11901": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.0,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.279297,
+            "min_outer_op_coverage_across_seeds": 0.152344,
+            "pooled_outer_op_coverage": {
+              "0": 0.332031,
+              "1": 0.304688,
+              "3": 0.152344,
+              "8": 0.207031,
+              "9": 0.386719,
+              "11": 0.292969
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 1,
+            "table_sha256_by_seed": {
+              "11901": "dd1e1ccd99035842c7d738c4c33e0af9c569ebe8eddfa2b0d9cbad5ece87a21f"
+            },
+            "random_table_sha256_by_seed": {
+              "11901": "c4c8d2f2df9eb143426a66361187e9df90d678e8920e60b56fc92bd696489ae5"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "11901": 419520
+            },
+            "mean_cumulative_ops": 419520.0,
+            "mean_ops_per_task": 8390.4,
+            "prefix_sha256_by_seed": {
+              "11901": "72dedce815f5245586ed49d94c022e0468756fb5d29cef8c43634b1e4da2112f"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": -0.01,
+            "C3_minus_C4_pooled": 0.0,
+            "C3_minus_C0_per_seed": {
+              "11901": -0.01
+            },
+            "C3_minus_C4_per_seed": {
+              "11901": 0.0
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "500": {
+          "C0_plain": {
+            "tasks": 100,
+            "solved": 1,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 100,
+            "solved": 22,
+            "solve_rate": 0.22
+          },
+          "C4_random_tables": {
+            "tasks": 100,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "11901": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 0.22,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 0.924479,
+            "min_outer_op_coverage_across_seeds": 0.867188,
+            "pooled_outer_op_coverage": {
+              "0": 0.933594,
+              "1": 0.941406,
+              "3": 0.953125,
+              "8": 0.867188,
+              "9": 0.964844,
+              "11": 0.886719
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 1,
+            "table_sha256_by_seed": {
+              "11901": "aee6b72dc554653fbda7b91703e43018269cc3fadce2c04c2f1c106e70398396"
+            },
+            "random_table_sha256_by_seed": {
+              "11901": "a4d4b3b71669313394923f460f2e5acae09d0ddffc478020b55fe061649c6bc7"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "11901": 3924240
+            },
+            "mean_cumulative_ops": 3924240.0,
+            "mean_ops_per_task": 7848.48,
+            "prefix_sha256_by_seed": {
+              "11901": "1888e3923063e5a1056431ad551fb78160a12bcba656ec8fb28e79943c61c20a"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": 0.21,
+            "C3_minus_C4_pooled": 0.22,
+            "C3_minus_C0_per_seed": {
+              "11901": 0.21
+            },
+            "C3_minus_C4_per_seed": {
+              "11901": 0.22
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        },
+        "3000": {
+          "C0_plain": {
+            "tasks": 100,
+            "solved": 1,
+            "solve_rate": 0.01
+          },
+          "C2_handcoded": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0
+          },
+          "C3_learned": {
+            "tasks": 100,
+            "solved": 100,
+            "solve_rate": 1.0
+          },
+          "C4_random_tables": {
+            "tasks": 100,
+            "solved": 0,
+            "solve_rate": 0.0
+          },
+          "per_seed_rates": {
+            "11901": {
+              "C0_plain": 0.01,
+              "C2_handcoded": 1.0,
+              "C3_learned": 1.0,
+              "C4_random_tables": 0.0
+            }
+          },
+          "table": {
+            "mean_outer_op_coverage": 1.0,
+            "min_outer_op_coverage_across_seeds": 1.0,
+            "pooled_outer_op_coverage": {
+              "0": 1.0,
+              "1": 1.0,
+              "3": 1.0,
+              "8": 1.0,
+              "9": 1.0,
+              "11": 1.0
+            },
+            "mean_usable_op_count": 6.0,
+            "mean_conflict_op_count": 6.0,
+            "seeds_with_all_outer_ops_usable": 1,
+            "table_sha256_by_seed": {
+              "11901": "5b999d7749102ffd8d52662ef60ab4271c35e1cb5efc1edde1bb507acde75937"
+            },
+            "random_table_sha256_by_seed": {
+              "11901": "e1a28aa05ab2987df18e45a628616fef1ab2fac514dd8b5bbb0f89b85225783e"
+            }
+          },
+          "training": {
+            "cumulative_ops_by_seed": {
+              "11901": 24384048
+            },
+            "mean_cumulative_ops": 24384048.0,
+            "mean_ops_per_task": 8128.016,
+            "prefix_sha256_by_seed": {
+              "11901": "be894de232be846cf13bef60d58288a232f940c6734192884bc051f2a852063d"
+            }
+          },
+          "descriptive_deltas": {
+            "C3_minus_C0_pooled": 0.99,
+            "C3_minus_C4_pooled": 1.0,
+            "C3_minus_C0_per_seed": {
+              "11901": 0.99
+            },
+            "C3_minus_C4_per_seed": {
+              "11901": 1.0
+            },
+            "note": "arithmetic only; there is no decision rule and no claim; C3-C4 is the clean learned-content contrast convention from the L1/L2 audit"
+          }
+        }
+      },
+      "curves_by_seed": {
+        "11901": {
+          "50": {
+            "C3_learned": 0.0,
+            "C4_random_tables": 0.0
+          },
+          "500": {
+            "C3_learned": 0.22,
+            "C4_random_tables": 0.0
+          },
+          "3000": {
+            "C3_learned": 1.0,
+            "C4_random_tables": 0.0
+          }
+        }
+      },
+      "constants_by_seed": {
+        "11901": {
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0
+        }
+      },
+      "curve_summary_rows": [
+        {
+          "N": 50,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 0.0,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.279297,
+          "mean_cumulative_training_ops": 419520.0
+        },
+        {
+          "N": 500,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 0.22,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 0.924479,
+          "mean_cumulative_training_ops": 3924240.0
+        },
+        {
+          "N": 3000,
+          "C0_plain": 0.01,
+          "C2_handcoded": 1.0,
+          "C3_learned": 1.0,
+          "C4_random_tables": 0.0,
+          "mean_outer_op_coverage": 1.0,
+          "mean_cumulative_training_ops": 24384048.0
+        }
+      ]
+    },
+    "design_notes": {
+      "eval_tasks_shared": "each seed's 100 eval tasks are shared by every arm and every N",
+      "nested_prefix_training": "model at N uses the first N self-solved depth-1 tasks; cumulative training ops at N are the exact search ops spent on that prefix",
+      "constants_once": "C0 and C2 are evaluated once per seed",
+      "descriptive_only": "no decision rule; see claim_boundary"
+    },
+    "status": "completed"
+  },
+  "timing": {
+    "started_at_utc": "2026-11-10T13:10:56.482245+00:00",
+    "finished_at_utc": "2026-11-10T13:12:01.262120+00:00",
+    "elapsed_seconds": 64.78,
+    "requested_cap_seconds": 300.0,
+    "effective_cap_seconds": 300.0,
+    "deadline_seconds_from_start": 300.0,
+    "per_seed": {
+      "11901": {
+        "generation_seconds": 37.782,
+        "training_seconds": 7.036,
+        "train_seconds_cumulative_by_N": {
+          "50": 0.143156,
+          "500": 1.28874,
+          "3000": 7.02908
+        },
+        "constants_seconds": 13.432,
+        "seed_total_seconds": 63.995
+      }
+    },
+    "per_n_eval_seconds": {
+      "50": {
+        "11901": {
+          "model_seconds": 0.009,
+          "eval_seconds": 0.984,
+          "train_ops_cumulative": 419520,
+          "train_seconds_cumulative": 0.143156
+        }
+      },
+      "500": {
+        "11901": {
+          "model_seconds": 0.037,
+          "eval_seconds": 1.369,
+          "train_ops_cumulative": 3924240,
+          "train_seconds_cumulative": 1.28874
+        }
+      },
+      "3000": {
+        "11901": {
+          "model_seconds": 0.158,
+          "eval_seconds": 2.774,
+          "train_ops_cumulative": 24384048,
+          "train_seconds_cumulative": 7.02908
+        }
+      }
+    }
+  }
+}
