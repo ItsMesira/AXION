@@ -1,0 +1,97 @@
+
+==============================================================================
+E2: independent rerun vs archived
+==============================================================================
+  archived : phase2-g0b-e2-20261109T141741Z.json
+  rerun    : phase2-g0b-e2-20261110T000447Z.json
+  payload leaf fields compared : 158
+  payload EXACT MATCH          : 157/158
+  payload mismatches            : 1
+  excluded (ts/paths) fields    : 5
+  timing fields (train_seconds) : 3  differing: 3
+
+  artifact hash comparison:
+    pre_registration_sha256 match: True (e1a3ec320f3456fa62371632ddb69f026ebd9636a89da21d378a37cce10e50d0)
+    manifest_sha256 match        : True (c0bf092dedf0112d074789415bf773d9ccb7a471b9e4bce8d7c5335ba8e74034)
+    code_sha256 map match        : True (8 files)
+    report hash block equals     : True
+
+  headline:
+    [OK ] status: archived='pass' rerun='pass'
+    [OK ] decision: archived='pass' rerun='pass'
+    [OK ] g0b_plain: archived=0.275 rerun=0.275
+    [OK ] g0b_oracle: archived=1.0 rerun=1.0
+    [OK ] e2_rates: archived={'C0_plain': 0.275, 'C1_prior_only': 0.275, 'C2_macros_only': 1.0, 'C3_prior_macros': 1.0} rerun={'C0_plain': 0.275, 'C1_prior_only': 0.275, 'C2_macros_only': 1.0, 'C3_prior_macros': 1.0}
+    [OK ] gain: archived=0.725 rerun=0.725
+    [OK ] e2_exit: archived=0 rerun=0
+
+  PAYLOAD MISMATCHES:
+    e2.per_seed.9002.conditions.C1_prior_only.mean_nodes:
+      archived=15148.975
+      rerun   =14963.665
+
+  timing-field values (excluded from verdict):
+    e2.per_seed.9001.train_seconds: archived=0.14 rerun=1.135 DIFF
+    e2.per_seed.9002.train_seconds: archived=0.169 rerun=0.882 DIFF
+    e2.per_seed.9003.train_seconds: archived=0.155 rerun=0.726 DIFF
+
+  excluded field values:
+    authorization.interpreter: archived='/opt/homebrew/opt/python@3.14/bin/python3.14'
+      rerun='/opt/homebrew/opt/python@3.14/bin/python3.14'
+    authorization.output_dir: archived='/Users/blue/Projects/AXION/phase2-output'
+      rerun='/Users/blue/Projects/AXION/review-output/independent-rerun/e2-rerun'
+    elapsed_seconds: archived=46.59
+      rerun=226.674
+    finished_at_utc: archived='2026-11-09T14:18:28.242660+00:00'
+      rerun='2026-11-10T00:08:34.029039+00:00'
+    started_at_utc: archived='2026-11-09T14:17:41.652034+00:00'
+      rerun='2026-11-10T00:04:47.354183+00:00'
+
+==============================================================================
+E2b: independent rerun vs archived
+==============================================================================
+  archived : phase2-g0b-e2-20261109T141903Z.json
+  rerun    : phase2-g0b-e2-20261110T000328Z.json
+  payload leaf fields compared : 158
+  payload EXACT MATCH          : 158/158
+  payload mismatches            : 0
+  excluded (ts/paths) fields    : 5
+  timing fields (train_seconds) : 3  differing: 3
+
+  artifact hash comparison:
+    pre_registration_sha256 match: True (e1a3ec320f3456fa62371632ddb69f026ebd9636a89da21d378a37cce10e50d0)
+    manifest_sha256 match        : True (c0bf092dedf0112d074789415bf773d9ccb7a471b9e4bce8d7c5335ba8e74034)
+    code_sha256 map match        : True (8 files)
+    report hash block equals     : True
+
+  headline:
+    [OK ] status: archived='pass' rerun='pass'
+    [OK ] decision: archived='pass' rerun='pass'
+    [OK ] g0b_plain: archived=0.3 rerun=0.3
+    [OK ] g0b_oracle: archived=1.0 rerun=1.0
+    [OK ] e2_rates: archived={'C0_plain': 0.3, 'C1_prior_only': 0.3, 'C2_macros_only': 1.0, 'C3_prior_macros': 1.0} rerun={'C0_plain': 0.3, 'C1_prior_only': 0.3, 'C2_macros_only': 1.0, 'C3_prior_macros': 1.0}
+    [OK ] gain: archived=0.7 rerun=0.7
+    [OK ] e2_exit: archived=0 rerun=0
+
+  PAYLOAD: every non-excluded, non-timing field is byte-identical.
+
+  timing-field values (excluded from verdict):
+    e2.per_seed.9101.train_seconds: archived=0.144 rerun=0.19 DIFF
+    e2.per_seed.9102.train_seconds: archived=0.136 rerun=0.16 DIFF
+    e2.per_seed.9103.train_seconds: archived=0.161 rerun=0.168 DIFF
+
+  excluded field values:
+    authorization.interpreter: archived='/opt/homebrew/opt/python@3.14/bin/python3.14'
+      rerun='/opt/homebrew/opt/python@3.14/bin/python3.14'
+    authorization.output_dir: archived='/Users/blue/Projects/AXION/phase2-output'
+      rerun='/Users/blue/Projects/AXION/review-output/independent-rerun/e2b-rerun'
+    elapsed_seconds: archived=43.992
+      rerun=60.339
+    finished_at_utc: archived='2026-11-09T14:19:47.393240+00:00'
+      rerun='2026-11-10T00:04:28.505665+00:00'
+    started_at_utc: archived='2026-11-09T14:19:03.400699+00:00'
+      rerun='2026-11-10T00:03:28.166223+00:00'
+
+==============================================================================
+OVERALL PAYLOAD VERDICT: DIVERGENCE DETECTED
+==============================================================================

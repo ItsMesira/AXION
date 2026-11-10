@@ -1,0 +1,7 @@
+scratch-runner: frozen_package=/Users/blue/Projects/AXION/axion-lgs
+scratch-runner: C2.SEEDS=(9001, 9002, 9003) argv=['--output-dir', '/Users/blue/Projects/AXION/review-output/independent-rerun/e2-rerun', '--cap-seconds', '1800']
+report: /Users/blue/Projects/AXION/review-output/independent-rerun/e2-rerun/phase2-g0b-e2-20261110T000447Z.json
+G0b hardness=0.2750 (max 0.50) learnability_ceiling=1.0000 (min 0.80) passed=True
+E2 status=pass decision=pass rates={'C0_plain': 0.275, 'C1_prior_only': 0.275, 'C2_macros_only': 1.0, 'C3_prior_macros': 1.0} gain=+0.7250
+elapsed=226.7s | dev=False
+Reminder: structured-skill screen only; no capability or frontier claim.

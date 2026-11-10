@@ -1,0 +1,133 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-lgs",
+  "kind": "E2b_replication",
+  "status": "prepared_unrun",
+  "pre_registration": "axion-lgs/PHASE2B-REPLICATION-PRE-REGISTRATION.md",
+  "replicating": {
+    "experiment": "E2_structured_skill_transfer",
+    "result_report": "phase2-output/phase2-g0b-e2-20261109T141741Z.json",
+    "result": "PASS",
+    "original_seeds": [
+      9001,
+      9002,
+      9003
+    ]
+  },
+  "replication_seeds": [
+    9101,
+    9102,
+    9103
+  ],
+  "prepared_at_utc": "2026-11-09T14:19:03.303164+00:00",
+  "authorization": {
+    "basis": "Owner standing instruction 2026-11-09 ('do it then') covering the pre-registered Phase-0/1/2/replication chain.",
+    "scope": "one bounded replication run; no capability or frontier claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "phase2-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-lgs/phase2_replication.py --output-dir phase2-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none"
+  },
+  "frozen_rule": {
+    "g0b": {
+      "max_plain": 0.5,
+      "min_oracle": 0.8
+    },
+    "e2": {
+      "pass_c3_minus_c0_min": 0.15,
+      "pass_c3_minus_oracle_gap_max": 0.15,
+      "fail_c3_minus_c0_max": 0.05
+    },
+    "no_threshold_movement": true
+  },
+  "files": [
+    {
+      "path": "axion-lgs/config.py",
+      "role": "code",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "code",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/generator.py",
+      "role": "code",
+      "sha256": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "bytes": 4197
+    },
+    {
+      "path": "axion-lgs/baselines.py",
+      "role": "code",
+      "sha256": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "bytes": 4808
+    },
+    {
+      "path": "axion-lgs/engine.py",
+      "role": "code",
+      "sha256": "8f879b915def24ff7e5243ccf0953777a1763127b1ac3a5e20e27a50a42f0785",
+      "bytes": 10443
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "code",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-lgs/phase2_config.py",
+      "role": "code",
+      "sha256": "34868399e3c2f34ae85f0a1770cc3129165a06ea5360dd87d45808995423ebf9",
+      "bytes": 1893
+    },
+    {
+      "path": "axion-lgs/phase2_experiment.py",
+      "role": "code",
+      "sha256": "28f94d8622e4f8603607fd7ebb84ce5c1c2b1774fe23e260e95515588a45ecb7",
+      "bytes": 14269
+    },
+    {
+      "path": "axion-lgs/phase2_replication.py",
+      "role": "code",
+      "sha256": "4cdc63de6ad37f47e65ca3eb94c3f70cf03d353696053a89483c85d9ade1472f",
+      "bytes": 893
+    },
+    {
+      "path": "axion-lgs/PHASE2B-REPLICATION-PRE-REGISTRATION.md",
+      "role": "pre-registration",
+      "sha256": "28c48caaf90e431799765b8eea03fb2ad5c2418a51ffe0c2e8da0d73efdd23f1",
+      "bytes": 4274
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? preflight-output/"
+    ]
+  },
+  "non_claims": [
+    "E2b is a seed replication of a bounded synthetic mechanism screen; not a capability benchmark.",
+    "No frontier comparison and no 'better than Claude/ChatGPT' claim are possible from it.",
+    "A replication PASS is a narrow robustness signal requiring the designated independent review before any broader statement."
+  ]
+}

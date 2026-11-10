@@ -1,0 +1,268 @@
+{
+  "preflight_version": "0.1",
+  "started_at_utc": "2026-11-09T08:08:51.500514+00:00",
+  "cap_seconds": 120.0,
+  "output_dir": "/Users/blue/Projects/AXION/preflight-output",
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/blue/Projects/AXION/axion-engine-next/preflight.py --output-dir preflight-output --cap-seconds 120",
+  "scope": "bounded preflight only; no run_seed/run_experiment, no three-seed benchmark, no evaluator CLI run on benchmark output",
+  "workspace": {
+    "project_root": "/Users/blue/Projects/AXION",
+    "git_head": "6c782e9",
+    "git_status_porcelain": "?? axion-engine-next/preflight.py\n?? preflight-output/"
+  },
+  "checks": [
+    {
+      "id": "environment",
+      "status": "pass",
+      "seconds": 0.009,
+      "detail": "Python 3.14.7 | numpy 2.5.3 | interpreter /opt/homebrew/opt/python@3.14/bin/python3.14",
+      "metrics": {
+        "python_version": "3.14.7",
+        "numpy_version": "2.5.3",
+        "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+      }
+    },
+    {
+      "id": "protocol_constants",
+      "status": "pass",
+      "seconds": 0.0,
+      "detail": "constants, split ordering, model keys, thresholds, template status, and callback arities agree",
+      "metrics": {
+        "train_pairs": 24,
+        "heldout_pairs": 12,
+        "threshold_keys": 17,
+        "models": [
+          "BSRN_Joint",
+          "AMSR_Joint",
+          "BSRN_Oracle_DAG",
+          "Exact_Symbolic_Oracle"
+        ],
+        "bsrn_callback_arity": 4,
+        "amsr_callback_arity": 5
+      }
+    },
+    {
+      "id": "phase1_gradients",
+      "status": "pass",
+      "seconds": 1.772,
+      "detail": "finite-difference checks passed for 4 model/batch cases",
+      "metrics": {
+        "cases": [
+          {
+            "model": "BSRN_Joint",
+            "batch": "mixed_f1_f4",
+            "loss": 2.07614870434889,
+            "table_param_grad": {
+              "tag": "BSRN_Joint/mixed_f1_f4/table_params",
+              "max_abs_error": 4.424163688393837e-10,
+              "numeric_scale": 0.003040008245136505
+            },
+            "routing_grad": {
+              "tag": "BSRN_Joint/mixed_f1_f4/routing_logits",
+              "max_abs_error": 2.1586162783464313e-10,
+              "numeric_scale": 0.0008672875750903586
+            }
+          },
+          {
+            "model": "BSRN_Joint",
+            "batch": "f4_only",
+            "loss": 2.076564799814138,
+            "table_param_grad": {
+              "tag": "BSRN_Joint/f4_only/table_params",
+              "max_abs_error": 4.2634882245744937e-10,
+              "numeric_scale": 0.0012639778113054945
+            },
+            "routing_grad": {
+              "tag": "BSRN_Joint/f4_only/routing_logits",
+              "max_abs_error": 2.1232632387283479e-10,
+              "numeric_scale": 0.001864600029932717
+            }
+          },
+          {
+            "model": "AMSR_Joint",
+            "batch": "mixed_f1_f4",
+            "loss": 2.0758394198273953,
+            "table_param_grad": {
+              "tag": "AMSR_Joint/mixed_f1_f4/table_params",
+              "max_abs_error": 4.303243139429369e-10,
+              "numeric_scale": 0.022058215920495172
+            },
+            "routing_grad": {
+              "tag": "AMSR_Joint/mixed_f1_f4/routing_logits",
+              "max_abs_error": 3.2368183654207794e-10,
+              "numeric_scale": 0.003919156998932749
+            }
+          },
+          {
+            "model": "AMSR_Joint",
+            "batch": "f4_only",
+            "loss": 2.0777443058224456,
+            "table_param_grad": {
+              "tag": "AMSR_Joint/f4_only/table_params",
+              "max_abs_error": 3.9200806836725555e-10,
+              "numeric_scale": 0.009820672941529551
+            },
+            "routing_grad": {
+              "tag": "AMSR_Joint/f4_only/routing_logits",
+              "max_abs_error": 3.3903946555606523e-10,
+              "numeric_scale": 0.005303877115281352
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "phase2_gradients",
+      "status": "pass",
+      "seconds": 0.038,
+      "detail": "finite-difference checks passed for Phase-2 routing/topology on 4 families",
+      "metrics": {
+        "cases": [
+          {
+            "family": "F1",
+            "task_heldout_index": 0,
+            "loss": 99.83204806176832,
+            "routing_grad": {
+              "tag": "phase2/family0/routing",
+              "max_abs_error": 2.4754923159746415e-10,
+              "numeric_scale": 0.0003715847629592872
+            },
+            "topology_beta_grad": {
+              "tag": "phase2/family0/topology_beta",
+              "max_abs_error": 1.4022953580120935e-10,
+              "numeric_scale": 0.00040162206893512575
+            },
+            "oracle_dag_routing_grad": {
+              "tag": "phase2/oracle_family0/routing",
+              "max_abs_error": 2.979035813063628e-10,
+              "numeric_scale": 0.0011363259222463284
+            }
+          },
+          {
+            "family": "F2",
+            "task_heldout_index": 0,
+            "loss": 99.79139342619813,
+            "routing_grad": {
+              "tag": "phase2/family1/routing",
+              "max_abs_error": 1.9740238447769204e-10,
+              "numeric_scale": 0.00033578406721801457
+            },
+            "topology_beta_grad": {
+              "tag": "phase2/family1/topology_beta",
+              "max_abs_error": 1.4547452858223314e-10,
+              "numeric_scale": 0.0002369695550896722
+            },
+            "oracle_dag_routing_grad": {
+              "tag": "phase2/oracle_family1/routing",
+              "max_abs_error": 2.409980424891592e-10,
+              "numeric_scale": 0.0010383711668282558
+            }
+          },
+          {
+            "family": "F3",
+            "task_heldout_index": 0,
+            "loss": 99.85047798938517,
+            "routing_grad": {
+              "tag": "phase2/family2/routing",
+              "max_abs_error": 2.396641885193647e-10,
+              "numeric_scale": 0.0004857085844633957
+            },
+            "topology_beta_grad": {
+              "tag": "phase2/family2/topology_beta",
+              "max_abs_error": 1.1511929753102272e-10,
+              "numeric_scale": 6.720179968056073e-05
+            },
+            "oracle_dag_routing_grad": {
+              "tag": "phase2/oracle_family2/routing",
+              "max_abs_error": 4.5494921877356227e-10,
+              "numeric_scale": 0.0005013345294457849
+            }
+          },
+          {
+            "family": "F4",
+            "task_heldout_index": 0,
+            "loss": 99.79403716799833,
+            "routing_grad": {
+              "tag": "phase2/family3/routing",
+              "max_abs_error": 2.8082677771212004e-10,
+              "numeric_scale": 0.00036668668101924595
+            },
+            "topology_beta_grad": {
+              "tag": "phase2/family3/topology_beta",
+              "max_abs_error": 2.1929913111417166e-10,
+              "numeric_scale": 0.00011688228163109216
+            },
+            "oracle_dag_routing_grad": {
+              "tag": "phase2/oracle_family3/routing",
+              "max_abs_error": 2.48831347295592e-10,
+              "numeric_scale": 0.0003322748742817794
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "phase1_real_updates",
+      "status": "pass",
+      "seconds": 0.003,
+      "detail": "2 real Adam updates per Phase-1 path (BSRN, AMSR) changed params/routing/tables",
+      "metrics": {
+        "cases": [
+          {
+            "model": "BSRN_Joint",
+            "optimizer_steps": 2,
+            "param_deltas_max": [
+              0.10006456730856449
+            ],
+            "routing_delta_max": 0.10005544099132188,
+            "effective_table_delta_max": 0.0197387851727166,
+            "final_train_loss": 2.0821721195447083
+          },
+          {
+            "model": "AMSR_Joint",
+            "optimizer_steps": 2,
+            "param_deltas_max": [
+              0.1000672341082306,
+              0.10006638262617175
+            ],
+            "routing_delta_max": 0.10006196153189467,
+            "effective_table_delta_max": 0.0363238388729763,
+            "final_train_loss": 2.0716047524700243
+          }
+        ]
+      }
+    },
+    {
+      "id": "evaluator_unrun_template",
+      "status": "pass",
+      "seconds": 0.0,
+      "detail": "evaluator accepted the checked-in not_run template and returned NOT_RUN",
+      "metrics": {
+        "verdict": "NOT_RUN",
+        "schema_valid": true,
+        "thresholds_bound": true
+      }
+    },
+    {
+      "id": "evaluator_rejects_pair_index_mismatch",
+      "status": "pass",
+      "seconds": 0.0,
+      "detail": "evaluator rejected an index/pair mismatch that the pre-fix membership check would have accepted",
+      "metrics": {
+        "heldout_index": 0,
+        "expected_pair": [
+          0,
+          0
+        ],
+        "supplied_pair": [
+          0,
+          3
+        ],
+        "valid_summary_accepted": true
+      }
+    }
+  ],
+  "overall": "pass",
+  "duration_seconds": 1.849
+}

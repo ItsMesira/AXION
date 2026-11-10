@@ -1,0 +1,178 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-deep",
+  "package_version": "0.5.1",
+  "kind": "G0c_v2_degeneracy_filtered_deep_composition_admissibility_gate",
+  "pre_registration": "axion-deep/G0C2-PRE-REGISTRATION.md",
+  "pre_registration_version": "1.0",
+  "pre_registration_sha256": "4d93bc9335d4f89a9b349a0f9d0b7f128606364467d64ad25ad5829287f20608",
+  "status": "prepared_unrun",
+  "purpose": "Re-run the G0c admissibility gate after G0c-v1 failed its non-forcedness arm on true functional degeneracies, adding ONE pre-registered generation-time degeneracy filter and keeping every threshold unchanged.",
+  "prior_gate": {
+    "report": "g0c-output/g0c-gate-20261110T014520Z.json",
+    "result": "GATE FAILED: plain 0.0467 (ok), planner 1.0000 (ok), brute_lookup 0.1233 (limit 0.10)",
+    "diagnosis": "all 37 brute solves were true full-domain degeneracies (target function equal to a size-5/8 program) from repeated/cancelling adjacent motifs; brute never reached genuine depth-3 targets (E2d forcedness did not occur)"
+  },
+  "correction": {
+    "only_change": "generation-time degeneracy filter: reject a candidate task if brute_lookup at 2,000,000 elementary ops (4x gate budget) solves it",
+    "candidate_drawing": "candidate j = deep_family.make_deep_task(seed, index*1000 + j); first admissible used; up to 1000 attempts",
+    "thresholds_changed": false,
+    "thresholds": {
+      "max_plain_solve_rate": 0.2,
+      "min_planner_solve_rate": 0.8,
+      "max_brute_lookup_solve_rate": 0.1
+    },
+    "family_unchanged": true,
+    "fresh_seeds": true
+  },
+  "hypotheses": {
+    "admissible": "plain <= 0.20, planner >= 0.80, brute <= 0.10 on admitted tasks; family admissible for a future separately pre-registered guidance-learning test",
+    "not_admissible": "otherwise; direction closed before any learning run"
+  },
+  "prepared_at_utc": "2026-11-10T01:48:26.900932+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 ('go') for the bounded local G0c gate work; v2 is the pre-registered family correction after the documented v1 non-forcedness failure.",
+    "scope": "one bounded gate measurement; no learning run, no capability claim, no threshold movement"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "g0c2-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-deep/g0c2_gate.py --output-dir g0c2-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none",
+    "runtime_integrity": "harness verifies these hashes and the pre-registration hash; mismatch => harness_error exit 2"
+  },
+  "family": {
+    "depth": 3,
+    "program_size": 11,
+    "program_depth": 5,
+    "examples": 24,
+    "shape": "op3(op2(op1(motif_i, motif_j), motif_k), motif_l)",
+    "op1": "any of 12",
+    "op2_op3": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      11
+    ],
+    "degeneracy_filter_ops": 2000000
+  },
+  "budget": {
+    "elementary_ops_per_task": 480000,
+    "equivalent_created_nodes": 20000,
+    "examples": 24,
+    "seconds_per_task": 2.0,
+    "atom_behaviors": "pre-computed uncounted for every arm (same convention as E2 macro atoms)"
+  },
+  "experiment_config": {
+    "seeds": [
+      9501,
+      9502,
+      9503
+    ],
+    "dev_seeds": [
+      8501,
+      8502,
+      8503
+    ],
+    "eval_task_count": 100,
+    "dev_smoke": "g0c2-output/g0c2-gate-dev-20261110T014743Z.json (dev seeds only; not evidence)"
+  },
+  "files": [
+    {
+      "path": "axion-deep/g0c2_config.py",
+      "role": "code",
+      "description": "G0c-v2 frozen config (filter + unchanged thresholds)",
+      "sha256": "bff84c73a53f8f6119b3aa8e71c28264f9f39719d8744bd394c7073612418a7f",
+      "bytes": 1853
+    },
+    {
+      "path": "axion-deep/g0c_filter.py",
+      "role": "code",
+      "description": "deterministic degeneracy-filtered task generator",
+      "sha256": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "bytes": 1652
+    },
+    {
+      "path": "axion-deep/g0c2_gate.py",
+      "role": "code",
+      "description": "G0c-v2 gate harness",
+      "sha256": "d86eb858d62a29e0c7f652a0caade07a338e35414e4af035ff70da5fd4c65547",
+      "bytes": 14426
+    },
+    {
+      "path": "axion-deep/deep_family.py",
+      "role": "code",
+      "description": "unchanged v1 depth-3 family generator",
+      "sha256": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "bytes": 3288
+    },
+    {
+      "path": "axion-deep/deep_engine.py",
+      "role": "code",
+      "description": "unchanged v1 measurement arms",
+      "sha256": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "bytes": 9882
+    },
+    {
+      "path": "axion-lgs/config.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored base config",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored DSL",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored 8-motif library",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-deep/G0C2-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this pre-registration",
+      "sha256": "4d93bc9335d4f89a9b349a0f9d0b7f128606364467d64ad25ad5829287f20608",
+      "bytes": 8124
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-deep/",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? g0c-output/",
+      "?? g0c2-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? phase2d-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No learning, guidance, capability, novelty, efficiency, robustness, or frontier claim.",
+    "A pass is only permission to propose one bounded learning experiment; a fail closes the direction."
+  ]
+}

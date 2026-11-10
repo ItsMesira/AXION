@@ -1,0 +1,1259 @@
+{
+  "pairs": {
+    "L1": {
+      "archived": "l1-output/l1-20261110T015813Z.json",
+      "replay": "review-output/l1l2-rerun/l1/l1-20261110T023622Z.json",
+      "archived_sha256": "93964572e64e36113b6c03d586bbb1df16dadc64c925788dbacdc4eb469c5026",
+      "replay_sha256": "86f9c38a17ec1124e2e7c6fbf3a0863c128dd561c2e8b369a6cb6c2442e9cbc0",
+      "top_level_keys_equal": true,
+      "config_seeds_archived": [
+        9601,
+        9602,
+        9603
+      ],
+      "config_seeds_replay": [
+        9601,
+        9602,
+        9603
+      ],
+      "freeze_integrity_replay": {
+        "passed": true,
+        "files_checked": 10,
+        "files_matched": 10,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "freeze_integrity_archived": {
+        "passed": true,
+        "files_checked": 10,
+        "files_matched": 10,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "artifact_checks_archived": [
+        {
+          "label": "L1:archived",
+          "file": "axion-deep/l1_config.py",
+          "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-deep/learned_decomp.py",
+          "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-deep/l1_experiment.py",
+          "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-deep/deep_family.py",
+          "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-deep/deep_engine.py",
+          "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-deep/g0c_filter.py",
+          "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-lgs/config.py",
+          "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-lgs/dsl.py",
+          "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-lgs/structured.py",
+          "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "match": true
+        },
+        {
+          "label": "L1:archived",
+          "file": "axion-deep/L1-PRE-REGISTRATION.md",
+          "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "match": true
+        }
+      ],
+      "artifact_checks_replay": [
+        {
+          "label": "L1:replay",
+          "file": "axion-deep/l1_config.py",
+          "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-deep/learned_decomp.py",
+          "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-deep/l1_experiment.py",
+          "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-deep/deep_family.py",
+          "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-deep/deep_engine.py",
+          "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-deep/g0c_filter.py",
+          "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-lgs/config.py",
+          "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-lgs/dsl.py",
+          "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-lgs/structured.py",
+          "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "match": true
+        },
+        {
+          "label": "L1:replay",
+          "file": "axion-deep/L1-PRE-REGISTRATION.md",
+          "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "match": true
+        }
+      ],
+      "artifacts_equal": true,
+      "divergences": [],
+      "n_divergences": 0,
+      "sections_equal": {
+        "config": true,
+        "sanity": true,
+        "artifacts": true,
+        "freeze_integrity": true,
+        "evidence_status": true,
+        "authorization": true
+      },
+      "body_sections_equal": {
+        "summary": true,
+        "checks": true,
+        "setup": true,
+        "per_seed": true
+      },
+      "body_scalars_equal": {
+        "learned_gain": true,
+        "learned_minus_handcoded": true,
+        "learned_minus_random": true,
+        "decision": true,
+        "status": true,
+        "exit_code": true
+      },
+      "status_decision_exit_archived": [
+        "pass",
+        "learned_guidance_pass",
+        0
+      ],
+      "status_decision_exit_replay": [
+        "pass",
+        "learned_guidance_pass",
+        0
+      ],
+      "decision_relevant_divergences": [],
+      "operational_divergences": [],
+      "verdict": "REPRODUCED"
+    },
+    "L1b": {
+      "archived": "l1-output/l1-20261110T020002Z.json",
+      "replay": "review-output/l1l2-rerun/l1b/l1-20261110T023313Z.json",
+      "archived_sha256": "5d1f5902acb957d5b3d11666db8f5cc900f3c6f3c8869f3656de9e44cdbed2e1",
+      "replay_sha256": "c52e65e57c11053d48eeadd5980e0e4fba6fdf139f3bf49a2773db1ad31a6784",
+      "top_level_keys_equal": true,
+      "config_seeds_archived": [
+        9701,
+        9702,
+        9703
+      ],
+      "config_seeds_replay": [
+        9701,
+        9702,
+        9703
+      ],
+      "freeze_integrity_replay": {
+        "passed": true,
+        "files_checked": 10,
+        "files_matched": 10,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "freeze_integrity_archived": {
+        "passed": true,
+        "files_checked": 10,
+        "files_matched": 10,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "artifact_checks_archived": [
+        {
+          "label": "L1b:archived",
+          "file": "axion-deep/l1_config.py",
+          "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-deep/learned_decomp.py",
+          "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-deep/l1_experiment.py",
+          "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-deep/deep_family.py",
+          "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-deep/deep_engine.py",
+          "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-deep/g0c_filter.py",
+          "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-lgs/config.py",
+          "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-lgs/dsl.py",
+          "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-lgs/structured.py",
+          "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "match": true
+        },
+        {
+          "label": "L1b:archived",
+          "file": "axion-deep/L1-PRE-REGISTRATION.md",
+          "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "match": true
+        }
+      ],
+      "artifact_checks_replay": [
+        {
+          "label": "L1b:replay",
+          "file": "axion-deep/l1_config.py",
+          "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-deep/learned_decomp.py",
+          "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-deep/l1_experiment.py",
+          "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-deep/deep_family.py",
+          "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-deep/deep_engine.py",
+          "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-deep/g0c_filter.py",
+          "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-lgs/config.py",
+          "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-lgs/dsl.py",
+          "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-lgs/structured.py",
+          "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+          "match": true
+        },
+        {
+          "label": "L1b:replay",
+          "file": "axion-deep/L1-PRE-REGISTRATION.md",
+          "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+          "match": true
+        }
+      ],
+      "artifacts_equal": true,
+      "divergences": [],
+      "n_divergences": 0,
+      "sections_equal": {
+        "config": true,
+        "sanity": true,
+        "artifacts": true,
+        "freeze_integrity": true,
+        "evidence_status": true,
+        "authorization": true
+      },
+      "body_sections_equal": {
+        "summary": true,
+        "checks": true,
+        "setup": true,
+        "per_seed": true
+      },
+      "body_scalars_equal": {
+        "learned_gain": true,
+        "learned_minus_handcoded": true,
+        "learned_minus_random": true,
+        "decision": true,
+        "status": true,
+        "exit_code": true
+      },
+      "status_decision_exit_archived": [
+        "pass",
+        "learned_guidance_pass",
+        0
+      ],
+      "status_decision_exit_replay": [
+        "pass",
+        "learned_guidance_pass",
+        0
+      ],
+      "decision_relevant_divergences": [],
+      "operational_divergences": [],
+      "verdict": "REPRODUCED"
+    },
+    "L2": {
+      "archived": "l2-output/l2-20261110T022209Z.json",
+      "replay": "review-output/l1l2-rerun/l2/l2-20261110T023858Z.json",
+      "archived_sha256": "16594a289877aca00cd603e92d66574157522e007bf3a287bed2b0a63351e917",
+      "replay_sha256": "14d5c77cef951e706397ca532cefe3688a54f92255e966a62a72b1d011b61bfa",
+      "top_level_keys_equal": true,
+      "config_seeds_archived": [
+        9801,
+        9802,
+        9803
+      ],
+      "config_seeds_replay": [
+        9801,
+        9802,
+        9803
+      ],
+      "freeze_integrity_replay": {
+        "passed": true,
+        "files_checked": 7,
+        "files_matched": 7,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "freeze_integrity_archived": {
+        "passed": true,
+        "files_checked": 7,
+        "files_matched": 7,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "artifact_checks_archived": [
+        {
+          "label": "L2:archived",
+          "file": "axion-deep2/l2_config.py",
+          "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "match": true
+        },
+        {
+          "label": "L2:archived",
+          "file": "axion-deep2/l2_dsl.py",
+          "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "match": true
+        },
+        {
+          "label": "L2:archived",
+          "file": "axion-deep2/l2_family.py",
+          "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "match": true
+        },
+        {
+          "label": "L2:archived",
+          "file": "axion-deep2/l2_engine.py",
+          "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "match": true
+        },
+        {
+          "label": "L2:archived",
+          "file": "axion-deep2/l2_filter.py",
+          "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "match": true
+        },
+        {
+          "label": "L2:archived",
+          "file": "axion-deep2/l2_experiment.py",
+          "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "match": true
+        },
+        {
+          "label": "L2:archived",
+          "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+          "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "match": true
+        }
+      ],
+      "artifact_checks_replay": [
+        {
+          "label": "L2:replay",
+          "file": "axion-deep2/l2_config.py",
+          "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "match": true
+        },
+        {
+          "label": "L2:replay",
+          "file": "axion-deep2/l2_dsl.py",
+          "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "match": true
+        },
+        {
+          "label": "L2:replay",
+          "file": "axion-deep2/l2_family.py",
+          "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "match": true
+        },
+        {
+          "label": "L2:replay",
+          "file": "axion-deep2/l2_engine.py",
+          "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "match": true
+        },
+        {
+          "label": "L2:replay",
+          "file": "axion-deep2/l2_filter.py",
+          "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "match": true
+        },
+        {
+          "label": "L2:replay",
+          "file": "axion-deep2/l2_experiment.py",
+          "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "match": true
+        },
+        {
+          "label": "L2:replay",
+          "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+          "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "match": true
+        }
+      ],
+      "artifacts_equal": true,
+      "divergences": [],
+      "n_divergences": 0,
+      "sections_equal": {
+        "config": true,
+        "sanity": true,
+        "artifacts": true,
+        "freeze_integrity": true,
+        "evidence_status": true,
+        "authorization": true
+      },
+      "body_sections_equal": {
+        "summary": true,
+        "checks": true,
+        "setup": true,
+        "per_seed": true
+      },
+      "body_scalars_equal": {
+        "learned_gain": true,
+        "learned_minus_handcoded": true,
+        "learned_minus_random": true,
+        "decision": true,
+        "status": true,
+        "exit_code": true
+      },
+      "status_decision_exit_archived": [
+        "pass",
+        "learned_domain_transfer_pass",
+        0
+      ],
+      "status_decision_exit_replay": [
+        "pass",
+        "learned_domain_transfer_pass",
+        0
+      ],
+      "decision_relevant_divergences": [],
+      "operational_divergences": [],
+      "verdict": "REPRODUCED"
+    },
+    "L2b": {
+      "archived": "l2-output/l2-20261110T022410Z.json",
+      "replay": "review-output/l1l2-rerun/l2b/l2-20261110T023432Z.json",
+      "archived_sha256": "d3162c038ace535503ce2ba295cb29ac97b9b959c37603694730b228ef4e3b6f",
+      "replay_sha256": "2203302ada94c6684b0728c79e4c37e0489a5cf6946d2419f6f0a8d809086989",
+      "top_level_keys_equal": true,
+      "config_seeds_archived": [
+        9901,
+        9902,
+        9903
+      ],
+      "config_seeds_replay": [
+        9901,
+        9902,
+        9903
+      ],
+      "freeze_integrity_replay": {
+        "passed": true,
+        "files_checked": 7,
+        "files_matched": 7,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "freeze_integrity_archived": {
+        "passed": true,
+        "files_checked": 7,
+        "files_matched": 7,
+        "mismatches": [],
+        "pre_registration_match": true
+      },
+      "artifact_checks_archived": [
+        {
+          "label": "L2b:archived",
+          "file": "axion-deep2/l2_config.py",
+          "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "match": true
+        },
+        {
+          "label": "L2b:archived",
+          "file": "axion-deep2/l2_dsl.py",
+          "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "match": true
+        },
+        {
+          "label": "L2b:archived",
+          "file": "axion-deep2/l2_family.py",
+          "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "match": true
+        },
+        {
+          "label": "L2b:archived",
+          "file": "axion-deep2/l2_engine.py",
+          "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "match": true
+        },
+        {
+          "label": "L2b:archived",
+          "file": "axion-deep2/l2_filter.py",
+          "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "match": true
+        },
+        {
+          "label": "L2b:archived",
+          "file": "axion-deep2/l2_experiment.py",
+          "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "match": true
+        },
+        {
+          "label": "L2b:archived",
+          "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+          "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "match": true
+        }
+      ],
+      "artifact_checks_replay": [
+        {
+          "label": "L2b:replay",
+          "file": "axion-deep2/l2_config.py",
+          "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+          "match": true
+        },
+        {
+          "label": "L2b:replay",
+          "file": "axion-deep2/l2_dsl.py",
+          "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+          "match": true
+        },
+        {
+          "label": "L2b:replay",
+          "file": "axion-deep2/l2_family.py",
+          "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+          "match": true
+        },
+        {
+          "label": "L2b:replay",
+          "file": "axion-deep2/l2_engine.py",
+          "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+          "match": true
+        },
+        {
+          "label": "L2b:replay",
+          "file": "axion-deep2/l2_filter.py",
+          "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+          "match": true
+        },
+        {
+          "label": "L2b:replay",
+          "file": "axion-deep2/l2_experiment.py",
+          "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+          "match": true
+        },
+        {
+          "label": "L2b:replay",
+          "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+          "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+          "match": true
+        }
+      ],
+      "artifacts_equal": true,
+      "divergences": [],
+      "n_divergences": 0,
+      "sections_equal": {
+        "config": true,
+        "sanity": true,
+        "artifacts": true,
+        "freeze_integrity": true,
+        "evidence_status": true,
+        "authorization": true
+      },
+      "body_sections_equal": {
+        "summary": true,
+        "checks": true,
+        "setup": true,
+        "per_seed": true
+      },
+      "body_scalars_equal": {
+        "learned_gain": true,
+        "learned_minus_handcoded": true,
+        "learned_minus_random": true,
+        "decision": true,
+        "status": true,
+        "exit_code": true
+      },
+      "status_decision_exit_archived": [
+        "pass",
+        "learned_domain_transfer_pass",
+        0
+      ],
+      "status_decision_exit_replay": [
+        "pass",
+        "learned_domain_transfer_pass",
+        0
+      ],
+      "decision_relevant_divergences": [],
+      "operational_divergences": [],
+      "verdict": "REPRODUCED"
+    }
+  },
+  "artifact_checks": [
+    {
+      "label": "L1:archived",
+      "file": "axion-deep/l1_config.py",
+      "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-deep/learned_decomp.py",
+      "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-deep/l1_experiment.py",
+      "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-deep/deep_family.py",
+      "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-deep/deep_engine.py",
+      "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-deep/g0c_filter.py",
+      "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-lgs/config.py",
+      "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-lgs/dsl.py",
+      "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-lgs/structured.py",
+      "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "match": true
+    },
+    {
+      "label": "L1:archived",
+      "file": "axion-deep/L1-PRE-REGISTRATION.md",
+      "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-deep/l1_config.py",
+      "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-deep/learned_decomp.py",
+      "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-deep/l1_experiment.py",
+      "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-deep/deep_family.py",
+      "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-deep/deep_engine.py",
+      "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-deep/g0c_filter.py",
+      "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-lgs/config.py",
+      "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-lgs/dsl.py",
+      "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-lgs/structured.py",
+      "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "match": true
+    },
+    {
+      "label": "L1:replay",
+      "file": "axion-deep/L1-PRE-REGISTRATION.md",
+      "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-deep/l1_config.py",
+      "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-deep/learned_decomp.py",
+      "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-deep/l1_experiment.py",
+      "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-deep/deep_family.py",
+      "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-deep/deep_engine.py",
+      "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-deep/g0c_filter.py",
+      "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-lgs/config.py",
+      "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-lgs/dsl.py",
+      "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-lgs/structured.py",
+      "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "match": true
+    },
+    {
+      "label": "L1b:archived",
+      "file": "axion-deep/L1-PRE-REGISTRATION.md",
+      "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-deep/l1_config.py",
+      "claimed": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "current": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-deep/learned_decomp.py",
+      "claimed": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "current": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-deep/l1_experiment.py",
+      "claimed": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "current": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-deep/deep_family.py",
+      "claimed": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "current": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-deep/deep_engine.py",
+      "claimed": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "current": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-deep/g0c_filter.py",
+      "claimed": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "current": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-lgs/config.py",
+      "claimed": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "current": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-lgs/dsl.py",
+      "claimed": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "current": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-lgs/structured.py",
+      "claimed": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "current": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "match": true
+    },
+    {
+      "label": "L1b:replay",
+      "file": "axion-deep/L1-PRE-REGISTRATION.md",
+      "claimed": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "current": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "match": true
+    },
+    {
+      "label": "L2:archived",
+      "file": "axion-deep2/l2_config.py",
+      "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "match": true
+    },
+    {
+      "label": "L2:archived",
+      "file": "axion-deep2/l2_dsl.py",
+      "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "match": true
+    },
+    {
+      "label": "L2:archived",
+      "file": "axion-deep2/l2_family.py",
+      "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "match": true
+    },
+    {
+      "label": "L2:archived",
+      "file": "axion-deep2/l2_engine.py",
+      "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "match": true
+    },
+    {
+      "label": "L2:archived",
+      "file": "axion-deep2/l2_filter.py",
+      "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "match": true
+    },
+    {
+      "label": "L2:archived",
+      "file": "axion-deep2/l2_experiment.py",
+      "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "match": true
+    },
+    {
+      "label": "L2:archived",
+      "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+      "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "match": true
+    },
+    {
+      "label": "L2:replay",
+      "file": "axion-deep2/l2_config.py",
+      "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "match": true
+    },
+    {
+      "label": "L2:replay",
+      "file": "axion-deep2/l2_dsl.py",
+      "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "match": true
+    },
+    {
+      "label": "L2:replay",
+      "file": "axion-deep2/l2_family.py",
+      "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "match": true
+    },
+    {
+      "label": "L2:replay",
+      "file": "axion-deep2/l2_engine.py",
+      "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "match": true
+    },
+    {
+      "label": "L2:replay",
+      "file": "axion-deep2/l2_filter.py",
+      "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "match": true
+    },
+    {
+      "label": "L2:replay",
+      "file": "axion-deep2/l2_experiment.py",
+      "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "match": true
+    },
+    {
+      "label": "L2:replay",
+      "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+      "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "match": true
+    },
+    {
+      "label": "L2b:archived",
+      "file": "axion-deep2/l2_config.py",
+      "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "match": true
+    },
+    {
+      "label": "L2b:archived",
+      "file": "axion-deep2/l2_dsl.py",
+      "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "match": true
+    },
+    {
+      "label": "L2b:archived",
+      "file": "axion-deep2/l2_family.py",
+      "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "match": true
+    },
+    {
+      "label": "L2b:archived",
+      "file": "axion-deep2/l2_engine.py",
+      "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "match": true
+    },
+    {
+      "label": "L2b:archived",
+      "file": "axion-deep2/l2_filter.py",
+      "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "match": true
+    },
+    {
+      "label": "L2b:archived",
+      "file": "axion-deep2/l2_experiment.py",
+      "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "match": true
+    },
+    {
+      "label": "L2b:archived",
+      "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+      "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "match": true
+    },
+    {
+      "label": "L2b:replay",
+      "file": "axion-deep2/l2_config.py",
+      "claimed": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "current": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "match": true
+    },
+    {
+      "label": "L2b:replay",
+      "file": "axion-deep2/l2_dsl.py",
+      "claimed": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "current": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "match": true
+    },
+    {
+      "label": "L2b:replay",
+      "file": "axion-deep2/l2_family.py",
+      "claimed": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "current": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "match": true
+    },
+    {
+      "label": "L2b:replay",
+      "file": "axion-deep2/l2_engine.py",
+      "claimed": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "current": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "match": true
+    },
+    {
+      "label": "L2b:replay",
+      "file": "axion-deep2/l2_filter.py",
+      "claimed": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "current": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "match": true
+    },
+    {
+      "label": "L2b:replay",
+      "file": "axion-deep2/l2_experiment.py",
+      "claimed": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "current": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "match": true
+    },
+    {
+      "label": "L2b:replay",
+      "file": "axion-deep2/L2-PRE-REGISTRATION.md",
+      "claimed": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "current": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "match": true
+    }
+  ],
+  "overall": {
+    "artifact_hash_mismatches": 0,
+    "pairs": {
+      "L1": "REPRODUCED",
+      "L1b": "REPRODUCED",
+      "L2": "REPRODUCED",
+      "L2b": "REPRODUCED"
+    }
+  }
+}

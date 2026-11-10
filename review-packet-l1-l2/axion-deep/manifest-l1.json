@@ -1,0 +1,184 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-deep",
+  "package_version": "0.6.0",
+  "kind": "L1_learned_decomposition_from_self_solved_shallow_tasks",
+  "pre_registration": "axion-deep/L1-PRE-REGISTRATION.md",
+  "pre_registration_version": "1.0",
+  "pre_registration_sha256": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+  "status": "prepared_unrun",
+  "purpose": "Test whether per-operator inverse decomposition knowledge learned from the system's OWN solved depth-1 tasks transfers to depth-3 tasks where plain search (0.013) and brute-force composition (0.000) fail at the frozen budget; hand-coded planner (1.000) is the ceiling; random-table and brute arms are controls.",
+  "basis": {
+    "g0c2_gate": "g0c2-output/g0c2-gate-20261110T014829Z.json (PASS: plain 0.0133, brute 0.0000, handcoded planner 1.0000)",
+    "audit_lineage": "axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md; ADR-011 (guidance failure under reuse); ADR-012 (admissible deep family)"
+  },
+  "hypotheses": {
+    "learnable": "C3_learned - C0_plain >= +0.30 AND C3_learned >= 0.50 -> PASS (self-solved shallow data supplies usable decomposition knowledge)",
+    "not_learnable": "gain <= +0.10 -> FAIL (tabular inverse learning insufficient; direction closes)",
+    "hold": "otherwise: no claim"
+  },
+  "prepared_at_utc": "2026-11-10T01:58:07.961756+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 ('just do it') for this bounded local learned-decomposition run.",
+    "scope": "one bounded learning experiment; no capability claim, no scaling"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "l1-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-deep/l1_experiment.py --output-dir l1-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none",
+    "runtime_integrity": "harness verifies these hashes and the pre-registration hash; mismatch => harness_error exit 2"
+  },
+  "frozen_rule": {
+    "pass": {
+      "learned_gain_min": 0.3,
+      "learned_rate_min": 0.5
+    },
+    "fail": {
+      "learned_gain_max": 0.1
+    },
+    "setup": {
+      "plain_max": 0.2,
+      "brute_max": 0.1,
+      "handcoded_min": 0.8,
+      "outer_op_coverage_min": 0.98
+    },
+    "no_threshold_movement": true
+  },
+  "design": {
+    "training": "3000 self-solved depth-1 tasks per seed (indices 200000+), 480k ops/task; harvest (target,right)->left triples from solved program structure; per-operator majority tables; operator learned-usable iff all observed pairs consistent",
+    "evaluation": "100 G0c-v2 filtered depth-3 tasks per seed; 480k ops/task for all arms",
+    "arms": [
+      "C0_plain",
+      "C1_brute_lookup",
+      "C2_handcoded",
+      "C3_learned (primary)",
+      "C4_random_tables"
+    ],
+    "atom_behaviors": "pre-computed uncounted for every arm (same convention as E2 macro atoms); learned-table lookups count 24 ops per inversion attempt like hand-coded formulas"
+  },
+  "experiment_config": {
+    "eval_seeds": [
+      9601,
+      9602,
+      9603
+    ],
+    "dev_seeds": [
+      8601,
+      8602,
+      8603
+    ],
+    "eval_task_count": 100,
+    "eval_op_budget": 480000,
+    "train_task_count": 3000,
+    "train_op_budget": 480000,
+    "train_index_start": 200000,
+    "required_op_coverage": 0.98,
+    "dev_smoke": "l1-output/l1-dev-20261110T015714Z.json (dev seeds only; not evidence)"
+  },
+  "files": [
+    {
+      "path": "axion-deep/l1_config.py",
+      "role": "code",
+      "description": "L1 frozen config",
+      "sha256": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "bytes": 2475
+    },
+    {
+      "path": "axion-deep/learned_decomp.py",
+      "role": "code",
+      "description": "self-solved inverse-table learner + table planner + controls",
+      "sha256": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "bytes": 7614
+    },
+    {
+      "path": "axion-deep/l1_experiment.py",
+      "role": "code",
+      "description": "L1 experiment harness",
+      "sha256": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "bytes": 16883
+    },
+    {
+      "path": "axion-deep/deep_family.py",
+      "role": "code",
+      "description": "unchanged G0c family generator",
+      "sha256": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "bytes": 3288
+    },
+    {
+      "path": "axion-deep/deep_engine.py",
+      "role": "code",
+      "description": "unchanged G0c measurement arms",
+      "sha256": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "bytes": 9882
+    },
+    {
+      "path": "axion-deep/g0c_filter.py",
+      "role": "code",
+      "description": "unchanged G0c-v2 degeneracy filter",
+      "sha256": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "bytes": 1652
+    },
+    {
+      "path": "axion-lgs/config.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored base config",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored DSL",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored 8-motif library",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-deep/L1-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this pre-registration",
+      "sha256": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "bytes": 8026
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-deep/",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? g0c-output/",
+      "?? g0c2-output/",
+      "?? l1-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? phase2d-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No general capability, novelty, efficiency, robustness, language, or frontier claim; no 'better than Claude/ChatGPT' claim.",
+    "Learned knowledge is a per-operator tabular relation from self-solved synthetic tasks; architecture/DSL/motifs/grammar/budget are human-designed.",
+    "Single machine, invoker-run, runtime unmonitored, not independently reviewed, uncommitted."
+  ]
+}

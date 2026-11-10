@@ -1,0 +1,117 @@
+{
+  "gate": {
+    "per_seed": {
+      "7001": {
+        "tasks": 200,
+        "enumeration_rate": 0.2,
+        "random_rate": 0.095,
+        "trivial_rate": 0.07,
+        "mean_enumeration_nodes": 16844.835
+      },
+      "7002": {
+        "tasks": 200,
+        "enumeration_rate": 0.26,
+        "random_rate": 0.145,
+        "trivial_rate": 0.11,
+        "mean_enumeration_nodes": 15737.835
+      },
+      "7003": {
+        "tasks": 200,
+        "enumeration_rate": 0.22,
+        "random_rate": 0.1,
+        "trivial_rate": 0.06,
+        "mean_enumeration_nodes": 16632.98
+      }
+    },
+    "pooled": {
+      "tasks": 600,
+      "enumeration_rate": 0.22666666666666666,
+      "random_rate": 0.11333333333333333,
+      "trivial_rate": 0.08,
+      "mean_enumeration_nodes": 16405.216666666667
+    },
+    "max_seed_enumeration_rate": 0.26,
+    "expected_tasks": 600,
+    "completed_tasks": 600,
+    "complete": true,
+    "interrupted_reason": null
+  },
+  "package_version": "0.1.1",
+  "started_at_utc": "2026-11-09T13:41:29.382467+00:00",
+  "status": "pass",
+  "decision": "admissible_proceed_phase1",
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1200.0,
+    "output_dir": "/Users/blue/Projects/AXION/phase0-output",
+    "note": "Run only under explicit owner authorization naming interpreter, cap, and output dir."
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": "51f39374eb3bd487f12e2104ea2f1850f5086631ac01c7e82bc4d12cebb7f8c9",
+    "manifest_sha256": "426a3d635a8a47627345bd5e988044bb78ec5b449db38aa0e4bafa17d7348a28",
+    "code_sha256": {
+      "config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "generator.py": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "baselines.py": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "phase0_gate.py": "0a3d100fba16d2dfaae1e71e15b990dedb57b70857a0d3fead70b21b4d3441f2"
+    }
+  },
+  "config": {
+    "package_version": "0.1.1",
+    "modulus": 16,
+    "observation_count": 6,
+    "probe_count": 4,
+    "example_count": 10,
+    "program_internal_nodes": 6,
+    "min_composition_depth": 5,
+    "gate_seeds": [
+      7001,
+      7002,
+      7003
+    ],
+    "tasks_per_seed": 200,
+    "easy_sanity_tasks": 30,
+    "easy_sanity_min_trivial_rate": 0.95,
+    "easy_sanity_min_enumeration_rate": 0.95,
+    "enum_max_nodes_per_task": 20000,
+    "enum_max_seconds_per_task": 2.0,
+    "random_max_samples_per_task": 2000,
+    "g0_max_enumeration_solve_rate": 0.4,
+    "g0_max_enumeration_seed_rate": 0.5,
+    "g0_max_random_solve_rate": 0.2,
+    "g0_max_trivial_solve_rate": 0.2,
+    "dsl_ops": [
+      "add",
+      "sub",
+      "mul",
+      "xor",
+      "and",
+      "or",
+      "max",
+      "min",
+      "add_plus_1",
+      "sub_plus_3",
+      "two_a_plus_b",
+      "xor_shift_y"
+    ]
+  },
+  "sanity": {
+    "tasks": 30,
+    "completed": 30,
+    "trivial_solved": 30,
+    "enumeration_solved": 30,
+    "trivial_rate": 1.0,
+    "enumeration_rate": 1.0,
+    "passed": true
+  },
+  "elapsed_seconds": 14.272,
+  "finished_at_utc": "2026-11-09T13:41:43.654987+00:00"
+}

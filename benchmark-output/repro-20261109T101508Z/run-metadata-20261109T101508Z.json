@@ -1,0 +1,18 @@
+{
+  "kind": "determinism_repro_run",
+  "run_ts_utc": "20261109T101508Z",
+  "git_head": "6c782e9",
+  "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "cap_seconds": 300,
+  "elapsed_seconds": 28,
+  "timed_out": false,
+  "benchmark_exit_code": 0,
+  "evaluator_exit_code": 0,
+  "prototype_sha256": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706",
+  "evaluator_sha256": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe",
+  "payload": "benchmark-output/repro-20261109T101508Z/screen-20261109T101508Z.json",
+  "evaluation": "benchmark-output/repro-20261109T101508Z/screen-20261109T101508Z-evaluation.json",
+  "reference_run_payload": "benchmark-output/screen-20261109T081359Z.json"
+}

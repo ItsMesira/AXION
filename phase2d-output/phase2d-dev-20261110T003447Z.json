@@ -1,0 +1,662 @@
+{
+  "experiment": "E2d_reuse_pass_ablation",
+  "package_version": "0.4.2",
+  "started_at_utc": "2026-11-10T00:34:47.000853+00:00",
+  "status": "resolved_negative",
+  "decision": "reuse_composition_only",
+  "dev_mode": true,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/phase2d-output",
+    "note": "Bounded pre-registered run; no capability claim; owner authorization recorded before execution in PHASE2D-PRE-REGISTRATION.md."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": null,
+    "manifest_sha256": null,
+    "code_sha256": {
+      "config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "generator.py": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "baselines.py": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "engine.py": "8f879b915def24ff7e5243ccf0953777a1763127b1ac3a5e20e27a50a42f0785",
+      "structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "phase2d_config.py": "3be76765a5bfdceceb913aa4acb9a0c58c483660ccc924823ec2417d8389d5fa",
+      "phase2d_engine.py": "17d451170c03906aa3449d410621c84739893b93b95e040768e78c70dbd6db6f",
+      "phase2d_experiment.py": "d9aa6ed0379e1f78033aa7afdf818a26c6235f1c82dd3c9bf20e9321bc096dd8"
+    }
+  },
+  "freeze_integrity": {
+    "manifest_present": false,
+    "passed": false,
+    "note": "manifest absent; permitted only for --dev harness smoke runs"
+  },
+  "config": {
+    "package_version": "0.4.2",
+    "base_config_version": "0.1.1",
+    "ablation": "reuse_pass_disabled_for_test_conditions",
+    "seeds": [
+      8301,
+      8302,
+      8303
+    ],
+    "train_task_source": "structured.make_easy_structured_task(seed, i)",
+    "eval_task_source": "structured.make_structured_task(seed, 1000+o, 'g0b')",
+    "train_task_count": 200,
+    "eval_task_index_start": 1000,
+    "eval_task_count": 200,
+    "expert_rounds": 2,
+    "node_budget_per_task": 20000,
+    "seconds_per_task": 2.0,
+    "macro_min_size": 2,
+    "macro_max_size": 2,
+    "macro_min_count": 3,
+    "macro_max_count": 8,
+    "g0b_max_plain_solve_rate": 0.5,
+    "g0b_min_oracle_macro_solve_rate": 0.8,
+    "setup_required_per_seed_coverage": 7,
+    "setup_required_pooled_coverage": 8,
+    "setup_min_reference_reuse_rate": 0.8,
+    "guidance_pass_margin": 0.15,
+    "guidance_fail_margin": 0.05,
+    "primary_comparison": "C2_macros_no_reuse - C0_plain_no_reuse",
+    "family": {
+      "motifs": 8,
+      "motif_size": 2,
+      "train_motif_pairs": 43,
+      "eval_motif_pairs": 21,
+      "program_internal_nodes": 5,
+      "composition_depth": 3,
+      "example_count": 24
+    }
+  },
+  "sanity": {
+    "motifs_ok": true,
+    "motif_functions_distinct": true,
+    "train_eval_pairs_disjoint": true,
+    "tasks_ok": true,
+    "passed": true
+  },
+  "g0b": {
+    "plain_rate": 0.3,
+    "oracle_macro_rate": 1.0,
+    "hardness_ok": true,
+    "ceiling_ok": true,
+    "passed": true,
+    "per_seed": {
+      "8301": {
+        "plain": {
+          "tasks": 20,
+          "solved": 6,
+          "solve_rate": 0.3,
+          "mean_nodes": 6041.4
+        },
+        "oracle_macros": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_nodes": 535.45
+        }
+      },
+      "8302": {
+        "plain": {
+          "tasks": 20,
+          "solved": 4,
+          "solve_rate": 0.2,
+          "mean_nodes": 6999.25
+        },
+        "oracle_macros": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_nodes": 566.9
+        }
+      },
+      "8303": {
+        "plain": {
+          "tasks": 20,
+          "solved": 8,
+          "solve_rate": 0.4,
+          "mean_nodes": 6329.15
+        },
+        "oracle_macros": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_nodes": 517.25
+        }
+      }
+    }
+  },
+  "e2d": {
+    "per_seed": {
+      "8301": {
+        "train_seconds": 0.896,
+        "training": {
+          "rounds": [
+            {
+              "round": 0,
+              "op_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "macro_count": 0,
+              "round_solved": 200,
+              "total_solved": 200
+            },
+            {
+              "round": 1,
+              "op_order": [
+                0,
+                8,
+                4,
+                6,
+                1,
+                2,
+                3,
+                5,
+                7,
+                9,
+                10,
+                11
+              ],
+              "macro_count": 8,
+              "round_solved": 200,
+              "total_solved": 400
+            }
+          ],
+          "op_order": [
+            0,
+            8,
+            4,
+            6,
+            1,
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            11
+          ],
+          "macro_count": 8,
+          "macro_reprs": [
+            "add_plus_1(X,add(X,X))",
+            "add_plus_1(Y,add(Y,Y))",
+            "add(X,and(X,Y))",
+            "add(X,max(X,Y))",
+            "add(Y,and(X,Y))",
+            "add_plus_1(X,add(Y,Y))",
+            "add(Y,max(X,Y))",
+            "add_plus_1(X,add(X,Y))"
+          ],
+          "solved_program_count": 400,
+          "coverage": {
+            "n_motifs": 8,
+            "covered_motif_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "covered_count": 8,
+            "unmatched_macro_reprs": []
+          }
+        },
+        "conditions": {
+          "C0_plain_no_reuse": {
+            "tasks": 20,
+            "solved": 6,
+            "solve_rate": 0.3,
+            "mean_nodes": 6031.8,
+            "outcomes": {
+              "node_cap": 14,
+              "solved_enum": 6
+            }
+          },
+          "C1_prior_no_reuse": {
+            "tasks": 20,
+            "solved": 6,
+            "solve_rate": 0.3,
+            "mean_nodes": 5990.85,
+            "outcomes": {
+              "node_cap": 14,
+              "solved_enum": 6
+            }
+          },
+          "C2_macros_no_reuse": {
+            "tasks": 20,
+            "solved": 6,
+            "solve_rate": 0.3,
+            "mean_nodes": 6021.55,
+            "outcomes": {
+              "node_cap": 14,
+              "solved_enum": 5,
+              "solved_atom": 1
+            }
+          },
+          "C3_prior_macros_no_reuse": {
+            "tasks": 20,
+            "solved": 6,
+            "solve_rate": 0.3,
+            "mean_nodes": 5982.4,
+            "outcomes": {
+              "node_cap": 14,
+              "solved_enum": 5,
+              "solved_atom": 1
+            }
+          },
+          "C4_reference_table": {
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_nodes": 453.25,
+            "outcomes": {
+              "solved_reuse": 19,
+              "solved_atom": 1
+            }
+          }
+        }
+      },
+      "8302": {
+        "train_seconds": 0.919,
+        "training": {
+          "rounds": [
+            {
+              "round": 0,
+              "op_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "macro_count": 0,
+              "round_solved": 200,
+              "total_solved": 200
+            },
+            {
+              "round": 1,
+              "op_order": [
+                0,
+                8,
+                4,
+                6,
+                1,
+                2,
+                3,
+                5,
+                7,
+                9,
+                10,
+                11
+              ],
+              "macro_count": 8,
+              "round_solved": 200,
+              "total_solved": 400
+            }
+          ],
+          "op_order": [
+            0,
+            8,
+            4,
+            6,
+            1,
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            11
+          ],
+          "macro_count": 8,
+          "macro_reprs": [
+            "add(Y,max(X,Y))",
+            "add_plus_1(X,add(Y,Y))",
+            "add(X,and(X,Y))",
+            "add(Y,and(X,Y))",
+            "add(X,max(X,Y))",
+            "add_plus_1(X,add(X,X))",
+            "add_plus_1(X,add(X,Y))",
+            "add_plus_1(Y,add(Y,Y))"
+          ],
+          "solved_program_count": 400,
+          "coverage": {
+            "n_motifs": 8,
+            "covered_motif_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "covered_count": 8,
+            "unmatched_macro_reprs": []
+          }
+        },
+        "conditions": {
+          "C0_plain_no_reuse": {
+            "tasks": 20,
+            "solved": 4,
+            "solve_rate": 0.2,
+            "mean_nodes": 6994.45,
+            "outcomes": {
+              "node_cap": 16,
+              "solved_enum": 4
+            }
+          },
+          "C1_prior_no_reuse": {
+            "tasks": 20,
+            "solved": 4,
+            "solve_rate": 0.2,
+            "mean_nodes": 6840.25,
+            "outcomes": {
+              "node_cap": 16,
+              "solved_enum": 4
+            }
+          },
+          "C2_macros_no_reuse": {
+            "tasks": 20,
+            "solved": 4,
+            "solve_rate": 0.2,
+            "mean_nodes": 6994.45,
+            "outcomes": {
+              "node_cap": 16,
+              "solved_enum": 4
+            }
+          },
+          "C3_prior_macros_no_reuse": {
+            "tasks": 20,
+            "solved": 4,
+            "solve_rate": 0.2,
+            "mean_nodes": 6840.25,
+            "outcomes": {
+              "node_cap": 16,
+              "solved_enum": 4
+            }
+          },
+          "C4_reference_table": {
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_nodes": 539.3,
+            "outcomes": {
+              "solved_reuse": 20
+            }
+          }
+        }
+      },
+      "8303": {
+        "train_seconds": 0.922,
+        "training": {
+          "rounds": [
+            {
+              "round": 0,
+              "op_order": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ],
+              "macro_count": 0,
+              "round_solved": 200,
+              "total_solved": 200
+            },
+            {
+              "round": 1,
+              "op_order": [
+                0,
+                8,
+                6,
+                4,
+                1,
+                2,
+                3,
+                5,
+                7,
+                9,
+                10,
+                11
+              ],
+              "macro_count": 8,
+              "round_solved": 200,
+              "total_solved": 400
+            }
+          ],
+          "op_order": [
+            0,
+            8,
+            6,
+            4,
+            1,
+            2,
+            3,
+            5,
+            7,
+            9,
+            10,
+            11
+          ],
+          "macro_count": 8,
+          "macro_reprs": [
+            "add_plus_1(X,add(X,Y))",
+            "add_plus_1(Y,add(Y,Y))",
+            "add(Y,max(X,Y))",
+            "add_plus_1(X,add(X,X))",
+            "add(Y,and(X,Y))",
+            "add(X,max(X,Y))",
+            "add_plus_1(X,add(Y,Y))",
+            "add(X,and(X,Y))"
+          ],
+          "solved_program_count": 400,
+          "coverage": {
+            "n_motifs": 8,
+            "covered_motif_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "covered_count": 8,
+            "unmatched_macro_reprs": []
+          }
+        },
+        "conditions": {
+          "C0_plain_no_reuse": {
+            "tasks": 20,
+            "solved": 8,
+            "solve_rate": 0.4,
+            "mean_nodes": 6312.35,
+            "outcomes": {
+              "node_cap": 12,
+              "solved_enum": 8
+            }
+          },
+          "C1_prior_no_reuse": {
+            "tasks": 20,
+            "solved": 8,
+            "solve_rate": 0.4,
+            "mean_nodes": 6239.75,
+            "outcomes": {
+              "node_cap": 12,
+              "solved_enum": 8
+            }
+          },
+          "C2_macros_no_reuse": {
+            "tasks": 20,
+            "solved": 8,
+            "solve_rate": 0.4,
+            "mean_nodes": 6278.9,
+            "outcomes": {
+              "node_cap": 12,
+              "solved_enum": 7,
+              "solved_atom": 1
+            }
+          },
+          "C3_prior_macros_no_reuse": {
+            "tasks": 20,
+            "solved": 8,
+            "solve_rate": 0.4,
+            "mean_nodes": 6206.65,
+            "outcomes": {
+              "node_cap": 12,
+              "solved_enum": 7,
+              "solved_atom": 1
+            }
+          },
+          "C4_reference_table": {
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_nodes": 537.65,
+            "outcomes": {
+              "solved_reuse": 19,
+              "solved_atom": 1
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "C0_plain_no_reuse": {
+        "tasks": 60,
+        "solved": 18,
+        "solve_rate": 0.3,
+        "outcomes": {
+          "node_cap": 42,
+          "solved_enum": 18
+        }
+      },
+      "C1_prior_no_reuse": {
+        "tasks": 60,
+        "solved": 18,
+        "solve_rate": 0.3,
+        "outcomes": {
+          "node_cap": 42,
+          "solved_enum": 18
+        }
+      },
+      "C2_macros_no_reuse": {
+        "tasks": 60,
+        "solved": 18,
+        "solve_rate": 0.3,
+        "outcomes": {
+          "node_cap": 42,
+          "solved_atom": 2,
+          "solved_enum": 16
+        }
+      },
+      "C3_prior_macros_no_reuse": {
+        "tasks": 60,
+        "solved": 18,
+        "solve_rate": 0.3,
+        "outcomes": {
+          "node_cap": 42,
+          "solved_atom": 2,
+          "solved_enum": 16
+        }
+      },
+      "C4_reference_table": {
+        "tasks": 60,
+        "solved": 60,
+        "solve_rate": 1.0,
+        "outcomes": {
+          "solved_atom": 2,
+          "solved_reuse": 58
+        }
+      }
+    },
+    "guidance_gain": 0.0,
+    "reuse_pass_contribution": 0.7,
+    "oracle_macro_rate": 1.0,
+    "setup": {
+      "per_seed_coverage": {
+        "8301": 8,
+        "8302": 8,
+        "8303": 8
+      },
+      "pooled_coverage": 8,
+      "required_per_seed": 7,
+      "required_pooled": 8,
+      "reference_reuse_rate": 1.0,
+      "required_reference_reuse_rate": 0.8,
+      "equivalence_checks": [
+        {
+          "seed": 8301,
+          "frozen_solved": 20,
+          "variant_reuse_on_solved": 20,
+          "match": true
+        },
+        {
+          "seed": 8302,
+          "frozen_solved": 20,
+          "variant_reuse_on_solved": 20,
+          "match": true
+        },
+        {
+          "seed": 8303,
+          "frozen_solved": 20,
+          "variant_reuse_on_solved": 20,
+          "match": true
+        }
+      ],
+      "equivalence_ok": true,
+      "coverage_ok": true,
+      "reference_ok": true,
+      "ok": true
+    },
+    "decision": "reuse_composition_only",
+    "status": "resolved_negative",
+    "exit_code": 1
+  },
+  "elapsed_seconds": 22.002,
+  "finished_at_utc": "2026-11-10T00:35:09.002931+00:00"
+}

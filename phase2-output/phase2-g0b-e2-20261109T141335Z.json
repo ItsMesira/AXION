@@ -1,0 +1,126 @@
+{
+  "experiment": "G0b_and_E2_structured_skill_family",
+  "package_version": "0.3.0",
+  "started_at_utc": "2026-11-09T14:13:35.218240+00:00",
+  "status": "inconclusive",
+  "decision": "g0b_inadmissible_or_not_learnable",
+  "dev_mode": true,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 120.0,
+    "output_dir": "/Users/blue/Projects/AXION/phase2-output",
+    "note": "Bounded pre-registered run; no capability claim; owner standing go recorded before execution."
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": null,
+    "manifest_sha256": null,
+    "code_sha256": {
+      "config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "generator.py": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "baselines.py": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "engine.py": "c0d5bfeba76f691586c93a83bf3012d822433ccc59ce738cd639d880d499772d",
+      "structured.py": "ebdf74e58639de65b982fc71d6b5bb232c37259e38290db5408604b40dc553f1",
+      "phase2_config.py": "aa3f9af58ae86824e093f9d9733d15525c216926f4848f0b2f313ae25d6435e1",
+      "phase2_experiment.py": "f5fe7dbbb00aeb004c0e42233cea57c57f911b42dc980460b23063c6fafab9f5"
+    }
+  },
+  "config": {
+    "package_version": "0.3.0",
+    "base_config_version": "0.1.1",
+    "seeds": [
+      9001,
+      9002,
+      9003
+    ],
+    "train_task_count": 100,
+    "eval_task_index_start": 1000,
+    "eval_task_count": 200,
+    "expert_rounds": 2,
+    "node_budget_per_task": 20000,
+    "seconds_per_task": 2.0,
+    "macro_min_size": 2,
+    "macro_max_size": 2,
+    "macro_min_count": 3,
+    "macro_max_count": 8,
+    "g0b_max_plain_solve_rate": 0.5,
+    "g0b_min_oracle_macro_solve_rate": 0.8,
+    "e2_pass_margin_over_plain": 0.15,
+    "e2_pass_max_gap_to_oracle": 0.15,
+    "e2_fail_margin_over_plain": 0.05,
+    "family": {
+      "motifs": 8,
+      "motif_size": 2,
+      "train_motif_pairs": 43,
+      "eval_motif_pairs": 21,
+      "program_internal_nodes": 5,
+      "composition_depth": 3,
+      "example_count": 10
+    }
+  },
+  "sanity": {
+    "motifs_ok": true,
+    "tasks_ok": true,
+    "passed": true
+  },
+  "g0b": {
+    "plain_rate": 0.16666666666666666,
+    "oracle_macro_rate": 0.16666666666666666,
+    "hardness_ok": true,
+    "ceiling_ok": false,
+    "passed": false,
+    "per_seed": {
+      "9001": {
+        "plain": {
+          "tasks": 10,
+          "solved": 4,
+          "solve_rate": 0.4,
+          "mean_nodes": 1266.2
+        },
+        "oracle_macros": {
+          "tasks": 10,
+          "solved": 4,
+          "solve_rate": 0.4,
+          "mean_nodes": 1201.8
+        }
+      },
+      "9002": {
+        "plain": {
+          "tasks": 10,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_nodes": 2001.0
+        },
+        "oracle_macros": {
+          "tasks": 10,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_nodes": 2001.0
+        }
+      },
+      "9003": {
+        "plain": {
+          "tasks": 10,
+          "solved": 1,
+          "solve_rate": 0.1,
+          "mean_nodes": 1814.6
+        },
+        "oracle_macros": {
+          "tasks": 10,
+          "solved": 1,
+          "solve_rate": 0.1,
+          "mean_nodes": 1800.9
+        }
+      }
+    }
+  },
+  "e2": null,
+  "elapsed_seconds": 0.091,
+  "finished_at_utc": "2026-11-09T14:13:35.309304+00:00"
+}

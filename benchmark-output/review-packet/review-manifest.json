@@ -1,0 +1,221 @@
+{
+  "manifest_version": "1.1",
+  "packet": "benchmark-output/review-packet/REVIEW-PACKET.md",
+  "prepared_at_utc": "2026-11-09T12:30:56.287735+00:00",
+  "prepared_by": "AXION primary engineering agent, on owner instruction",
+  "review_purpose": "archival external independent review of the executed screening run (candidate retired as lead; not a scaling gate)",
+  "disposition": {
+    "decision": "retire_BSRN_Joint_as_lead_candidate_and_retain_as_exploratory_evidence",
+    "decided_at": "2026-11-09",
+    "adr": "axion-engine-next/decision.md ADR-007",
+    "no_threshold_changes": true,
+    "no_further_bsrn_runs_without_new_pre_registered_owner_approval": true
+  },
+  "review_mode": "read-only; this packet authorizes no new runs, code/threshold changes, commits, pushes, or publication",
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "head_commit_time_utc": "2026-11-09T14:43:18+07:00",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-engine-next/preflight.py",
+      "?? benchmark-output/",
+      "?? preflight-output/"
+    ],
+    "engine_worktree_clean_vs_head": true
+  },
+  "environment": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version": "3.14.7",
+    "numpy_version": "2.5.3 (observed in canonical run metadata and preflight)",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "canonical_run": {
+    "command": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14 axion-engine-next/prototype.py --output benchmark-output/screen-20261109T081359Z.json",
+      "/opt/homebrew/opt/python@3.14/bin/python3.14 axion-engine-next/evaluate_results.py --input benchmark-output/screen-20261109T081359Z.json --format json"
+    ],
+    "cap_seconds": 600,
+    "elapsed_seconds": 26,
+    "timed_out": false,
+    "benchmark_exit_code": 0,
+    "evaluator_exit_code": 0,
+    "execution_status": "executed_by_invoker_not_independently_reviewed",
+    "runtime_monitoring": "not_monitored_at_runtime",
+    "verdict": "FAIL",
+    "pass_gates": {
+      "C1_query_accuracy": true,
+      "C2_family_accuracy": true,
+      "C3_margin_over_amsr": true,
+      "C4_family_margin": true,
+      "C5_primitive_recovery": false,
+      "C6_symbolic_oracle_gap": true,
+      "C7_oracle_dag_consistency": true
+    },
+    "hold_gates": {
+      "H1_query_accuracy": true,
+      "H2_family_accuracy": true,
+      "H3_margin_over_amsr": true,
+      "H4_seeds_beating_amsr": true,
+      "H5_primitive_recovery": false
+    }
+  },
+  "executed_source_hashes": {
+    "metadata_recorded": {
+      "prototype_sha256": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706",
+      "evaluator_sha256": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe"
+    },
+    "manifest_recomputed": {
+      "prototype.py": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706",
+      "evaluate_results.py": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe",
+      "benchmark-protocol.md": "12c828078aaacfcdbbb054f4181dbb26f0a223c3252e6ea7d084145f60486ebc",
+      "run-results.json": "39573074d109db7ec42b5adfdba1c557a24947419b6c7c8c925a397b9eb15584"
+    },
+    "match": true
+  },
+  "artifacts": [
+    {
+      "path": "benchmark-output/review-packet/REVIEW-PACKET.md",
+      "role": "external review packet (this document)",
+      "sha256": "ad388b763e75b0e1db3489d00ce12e28f2943e02107d5c61302c0087cf84d022",
+      "bytes": 10782
+    },
+    {
+      "path": "benchmark-output/screen-20261109T081359Z.json",
+      "role": "canonical executed payload (3 seeds, 4 models)",
+      "sha256": "88f83767e91af92649bf0de88c84474b0948547304b52745a1a73d93f3792e53",
+      "bytes": 275858
+    },
+    {
+      "path": "benchmark-output/screen-20261109T081359Z-evaluation.json",
+      "role": "canonical evaluator verdict (FAIL)",
+      "sha256": "9cfdc5ebfacb4517b037bd169a258a747398ce7708f70021920776b821993f18",
+      "bytes": 1287
+    },
+    {
+      "path": "benchmark-output/run-metadata-20261109T081359Z.json",
+      "role": "canonical run provenance metadata",
+      "sha256": "6487c590fa8c72651a653d15c5b5e8bff57fe55f2c1766db70de7832523516e0",
+      "bytes": 1164
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/screen-20261109T101508Z.json",
+      "role": "determinism rerun payload",
+      "sha256": "52792156d7d58a5719d28f9e8df1494f6820807ae23dbc1bbf7d53be71dbc166",
+      "bytes": 275865
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/screen-20261109T101508Z-evaluation.json",
+      "role": "determinism rerun verdict",
+      "sha256": "9cfdc5ebfacb4517b037bd169a258a747398ce7708f70021920776b821993f18",
+      "bytes": 1287
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/run-metadata-20261109T101508Z.json",
+      "role": "determinism rerun metadata (cap 300 s)",
+      "sha256": "af28ef261d924aa8c5e132d794cfb6142bce08a2e2684f56a8cce7697f671ff2",
+      "bytes": 810
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/repro-comparison-20261109T101508Z.json",
+      "role": "determinism comparison artifact",
+      "sha256": "b01bda6705e1a9eb52bbb10512160a5299a907dd8c5570ff147f403af2fada80",
+      "bytes": 329
+    },
+    {
+      "path": "benchmark-output/audit-20261109T102344Z.json",
+      "role": "same-artifact audit report (context, not external review)",
+      "sha256": "2fec5e9072bc07566852d6ac197e19a327bef5b1b88c57887a053724f84a29c5",
+      "bytes": 33592
+    },
+    {
+      "path": "benchmark-output/RESULTS-SUMMARY.md",
+      "role": "human-readable result summary + disposition",
+      "sha256": "95546840179ef28a0b71cd4c36b50ffd4e20341d73ff7f006edec38330acb1a5",
+      "bytes": 6230
+    },
+    {
+      "path": "preflight-output/preflight-20261109T080825Z.json",
+      "role": "preflight report 1 (harness bug, expected fail)",
+      "sha256": "44ca52076fec6e23bff4305e40c2013099464b5a36533ac89af88da638ccb4cd",
+      "bytes": 6054
+    },
+    {
+      "path": "preflight-output/preflight-20261109T080851Z.json",
+      "role": "preflight report 2 (all 7 checks pass)",
+      "sha256": "0b085b8ddb93c1cd9aa39893bf50419492bb1a71de3fbfd2b96c6407f82cae04",
+      "bytes": 9131
+    },
+    {
+      "path": "axion-engine-next/prototype.py",
+      "role": "executed training/benchmark source",
+      "sha256": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706",
+      "bytes": 42333
+    },
+    {
+      "path": "axion-engine-next/evaluate_results.py",
+      "role": "executed evaluator source",
+      "sha256": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe",
+      "bytes": 43893
+    },
+    {
+      "path": "axion-engine-next/benchmark-protocol.md",
+      "role": "frozen pre-run protocol",
+      "sha256": "12c828078aaacfcdbbb054f4181dbb26f0a223c3252e6ea7d084145f60486ebc",
+      "bytes": 16761
+    },
+    {
+      "path": "axion-engine-next/run-results.json",
+      "role": "null not_run results template (not overwritten)",
+      "sha256": "39573074d109db7ec42b5adfdba1c557a24947419b6c7c8c925a397b9eb15584",
+      "bytes": 4142
+    },
+    {
+      "path": "axion-engine-next/preflight.py",
+      "role": "bounded preflight harness",
+      "sha256": "3a5caabb4ca364c52f2a3dce1b9d598c469ee9a1aa2692ef963095889a3a4135",
+      "bytes": 32090
+    },
+    {
+      "path": "axion-engine-next/decision.md",
+      "role": "architectural decision records incl. ADR-007 retirement",
+      "sha256": "02dcf9b67957fb852418e3bb6f42db26df006a6bdedcd571989ffee78bba8218",
+      "bytes": 6909
+    },
+    {
+      "path": "axion-engine-next/IMPLEMENTATION-NOTES.md",
+      "role": "implementation, executed-run, determinism, audit, disposition notes",
+      "sha256": "45ef9398a735b260e9b97a81df2e222737658c2e01a730e5a2a9876a0d3df4dd",
+      "bytes": 22305
+    },
+    {
+      "path": "README.md",
+      "role": "repository README",
+      "sha256": "c67ffc8fc7cc87a3747d49bef79e99294a8cd446d4cdc197de50a670e90b099f",
+      "bytes": 9365
+    },
+    {
+      "path": "AXION-CURRENT-PLAN-AND-CONTEXT.md",
+      "role": "project context/handoff (esp. \u00a714, \u00a722\u2013\u00a724)",
+      "sha256": "37cb3ecd4399749a63d321191f9b509459fe1b5a2a84bdcfd83720ba95c6c16f",
+      "bytes": 89389
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "project instructions and current technical state",
+      "sha256": "b7ea5cd8ae80d183789f9c9c2e1afc5a12098c71541c98fdb7feb005117f7256",
+      "bytes": 6973
+    }
+  ],
+  "known_findings_for_reviewer": [
+    "Rerun used a 300 s cap vs the canonical run's 600 s; both far under cap (28 s / 26 s); notes wording corrected.",
+    "Pre-run status text preserved in executed prototype docstring and frozen protocol header (intentional: hash provenance / frozen pre-run spec).",
+    "Exact-oracle selected_* labels are not unique on 3/48 tasks per seed (payload positions 1, 29, 31); all 9 cases function-equivalent over all 512 triples; accuracy 1.0.",
+    "Provenance metadata is self-attested; no payload signature; runtime not_monitored_at_runtime.",
+    "Payload contains no raw (a,b,c,y) triples or checkpoints; disjointness/labels verifiable only statically from source and accuracy denominators.",
+    "Determinism rerun is same-machine, same-interpreter, same-source-hash only; not independent reproduction."
+  ],
+  "review_questions": "See REVIEW-PACKET.md \u00a75"
+}

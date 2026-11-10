@@ -1,0 +1,205 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-deep2",
+  "package_version": "0.7.0",
+  "kind": "L2_domain_transfer_learned_decomposition",
+  "pre_registration": "axion-deep2/L2-PRE-REGISTRATION.md",
+  "pre_registration_sha256": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+  "status": "frozen_awaiting_owner_review_then_run",
+  "purpose": "Test whether the L1 learned-decomposition mechanism transfers to a genuinely different domain (Z13, new affine operator set, new motifs, flipped composition orientation) or was specific to the L1 DSL.",
+  "replicating_mechanism_of": {
+    "experiment": "L1_learned_decomposition_from_self_solved_shallow_tasks",
+    "reports": [
+      "l1-output/l1-20261110T015813Z.json",
+      "l1-output/l1-20261110T020002Z.json"
+    ],
+    "result": "PASS, replicated (learned 1.000 vs plain 0.013/0.010)"
+  },
+  "owner_requirements": {
+    "entirely_different_operator_set": true,
+    "different_dsl_representation": true,
+    "not_a_rename_of_same_semantics": "Z13 arithmetic vs Z16; none of L1's operators present; new motifs; flipped inner orientation requiring second-argument inversion",
+    "self_generated_shallow_training": true,
+    "no_hand_coded_inverse_in_learned_arm": true,
+    "same_480k_operation_budget": true,
+    "randomized_table_control": true,
+    "fresh_evaluation_seeds": [
+      9801,
+      9802,
+      9803
+    ],
+    "frozen_pass_threshold": "copied unchanged from L1",
+    "oracle_planner_ceiling_only_out_of_training": true
+  },
+  "prepared_at_utc": "2026-11-10T02:19:55.627306+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 (domain-transfer requirements + preregister, freeze, and run only after reviewing the registration).",
+    "scope": "one bounded domain-transfer experiment; confirmatory execution gated on owner review; no capability claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "cap_seconds": 1800,
+    "output_dir": "l2-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-deep2/l2_experiment.py --output-dir l2-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none",
+    "gate": "owner review of the frozen registration before execution",
+    "runtime_integrity": "harness verifies all hashes at runtime; mismatch => harness_error exit 2"
+  },
+  "frozen_rule": {
+    "setup": {
+      "plain_max": 0.2,
+      "brute_max": 0.1,
+      "handcoded_min": 0.8,
+      "op_coverage_min": 0.98,
+      "both_argument_tables_required": true
+    },
+    "pass": {
+      "learned_gain_min": 0.3,
+      "learned_rate_min": 0.5
+    },
+    "fail": {
+      "learned_gain_max": 0.1
+    },
+    "thresholds_copied_unchanged_from_L1": true,
+    "no_threshold_movement": true
+  },
+  "design": {
+    "domain": "Z_13 (169 input pairs, 24 examples/task)",
+    "operators": [
+      "sum",
+      "diff",
+      "shift3",
+      "lin2a",
+      "lin5a",
+      "lin7a",
+      "diff4b",
+      "lin3a",
+      "prod",
+      "prod2",
+      "square",
+      "prod3a"
+    ],
+    "invertible_ops": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "training": "3000 self-solved depth-1 tasks/seed, 480k ops/task; harvest first- and second-argument triples; per-operator majority tables; usable iff consistent",
+    "evaluation": "100 degeneracy-filtered depth-3 tasks/seed, 480k ops/task; depth-3 = op3(op2(motif_k, op1(motif_i, motif_j)), motif_l)",
+    "arms": [
+      "C0_plain",
+      "C1_brute_lookup",
+      "C2_handcoded",
+      "C3_learned",
+      "C4_random_tables"
+    ]
+  },
+  "experiment_config": {
+    "eval_seeds": [
+      9801,
+      9802,
+      9803
+    ],
+    "dev_seeds": [
+      8801,
+      8802,
+      8803
+    ],
+    "eval_task_count": 100,
+    "eval_op_budget": 480000,
+    "degeneracy_filter_op_budget": 2000000,
+    "train_task_count": 3000,
+    "train_op_budget": 480000,
+    "train_index_start": 200000,
+    "required_op_coverage": 0.98,
+    "dev_smoke": "l2-output/l2-dev-20261110T021854Z.json (dev seeds only; not evidence)"
+  },
+  "files": [
+    {
+      "path": "axion-deep2/l2_config.py",
+      "role": "code",
+      "description": "L2 frozen config (new domain; thresholds copied unchanged from L1)",
+      "sha256": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "bytes": 2444
+    },
+    {
+      "path": "axion-deep2/l2_dsl.py",
+      "role": "code",
+      "description": "Z13 DSL with 12 new affine/multiplicative ops and new motif library",
+      "sha256": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "bytes": 2799
+    },
+    {
+      "path": "axion-deep2/l2_family.py",
+      "role": "code",
+      "description": "flipped depth-1/depth-3 family generators (second-argument inner inversion)",
+      "sha256": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "bytes": 3746
+    },
+    {
+      "path": "axion-deep2/l2_engine.py",
+      "role": "code",
+      "description": "L2 arms: plain, brute, hand-coded ceiling, learned tables, random tables",
+      "sha256": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "bytes": 12464
+    },
+    {
+      "path": "axion-deep2/l2_filter.py",
+      "role": "code",
+      "description": "degeneracy filter (brute at 4x budget)",
+      "sha256": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "bytes": 1105
+    },
+    {
+      "path": "axion-deep2/l2_experiment.py",
+      "role": "code",
+      "description": "L2 experiment harness",
+      "sha256": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "bytes": 19881
+    },
+    {
+      "path": "axion-deep2/L2-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this pre-registration (frozen; awaits owner review)",
+      "sha256": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "bytes": 8904
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-deep/",
+      "?? axion-deep2/",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? g0c-output/",
+      "?? g0c2-output/",
+      "?? l1-output/",
+      "?? l2-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? phase2d-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No general capability, novelty, efficiency, robustness, language, assistant-superiority, or frontier claim.",
+    "Single machine, invoker-run, runtime unmonitored, not independently reviewed, uncommitted; no scaling."
+  ]
+}

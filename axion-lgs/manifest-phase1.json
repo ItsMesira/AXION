@@ -1,0 +1,160 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-lgs",
+  "package_version": "0.2.0",
+  "pre_registration": "axion-lgs/PHASE1-SCREEN-PRE-REGISTRATION.md",
+  "pre_registration_version": "1.0",
+  "status": "prepared_unrun",
+  "purpose": "Phase-1 screen E1: learned operator-order prior + macro library vs plain bounded search at equal counted budget",
+  "prerequisites": {
+    "g0_admissibility": "PASS",
+    "g0_report": "phase0-output/phase0-gate-20261109T134129Z.json",
+    "g0_pooled_rates": {
+      "enumeration": 0.2267,
+      "random": 0.1133,
+      "trivial": 0.08
+    }
+  },
+  "prepared_at_utc": "2026-11-09T13:45:01.756570+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-09 ('go with it, it's fine') covering the pre-registered Phase-0/Phase-1 chain after the G0 pass.",
+    "scope": "one bounded E1 confirmatory run only; no capability or frontier claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "phase1-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-lgs/phase1_experiment.py --output-dir phase1-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none"
+  },
+  "run_history": [
+    {
+      "kind": "dev_smoke",
+      "label": "non-confirmatory",
+      "report": "phase1-output/phase1-e1-20261109T134414Z.json",
+      "note": "tiny dev budgets (10 tasks, 2,000 nodes, 1 round); plumbing validation only; not evidence."
+    }
+  ],
+  "conditions": [
+    "C0_plain",
+    "C1_prior_only",
+    "C2_macros_only",
+    "C3_prior_macros"
+  ],
+  "decision_rule": {
+    "pass": {
+      "c3_minus_c0_min": 0.1,
+      "c3_minus_best_ablation_min": 0.05
+    },
+    "fail": {
+      "c3_minus_c0_max": 0.03
+    },
+    "inconclusive": "complete run, harness sanity, and any marginal outcome not meeting pass/fail",
+    "no_threshold_movement": true
+  },
+  "experiment_config": {
+    "seeds": [
+      8001,
+      8002,
+      8003
+    ],
+    "train_task_count": 100,
+    "eval_task_index_start": 1000,
+    "eval_task_count": 200,
+    "expert_rounds": 3,
+    "node_budget_per_task": 20000,
+    "seconds_per_task": 2.0,
+    "macro_min_size": 2,
+    "macro_max_size": 4,
+    "macro_min_count": 3,
+    "macro_max_count": 12,
+    "op_prior_pseudocount": 1.0,
+    "task_format": {
+      "modulus": 16,
+      "example_count": null,
+      "program_internal_nodes": 6,
+      "min_composition_depth": 5
+    }
+  },
+  "files": [
+    {
+      "path": "axion-lgs/config.py",
+      "role": "code",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "code",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/generator.py",
+      "role": "code",
+      "sha256": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "bytes": 4197
+    },
+    {
+      "path": "axion-lgs/baselines.py",
+      "role": "code",
+      "sha256": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "bytes": 4808
+    },
+    {
+      "path": "axion-lgs/phase0_gate.py",
+      "role": "code",
+      "sha256": "0a3d100fba16d2dfaae1e71e15b990dedb57b70857a0d3fead70b21b4d3441f2",
+      "bytes": 13274
+    },
+    {
+      "path": "axion-lgs/engine.py",
+      "role": "code",
+      "sha256": "39ca209eb23b93bd7ad98c19928fa48171ef10ccdc940d12348e96d374660907",
+      "bytes": 8487
+    },
+    {
+      "path": "axion-lgs/phase1_config.py",
+      "role": "code",
+      "sha256": "42511b37c5d7f1e8f99d76908190d53ca30ee3958d80606d3dd4d2d42bb265e1",
+      "bytes": 1347
+    },
+    {
+      "path": "axion-lgs/phase1_experiment.py",
+      "role": "code",
+      "sha256": "3c268e5b5caf49e7fb1782082d44f51ef01cfff6e5f991a2b22bc7e10f7bb312",
+      "bytes": 11907
+    },
+    {
+      "path": "axion-lgs/PHASE1-SCREEN-PRE-REGISTRATION.md",
+      "role": "pre-registration",
+      "sha256": "f7e5c58adaab79333f4362539d20aa00b22dc85293a5e082e6814b50d6b236ff",
+      "bytes": 7428
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? preflight-output/"
+    ]
+  },
+  "non_claims": [
+    "E1 is a bounded mechanism screen on a synthetic suite; it is not a capability benchmark.",
+    "No frontier-model comparison exists; no 'better than Claude/ChatGPT' claim is possible from E1.",
+    "A PASS would be a narrow promising signal requiring replication, not a capability result.",
+    "A FAIL is a legitimate negative result and does not justify scaling or threshold movement."
+  ]
+}

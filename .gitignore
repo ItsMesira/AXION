@@ -1,10 +1,8 @@
-# Markdown: keep the repo README and the AXION engine docs in axion-engine-next/;
-# ignore every other .md (root AGENTS.md, context/handoff/prompt notes, etc.).
-*.md
-!/README.md
-!axion-engine-next/*.md
-
 # Local machine / Python noise
 .DS_Store
 __pycache__/
 *.pyc
+
+# Repository handoff policy (2026-11-10): all project documentation,
+# pre-registrations, manifests, results records, raw run reports, and review
+# packets are tracked in-repo. There is no blanket markdown ignore.

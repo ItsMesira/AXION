@@ -1,0 +1,381 @@
+{
+  "packet": "AXION L1/L1b + L2/L2b independent review packet",
+  "packet_version": "2.0-post-audit-corrections",
+  "packet_note": "v2 re-issues the packet after the independent review: adds the audit record, corrected L1/L2 results records, corrected decision/context documents, and five manifest-referenced frozen files omitted from v1. Frozen code, pre-registrations, manifests, and run reports are unchanged. Post-issue consistency pass (2026-11-10): normalized the audit-record path, corrected the artifact map and review-time file counts, fixed a replay-timing typo, and synced the corrected context/decision copies; no frozen code, pre-registration, manifest, or run report changed.",
+  "curated_at_utc": "2026-11-10T11:15:06+00:00",
+  "prepared_by": "AXION primary engineering agent (DeepSeek Harness Lead)",
+  "why": "Independent inspection of two self-supervised mechanism results before further claims or runs.",
+  "claim_boundary": "Architecture-forced tabular-mechanism demonstration: in two hand-designed synthetic families with a human-designed decomposition template mirroring the family grammar, per-operator inverse tables can be recovered without hand-coded inverses from ~3,000 self-solved depth-1 tasks and then used by that template (300/300 admitted tasks at a 480k-op cap, matching the hand-coded planner; randomized-table and brute controls fail; fresh-seed reruns reproduce payloads). NOT supported: non-forcedness, learned search guidance, knowledge transfer, capability, novelty, efficiency, robustness, language, or frontier claims.",
+  "review_outcome": {
+    "validity": "VALID-WITH-CONCERNS (no fatal defect; claims narrowed)",
+    "freeze_metrics": "FREEZE-VALID (no fatal or material defect)",
+    "re_execution": "REPRODUCED (L1, L1b, L2, L2b; 0 divergent fields each)",
+    "record": "AUDIT-RECORD-2026-11-10.md"
+  },
+  "reviewer_contract": [
+    "Read-only outside a designated review-output directory.",
+    "No new experiments; replays of frozen runners only if assigned.",
+    "Verify from code and raw JSON; treat reports/docs as claims.",
+    "Classify findings fatal/material/minor/cosmetic.",
+    "Independent-context model review + same-machine re-execution, not external human review."
+  ],
+  "files": [
+    {
+      "path": "axion-deep/l1_config.py",
+      "role": "code",
+      "description": "L1 frozen config",
+      "sha256": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "bytes": 2475
+    },
+    {
+      "path": "axion-deep/learned_decomp.py",
+      "role": "code",
+      "description": "self-solved inverse-table learner + table planner + controls",
+      "sha256": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "bytes": 7614
+    },
+    {
+      "path": "axion-deep/l1_experiment.py",
+      "role": "code",
+      "description": "L1 experiment harness",
+      "sha256": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "bytes": 16883
+    },
+    {
+      "path": "axion-deep/l1b_replication.py",
+      "role": "code",
+      "description": "L1b replication runner",
+      "sha256": "2837e831d4ae24ecd5a77d96227ba5ad167b129b3d631d8efebc8480f6e26502",
+      "bytes": 902
+    },
+    {
+      "path": "axion-deep/L1-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "L1 pre-registration",
+      "sha256": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+      "bytes": 8026
+    },
+    {
+      "path": "axion-deep/L1B-REPLICATION-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "L1b replication pre-registration",
+      "sha256": "783b4a97b47dce7d9a30f99673f3867bbb5b2be764f74928f552d5a7b7fdf615",
+      "bytes": 4541
+    },
+    {
+      "path": "axion-deep/L1-RESULTS-2026-11-10.md",
+      "role": "record_corrected",
+      "description": "L1 results with audit correction §6",
+      "sha256": "e56b7372ee1ec4148168692f2274b2286e8dcf8c870c6979dd051a50b18f3dba",
+      "bytes": 8245
+    },
+    {
+      "path": "axion-deep/manifest-l1.json",
+      "role": "manifest",
+      "description": "L1 frozen artifact hashes",
+      "sha256": "370d4ca0a401c8728a3dd72fcc76cbb89d92c5a8854231f67b31175c94a9f76a",
+      "bytes": 7021
+    },
+    {
+      "path": "axion-deep/manifest-l1b.json",
+      "role": "manifest",
+      "description": "L1b frozen artifact hashes",
+      "sha256": "46e291ea6181adc0a2df04da3cc874142b58e995f7f04f0c4c07de8c1467f5fc",
+      "bytes": 5258
+    },
+    {
+      "path": "axion-deep/G0C-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "G0c v1 pre-registration",
+      "sha256": "90cec53adfeda7aa4373df047aebd8e647d18f7fe5c510742c6850fa6e3dab00",
+      "bytes": 7379
+    },
+    {
+      "path": "axion-deep/G0C2-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "G0c v2 pre-registration",
+      "sha256": "4d93bc9335d4f89a9b349a0f9d0b7f128606364467d64ad25ad5829287f20608",
+      "bytes": 8124
+    },
+    {
+      "path": "axion-deep/G0C-RESULTS-2026-11-10.md",
+      "role": "record",
+      "description": "G0c v1 fail / v2 pass record",
+      "sha256": "64983999f3a416afb77c9d9f3e41c89009b0ad2e487d08e9e165b2dc32e1bbc3",
+      "bytes": 4598
+    },
+    {
+      "path": "axion-deep/manifest-g0c.json",
+      "role": "manifest",
+      "description": "G0c v1 hashes",
+      "sha256": "4a6b8ef9173781c30c6d4d08c778474ffd2eefb6ff85c99f2332cad12042de49",
+      "bytes": 5937
+    },
+    {
+      "path": "axion-deep/manifest-g0c2.json",
+      "role": "manifest",
+      "description": "G0c v2 hashes",
+      "sha256": "4120d2233a3e46e845401d75b81e83ffea5304cb3d6f47c7b28abfaaa33f3633",
+      "bytes": 6625
+    },
+    {
+      "path": "axion-deep/deep_family.py",
+      "role": "code",
+      "description": "unchanged G0c depth-3 family generator",
+      "sha256": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "bytes": 3288
+    },
+    {
+      "path": "axion-deep/deep_engine.py",
+      "role": "code",
+      "description": "unchanged G0c arms",
+      "sha256": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "bytes": 9882
+    },
+    {
+      "path": "axion-deep/g0c_filter.py",
+      "role": "code",
+      "description": "unchanged G0c-v2 degeneracy filter",
+      "sha256": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "bytes": 1652
+    },
+    {
+      "path": "axion-deep/g0c_gate.py",
+      "role": "code",
+      "description": "G0c gate harness",
+      "sha256": "63a8e42f61ce2930f6204f19626b4f6833b75546e581166ffb7862cb2f007bb3",
+      "bytes": 12907
+    },
+    {
+      "path": "axion-deep/g0c2_gate.py",
+      "role": "code",
+      "description": "G0c-v2 gate harness",
+      "sha256": "d86eb858d62a29e0c7f652a0caade07a338e35414e4af035ff70da5fd4c65547",
+      "bytes": 14426
+    },
+    {
+      "path": "axion-deep2/l2_config.py",
+      "role": "code",
+      "description": "L2 frozen config",
+      "sha256": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "bytes": 2444
+    },
+    {
+      "path": "axion-deep2/l2_dsl.py",
+      "role": "code",
+      "description": "Z13 DSL and new operator set",
+      "sha256": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "bytes": 2799
+    },
+    {
+      "path": "axion-deep2/l2_family.py",
+      "role": "code",
+      "description": "L2 motifs and flipped family generators",
+      "sha256": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "bytes": 3746
+    },
+    {
+      "path": "axion-deep2/l2_engine.py",
+      "role": "code",
+      "description": "L2 arms",
+      "sha256": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "bytes": 12464
+    },
+    {
+      "path": "axion-deep2/l2_filter.py",
+      "role": "code",
+      "description": "L2 degeneracy filter",
+      "sha256": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "bytes": 1105
+    },
+    {
+      "path": "axion-deep2/l2_experiment.py",
+      "role": "code",
+      "description": "L2 experiment harness",
+      "sha256": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "bytes": 19881
+    },
+    {
+      "path": "axion-deep2/l2b_replication.py",
+      "role": "code",
+      "description": "L2b replication runner",
+      "sha256": "4535cd7c58ef918e50903c2beddae5b877f0d0a9f28099f996f3346a09c3012b",
+      "bytes": 911
+    },
+    {
+      "path": "axion-deep2/L2-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "L2 pre-registration",
+      "sha256": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+      "bytes": 8904
+    },
+    {
+      "path": "axion-deep2/L2B-REPLICATION-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "L2b replication pre-registration",
+      "sha256": "a0a324b31a2e2dc4c10404c9f04adccd3bb67017eba1e5d4c67ea715fac0852c",
+      "bytes": 4379
+    },
+    {
+      "path": "axion-deep2/L2-RESULTS-2026-11-10.md",
+      "role": "record_corrected",
+      "description": "L2 results with audit correction §6",
+      "sha256": "9e5a13927336645b9b285fe06a501dd0c92c8b3f71daf64b77df56c6aa1a2bb1",
+      "bytes": 8295
+    },
+    {
+      "path": "axion-deep2/manifest-l2.json",
+      "role": "manifest",
+      "description": "L2 frozen artifact hashes",
+      "sha256": "b28dfcbabc52b0c090e115dbf7f4483622740c7b669e6a65eeeeea9fe191b276",
+      "bytes": 6899
+    },
+    {
+      "path": "axion-deep2/manifest-l2b.json",
+      "role": "manifest",
+      "description": "L2b frozen artifact hashes",
+      "sha256": "b40ec13caa8b2c84215e3c69d6466015eebcf436ed897c5acc22f42ca6f26ccf",
+      "bytes": 4734
+    },
+    {
+      "path": "g0c-output/g0c-gate-20261110T014520Z.json",
+      "role": "report",
+      "description": "G0c v1 gate FAIL",
+      "sha256": "ede68369fd50daef878ae59ba7d4ec5a04f076c6bb130e3ef5380c5d6a2d4344",
+      "bytes": 5967
+    },
+    {
+      "path": "g0c-output/g0c-gate-dev-20261110T014447Z.json",
+      "role": "report_dev",
+      "description": "G0c v1 dev smoke",
+      "sha256": "daf1cdcc193a335e134dfed5bf4ef4a68b14a3e67c8fbc660336283113def9d2",
+      "bytes": 5442
+    },
+    {
+      "path": "g0c2-output/g0c2-gate-20261110T014829Z.json",
+      "role": "report",
+      "description": "G0c v2 gate PASS",
+      "sha256": "80d326d7084fed626101f1630eeb1114de8735dba2a90c2164b077991dd73d59",
+      "bytes": 6861
+    },
+    {
+      "path": "g0c2-output/g0c2-gate-dev-20261110T014743Z.json",
+      "role": "report_dev",
+      "description": "G0c v2 dev smoke",
+      "sha256": "add65c058d9b8613ec9c43f9603c22b4606f48f69984f7a68f9ee731529e854b",
+      "bytes": 6359
+    },
+    {
+      "path": "l1-output/l1-20261110T015813Z.json",
+      "role": "report",
+      "description": "L1 confirmatory PASS",
+      "sha256": "93964572e64e36113b6c03d586bbb1df16dadc64c925788dbacdc4eb469c5026",
+      "bytes": 12078
+    },
+    {
+      "path": "l1-output/l1-dev-20261110T015714Z.json",
+      "role": "report_dev",
+      "description": "L1 dev smoke",
+      "sha256": "717970a89429b5d91466f047c08770a1306544278be91d4cc3b07a2ab1a0b43f",
+      "bytes": 11597
+    },
+    {
+      "path": "l1-output/l1-20261110T020002Z.json",
+      "role": "report",
+      "description": "L1b replication PASS",
+      "sha256": "5d1f5902acb957d5b3d11666db8f5cc900f3c6f3c8869f3656de9e44cdbed2e1",
+      "bytes": 12047
+    },
+    {
+      "path": "l2-output/l2-20261110T022209Z.json",
+      "role": "report",
+      "description": "L2 confirmatory PASS",
+      "sha256": "16594a289877aca00cd603e92d66574157522e007bf3a287bed2b0a63351e917",
+      "bytes": 12758
+    },
+    {
+      "path": "l2-output/l2-dev-20261110T021854Z.json",
+      "role": "report_dev",
+      "description": "L2 dev smoke",
+      "sha256": "344dee6053ebef912b2c5d4b42e48b5220a591975b812e1cfa50b807b1ec522b",
+      "bytes": 12304
+    },
+    {
+      "path": "l2-output/l2-20261110T022410Z.json",
+      "role": "report",
+      "description": "L2b replication PASS",
+      "sha256": "d3162c038ace535503ce2ba295cb29ac97b9b959c37603694730b228ef4e3b6f",
+      "bytes": 12757
+    },
+    {
+      "path": "axion-engine-next/decision.md",
+      "role": "decision_record_corrected",
+      "description": "ADRs incl. ADR-015",
+      "sha256": "a58490fb597f5f1b2cff8c7d4be7e41a18e55ce217fbd77c821a3acae07becd0",
+      "bytes": 37700
+    },
+    {
+      "path": "AXION-CURRENT-PLAN-AND-CONTEXT.md",
+      "role": "context_corrected",
+      "description": "§32 review / corrected boundary",
+      "sha256": "168605b7931ffda9f78614cc38cee36e88c8d4799129a88a80353d290652a519",
+      "bytes": 139867
+    },
+    {
+      "path": "axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md",
+      "role": "lineage",
+      "description": "earlier E2 audit (context for claim discipline)",
+      "sha256": "7c26ba984a0cb298276ddef9949b149808e4e73871c53dede0748968385e262c",
+      "bytes": 8624
+    },
+    {
+      "path": "REVIEW-PACKET.md",
+      "role": "packet",
+      "description": "this review packet",
+      "sha256": "a4d2eccfd3328573fccc9339a40351c7bc0bb1f22841d97451bbe2775a8e9d3a",
+      "bytes": 9494
+    },
+    {
+      "path": "axion-lgs/config.py",
+      "role": "frozen_dependency",
+      "description": "L1 frozen dependency (base config)",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "frozen_dependency",
+      "description": "L1 frozen dependency (DSL)",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "frozen_dependency",
+      "description": "L1 frozen dependency (motif library)",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-deep/g0c_config.py",
+      "role": "frozen_dependency",
+      "description": "G0c v1 config",
+      "sha256": "7c7751a37e02824dac4952b9fba69560c955e4c0d7212e0b6b72f3e6ec739eee",
+      "bytes": 1397
+    },
+    {
+      "path": "axion-deep/g0c2_config.py",
+      "role": "frozen_dependency",
+      "description": "G0c v2 config",
+      "sha256": "bff84c73a53f8f6119b3aa8e71c28264f9f39719d8744bd394c7073612418a7f",
+      "bytes": 1853
+    },
+    {
+      "path": "AUDIT-RECORD-2026-11-10.md",
+      "role": "audit",
+      "description": "independent-context review record",
+      "sha256": "821647b5390c473b4a487660b6cc143612c89a517a82b1726c860bf8262301b0",
+      "bytes": 8744
+    }
+  ]
+}

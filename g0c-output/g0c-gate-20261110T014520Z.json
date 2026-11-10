@@ -1,0 +1,216 @@
+{
+  "experiment": "G0c_deep_composition_admissibility_gate",
+  "package_version": "0.5.0",
+  "started_at_utc": "2026-11-10T01:45:20.082789+00:00",
+  "status": "gate_failed",
+  "decision": "family_not_admissible",
+  "dev_mode": false,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/g0c-output",
+    "note": "Bounded pre-registered gate run; no capability claim; owner instruction 2026-11-10 ('go')."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": "90cec53adfeda7aa4373df047aebd8e647d18f7fe5c510742c6850fa6e3dab00",
+    "manifest_sha256": "4a6b8ef9173781c30c6d4d08c778474ffd2eefb6ff85c99f2332cad12042de49",
+    "code_sha256": {
+      "axion-deep/g0c_config.py": "7c7751a37e02824dac4952b9fba69560c955e4c0d7212e0b6b72f3e6ec739eee",
+      "axion-deep/deep_family.py": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "axion-deep/deep_engine.py": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "axion-deep/g0c_gate.py": "63a8e42f61ce2930f6204f19626b4f6833b75546e581166ffb7862cb2f007bb3",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "axion-deep/G0C-PRE-REGISTRATION.md": "90cec53adfeda7aa4373df047aebd8e647d18f7fe5c510742c6850fa6e3dab00"
+    }
+  },
+  "freeze_integrity": {
+    "manifest_present": true,
+    "manifest_sha256": "4a6b8ef9173781c30c6d4d08c778474ffd2eefb6ff85c99f2332cad12042de49",
+    "files_checked": 8,
+    "files_matched": 8,
+    "mismatches": [],
+    "pre_registration_sha256": "90cec53adfeda7aa4373df047aebd8e647d18f7fe5c510742c6850fa6e3dab00",
+    "pre_registration_match": true,
+    "passed": true
+  },
+  "config": {
+    "package_version": "0.5.0",
+    "seeds": [
+      9401,
+      9402,
+      9403
+    ],
+    "eval_task_count": 100,
+    "node_budget_per_task": 20000,
+    "op_budget_per_task": 480000,
+    "seconds_per_task": 2.0,
+    "gate_max_plain_solve_rate": 0.2,
+    "gate_min_planner_solve_rate": 0.8,
+    "gate_max_brute_lookup_solve_rate": 0.1,
+    "family": {
+      "depth": 3,
+      "program_size": 11,
+      "program_depth": 5,
+      "examples": 24,
+      "motifs": 8,
+      "op1": "any of 12",
+      "op2_op3": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        11
+      ]
+    },
+    "arms": [
+      "plain_enumeration",
+      "brute_lookup",
+      "inversion_planner"
+    ],
+    "atom_behaviors": "pre-computed for every arm (same convention as E2 macro atoms)"
+  },
+  "sanity": {
+    "shape_ok": true,
+    "motifs_ok": true,
+    "distinct_task_hashes": 100,
+    "distinct_tasks_ok": true,
+    "passed": true
+  },
+  "gate": {
+    "per_seed": {
+      "9401": {
+        "plain_enumeration": {
+          "tasks": 100,
+          "solved": 6,
+          "solve_rate": 0.06,
+          "mean_ops": 458473.68,
+          "reasons": {
+            "op_cap": 94,
+            "solved": 6
+          }
+        },
+        "brute_lookup": {
+          "tasks": 100,
+          "solved": 11,
+          "solve_rate": 0.11,
+          "mean_ops": 437658.24,
+          "reasons": {
+            "op_cap": 89,
+            "solved": 11
+          }
+        },
+        "inversion_planner": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 36085.92,
+          "reasons": {
+            "solved": 100
+          }
+        }
+      },
+      "9402": {
+        "plain_enumeration": {
+          "tasks": 100,
+          "solved": 4,
+          "solve_rate": 0.04,
+          "mean_ops": 465063.84,
+          "reasons": {
+            "op_cap": 96,
+            "solved": 4
+          }
+        },
+        "brute_lookup": {
+          "tasks": 100,
+          "solved": 13,
+          "solve_rate": 0.13,
+          "mean_ops": 425469.36,
+          "reasons": {
+            "solved": 13,
+            "op_cap": 87
+          }
+        },
+        "inversion_planner": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 34600.08,
+          "reasons": {
+            "solved": 100
+          }
+        }
+      },
+      "9403": {
+        "plain_enumeration": {
+          "tasks": 100,
+          "solved": 4,
+          "solve_rate": 0.04,
+          "mean_ops": 463182.0,
+          "reasons": {
+            "solved": 4,
+            "op_cap": 96
+          }
+        },
+        "brute_lookup": {
+          "tasks": 100,
+          "solved": 13,
+          "solve_rate": 0.13,
+          "mean_ops": 434519.76,
+          "reasons": {
+            "op_cap": 87,
+            "solved": 13
+          }
+        },
+        "inversion_planner": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 39672.72,
+          "reasons": {
+            "solved": 100
+          }
+        }
+      }
+    },
+    "summary": {
+      "plain_enumeration": {
+        "tasks": 300,
+        "solved": 14,
+        "solve_rate": 0.04666666666666667
+      },
+      "brute_lookup": {
+        "tasks": 300,
+        "solved": 37,
+        "solve_rate": 0.12333333333333334
+      },
+      "inversion_planner": {
+        "tasks": 300,
+        "solved": 300,
+        "solve_rate": 1.0
+      }
+    },
+    "checks": {
+      "hardness_ok": true,
+      "headroom_ok": true,
+      "non_forcedness_ok": false
+    },
+    "passed": false,
+    "elapsed_arm_seconds": 18.799
+  },
+  "elapsed_seconds": 18.817,
+  "finished_at_utc": "2026-11-10T01:45:38.899597+00:00"
+}

@@ -1,6 +1,6 @@
 # AXION prototype — implementation and reconciliation notes
 
-**Status:** implementation draft, 2026-11-09. **Not executed and not behavior-tested.** The Python files have passed a static `ast.parse` syntax check only. A second static review pass on 2026-11-09 found and fixed two blocking defects — a Phase-1 backward-callback arity mismatch in `prototype.py` and a missing held-out-index/pair binding in `evaluate_results.py` — and clarified the C5/H5 granularity in `benchmark-protocol.md`. The earlier "statically reconciled" status was therefore incomplete. No empirical result exists. All empirical claims remain `not_run`, and runtime policy compliance remains `not_monitored_at_runtime`.
+**Status:** implementation draft, 2026-11-09. **One bounded three-seed screening run has been executed** (26 s wall inside a 600 s cap; Python 3.14.7 / numpy 2.5.3; payload, verdict, and metadata in `benchmark-output/`). The frozen-protocol verdict is **FAIL**, localized to the C5/H5 primitive-recovery gates: all capability, margin, oracle-gap, and oracle-DAG gates passed (BSRN query mean 0.9095 vs AMSR 0.3512; margin 0.5583; recovery 14/18 slots; exact oracle 1.0000). **The owner retired BSRN-Joint as lead candidate on 2026-11-09 (ADR-007); the package and executed artifacts are retained as exploratory evidence.** The run is `executed_by_invoker_not_independently_reviewed`; thresholds were frozen before the run and not changed afterwards; no compute-efficiency claim is made; runtime compliance remains `not_monitored_at_runtime`. A bounded preflight (finite-difference gradients, two-step updates, evaluator template/mismatch checks) passed earlier the same day. A second static review pass on 2026-11-09 found and fixed two blocking defects — a Phase-1 backward-callback arity mismatch in `prototype.py` and a missing held-out-index/pair binding in `evaluate_results.py` — and clarified the C5/H5 granularity in `benchmark-protocol.md`.
 
 ## Files in this package
 
@@ -8,10 +8,12 @@
 - `benchmark-protocol.md` — pre-run protocol, fixed thresholds, output schema, and governance.
 - `evaluate_results.py` — strict schema/config validator and PASS/HOLD/FAIL evaluator.
 - `run-results.json` — null `not_run` results template; `seeds` and `aggregate` are null.
+- `preflight.py` — bounded preflight harness (7 checks); executed 2026-11-09, all checks passed, reports in `preflight-output/`.
+- `benchmark-output/` — first executed screening run (payload, evaluator verdict JSON, provenance metadata, and `RESULTS-SUMMARY.md`); untracked local artifacts.
 - `engine-design.md`, `decision.md`, `prior-art.md`, `limitations.md` — design, ADR, positioning, and limitations.
 - `IMPLEMENTATION-NOTES.md` — this file.
 
-No original Gemini package, protocol, evaluator, or results file was available in the workspace. This is therefore a **replacement implementation**, not a verified patch against the pasted source. The protocol, evaluator, template, and source were statically reconciled in earlier passes, but that reconciliation was incomplete: the second static pass found and fixed a Phase-1 callback arity defect and a missing evaluator binding between `heldout_index` and `pair`. No execution or behavior test has occurred, and no static review establishes that all implementation blockers are caught.
+No original Gemini package, protocol, evaluator, or results file was available in the workspace. This is therefore a **replacement implementation**, not a verified patch against the pasted source. The protocol, evaluator, template, and source were statically reconciled in earlier passes, but that reconciliation was incomplete: the second static pass found and fixed a Phase-1 callback arity defect and a missing evaluator binding between `heldout_index` and `pair`. A bounded preflight has since executed (see below); the full benchmark path has not, and no static review establishes that all implementation blockers are caught.
 
 ## What Phase 1 actually updates
 
@@ -68,13 +70,60 @@ Phase 1 parameter counts differ by construction: BSRN has 3,360 parameters (3,07
 12. **Held-out index/pair binding (fixed in the second static pass):** `evaluate_results.py` now rejects any per-task record whose `pair` is not `EXPECTED_HELDOUT_PAIRS[heldout_index]` in the fixed held-out ordering, in addition to requiring that the pair be some held-out pair.
 13. **C5/H5 granularity (protocol clarification):** `benchmark-protocol.md` now distinguishes the continuous recovery thresholds from the realizable three-seed outcomes: per-seed recovery fraction is `matched/6`, so the three-seed mean is always `k/18`; the C5 mean threshold effectively requires `>= 17/18`, the C5 minimum-seed threshold `>= 5/6`, and the H5 mean threshold `>= 15/18`. No numeric threshold value changed.
 
+## Bounded preflight executed (2026-11-09)
+
+Authorized run: interpreter `/opt/homebrew/bin/python3.14` (Python 3.14.7, numpy 2.5.3), hard wall-clock cap 120 s, output directory `preflight-output/`. Command: `python3 axion-engine-next/preflight.py --output-dir preflight-output --cap-seconds 120`. Elapsed ≈ 1.85 s; exit code 0. Passing report: `preflight-output/preflight-20261109T080851Z.json`. Nothing was committed or pushed.
+
+All seven preflight checks passed:
+
+1. **Environment:** Python 3.14.7 / numpy 2.5.3, macOS arm64.
+2. **Constants/template:** 24 training / 12 held-out pairs with identical source-evaluator ordering, 17 identical threshold keys/values, four model keys, `not_run` template, and callback arities 4 (BSRN) / 5 (AMSR).
+3. **Phase-1 gradients:** central finite differences matched the analytic gradients for BSRN and AMSR on a mixed-family batch and an F4-only batch; max |analytic − numeric| was 2.1e-10 to 4.4e-10 (numeric gradient scales 8.7e-4 to 2.2e-2).
+4. **Phase-2 gradients:** central finite differences matched the analytic operator-routing, topology-β, and fixed-topology oracle-DAG gradients on F1–F4; max |analytic − numeric| was 1.2e-10 to 4.5e-10.
+5. **Phase-1 real updates:** two actual Adam steps through `train_bsrn_phase1` and `train_amsr_phase1` each — `optimizer_steps == 2`, parameters moved by ≈0.1001, routing logits by ≈0.1001, effective tables changed, and losses were finite.
+6. **Evaluator template:** accepted the checked-in `run-results.json` and returned `NOT_RUN` with schema and threshold binding valid.
+7. **Evaluator mismatch:** rejected held-out index 0 paired with `(0, 3)` (itself a valid held-out pair) via the index/pair binding, while a correct summary was accepted.
+
+The first harness run failed only its Phase-2 loss-consistency assertion because the harness compared the evaluator's **summed** support loss with its own **mean** loss (ratio exactly 48 = support size). That was a preflight-harness defect, not a package defect; the comparison was corrected in `preflight.py` and the run repeated. The first report is preserved at `preflight-output/preflight-20261109T080825Z.json`.
+
+**Evidence boundary:** these are verified local preflight results on small batches and two optimizer steps only. They do not demonstrate convergence, full 400/120-step behavior, full executed-payload evaluator behavior, or any benchmark outcome. No benchmark run had occurred at the time of that preflight; a later bounded run is recorded below.
+
+## First bounded screening run executed (2026-11-09)
+
+Authorized single run: `/opt/homebrew/bin/python3.14` (Python 3.14.7, numpy 2.5.3), 600 s hard wall cap (not hit; actual 26 s), output `benchmark-output/`. Commands: `prototype.py --output benchmark-output/screen-20261109T081359Z.json`, then `evaluate_results.py --input … --format json`. Exit codes 0/0. Payload `benchmark-output/screen-20261109T081359Z.json` (≈276 KB); verdict `benchmark-output/screen-20261109T081359Z-evaluation.json`; provenance `benchmark-output/run-metadata-20261109T081359Z.json`; summary `benchmark-output/RESULTS-SUMMARY.md`. Nothing was committed or pushed; the null template `run-results.json` is unchanged.
+
+**Protocol verdict: FAIL.** Frozen rules require all C1–C7 for PASS and all H1–H5 for HOLD. C1–C4, C6, C7 and H1–H4 passed; **C5 and H5 (primitive recovery) failed**, so the protocol declares FAIL.
+
+| Metric | Executed result |
+|---|---|
+| BSRN_Joint query mean / min seed | 0.9095 / 0.8621 |
+| AMSR_Joint query mean | 0.3512 |
+| BSRN − AMSR mean margin (per-seed) | 0.5583 (0.5137 / 0.4985 / 0.6626) |
+| Per-family margin (F1–F4) | 0.5946 / 0.5794 / 0.6339 / 0.4251 |
+| BSRN_Oracle_DAG query mean | 0.9092 |
+| Exact_Symbolic_Oracle query mean | 1.0000 (all seeds/families) |
+| Symbolic-oracle gap | 0.0905 (C6 limit 0.15) |
+| BSRN primitive recovery matched / seed | 4 / 4 / 6 → 14 of 18 slots; mean 0.7778 |
+| BSRN entry accuracy mean | 0.9175 |
+| AMSR primitive recovery matched / seed | 1 / 1 / 1 |
+
+**Interpretation (screening only):** capability transfer and oracle proximity passed every capability gate, but exact one-to-one tables were recovered only in 14/18 seed×skill slots. That is below the frozen C5 requirement (realizable mean cutoff 17/18) and below the frozen H5 requirement (realizable mean cutoff 15/18 = 0.8333), so neither PASS nor HOLD applies. This is a capability/recovery dissociation, not evidence that the metric is wrong; thresholds must not be changed after seeing the result. The run used three fixed seeds and a single invocation, so no significance, stability, compute-efficiency, or general-capability claim is supported. The exact symbolic oracle's 1.0000 accuracy is a measured reference in this run (it was previously unmeasured) but remains a non-learned control.
+
+**Determinism rerun (2026-11-09):** a second invocation with the identical protocol (`benchmark-output/repro-20261109T101508Z/`, 28 s, exit 0; same interpreter, 300 s cap versus the canonical run's 600 s cap, neither hit) reproduced the numeric payload exactly after removing only `generated_at_utc` and `wall_clock_seconds_descriptive_only`: 0 differing fields across the whole payload, identical evaluator JSON (verdict FAIL). This is a same-machine pipeline determinism check, not new scientific evidence.
+
+**Independent-context audit (2026-11-09):** a fresh-context auditor ran a read-only, same-artifact cross-check (`benchmark-output/audit-20261109T102344Z.json`). It independently recomputed all 17 frozen thresholds from protocol §6 and the evaluator source, reconfirmed the gate booleans and the FAIL verdict, and found no material numerical or schema discrepancy: seed/model/task counts, held-out index→pair binding, 48/128 support/query granularity, 400/9,216 Phase-1 and 120/0 Phase-2 step counts, `holdout_f4: false`, aggregate statistics, and `matched/6` permutations all recomputed cleanly. Static checks confirmed Phase 1 uses `TRAIN_PAIRS` only, Phase 2 adapts on `support_y` only, query labels are used only after the 120-step loop, `optimizer.step` operates on computed gradients, the exact oracle scores candidates on support labels only, and the executed source hashes match HEAD. It also corroborated the determinism comparison. Findings: (i) the rerun cap wording is corrected above; (ii) the executed `prototype.py` docstring and the protocol header retain pre-run status text — both are intentionally preserved, because editing the executed source would break its recorded SHA-256 provenance (`ce6fb27c…`) and the protocol is a frozen pre-run specification, so current status lives here and in the context file; (iii) on 3 of 48 tasks per seed (positions 1, 29, 31) the exact oracle's `selected_graph`/`selected_p1`/`selected_p2` differ from the generating composition, but an exhaustive check over all 512 input triples found all 9 cases function-equivalent (e.g. F1/F2 with (P0,P0) both compute a+b+c), so this is a benchmark identifiability property — `selected_*` must not be read as a unique ground-truth identification — and accuracy is 1.0 on those tasks. Audit limitations: same-artifact cross-check by another agent instance, not the project's designated external independent review and not an independent reimplementation; provenance metadata is self-attested; runtime remains `not_monitored_at_runtime`; the payload contains no raw triples; determinism is same-machine only.
+
+**Next decision is owner-level:** accept the FAIL and retire/revise the screening candidate, commission independent review/reproduction, or pre-register a new follow-up (without retroactively changing C5/H5). No automatic scale-up.
+
+**Disposition and external review:** the owner retired BSRN-Joint as lead candidate on 2026-11-09 (ADR-007; context §24) and selected the pause-compute path. All further compute on it is paused, and the implementation, frozen protocol, payload, verdict, determinism rerun, audit, and review packet are retained as exploratory evidence. A read-only external independent-review packet is prepared at `benchmark-output/review-packet/` (`REVIEW-PACKET.md` plus `review-manifest.json` with SHA-256 hashes of every artifact). The run remains `not_independently_reviewed` until that review returns; the packet authorizes no runs, code changes, threshold changes, commits, or publication.
+
 ## Assumptions and blockers
 
-- **The prototype uses numpy analytic gradients, not an autograd framework.** No autograd framework was confirmed available in the authoring environment. The manual derivatives and indexing have only been statically reviewed; this is not evidence of numerical correctness.
-- **The prototype and evaluator have not been executed.** Syntax was checked with `ast.parse`; analytic gradients, indexing, evaluator branches, and output compatibility have only been statically reviewed.
+- **The prototype uses numpy analytic gradients, not an autograd framework.** No autograd framework was confirmed available in the authoring environment. The manual derivatives and indexing were statically reviewed and then passed a small-batch central finite-difference check in the bounded preflight; that is evidence for the checked configurations only, not for full-training numerical behavior.
+- **The prototype and evaluator have now been executed end-to-end once.** A bounded preflight (small-batch finite-difference gradients, two Phase-1 Adam steps per model, evaluator template/mismatch checks) ran first, followed by one bounded three-seed screening run with evaluator validation (2026-11-09). The run is invoker-executed, not independently reviewed; independent reproduction has not occurred.
 - **numpy is required.** In this workspace, default `python3` (3.15) has no numpy; `/opt/homebrew/bin/python3.14` does. Do not install packages. Confirm the intended runner before execution.
-- **No finite-difference gradient check, smoke test, convergence test, or evaluator test has run.** These require separate explicit owner authorization.
-- **Convergence is unknown.** A successful optimization is not guaranteed; a failure would be a legitimate screening result, not a reason to scale up.
+- **A finite-difference gradient check, two-step update checks, and one full three-seed run have now executed.** The single run cleared the capability, margin, and oracle-related gates but failed the C5/H5 primitive-recovery gates; convergence robustness across runs or independent implementations is unknown.
+- **Convergence robustness is unknown.** In the one executed run, BSRN Phase-1 loss fell to 0.34 / 0.30 / 0.03 across seeds while AMSR stayed near 1.4–1.7; one run is not a stability or generalization result, and a failure would be a legitimate screening outcome rather than a reason to scale up.
 - **Static review is not run-readiness.** An independent static review was recorded in the context file (§20), but a later second static pass (§21) found two blocking defects that review missed, including the Phase-1 callback arity mismatch. However careful, static review does not establish behavioral correctness or that all blockers are caught; the two fixes in this pass are also static corrections only.
 - **No network, pretrained weights, external model calls, data upload, paid compute, commit, or push were used.**
 
@@ -88,8 +137,13 @@ Phase 1 parameter counts differ by construction: BSRN has 3,360 parameters (3,07
 - [x] `optimizer_steps` is tied to actual `Adam.step` calls in both phases.
 - [x] Fake `MT_MLP`/`MT_Transformer` model keys are absent from the evaluated set.
 - [x] Compute-to-capability language is replaced by matched-schedule language and descriptive runtime.
-- [x] All results remain `not_run`; runtime compliance is `not_monitored_at_runtime`.
+- [x] Before this run, all results were `not_run`; the executed payload is labeled `executed_by_invoker_not_independently_reviewed` and runtime compliance remains `not_monitored_at_runtime`.
 - [x] BSRN Phase-1 backward callback arity matches `_train_phase1`'s `(m, g_t, routing, *params)` call; AMSR callback unchanged (static inspection, second pass).
 - [x] Evaluator rejects a held-out `pair` that does not match its `heldout_index` in the fixed ordering (static inspection, second pass).
 - [x] Protocol C5/H5 wording distinguishes continuous thresholds from realizable three-seed outcomes, with numeric thresholds unchanged (static inspection, second pass).
-- [ ] Runtime gradient check, smoke run, convergence check, and evaluator test remain blocked pending explicit authorization.
+- [x] Finite-difference gradient checks passed in the bounded preflight: Phase 1 for BSRN/AMSR including F4, and Phase 2 routing + topology-β for F1–F4 plus the oracle-DAG path (small batches only).
+- [x] Two-step Phase-1 real-update checks passed for BSRN and AMSR in the bounded preflight (exact step counts; params, routing, and tables changed).
+- [x] Evaluator accepted the `not_run` template and rejected a mismatched held-out index/pair in the bounded preflight.
+- [x] One bounded three-seed screening run executed end-to-end and was validated by the evaluator (2026-11-09; invoker-run, not independently reviewed); verdict FAIL localized to C5/H5 primitive recovery.
+- [x] Determinism rerun reproduced the numeric payload exactly (0 differing fields after stripping timestamps/wall-clock; identical evaluator JSON), and a fresh-context same-artifact audit reconfirmed every gate, the thresholds, schema/data integrity, and the FAIL verdict.
+- [ ] The project's designated external independent review/reproduction, the `--holdout-f4` condition, and the owner's keep/revise/retire decision remain open; no automatic scale-up.

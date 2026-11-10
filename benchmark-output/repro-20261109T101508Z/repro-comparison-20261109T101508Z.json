@@ -1,0 +1,8 @@
+{
+  "reference_payload": "benchmark-output/screen-20261109T081359Z.json",
+  "repro_payload": "benchmark-output/repro-20261109T101508Z/screen-20261109T101508Z.json",
+  "numeric_payload_identical_ignoring_timestamps_and_wallclock": true,
+  "difference_count": 0,
+  "differences_first_20": [],
+  "evaluation_json_identical": true
+}

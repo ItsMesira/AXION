@@ -1,0 +1,233 @@
+{
+  "experiment": "G0c_v2_deep_composition_admissibility_gate",
+  "package_version": "0.5.1",
+  "started_at_utc": "2026-11-10T01:47:43.612328+00:00",
+  "status": "gate_passed",
+  "decision": "family_admissible_for_guidance_test",
+  "dev_mode": true,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/g0c2-output",
+    "note": "Bounded pre-registered gate run; no capability claim; owner instruction 2026-11-10 ('go'); G0c-v1 failure and the family correction are documented in G0C2-PRE-REGISTRATION.md."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": null,
+    "manifest_sha256": null,
+    "code_sha256": {
+      "axion-deep/g0c2_config.py": "bff84c73a53f8f6119b3aa8e71c28264f9f39719d8744bd394c7073612418a7f",
+      "axion-deep/g0c_filter.py": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "axion-deep/g0c2_gate.py": "d86eb858d62a29e0c7f652a0caade07a338e35414e4af035ff70da5fd4c65547",
+      "axion-deep/deep_family.py": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "axion-deep/deep_engine.py": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "axion-deep/G0C2-PRE-REGISTRATION.md": null
+    }
+  },
+  "freeze_integrity": {
+    "manifest_present": false,
+    "passed": false,
+    "note": "manifest absent; permitted only for --dev harness smoke runs"
+  },
+  "config": {
+    "package_version": "0.5.1",
+    "family_version": "G0c-v2 (degeneracy-filtered)",
+    "seeds": [
+      8501,
+      8502,
+      8503
+    ],
+    "eval_task_count": 100,
+    "node_budget_per_task": 20000,
+    "op_budget_per_task": 480000,
+    "seconds_per_task": 2.0,
+    "degeneracy_filter_op_budget": 2000000,
+    "degeneracy_filter_seconds": 2.0,
+    "max_generation_attempts": 1000,
+    "candidate_stride": 1000,
+    "gate_max_plain_solve_rate": 0.2,
+    "gate_min_planner_solve_rate": 0.8,
+    "gate_max_brute_lookup_solve_rate": 0.1,
+    "family": {
+      "depth": 3,
+      "program_size": 11,
+      "program_depth": 5,
+      "examples": 24,
+      "motifs": 8,
+      "op1": "any of 12",
+      "op2_op3": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        11
+      ]
+    },
+    "arms": [
+      "plain_enumeration",
+      "brute_lookup",
+      "inversion_planner"
+    ],
+    "atom_behaviors": "pre-computed for every arm (same convention as E2 macro atoms)"
+  },
+  "sanity": {
+    "shape_ok": true,
+    "motifs_ok": true,
+    "distinct_task_hashes": 20,
+    "distinct_tasks_ok": true,
+    "passed": true
+  },
+  "gate": {
+    "per_seed": {
+      "8501": {
+        "plain_enumeration": {
+          "tasks": 20,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 20
+          }
+        },
+        "brute_lookup": {
+          "tasks": 20,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 20
+          }
+        },
+        "inversion_planner": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_ops": 35606.4,
+          "reasons": {
+            "solved": 20
+          }
+        }
+      },
+      "8502": {
+        "plain_enumeration": {
+          "tasks": 20,
+          "solved": 1,
+          "solve_rate": 0.05,
+          "mean_ops": 458337.6,
+          "reasons": {
+            "op_cap": 19,
+            "solved": 1
+          }
+        },
+        "brute_lookup": {
+          "tasks": 20,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 20
+          }
+        },
+        "inversion_planner": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_ops": 41944.8,
+          "reasons": {
+            "solved": 20
+          }
+        }
+      },
+      "8503": {
+        "plain_enumeration": {
+          "tasks": 20,
+          "solved": 1,
+          "solve_rate": 0.05,
+          "mean_ops": 462130.8,
+          "reasons": {
+            "op_cap": 19,
+            "solved": 1
+          }
+        },
+        "brute_lookup": {
+          "tasks": 20,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 20
+          }
+        },
+        "inversion_planner": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_ops": 46527.6,
+          "reasons": {
+            "solved": 20
+          }
+        }
+      }
+    },
+    "summary": {
+      "plain_enumeration": {
+        "tasks": 60,
+        "solved": 2,
+        "solve_rate": 0.03333333333333333
+      },
+      "brute_lookup": {
+        "tasks": 60,
+        "solved": 0,
+        "solve_rate": 0.0
+      },
+      "inversion_planner": {
+        "tasks": 60,
+        "solved": 60,
+        "solve_rate": 1.0
+      }
+    },
+    "checks": {
+      "hardness_ok": true,
+      "headroom_ok": true,
+      "non_forcedness_ok": true
+    },
+    "passed": true,
+    "filter_stats": {
+      "8501": {
+        "tasks": 20,
+        "generation_attempts": 25,
+        "rejected_degenerate_candidates": 5,
+        "degenerate_candidate_rate": 0.2
+      },
+      "8502": {
+        "tasks": 20,
+        "generation_attempts": 28,
+        "rejected_degenerate_candidates": 8,
+        "degenerate_candidate_rate": 0.2857142857142857
+      },
+      "8503": {
+        "tasks": 20,
+        "generation_attempts": 25,
+        "rejected_degenerate_candidates": 5,
+        "degenerate_candidate_rate": 0.2
+      }
+    },
+    "elapsed_arm_seconds": 12.961
+  },
+  "elapsed_seconds": 16.779,
+  "finished_at_utc": "2026-11-10T01:48:00.391084+00:00"
+}

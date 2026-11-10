@@ -1,0 +1,208 @@
+{
+  "experiment": "G0c_deep_composition_admissibility_gate",
+  "package_version": "0.5.0",
+  "started_at_utc": "2026-11-10T01:44:47.165187+00:00",
+  "status": "gate_passed",
+  "decision": "family_admissible_for_guidance_test",
+  "dev_mode": true,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/g0c-output",
+    "note": "Bounded pre-registered gate run; no capability claim; owner instruction 2026-11-10 ('go')."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": null,
+    "manifest_sha256": null,
+    "code_sha256": {
+      "axion-deep/g0c_config.py": "7c7751a37e02824dac4952b9fba69560c955e4c0d7212e0b6b72f3e6ec739eee",
+      "axion-deep/deep_family.py": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "axion-deep/deep_engine.py": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "axion-deep/g0c_gate.py": "63a8e42f61ce2930f6204f19626b4f6833b75546e581166ffb7862cb2f007bb3",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "axion-deep/G0C-PRE-REGISTRATION.md": null
+    }
+  },
+  "freeze_integrity": {
+    "manifest_present": false,
+    "passed": false,
+    "note": "manifest absent; permitted only for --dev harness smoke runs"
+  },
+  "config": {
+    "package_version": "0.5.0",
+    "seeds": [
+      8401,
+      8402,
+      8403
+    ],
+    "eval_task_count": 100,
+    "node_budget_per_task": 20000,
+    "op_budget_per_task": 480000,
+    "seconds_per_task": 2.0,
+    "gate_max_plain_solve_rate": 0.2,
+    "gate_min_planner_solve_rate": 0.8,
+    "gate_max_brute_lookup_solve_rate": 0.1,
+    "family": {
+      "depth": 3,
+      "program_size": 11,
+      "program_depth": 5,
+      "examples": 24,
+      "motifs": 8,
+      "op1": "any of 12",
+      "op2_op3": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        11
+      ]
+    },
+    "arms": [
+      "plain_enumeration",
+      "brute_lookup",
+      "inversion_planner"
+    ],
+    "atom_behaviors": "pre-computed for every arm (same convention as E2 macro atoms)"
+  },
+  "sanity": {
+    "shape_ok": true,
+    "motifs_ok": true,
+    "distinct_task_hashes": 20,
+    "distinct_tasks_ok": true,
+    "passed": true
+  },
+  "gate": {
+    "per_seed": {
+      "8401": {
+        "plain_enumeration": {
+          "tasks": 20,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 20
+          }
+        },
+        "brute_lookup": {
+          "tasks": 20,
+          "solved": 2,
+          "solve_rate": 0.1,
+          "mean_ops": 432286.8,
+          "reasons": {
+            "solved": 2,
+            "op_cap": 18
+          }
+        },
+        "inversion_planner": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_ops": 43588.8,
+          "reasons": {
+            "solved": 20
+          }
+        }
+      },
+      "8402": {
+        "plain_enumeration": {
+          "tasks": 20,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 20
+          }
+        },
+        "brute_lookup": {
+          "tasks": 20,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 20
+          }
+        },
+        "inversion_planner": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_ops": 35404.8,
+          "reasons": {
+            "solved": 20
+          }
+        }
+      },
+      "8403": {
+        "plain_enumeration": {
+          "tasks": 20,
+          "solved": 1,
+          "solve_rate": 0.05,
+          "mean_ops": 459525.6,
+          "reasons": {
+            "op_cap": 19,
+            "solved": 1
+          }
+        },
+        "brute_lookup": {
+          "tasks": 20,
+          "solved": 1,
+          "solve_rate": 0.05,
+          "mean_ops": 456076.8,
+          "reasons": {
+            "op_cap": 19,
+            "solved": 1
+          }
+        },
+        "inversion_planner": {
+          "tasks": 20,
+          "solved": 20,
+          "solve_rate": 1.0,
+          "mean_ops": 40748.4,
+          "reasons": {
+            "solved": 20
+          }
+        }
+      }
+    },
+    "summary": {
+      "plain_enumeration": {
+        "tasks": 60,
+        "solved": 1,
+        "solve_rate": 0.016666666666666666
+      },
+      "brute_lookup": {
+        "tasks": 60,
+        "solved": 3,
+        "solve_rate": 0.05
+      },
+      "inversion_planner": {
+        "tasks": 60,
+        "solved": 60,
+        "solve_rate": 1.0
+      }
+    },
+    "checks": {
+      "hardness_ok": true,
+      "headroom_ok": true,
+      "non_forcedness_ok": true
+    },
+    "passed": true,
+    "elapsed_arm_seconds": 3.902
+  },
+  "elapsed_seconds": 3.92,
+  "finished_at_utc": "2026-11-10T01:44:51.084904+00:00"
+}

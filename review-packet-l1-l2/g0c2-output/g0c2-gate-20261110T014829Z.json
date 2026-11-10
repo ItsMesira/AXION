@@ -1,0 +1,239 @@
+{
+  "experiment": "G0c_v2_deep_composition_admissibility_gate",
+  "package_version": "0.5.1",
+  "started_at_utc": "2026-11-10T01:48:29.080451+00:00",
+  "status": "gate_passed",
+  "decision": "family_admissible_for_guidance_test",
+  "dev_mode": false,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/g0c2-output",
+    "note": "Bounded pre-registered gate run; no capability claim; owner instruction 2026-11-10 ('go'); G0c-v1 failure and the family correction are documented in G0C2-PRE-REGISTRATION.md."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": "4d93bc9335d4f89a9b349a0f9d0b7f128606364467d64ad25ad5829287f20608",
+    "manifest_sha256": "4120d2233a3e46e845401d75b81e83ffea5304cb3d6f47c7b28abfaaa33f3633",
+    "code_sha256": {
+      "axion-deep/g0c2_config.py": "bff84c73a53f8f6119b3aa8e71c28264f9f39719d8744bd394c7073612418a7f",
+      "axion-deep/g0c_filter.py": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "axion-deep/g0c2_gate.py": "d86eb858d62a29e0c7f652a0caade07a338e35414e4af035ff70da5fd4c65547",
+      "axion-deep/deep_family.py": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "axion-deep/deep_engine.py": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "axion-deep/G0C2-PRE-REGISTRATION.md": "4d93bc9335d4f89a9b349a0f9d0b7f128606364467d64ad25ad5829287f20608"
+    }
+  },
+  "freeze_integrity": {
+    "manifest_present": true,
+    "manifest_sha256": "4120d2233a3e46e845401d75b81e83ffea5304cb3d6f47c7b28abfaaa33f3633",
+    "files_checked": 9,
+    "files_matched": 9,
+    "mismatches": [],
+    "pre_registration_sha256": "4d93bc9335d4f89a9b349a0f9d0b7f128606364467d64ad25ad5829287f20608",
+    "pre_registration_match": true,
+    "passed": true
+  },
+  "config": {
+    "package_version": "0.5.1",
+    "family_version": "G0c-v2 (degeneracy-filtered)",
+    "seeds": [
+      9501,
+      9502,
+      9503
+    ],
+    "eval_task_count": 100,
+    "node_budget_per_task": 20000,
+    "op_budget_per_task": 480000,
+    "seconds_per_task": 2.0,
+    "degeneracy_filter_op_budget": 2000000,
+    "degeneracy_filter_seconds": 2.0,
+    "max_generation_attempts": 1000,
+    "candidate_stride": 1000,
+    "gate_max_plain_solve_rate": 0.2,
+    "gate_min_planner_solve_rate": 0.8,
+    "gate_max_brute_lookup_solve_rate": 0.1,
+    "family": {
+      "depth": 3,
+      "program_size": 11,
+      "program_depth": 5,
+      "examples": 24,
+      "motifs": 8,
+      "op1": "any of 12",
+      "op2_op3": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        11
+      ]
+    },
+    "arms": [
+      "plain_enumeration",
+      "brute_lookup",
+      "inversion_planner"
+    ],
+    "atom_behaviors": "pre-computed for every arm (same convention as E2 macro atoms)"
+  },
+  "sanity": {
+    "shape_ok": true,
+    "motifs_ok": true,
+    "distinct_task_hashes": 100,
+    "distinct_tasks_ok": true,
+    "passed": true
+  },
+  "gate": {
+    "per_seed": {
+      "9501": {
+        "plain_enumeration": {
+          "tasks": 100,
+          "solved": 1,
+          "solve_rate": 0.01,
+          "mean_ops": 475679.28,
+          "reasons": {
+            "op_cap": 99,
+            "solved": 1
+          }
+        },
+        "brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "inversion_planner": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 39711.36,
+          "reasons": {
+            "solved": 100
+          }
+        }
+      },
+      "9502": {
+        "plain_enumeration": {
+          "tasks": 100,
+          "solved": 2,
+          "solve_rate": 0.02,
+          "mean_ops": 473714.64,
+          "reasons": {
+            "op_cap": 98,
+            "solved": 2
+          }
+        },
+        "brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "inversion_planner": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 41214.48,
+          "reasons": {
+            "solved": 100
+          }
+        }
+      },
+      "9503": {
+        "plain_enumeration": {
+          "tasks": 100,
+          "solved": 1,
+          "solve_rate": 0.01,
+          "mean_ops": 475698.24,
+          "reasons": {
+            "op_cap": 99,
+            "solved": 1
+          }
+        },
+        "brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "inversion_planner": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 41599.68,
+          "reasons": {
+            "solved": 100
+          }
+        }
+      }
+    },
+    "summary": {
+      "plain_enumeration": {
+        "tasks": 300,
+        "solved": 4,
+        "solve_rate": 0.013333333333333334
+      },
+      "brute_lookup": {
+        "tasks": 300,
+        "solved": 0,
+        "solve_rate": 0.0
+      },
+      "inversion_planner": {
+        "tasks": 300,
+        "solved": 300,
+        "solve_rate": 1.0
+      }
+    },
+    "checks": {
+      "hardness_ok": true,
+      "headroom_ok": true,
+      "non_forcedness_ok": true
+    },
+    "passed": true,
+    "filter_stats": {
+      "9501": {
+        "tasks": 100,
+        "generation_attempts": 111,
+        "rejected_degenerate_candidates": 11,
+        "degenerate_candidate_rate": 0.0990990990990991
+      },
+      "9502": {
+        "tasks": 100,
+        "generation_attempts": 118,
+        "rejected_degenerate_candidates": 18,
+        "degenerate_candidate_rate": 0.15254237288135594
+      },
+      "9503": {
+        "tasks": 100,
+        "generation_attempts": 113,
+        "rejected_degenerate_candidates": 13,
+        "degenerate_candidate_rate": 0.11504424778761062
+      }
+    },
+    "elapsed_arm_seconds": 65.025
+  },
+  "elapsed_seconds": 82.454,
+  "finished_at_utc": "2026-11-10T01:49:51.534491+00:00"
+}

@@ -1,0 +1,726 @@
+{
+  "audit_title": "AXION BSRN/AMSR executed-artifact audit (same-artifact cross-check)",
+  "audit_timestamp_utc": "2026-11-09T10:23:44Z",
+  "audit_status": "findings",
+  "audit_summary": "Independent recomputation from the payload confirms the frozen-protocol verdict FAIL, localized to C5/H5 primitive recovery. All 17 thresholds, schema counts, task coverage, aggregate statistics, recovery fields, static data paths, and the determinism comparison check out. Findings are low-severity documentation/provenance inconsistencies plus one informational exact-oracle identifiability observation; no material numerical or schema discrepancy was found.",
+  "auditor": "independent auditor agent instance (fresh context; read-only artifact review)",
+  "mode": {
+    "read_only": true,
+    "executed_prototype": false,
+    "executed_run_seed_or_run_experiment": false,
+    "executed_prototype_cli": false,
+    "executed_evaluator_cli": false,
+    "method": "JSON parsing and independent Python 3.14 recomputation from per-task records; AST parsing of source constants; recursive payload diff; read-only git inspection; static source reading. No benchmark/training run was launched."
+  },
+  "environment": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version": "3.14.7",
+    "numpy_version_observed_in_preflight": "2.5.3",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O"
+  },
+  "git_state": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "head_commit_time_utc": "2026-11-09T07:43:18Z",
+    "initial_commit_time_utc": "2026-11-09T07:40:10Z",
+    "canonical_run_start_utc": "2026-11-09T08:13:59Z",
+    "engine_worktree_clean": true,
+    "engine_files_match_head": true,
+    "prototype_sha256": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706",
+    "evaluator_sha256": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe",
+    "protocol_sha256": "12c828078aaacfcdbbb054f4181dbb26f0a223c3252e6ea7d084145f60486ebc",
+    "run_results_template_sha256": "39573074d109db7ec42b5adfdba1c557a24947419b6c7c8c925a397b9eb15584",
+    "worktree_dirty_docs_only": "README.md and axion-engine-next/IMPLEMENTATION-NOTES.md are modified; benchmark-output/ and preflight-output/ are untracked; engine source/ protocol/ template are unchanged."
+  },
+  "thresholds": {
+    "protocol_section_6": {
+      "C1_query_accuracy_mean_min": 0.85,
+      "C1_query_accuracy_min_seed_min": 0.85,
+      "C2_query_accuracy_per_family_mean_min": 0.78,
+      "C2_query_accuracy_per_family_min_seed_min": 0.78,
+      "C3_margin_mean_min": 0.1,
+      "C3_margin_min_seed_min": 0.0,
+      "C4_margin_family_mean_min": 0.05,
+      "C5_primitive_recovery_fraction_mean_min": 0.9,
+      "C5_primitive_recovery_fraction_min_seed_min": 0.833,
+      "C5_primitive_recovery_entry_accuracy_mean_min": 0.95,
+      "C6_oracle_gap_max": 0.15,
+      "C7_oracle_dag_margin_min": -0.02,
+      "H1_query_accuracy_mean_min": 0.75,
+      "H2_query_accuracy_per_family_mean_min": 0.7,
+      "H3_margin_mean_min": 0.05,
+      "H4_min_seeds_beating_amsr": 2.0,
+      "H5_primitive_recovery_fraction_mean_min": 0.78
+    },
+    "evaluator_CANONICAL_THRESHOLDS_AST_parsed": {
+      "C1_query_accuracy_mean_min": 0.85,
+      "C1_query_accuracy_min_seed_min": 0.85,
+      "C2_query_accuracy_per_family_mean_min": 0.78,
+      "C2_query_accuracy_per_family_min_seed_min": 0.78,
+      "C3_margin_mean_min": 0.1,
+      "C3_margin_min_seed_min": 0.0,
+      "C4_margin_family_mean_min": 0.05,
+      "C5_primitive_recovery_fraction_mean_min": 0.9,
+      "C5_primitive_recovery_fraction_min_seed_min": 0.833,
+      "C5_primitive_recovery_entry_accuracy_mean_min": 0.95,
+      "C6_oracle_gap_max": 0.15,
+      "C7_oracle_dag_margin_min": -0.02,
+      "H1_query_accuracy_mean_min": 0.75,
+      "H2_query_accuracy_per_family_mean_min": 0.7,
+      "H3_margin_mean_min": 0.05,
+      "H4_min_seeds_beating_amsr": 2.0,
+      "H5_primitive_recovery_fraction_mean_min": 0.78
+    },
+    "payload_thresholds": {
+      "C1_query_accuracy_mean_min": 0.85,
+      "C1_query_accuracy_min_seed_min": 0.85,
+      "C2_query_accuracy_per_family_mean_min": 0.78,
+      "C2_query_accuracy_per_family_min_seed_min": 0.78,
+      "C3_margin_mean_min": 0.1,
+      "C3_margin_min_seed_min": 0.0,
+      "C4_margin_family_mean_min": 0.05,
+      "C5_primitive_recovery_fraction_mean_min": 0.9,
+      "C5_primitive_recovery_fraction_min_seed_min": 0.833,
+      "C5_primitive_recovery_entry_accuracy_mean_min": 0.95,
+      "C6_oracle_gap_max": 0.15,
+      "C7_oracle_dag_margin_min": -0.02,
+      "H1_query_accuracy_mean_min": 0.75,
+      "H2_query_accuracy_per_family_mean_min": 0.7,
+      "H3_margin_mean_min": 0.05,
+      "H4_min_seeds_beating_amsr": 2.0,
+      "H5_primitive_recovery_fraction_mean_min": 0.78
+    },
+    "protocol_vs_evaluator_equal": true,
+    "payload_vs_protocol_equal": true,
+    "payload_vs_evaluator_equal": true,
+    "key_count": 17,
+    "comparison_tolerance": 1e-09
+  },
+  "recomputed_gates": {
+    "pass_gates": {
+      "C1_query_accuracy": true,
+      "C2_family_accuracy": true,
+      "C3_margin_over_amsr": true,
+      "C4_family_margin": true,
+      "C5_primitive_recovery": false,
+      "C6_symbolic_oracle_gap": true,
+      "C7_oracle_dag_consistency": true
+    },
+    "hold_gates": {
+      "H1_query_accuracy": true,
+      "H2_family_accuracy": true,
+      "H3_margin_over_amsr": true,
+      "H4_seeds_beating_amsr": true,
+      "H5_primitive_recovery": false
+    },
+    "all_c_pass": false,
+    "all_h_pass": false,
+    "verdict": "FAIL",
+    "verdict_rule": "PASS iff all C1-C7; otherwise HOLD iff all H1-H5; otherwise FAIL.",
+    "evaluator_verdict": "FAIL",
+    "pass_gates_match_evaluator": true,
+    "hold_gates_match_evaluator": true,
+    "gate_details": {
+      "C1": {
+        "mean": 0.9094509548611112,
+        "min_seed": 0.8621419270833334,
+        "mean_floor": 0.85,
+        "min_seed_floor": 0.85,
+        "pass": true
+      },
+      "C2": {
+        "family_mean_min": 0.880859375,
+        "family_min_seed_min": 0.8098958333333334,
+        "mean_floor": 0.78,
+        "min_seed_floor": 0.78,
+        "pass": true
+      },
+      "C3": {
+        "mean_margin": 0.5582682291666667,
+        "seed_margins": [
+          0.513671875,
+          0.49853515625000006,
+          0.66259765625
+        ],
+        "mean_floor": 0.1,
+        "per_seed_floor": 0.0,
+        "pass": true
+      },
+      "C4": {
+        "family_margins": {
+          "F1": 0.5946180555555556,
+          "F2": 0.5794270833333334,
+          "F3": 0.6338975694444444,
+          "F4": 0.42513020833333337
+        },
+        "family_floor": 0.05,
+        "pass": true
+      },
+      "C5": {
+        "fraction_mean": 0.7777777777777777,
+        "fraction_min_seed": 0.6666666666666666,
+        "entry_accuracy_mean": 0.9175347222222222,
+        "fraction_mean_floor": 0.9,
+        "fraction_min_seed_floor": 0.833,
+        "entry_accuracy_floor": 0.95,
+        "pass": false
+      },
+      "C6": {
+        "oracle_gap": 0.09054904513888884,
+        "max_gap": 0.15,
+        "pass": true
+      },
+      "C7": {
+        "oracle_dag_margin": -0.00027126736111116045,
+        "min_margin": -0.02,
+        "pass": true
+      },
+      "H1": {
+        "mean": 0.9094509548611112,
+        "floor": 0.75,
+        "pass": true
+      },
+      "H2": {
+        "family_mean_min": 0.880859375,
+        "floor": 0.7,
+        "pass": true
+      },
+      "H3": {
+        "mean_margin": 0.5582682291666667,
+        "floor": 0.05,
+        "pass": true
+      },
+      "H4": {
+        "seeds_beating_amsr": 3,
+        "seeds_total": 3,
+        "required": 2,
+        "pass": true
+      },
+      "H5": {
+        "fraction_mean": 0.7777777777777777,
+        "floor": 0.78,
+        "realizable_floor": 0.8333333333333334,
+        "pass": false
+      }
+    }
+  },
+  "key_metrics": {
+    "bsrn_query_mean": 0.9094509548611112,
+    "bsrn_query_min_seed": 0.8621419270833334,
+    "bsrn_query_max_seed": 1.0,
+    "bsrn_seed_means": [
+      0.8662109375,
+      0.8621419270833334,
+      1.0
+    ],
+    "amsr_query_mean": 0.3511827256944444,
+    "amsr_query_min_seed": 0.33740234375,
+    "amsr_query_max_seed": 0.3636067708333333,
+    "amsr_seed_means": [
+      0.3525390625,
+      0.3636067708333333,
+      0.33740234375
+    ],
+    "bsrn_oracle_dag_query_mean": 0.9091796875,
+    "bsrn_oracle_dag_seed_means": [
+      0.85400390625,
+      0.87353515625,
+      1.0
+    ],
+    "exact_symbolic_oracle_query_mean": 1.0,
+    "margin_mean": 0.5582682291666667,
+    "seed_margins": [
+      0.513671875,
+      0.49853515625000006,
+      0.66259765625
+    ],
+    "family_margins": {
+      "F1": 0.5946180555555556,
+      "F2": 0.5794270833333334,
+      "F3": 0.6338975694444444,
+      "F4": 0.42513020833333337
+    },
+    "bsrn_primitive_recovery": {
+      "fraction_mean": 0.7777777777777777,
+      "fraction_min_seed": 0.6666666666666666,
+      "entry_accuracy_mean": 0.9175347222222222,
+      "matched_mean": 4.666666666666667,
+      "matched_per_seed": [
+        4,
+        4,
+        6
+      ],
+      "assignments_per_seed": [
+        [
+          "P0",
+          "P1",
+          "P3",
+          "P2",
+          "P5",
+          "P4"
+        ],
+        [
+          "P0",
+          "P4",
+          "P2",
+          "P5",
+          "P3",
+          "P1"
+        ],
+        [
+          "P1",
+          "P5",
+          "P2",
+          "P4",
+          "P3",
+          "P0"
+        ]
+      ]
+    },
+    "amsr_primitive_recovery": {
+      "fraction_mean": 0.16666666666666666,
+      "fraction_min_seed": 0.16666666666666666,
+      "entry_accuracy_mean": 0.4557291666666667,
+      "matched_mean": 1.0,
+      "matched_per_seed": [
+        1,
+        1,
+        1
+      ]
+    },
+    "oracle_gap": 0.09054904513888884,
+    "oracle_dag_margin": -0.00027126736111116045,
+    "phase1_final_train_loss": {
+      "BSRN_Joint": [
+        0.3378985554380273,
+        0.2974097117817356,
+        0.027653725976701023
+      ],
+      "AMSR_Joint": [
+        1.4258371162155732,
+        1.4879781790372146,
+        1.6669834973494044
+      ]
+    },
+    "wall_clock_descriptive_totals_seconds": {
+      "phase1_both_models": 1.6394214989850298,
+      "phase2_learned_models": 23.47659974900307,
+      "sum_of_payload_wall_clocks": 25.1160212479881,
+      "run_metadata_elapsed": 26
+    }
+  },
+  "checks": [
+    {
+      "id": "threshold_extraction_and_binding",
+      "status": "pass",
+      "detail": "Frozen thresholds extracted from protocol \u00a76 prose and parsed independently from evaluate_results.py via AST; the payload's thresholds block and the checked-in run-results.json template both match all 17 keys/values.",
+      "values": {
+        "count": 17,
+        "protocol_vs_evaluator": true,
+        "payload_vs_both": true,
+        "template_vs_payload": true,
+        "tolerance": 1e-09
+      }
+    },
+    {
+      "id": "gate_recomputation",
+      "status": "pass",
+      "detail": "C1-C7 and H1-H5 recomputed from the 48 per-task records per model per seed (not merely copied from the aggregate), including per-seed means, per-family means/minima, margins, and recovery aggregates. Booleans and evaluator metrics match exactly.",
+      "values": {
+        "pass_gates": {
+          "C1_query_accuracy": true,
+          "C2_family_accuracy": true,
+          "C3_margin_over_amsr": true,
+          "C4_family_margin": true,
+          "C5_primitive_recovery": false,
+          "C6_symbolic_oracle_gap": true,
+          "C7_oracle_dag_consistency": true
+        },
+        "hold_gates": {
+          "H1_query_accuracy": true,
+          "H2_family_accuracy": true,
+          "H3_margin_over_amsr": true,
+          "H4_seeds_beating_amsr": true,
+          "H5_primitive_recovery": false
+        },
+        "evaluator_metrics_match": true
+      }
+    },
+    {
+      "id": "verdict_rule_application",
+      "status": "pass",
+      "detail": "Applied PASS=all C1-C7, else HOLD=all H1-H5, else FAIL. Six of seven PASS gates pass; C5 fails. Four of five HOLD gates pass; H5 fails. Therefore FAIL, matching the evaluator JSON.",
+      "values": {
+        "recomputed": "FAIL",
+        "evaluator": "FAIL"
+      }
+    },
+    {
+      "id": "schema_seed_model_counts",
+      "status": "pass",
+      "detail": "Exactly 3 seeds in order [101,102,103]; exactly 4 model keys per seed and in aggregate; exactly 2 Phase-1 model keys (BSRN_Joint, AMSR_Joint); 48 tasks per model per seed; aggregate exactly 4 models. No missing/duplicate/extra keys.",
+      "values": {
+        "seeds": [
+          101,
+          102,
+          103
+        ],
+        "models": [
+          "BSRN_Joint",
+          "AMSR_Joint",
+          "BSRN_Oracle_DAG",
+          "Exact_Symbolic_Oracle"
+        ],
+        "tasks_per_model_per_seed": 48
+      }
+    },
+    {
+      "id": "phase2_task_coverage_and_index_pair_binding",
+      "status": "pass",
+      "detail": "Every model/seed covers 12 held-out pairs \u00d7 4 families = 48 unique (heldout_index, family) keys. Each pair equals EXPECTED_HELDOUT_PAIRS[heldout_index] under the fixed modulo-3 ordering; every family has 12 tasks; the task suite is identical across all four models in each seed.",
+      "values": {
+        "heldout_pairs": 12,
+        "families": 4,
+        "tasks": 48,
+        "missing": 0,
+        "duplicates": 0,
+        "suite_identical_across_models": true
+      }
+    },
+    {
+      "id": "support_query_sizes_schedule_and_holdout_f4",
+      "status": "pass_with_caveat",
+      "detail": "Data blocks declare support=48 and query=128 per task; every task's support accuracy is a multiple of 1/48 and every query accuracy a multiple of 1/128 (consistent with those denominators). Phase 1: 400 Adam steps, batch 64, 9,216 examples per seed, holdout_f4=false. Phase 2: 120 steps/task for all learned models including BSRN_Oracle_DAG, 0 for Exact_Symbolic_Oracle; total 5,760 or 0. Caveat: raw triples are not present in the payload, so actual disjointness is verified by source construction, not by payload data.",
+      "values": {
+        "phase1_steps": 400,
+        "phase1_examples": 9216,
+        "batch_size": 64,
+        "phase2_steps_learned": 120,
+        "phase2_steps_exact": 0,
+        "support": 48,
+        "query": 128,
+        "holdout_f4": false
+      }
+    },
+    {
+      "id": "primitive_recovery_schema_and_aggregates",
+      "status": "pass",
+      "detail": "BSRN matched [4,4,6], AMSR [1,1,1]; matched are integers 0-6; fraction == matched/6 exactly; assignments are permutations of P0-P5; aggregate fraction_mean/min, entry_accuracy_mean, and matched_mean recomputed exactly; non-joint models carry null recovery; Oracle_DAG carries skill_bank='BSRN_Joint'.",
+      "values": {
+        "bsrn_matched": [
+          4,
+          4,
+          6
+        ],
+        "amsr_matched": [
+          1,
+          1,
+          1
+        ],
+        "bsrn_fraction_mean": 0.7777777777777777,
+        "bsrn_fraction_min_seed": 0.6666666666666666,
+        "bsrn_entry_accuracy_mean": 0.9175347222222222
+      }
+    },
+    {
+      "id": "aggregate_statistics_recomputed",
+      "status": "pass",
+      "detail": "All aggregate query/support means, min/max seeds, per-family means and min-seeds, and primitive-recovery means were recomputed from seed records and match the payload (max floating difference <1e-15); the evaluator's tolerance is 1e-9.",
+      "values": {
+        "differences_found": 0
+      }
+    },
+    {
+      "id": "execution_status_and_runtime_monitoring",
+      "status": "pass",
+      "detail": "Payload has execution_status='executed_by_invoker_not_independently_reviewed' and runtime_monitoring='not_monitored_at_runtime'; both are accepted/required values, and the run is correctly labeled as invoker-run, not independently reviewed.",
+      "values": {
+        "execution_status": "executed_by_invoker_not_independently_reviewed",
+        "runtime_monitoring": "not_monitored_at_runtime"
+      }
+    },
+    {
+      "id": "determinism_payload_comparison",
+      "status": "pass",
+      "detail": "Strict recursive JSON comparison after removing only generated_at_utc and all wall_clock_seconds_descriptive_only fields: 0 differing paths. Timestamps and 15 wall-clock values differ, consistent with a real second execution. No other differences.",
+      "values": {
+        "differences": 0,
+        "wall_clock_fields_differing": 15,
+        "generated_at_differing": true
+      }
+    },
+    {
+      "id": "determinism_evaluator_comparison",
+      "status": "pass",
+      "detail": "First-run and rerun evaluator JSON files are byte-for-byte identical (SHA-256 9cfdc5ebfacb4517b037bd169a258a747398ce7708f70021920776b821993f18), both verdict FAIL.",
+      "values": {
+        "identical": true,
+        "sha256": "9cfdc5ebfacb4517b037bd169a258a747398ce7708f70021920776b821993f18"
+      }
+    },
+    {
+      "id": "determinism_comparison_artifact",
+      "status": "pass_with_caveat",
+      "detail": "The rerun's repro-comparison JSON claims identical numeric payload ignoring timestamps/wall-clock (difference_count=0) and identical evaluation JSON; my independent comparison agrees. Caveats: the comparison script itself is not in the rerun directory; rerun metadata records cap_seconds=300 while the first run records 600; the rerun is therefore not literally an identical invocation, though it completed in 28 s and the output is unchanged.",
+      "values": {
+        "comparison_artifact_agrees": true,
+        "canonical_cap_seconds": 600,
+        "rerun_cap_seconds": 300,
+        "rerun_elapsed_seconds": 28
+      }
+    },
+    {
+      "id": "static_phase1_excludes_heldout_pairs",
+      "status": "pass",
+      "detail": "prototype.py defines TRAIN_PAIRS as (p1+p2)%3 != 0 and HELDOUT_PAIRS as == 0 (lines 113-114); build_phase1_dataset iterates TRAIN_PAIRS only (line 183) and builds 24\u00d7active_families\u00d796 examples. Held-out pairs therefore cannot enter Phase-1 training data in this source.",
+      "evidence": [
+        "axion-engine-next/prototype.py:113-114",
+        "axion-engine-next/prototype.py:178-209"
+      ]
+    },
+    {
+      "id": "static_phase2_support_only_adaptation",
+      "status": "pass",
+      "detail": "adapt_task optimizes for 120 fixed steps using task.support_a/b/c and task.support_y only (task_backward target at line 729; forward at 722-726); there is no early stopping or validation hook. The skill bank m is not in the optimizer parameter list; only routing and beta logits are updated. The query forward pass, query loss, and query accuracy are computed only after the loop (lines 745-767).",
+      "evidence": [
+        "axion-engine-next/prototype.py:709-733",
+        "axion-engine-next/prototype.py:736-767"
+      ]
+    },
+    {
+      "id": "static_query_labels_post_adaptation_only",
+      "status": "pass",
+      "detail": "No query label appears in Phase-1 or Phase-2 loss/selection code. In adapt_task, task.query_y is first used at line 761 after the 120-step optimizer loop; query accuracy at 767. There is no early stopping, so query labels cannot influence step count or model selection.",
+      "evidence": [
+        "axion-engine-next/prototype.py:717-733",
+        "axion-engine-next/prototype.py:745-767"
+      ]
+    },
+    {
+      "id": "static_optimizer_steps_real_gradients",
+      "status": "pass",
+      "detail": "Phase 1 calls optimizer.step(grads) once per batch at line 557 after analytic backward passes, table-backward, routing softmax-backward, and global-norm clipping. Phase 2 calls optimizer.step at line 733 after task_backward on support labels. Adam mutates the actual parameter arrays (lines 449-462). `optimizer_steps` is tied to optimizer.t, which increments in Adam.step. The bounded preflight report (context artifact, not independently re-run here) also records finite-difference agreement and 2-step parameter changes.",
+      "evidence": [
+        "axion-engine-next/prototype.py:494-572",
+        "axion-engine-next/prototype.py:709-733",
+        "axion-engine-next/prototype.py:441-462"
+      ]
+    },
+    {
+      "id": "static_exact_oracle_support_only",
+      "status": "pass",
+      "detail": "exact_symbolic_oracle enumerates all 4\u00d76\u00d76=144 candidate compositions. Each candidate is scored against task.support_y (lines 832-844); the selected candidate is fixed before any query tensor is touched. query_a/b/c and query_y are used only after the candidate is chosen, for reporting accuracy (lines 846-856). No query label enters candidate selection.",
+      "evidence": [
+        "axion-engine-next/prototype.py:818-887"
+      ]
+    },
+    {
+      "id": "source_hash_and_commit_binding",
+      "status": "pass",
+      "detail": "Recorded prototype/evaluator SHA-256 values match the current files and the HEAD blobs; git HEAD is 6c782e9; engine source, protocol, and run-results template are unmodified in the worktree. The executed payload's config (including thresholds) exactly equals the committed run-results.json template. Commit times (initial 07:40:10Z; HEAD 07:43:18Z) precede the 08:13:59Z run start.",
+      "values": {
+        "prototype_sha256": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706",
+        "evaluator_sha256": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe",
+        "git_head": "6c782e9",
+        "template_config_matches_payload": true
+      }
+    },
+    {
+      "id": "threshold_freeze_after_run",
+      "status": "pass_with_caveat",
+      "detail": "The protocol, evaluator, and run-results template were committed before the run and match the payload thresholds exactly; the engine files are unmodified in the worktree and their recorded hashes match. Caveat: the metadata hashes and commit timestamps are self-reported/not cryptographic, so a temporary pre-run edit cannot be ruled out with absolute certainty; no evidence of one was found.",
+      "values": {
+        "commit_before_run": true,
+        "threshold_values_unchanged": true,
+        "cryptographic_proof": false
+      }
+    },
+    {
+      "id": "results_summary_claims",
+      "status": "pass",
+      "detail": "All numeric claims in RESULTS-SUMMARY.md match the payload within displayed rounding: BSRN 0.9095/min 0.8621, AMSR 0.3512, C3 seed margins, C4 family margins, C5 mean/min/entry, C6 gap 0.0905, C7 -0.00027, H5 0.7778, recovery 4/4/6 and 14/18, Phase-1 losses, and the 1.64 s/23.5 s/26 s timing figures. No unsupported capability/compute claim found. Minor provenance note: the summary records numpy 2.5.3, which is not in run metadata but is in the preflight environment; `/opt/homebrew/bin/python3.14` is a symlink to the recorded `/opt/homebrew/opt/python@3.14/bin/python3.14`.",
+      "values": {
+        "numeric_claims_supported": true,
+        "unsupported_claims_found": 0
+      }
+    },
+    {
+      "id": "evaluator_acceptance",
+      "status": "pass",
+      "detail": "The payload passes the schema, task coverage, schedule, recovery, and aggregate checks I reimplemented; the evaluator JSON's booleans and metrics match my independent recomputation. I found no evidence that the evaluator accepted an invalid payload. Known validator limits (not exercised against this payload): it cannot validate raw triples/labels, does not enforce accuracy denominators, and does not require exact-oracle selected_* to equal task labels.",
+      "values": {
+        "payload_accepted": true,
+        "booleans_match": true,
+        "metrics_match": true
+      }
+    },
+    {
+      "id": "exact_oracle_selected_label_identifiability",
+      "status": "observation",
+      "detail": "On 3 tasks per seed, the exact oracle's selected_graph/selected_p1/selected_p2 differ from the task's ground-truth family/pair, yet the payload reports support=1.0 and query=1.0. Exhaustive evaluation over all 512 input triples shows the selected composition is function-equivalent to the ground truth: F1/F2 with (P0,P0) are both a+b+c; F1/F2 with (P3,P3) are both a\u2295b\u2295c; F4 with (P3,P3) and (P1,P0) both reduce to c. Five ground-truth compositions have two equivalent candidates. This is a benchmark identifiability property, not a data/schema error; selected_* should not be read as a unique ground-truth identification.",
+      "values": {
+        "mismatched_tasks_per_seed": 3,
+        "positions": [
+          1,
+          29,
+          31
+        ],
+        "function_equivalence_verified_over": 512,
+        "affected_ground_truth_compositions": 5
+      }
+    },
+    {
+      "id": "preflight_context",
+      "status": "pass_with_caveat",
+      "detail": "The earlier preflight pair is consistent with the project notes: 08:08:25Z report overall=fail due to a Phase-2 loss-helper inconsistency (99.832 vs 2.0798, ratio 48), and 08:08:51Z report overall=pass with 7 checks. These reports are invoker-run and are context only; they were not re-executed for this audit.",
+      "values": {
+        "first_preflight_overall": "fail",
+        "second_preflight_overall": "pass"
+      }
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "D1",
+      "severity": "low",
+      "type": "documentation/provenance",
+      "summary": "The determinism rerun is described as using the same cap, but its metadata records a 300 s cap versus 600 s for the canonical run. The rerun completed in 28 s, far below either cap, so the output is unaffected; the determinism conclusion remains valid.",
+      "evidence": [
+        "benchmark-output/run-metadata-20261109T081359Z.json:8 -> cap_seconds 600",
+        "benchmark-output/repro-20261109T101508Z/run-metadata-20261109T101508Z.json:8 -> cap_seconds 300",
+        "axion-engine-next/IMPLEMENTATION-NOTES.md:112 -> 'same interpreter and cap'"
+      ]
+    },
+    {
+      "id": "D2",
+      "severity": "low",
+      "type": "stale documentation",
+      "summary": "Executed-source/status documentation still contains pre-run text: prototype.py says it has not been executed, and benchmark-protocol.md's header says execution status not_run / no empirical results exist. These are stale status statements, not payload inconsistencies; the protocol is explicitly a pre-run specification and the null template is intentionally left unchanged.",
+      "evidence": [
+        "axion-engine-next/prototype.py:4-5",
+        "axion-engine-next/benchmark-protocol.md:5",
+        "axion-engine-next/benchmark-protocol.md:213"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "severity": "info",
+      "summary": "The payload contains no raw (a,b,c,y) triples or a data manifest. Support/query sizes are declared in data/config and source construction is disjoint by index; the per-task accuracies' denominators are consistent with 48/128. Actual data content and disjointness cannot be independently verified from the payload alone."
+    },
+    {
+      "id": "O2",
+      "severity": "info",
+      "summary": "The context file says the evaluator verdict was 'independently recomputed and matched during review'. That wording is ambiguous: this audit is a same-artifact cross-check by another agent instance, not the project's designated external independent review and not an independent reimplementation."
+    },
+    {
+      "id": "O3",
+      "severity": "info",
+      "summary": "Provenance metadata is self-attested: hashes are recorded by the invoker, there is no output-payload hash/signature, no captured stdout/stderr, no numpy version in run metadata, and runtime compliance is explicitly not_monitored_at_runtime."
+    },
+    {
+      "id": "O4",
+      "severity": "info",
+      "summary": "The evaluator is the project's own implementation and was not externally validated here. I reimplemented its schema/gate checks independently; the executed payload is internally consistent. The evaluator's inability to validate raw data or accuracy denominators is a general limitation, not evidence of an invalid accepted payload."
+    },
+    {
+      "id": "O5",
+      "severity": "info",
+      "summary": "The earlier preflight was run twice; the first attempt failed its own harness Phase-2 loss assertion and the second passed. The project notes explain this as a preflight-harness mean-vs-sum bug (ratio 48); the reports are consistent with that explanation but are not independent evidence of the benchmark run."
+    }
+  ],
+  "limitations": [
+    "This is a same-artifact cross-check by another agent instance. It is NOT the project's designated external independent review, NOT an independent reimplementation, and NOT new evidence beyond the executed payloads. No benchmark/training/prototype execution was performed.",
+    "The determinism check is same-machine, same-interpreter, same-source-hash run-to-run determinism only. It does not establish cross-machine, cross-numpy, cross-platform, or independent reproduction; the documented rerun also used a different 300 s cap (immaterial at 28 s).",
+    "Runtime monitoring was disabled (not_monitored_at_runtime). The declared no-network/no-paid-compute/no-pretrained-weights constraints are declarations, not monitored evidence.",
+    "The payload has no raw data or checkpoints, so support-only adaptation, label correctness, and support/query disjointness are verified statically from source and from accuracy denominators, not from raw examples.",
+    "Threshold-freeze evidence is strong (pre-run commit, hash match, template match, clean worktree) but not cryptographic; self-reported metadata cannot absolutely exclude a temporary edit and revert.",
+    "The exact symbolic oracle's selected_graph/selected_p1/selected_p2 are not uniquely identifiable on 3/48 tasks per seed because of function-equivalent compositions; this does not affect accuracy or the gates but limits any interpretation of selected_* as ground truth.",
+    "The evaluator is not an externally validated oracle; its own schema/gate logic was inspected and independently reimplemented, but the audit did not run the evaluator CLI on mutated payloads.",
+    "Scientific scope is limited to this synthetic three-seed screen; no convergence, significance, compute-efficiency, novelty, general-capability, language, or assistant-comparison claim is supported by these artifacts."
+  ],
+  "artifact_refs": [
+    {
+      "path": "benchmark-output/screen-20261109T081359Z.json",
+      "role": "canonical executed payload",
+      "sha256": "88f83767e91af92649bf0de88c84474b0948547304b52745a1a73d93f3792e53",
+      "bytes": 275858
+    },
+    {
+      "path": "benchmark-output/screen-20261109T081359Z-evaluation.json",
+      "role": "canonical evaluator verdict",
+      "sha256": "9cfdc5ebfacb4517b037bd169a258a747398ce7708f70021920776b821993f18"
+    },
+    {
+      "path": "benchmark-output/run-metadata-20261109T081359Z.json",
+      "role": "canonical run metadata",
+      "sha256": "6487c590fa8c72651a653d15c5b5e8bff57fe55f2c1766db70de7832523516e0"
+    },
+    {
+      "path": "benchmark-output/RESULTS-SUMMARY.md",
+      "role": "human-readable claims checked",
+      "sha256": "27b7cf4dea514d5f32b5d51e417563d90df45388e55e9e24bab9db242aadffc6"
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/screen-20261109T101508Z.json",
+      "role": "rerun payload",
+      "sha256": "52792156d7d58a5719d28f9e8df1494f6820807ae23dbc1bbf7d53be71dbc166"
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/screen-20261109T101508Z-evaluation.json",
+      "role": "rerun evaluator verdict",
+      "sha256": "9cfdc5ebfacb4517b037bd169a258a747398ce7708f70021920776b821993f18"
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/run-metadata-20261109T101508Z.json",
+      "role": "rerun metadata (cap=300)",
+      "sha256": "af28ef261d924aa8c5e132d794cfb6142bce08a2e2684f56a8cce7697f671ff2"
+    },
+    {
+      "path": "benchmark-output/repro-20261109T101508Z/repro-comparison-20261109T101508Z.json",
+      "role": "project's determinism comparison",
+      "sha256": "b01bda6705e1a9eb52bbb10512160a5299a907dd8c5570ff147f403af2fada80"
+    },
+    {
+      "path": "preflight-output/preflight-20261109T080825Z.json",
+      "role": "first preflight (failing harness bug)",
+      "sha256": "44ca52076fec6e23bff4305e40c2013099464b5a36533ac89af88da638ccb4cd"
+    },
+    {
+      "path": "preflight-output/preflight-20261109T080851Z.json",
+      "role": "passing preflight (context only)",
+      "sha256": "0b085b8ddb93c1cd9aa39893bf50419492bb1a71de3fbfd2b96c6407f82cae04"
+    },
+    {
+      "path": "axion-engine-next/prototype.py",
+      "role": "executed source; static data-path audit",
+      "sha256": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706"
+    },
+    {
+      "path": "axion-engine-next/evaluate_results.py",
+      "role": "evaluator source; threshold/gate logic",
+      "sha256": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe"
+    },
+    {
+      "path": "axion-engine-next/benchmark-protocol.md",
+      "role": "frozen protocol",
+      "sha256": "12c828078aaacfcdbbb054f4181dbb26f0a223c3252e6ea7d084145f60486ebc"
+    },
+    {
+      "path": "axion-engine-next/run-results.json",
+      "role": "null template; config/threshold cross-check",
+      "sha256": "39573074d109db7ec42b5adfdba1c557a24947419b6c7c8c925a397b9eb15584"
+    },
+    {
+      "path": "axion-engine-next/IMPLEMENTATION-NOTES.md",
+      "role": "project notes (documentation context; uncommitted edit)",
+      "sha256": "1c572a733005c5695effbbca86852ee7bde09f3809bf39a3ab42a34ebe9a0c5f"
+    },
+    {
+      "path": "AXION-CURRENT-PLAN-AND-CONTEXT.md",
+      "role": "project context (documentation context; gitignored)",
+      "sha256": "95ed74dca7a1bb451d6bba5bdadafd60839fdea4605ec179a7b6274aaf7427b4"
+    }
+  ]
+}

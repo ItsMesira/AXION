@@ -1,0 +1,168 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-lgs",
+  "package_version": "0.3.0",
+  "pre_registration": "axion-lgs/PHASE2-PRE-REGISTRATION.md",
+  "pre_registration_version": "1.0",
+  "status": "prepared_unrun",
+  "purpose": "G0b (hardness+learnability) followed by E2 structured-skill transfer screen",
+  "prerequisites": {
+    "g0_random_family": "PASS (phase0-output/phase0-gate-20261109T134129Z.json)",
+    "e1_random_family": "FAIL, no gain (phase1-output/phase1-e1-20261109T134506Z.json)",
+    "redesign_reason": "E1 showed hardness without learnable/reusable structure; this family adds a latent motif library and a self-solved curriculum."
+  },
+  "prepared_at_utc": "2026-11-09T14:17:37.001447+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-09 ('do it then') covering the pre-registered Phase-0/1/2 chain.",
+    "scope": "one bounded confirmatory G0b+E2 run; no capability or frontier claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "phase2-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-lgs/phase2_experiment.py --output-dir phase2-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none"
+  },
+  "run_history": [
+    {
+      "kind": "dev_iterations",
+      "label": "non-confirmatory",
+      "note": "Multiple --dev iterations debugged the family (reports under phase2-output/); final dev smoke phase2-output/phase2-g0b-e2-20261109T141650Z.json passed and is NOT the confirmatory result."
+    }
+  ],
+  "family": {
+    "motifs": 8,
+    "motif_size": 2,
+    "motif_reprs": [
+      "add(add_plus_1(X,X),X)",
+      "add(add_plus_1(X,X),Y)",
+      "add(add_plus_1(X,Y),Y)",
+      "add(add_plus_1(Y,Y),Y)",
+      "add(and(X,Y),X)",
+      "add(and(X,Y),Y)",
+      "add(max(X,Y),X)",
+      "add(max(X,Y),Y)"
+    ],
+    "non_degenerate_check": "offline verification: each motif function distinct and not equivalent to any size-0/1 program",
+    "train_motif_pairs": 43,
+    "eval_motif_pairs": 21,
+    "eval_task": "op_root(motif_i, motif_j); 5 internal nodes; depth 3",
+    "train_task": "one isolated motif; 2 internal nodes",
+    "examples_per_task": 24
+  },
+  "g0b_rule": {
+    "max_plain_solve_rate": 0.5,
+    "min_oracle_macro_solve_rate": 0.8,
+    "inadmissible_if_either_fails": true
+  },
+  "e2_rule": {
+    "pass": {
+      "c3_minus_c0_min": 0.15,
+      "c3_gte_oracle_minus": 0.15
+    },
+    "fail": {
+      "c3_minus_c0_max": 0.05
+    },
+    "no_threshold_movement": true
+  },
+  "experiment_config": {
+    "seeds": [
+      9001,
+      9002,
+      9003
+    ],
+    "train_task_count": 200,
+    "eval_task_index_start": 1000,
+    "eval_task_count": 200,
+    "expert_rounds": 2,
+    "node_budget_per_task": 20000,
+    "seconds_per_task": 2.0,
+    "macro_min_size": 2,
+    "macro_max_size": 2,
+    "macro_min_count": 3,
+    "macro_max_count": 8,
+    "op_prior_pseudocount": 1.0
+  },
+  "files": [
+    {
+      "path": "axion-lgs/config.py",
+      "role": "code",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "code",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/generator.py",
+      "role": "code",
+      "sha256": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "bytes": 4197
+    },
+    {
+      "path": "axion-lgs/baselines.py",
+      "role": "code",
+      "sha256": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "bytes": 4808
+    },
+    {
+      "path": "axion-lgs/engine.py",
+      "role": "code",
+      "sha256": "8f879b915def24ff7e5243ccf0953777a1763127b1ac3a5e20e27a50a42f0785",
+      "bytes": 10443
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "code",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-lgs/phase2_config.py",
+      "role": "code",
+      "sha256": "34868399e3c2f34ae85f0a1770cc3129165a06ea5360dd87d45808995423ebf9",
+      "bytes": 1893
+    },
+    {
+      "path": "axion-lgs/phase2_experiment.py",
+      "role": "code",
+      "sha256": "28f94d8622e4f8603607fd7ebb84ce5c1c2b1774fe23e260e95515588a45ecb7",
+      "bytes": 14269
+    },
+    {
+      "path": "axion-lgs/PHASE2-PRE-REGISTRATION.md",
+      "role": "pre-registration",
+      "sha256": "e1a3ec320f3456fa62371632ddb69f026ebd9636a89da21d378a37cce10e50d0",
+      "bytes": 8506
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? preflight-output/"
+    ]
+  },
+  "non_claims": [
+    "E2 is a bounded synthetic mechanism screen, not a capability benchmark.",
+    "No frontier-model comparison exists; no 'better than Claude/ChatGPT' claim is possible from E2.",
+    "A PASS would be a narrow, curated-curriculum signal requiring independent replication before any claim.",
+    "A FAIL closes this design line; no threshold movement or scaling follows."
+  ]
+}

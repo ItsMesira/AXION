@@ -1,0 +1,481 @@
+{
+  "experiment": "L1_learned_decomposition_from_self_solved_shallow_tasks",
+  "package_version": "0.6.0",
+  "started_at_utc": "2026-11-10T02:36:22.491843+00:00",
+  "status": "pass",
+  "decision": "learned_guidance_pass",
+  "dev_mode": false,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/review-output/l1l2-rerun/l1",
+    "note": "Bounded pre-registered run; no capability claim; owner instruction 2026-11-10 ('just do it')."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+    "manifest_sha256": "370d4ca0a401c8728a3dd72fcc76cbb89d92c5a8854231f67b31175c94a9f76a",
+    "code_sha256": {
+      "axion-deep/l1_config.py": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "axion-deep/learned_decomp.py": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "axion-deep/l1_experiment.py": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "axion-deep/deep_family.py": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "axion-deep/deep_engine.py": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "axion-deep/g0c_filter.py": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "axion-deep/L1-PRE-REGISTRATION.md": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601"
+    }
+  },
+  "freeze_integrity": {
+    "manifest_present": true,
+    "manifest_sha256": "370d4ca0a401c8728a3dd72fcc76cbb89d92c5a8854231f67b31175c94a9f76a",
+    "files_checked": 10,
+    "files_matched": 10,
+    "mismatches": [],
+    "pre_registration_sha256": "f4d96a771ef8a94bb7051fc11187334e75f81b8935bd4e4cdbb3819e0b941601",
+    "pre_registration_match": true,
+    "passed": true
+  },
+  "config": {
+    "package_version": "0.6.0",
+    "seeds": [
+      9601,
+      9602,
+      9603
+    ],
+    "eval_task_count": 100,
+    "eval_op_budget": 480000,
+    "eval_seconds_per_task": 2.0,
+    "degeneracy_filter_op_budget": 2000000,
+    "train_task_count": 3000,
+    "train_op_budget": 480000,
+    "train_index_start": 200000,
+    "required_op_coverage": 0.98,
+    "pass_margin_over_plain": 0.3,
+    "pass_min_learned_rate": 0.5,
+    "fail_margin_over_plain": 0.1,
+    "family": {
+      "depth": 3,
+      "program_size": 11,
+      "examples": 24,
+      "outer_ops": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        11
+      ]
+    },
+    "arms": [
+      "C0_plain",
+      "C1_brute_lookup",
+      "C2_handcoded",
+      "C3_learned",
+      "C4_random_tables"
+    ]
+  },
+  "sanity": {
+    "depth1_generator_ok": true,
+    "motifs_ok": true,
+    "distinct_eval_task_hashes": 50,
+    "distinct_tasks_ok": true,
+    "passed": true
+  },
+  "l1": {
+    "per_seed": {
+      "9601": {
+        "C0_plain": {
+          "tasks": 100,
+          "solved": 2,
+          "solve_rate": 0.02,
+          "mean_ops": 472570.56,
+          "reasons": {
+            "op_cap": 98,
+            "solved": 2
+          }
+        },
+        "C1_brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C2_handcoded": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 41352.0,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C3_learned": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 41352.0,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C4_random_tables": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 74880.0,
+          "reasons": {
+            "exhausted": 100
+          }
+        }
+      },
+      "9602": {
+        "C0_plain": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C1_brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C2_handcoded": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 40282.56,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C3_learned": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 40282.56,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C4_random_tables": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 74880.0,
+          "reasons": {
+            "exhausted": 100
+          }
+        }
+      },
+      "9603": {
+        "C0_plain": {
+          "tasks": 100,
+          "solved": 2,
+          "solve_rate": 0.02,
+          "mean_ops": 471355.44,
+          "reasons": {
+            "op_cap": 98,
+            "solved": 2
+          }
+        },
+        "C1_brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C2_handcoded": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 41784.96,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C3_learned": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 41784.96,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C4_random_tables": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 74880.0,
+          "reasons": {
+            "exhausted": 100
+          }
+        }
+      }
+    },
+    "summary": {
+      "C0_plain": {
+        "tasks": 300,
+        "solved": 4,
+        "solve_rate": 0.013333333333333334
+      },
+      "C1_brute_lookup": {
+        "tasks": 300,
+        "solved": 0,
+        "solve_rate": 0.0
+      },
+      "C2_handcoded": {
+        "tasks": 300,
+        "solved": 300,
+        "solve_rate": 1.0
+      },
+      "C3_learned": {
+        "tasks": 300,
+        "solved": 300,
+        "solve_rate": 1.0
+      },
+      "C4_random_tables": {
+        "tasks": 300,
+        "solved": 0,
+        "solve_rate": 0.0
+      }
+    },
+    "checks": {
+      "plain_hard": true,
+      "brute_not_forced": true,
+      "headroom_exists": true,
+      "table_setup_ok": true
+    },
+    "setup": {
+      "per_seed": {
+        "9601": {
+          "model": {
+            "train_attempts": 3000,
+            "train_solved": 3000,
+            "train_seconds": 10.942,
+            "usable_ops": [
+              0,
+              1,
+              3,
+              8,
+              9,
+              11
+            ],
+            "conflict_ops": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "coverage": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 0.668,
+              "3": 1.0,
+              "4": 0.3164,
+              "5": 0.3164,
+              "6": 0.5312,
+              "7": 0.5312,
+              "8": 1.0,
+              "9": 1.0,
+              "10": 0.5,
+              "11": 1.0
+            },
+            "observed_pairs": {
+              "0": 256,
+              "1": 256,
+              "2": 171,
+              "3": 256,
+              "4": 81,
+              "5": 81,
+              "6": 136,
+              "7": 136,
+              "8": 256,
+              "9": 256,
+              "10": 128,
+              "11": 256
+            }
+          },
+          "outer_op_coverage": {
+            "0": 1.0,
+            "1": 1.0,
+            "3": 1.0,
+            "8": 1.0,
+            "9": 1.0,
+            "11": 1.0
+          },
+          "outer_ops_usable": true,
+          "coverage_ok": true
+        },
+        "9602": {
+          "model": {
+            "train_attempts": 3000,
+            "train_solved": 3000,
+            "train_seconds": 1.831,
+            "usable_ops": [
+              0,
+              1,
+              3,
+              8,
+              9,
+              11
+            ],
+            "conflict_ops": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "coverage": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 0.668,
+              "3": 1.0,
+              "4": 0.3164,
+              "5": 0.3164,
+              "6": 0.5312,
+              "7": 0.5312,
+              "8": 1.0,
+              "9": 1.0,
+              "10": 0.5,
+              "11": 1.0
+            },
+            "observed_pairs": {
+              "0": 256,
+              "1": 256,
+              "2": 171,
+              "3": 256,
+              "4": 81,
+              "5": 81,
+              "6": 136,
+              "7": 136,
+              "8": 256,
+              "9": 256,
+              "10": 128,
+              "11": 256
+            }
+          },
+          "outer_op_coverage": {
+            "0": 1.0,
+            "1": 1.0,
+            "3": 1.0,
+            "8": 1.0,
+            "9": 1.0,
+            "11": 1.0
+          },
+          "outer_ops_usable": true,
+          "coverage_ok": true
+        },
+        "9603": {
+          "model": {
+            "train_attempts": 3000,
+            "train_solved": 3000,
+            "train_seconds": 1.793,
+            "usable_ops": [
+              0,
+              1,
+              3,
+              8,
+              9,
+              11
+            ],
+            "conflict_ops": [
+              2,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "coverage": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 0.668,
+              "3": 1.0,
+              "4": 0.3164,
+              "5": 0.3164,
+              "6": 0.5312,
+              "7": 0.5312,
+              "8": 1.0,
+              "9": 1.0,
+              "10": 0.5,
+              "11": 1.0
+            },
+            "observed_pairs": {
+              "0": 256,
+              "1": 256,
+              "2": 171,
+              "3": 256,
+              "4": 81,
+              "5": 81,
+              "6": 136,
+              "7": 136,
+              "8": 256,
+              "9": 256,
+              "10": 128,
+              "11": 256
+            }
+          },
+          "outer_op_coverage": {
+            "0": 1.0,
+            "1": 1.0,
+            "3": 1.0,
+            "8": 1.0,
+            "9": 1.0,
+            "11": 1.0
+          },
+          "outer_ops_usable": true,
+          "coverage_ok": true
+        }
+      },
+      "outer_ops_ok": true,
+      "coverage_ok": true,
+      "checks": {
+        "plain_hard": true,
+        "brute_not_forced": true,
+        "headroom_exists": true,
+        "table_setup_ok": true
+      },
+      "ok": true
+    },
+    "learned_gain": 0.9866666666666667,
+    "learned_minus_handcoded": 0.0,
+    "learned_minus_random": 1.0,
+    "decision": "learned_guidance_pass",
+    "status": "pass",
+    "exit_code": 0
+  },
+  "elapsed_seconds": 155.921,
+  "finished_at_utc": "2026-11-10T02:38:58.413238+00:00"
+}

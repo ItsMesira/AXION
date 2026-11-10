@@ -1,0 +1,166 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-deep",
+  "package_version": "0.5.0",
+  "kind": "G0c_deep_composition_admissibility_gate",
+  "pre_registration": "axion-deep/G0C-PRE-REGISTRATION.md",
+  "pre_registration_version": "1.0",
+  "pre_registration_sha256": "90cec53adfeda7aa4373df047aebd8e647d18f7fe5c510742c6850fa6e3dab00",
+  "status": "prepared_unrun",
+  "purpose": "Measure hardness, guidance headroom, and non-forcedness of a depth-3 motif-composition family before proposing any guidance-learning test.",
+  "basis": {
+    "e2d_report": "phase2d-output/phase2d-g0b-e2d-20261110T003543Z.json (reuse_composition_only; learned guidance contributed +0.0000)",
+    "e2d_record": "axion-engine-next/decision.md ADR-011; context \u00a727",
+    "question": "Is there a deep-composition regime where plain search and brute-force composition both fail at the frozen budget, but structured decomposition still succeeds?"
+  },
+  "hypotheses": {
+    "admissible": "plain <= 0.20 AND planner >= 0.80 AND brute <= 0.10",
+    "not_admissible": "otherwise; the direction is closed before any learning run"
+  },
+  "prepared_at_utc": "2026-11-10T01:45:15.889195+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 ('go') covering the bounded local G0c gate run.",
+    "scope": "one bounded gate measurement; no learning run, no capability claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "g0c-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-deep/g0c_gate.py --output-dir g0c-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none",
+    "runtime_integrity": "harness verifies these hashes and the pre-registration hash; mismatch => harness_error exit 2"
+  },
+  "gate_rule": {
+    "max_plain_solve_rate": 0.2,
+    "min_planner_solve_rate": 0.8,
+    "max_brute_lookup_solve_rate": 0.1,
+    "all_three_required": true,
+    "no_threshold_movement": true,
+    "pass_meaning": "family admissible for a future separately pre-registered guidance-learning test; no learning result"
+  },
+  "family": {
+    "depth": 3,
+    "program_size": 11,
+    "program_depth": 5,
+    "examples": 24,
+    "shape": "op3(op2(op1(motif_i, motif_j), motif_k), motif_l)",
+    "op1": "any of 12",
+    "op2_op3": [
+      0,
+      1,
+      3,
+      8,
+      9,
+      11
+    ],
+    "motif_library": "frozen human-authored 8 size-2 motifs from axion-lgs/structured.py"
+  },
+  "budget": {
+    "elementary_ops_per_task": 480000,
+    "equivalent_created_nodes": 20000,
+    "examples": 24,
+    "seconds_per_task": 2.0,
+    "atom_behaviors": "pre-computed uncounted for every arm (same convention as E2 macro atoms)"
+  },
+  "experiment_config": {
+    "seeds": [
+      9401,
+      9402,
+      9403
+    ],
+    "dev_seeds": [
+      8401,
+      8402,
+      8403
+    ],
+    "eval_task_count": 100,
+    "dev_smoke": "g0c-output/g0c-gate-dev-20261110T014447Z.json (dev seeds only; not evidence)"
+  },
+  "files": [
+    {
+      "path": "axion-deep/g0c_config.py",
+      "role": "code",
+      "description": "G0c frozen config",
+      "sha256": "7c7751a37e02824dac4952b9fba69560c955e4c0d7212e0b6b72f3e6ec739eee",
+      "bytes": 1397
+    },
+    {
+      "path": "axion-deep/deep_family.py",
+      "role": "code",
+      "description": "depth-3 family generator (human-authored)",
+      "sha256": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "bytes": 3288
+    },
+    {
+      "path": "axion-deep/deep_engine.py",
+      "role": "code",
+      "description": "G0c arms: plain enumeration, brute lookup, inversion planner",
+      "sha256": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "bytes": 9882
+    },
+    {
+      "path": "axion-deep/g0c_gate.py",
+      "role": "code",
+      "description": "G0c gate harness",
+      "sha256": "63a8e42f61ce2930f6204f19626b4f6833b75546e581166ffb7862cb2f007bb3",
+      "bytes": 12907
+    },
+    {
+      "path": "axion-lgs/config.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored base config (Z16, example count)",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored DSL (12 binary ops)",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "frozen_dependency",
+      "description": "frozen human-authored 8-motif library",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-deep/G0C-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this pre-registration (frozen before confirmatory run)",
+      "sha256": "90cec53adfeda7aa4373df047aebd8e647d18f7fe5c510742c6850fa6e3dab00",
+      "bytes": 7379
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-deep/",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? g0c-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? phase2d-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No learning, guidance, capability, novelty, efficiency, robustness, or frontier claim.",
+    "A pass is only permission to propose one bounded learning experiment; a fail closes the direction."
+  ]
+}

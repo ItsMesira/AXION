@@ -1,0 +1,6 @@
+CMD: axion-deep/l1b_replication.py --output-dir review-output/l1l2-rerun/l1b --cap-seconds 1800
+axion-deep/l1b_replication.py
+--output-dir
+review-output/l1l2-rerun/l1b
+--cap-seconds
+1800

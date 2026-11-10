@@ -1,0 +1,22 @@
+{
+  "prepared_by": "local authorized run (owner approved on 2026-11-09)",
+  "run_ts_utc": "20261109T081359Z",
+  "git_head": "6c782e9",
+  "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "python_version": "3.14.7",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "cap_seconds": 600,
+  "elapsed_seconds": 26,
+  "timed_out": false,
+  "benchmark_exit_code": 0,
+  "evaluator_exit_code": 0,
+  "prototype_sha256": "ce6fb27c997564d8db01ebe50e7bd9d50ea7d48d0869bb6055402febb0dd1706",
+  "evaluator_sha256": "59b04044daa682307d420586aeaf36f7e73973f20e2b552ebe6fda63ca7cddfe",
+  "payload": "benchmark-output/screen-20261109T081359Z.json",
+  "evaluation": "benchmark-output/screen-20261109T081359Z-evaluation.json",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14 axion-engine-next/prototype.py --output benchmark-output/screen-20261109T081359Z.json",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14 axion-engine-next/evaluate_results.py --input benchmark-output/screen-20261109T081359Z.json --format json"
+  ],
+  "scope": "single bounded three-seed screening run; no retries, no scaling, no network, no installs; runtime unmonitored"
+}

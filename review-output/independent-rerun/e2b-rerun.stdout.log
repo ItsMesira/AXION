@@ -1,0 +1,5 @@
+report: /Users/blue/Projects/AXION/review-output/independent-rerun/e2b-rerun/phase2-g0b-e2-20261110T000328Z.json
+G0b hardness=0.3000 (max 0.50) learnability_ceiling=1.0000 (min 0.80) passed=True
+E2 status=pass decision=pass rates={'C0_plain': 0.3, 'C1_prior_only': 0.3, 'C2_macros_only': 1.0, 'C3_prior_macros': 1.0} gain=+0.7000
+elapsed=60.3s | dev=False
+Reminder: structured-skill screen only; no capability or frontier claim.

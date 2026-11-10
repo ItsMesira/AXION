@@ -1,0 +1,512 @@
+{
+  "experiment": "E1_expert_iteration_vs_search",
+  "package_version": "0.2.0",
+  "started_at_utc": "2026-11-09T13:45:06.563622+00:00",
+  "status": "fail",
+  "decision": "fail",
+  "dev_mode": false,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/phase1-output",
+    "note": "Bounded pre-registered run; no capability claim; owner authorization recorded before execution."
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": "f7e5c58adaab79333f4362539d20aa00b22dc85293a5e082e6814b50d6b236ff",
+    "manifest_sha256": "1ef5aabf00b15910c0576649bf1cd532e6da754e73248cb37c6f2105f8d0306c",
+    "code_sha256": {
+      "config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "generator.py": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "baselines.py": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "phase0_gate.py": "0a3d100fba16d2dfaae1e71e15b990dedb57b70857a0d3fead70b21b4d3441f2",
+      "engine.py": "39ca209eb23b93bd7ad98c19928fa48171ef10ccdc940d12348e96d374660907",
+      "phase1_config.py": "42511b37c5d7f1e8f99d76908190d53ca30ee3958d80606d3dd4d2d42bb265e1",
+      "phase1_experiment.py": "3c268e5b5caf49e7fb1782082d44f51ef01cfff6e5f991a2b22bc7e10f7bb312"
+    }
+  },
+  "config": {
+    "package_version": "0.2.0",
+    "base_config_version": "0.1.1",
+    "seeds": [
+      8001,
+      8002,
+      8003
+    ],
+    "train_task_count": 100,
+    "eval_task_index_start": 1000,
+    "eval_task_count": 200,
+    "expert_rounds": 3,
+    "node_budget_per_task": 20000,
+    "seconds_per_task": 2.0,
+    "macro_min_size": 2,
+    "macro_max_size": 4,
+    "macro_min_count": 3,
+    "macro_max_count": 12,
+    "op_prior_pseudocount": 1.0,
+    "e1_pass_margin_over_baseline": 0.1,
+    "e1_pass_margin_over_ablations": 0.05,
+    "e1_fail_margin_over_baseline": 0.03,
+    "task_format": {
+      "modulus": 16,
+      "example_count": 10,
+      "program_internal_nodes": 6,
+      "min_composition_depth": 5
+    }
+  },
+  "sanity": {
+    "passed": true,
+    "solved": 10,
+    "tasks": 10
+  },
+  "per_seed": {
+    "8001": {
+      "seed": 8001,
+      "train_seconds": 4.038,
+      "training": {
+        "rounds": [
+          {
+            "round": 0,
+            "op_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "macro_count": 0,
+            "round_solved": 24,
+            "total_solved": 24
+          },
+          {
+            "round": 1,
+            "op_order": [
+              2,
+              4,
+              6,
+              0,
+              9,
+              1,
+              11,
+              7,
+              3,
+              5,
+              10,
+              8
+            ],
+            "macro_count": 0,
+            "round_solved": 24,
+            "total_solved": 48
+          },
+          {
+            "round": 2,
+            "op_order": [
+              2,
+              4,
+              6,
+              0,
+              9,
+              11,
+              1,
+              7,
+              3,
+              5,
+              10,
+              8
+            ],
+            "macro_count": 1,
+            "round_solved": 24,
+            "total_solved": 72
+          }
+        ],
+        "op_order": [
+          2,
+          4,
+          6,
+          0,
+          9,
+          11,
+          1,
+          7,
+          3,
+          5,
+          10,
+          8
+        ],
+        "operator_counts": [
+          17,
+          10,
+          24,
+          6,
+          21,
+          6,
+          18,
+          9,
+          3,
+          15,
+          6,
+          12
+        ],
+        "macro_count": 12,
+        "macro_reprs": [
+          "mul(X,and(X,Y))",
+          "add(Y,and(X,Y))",
+          "add(Y,max(X,xor_shift_y(Y,Y)))",
+          "and(X,and(Y,sub_plus_3(X,X)))",
+          "and(X,xor_shift_y(X,add(X,Y)))",
+          "and(Y,sub_plus_3(X,X))",
+          "max(X,min(Y,add(X,Y)))",
+          "max(X,mul(X,Y))",
+          "max(X,mul(X,and(X,Y)))",
+          "max(X,xor_shift_y(Y,Y))",
+          "min(X,mul(Y,Y))",
+          "min(Y,add(X,Y))"
+        ],
+        "solved_program_count": 72
+      },
+      "conditions": {
+        "C0_plain": {
+          "tasks": 200,
+          "solved": 39,
+          "solve_rate": 0.195,
+          "mean_nodes": 16817.485
+        },
+        "C1_prior_only": {
+          "tasks": 200,
+          "solved": 39,
+          "solve_rate": 0.195,
+          "mean_nodes": 16823.73
+        },
+        "C2_macros_only": {
+          "tasks": 200,
+          "solved": 39,
+          "solve_rate": 0.195,
+          "mean_nodes": 16805.595
+        },
+        "C3_prior_macros": {
+          "tasks": 200,
+          "solved": 39,
+          "solve_rate": 0.195,
+          "mean_nodes": 16812.535
+        }
+      }
+    },
+    "8002": {
+      "seed": 8002,
+      "train_seconds": 4.083,
+      "training": {
+        "rounds": [
+          {
+            "round": 0,
+            "op_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "macro_count": 0,
+            "round_solved": 24,
+            "total_solved": 24
+          },
+          {
+            "round": 1,
+            "op_order": [
+              9,
+              10,
+              2,
+              7,
+              8,
+              1,
+              5,
+              11,
+              3,
+              6,
+              0,
+              4
+            ],
+            "macro_count": 0,
+            "round_solved": 23,
+            "total_solved": 47
+          },
+          {
+            "round": 2,
+            "op_order": [
+              9,
+              10,
+              2,
+              8,
+              7,
+              5,
+              11,
+              1,
+              3,
+              6,
+              0,
+              4
+            ],
+            "macro_count": 0,
+            "round_solved": 23,
+            "total_solved": 70
+          }
+        ],
+        "op_order": [
+          9,
+          10,
+          2,
+          8,
+          7,
+          5,
+          11,
+          3,
+          6,
+          1,
+          0,
+          4
+        ],
+        "operator_counts": [
+          5,
+          8,
+          15,
+          9,
+          3,
+          12,
+          9,
+          13,
+          15,
+          24,
+          16,
+          12
+        ],
+        "macro_count": 12,
+        "macro_reprs": [
+          "add(Y,min(X,sub_plus_3(Y,X)))",
+          "add_plus_1(X,add_plus_1(Y,min(X,Y)))",
+          "add_plus_1(X,mul(X,X))",
+          "add_plus_1(Y,min(X,Y))",
+          "and(Y,mul(Y,Y))",
+          "max(X,sub_plus_3(Y,mul(X,Y)))",
+          "max(Y,sub_plus_3(X,X))",
+          "min(X,sub_plus_3(Y,X))",
+          "min(X,xor(X,or(X,Y)))",
+          "min(Y,two_a_plus_b(Y,Y))",
+          "or(X,max(Y,sub_plus_3(X,X)))",
+          "or(X,sub(Y,xor_shift_y(Y,X)))"
+        ],
+        "solved_program_count": 70
+      },
+      "conditions": {
+        "C0_plain": {
+          "tasks": 200,
+          "solved": 47,
+          "solve_rate": 0.235,
+          "mean_nodes": 16608.63
+        },
+        "C1_prior_only": {
+          "tasks": 200,
+          "solved": 47,
+          "solve_rate": 0.235,
+          "mean_nodes": 16589.06
+        },
+        "C2_macros_only": {
+          "tasks": 200,
+          "solved": 48,
+          "solve_rate": 0.24,
+          "mean_nodes": 16646.365
+        },
+        "C3_prior_macros": {
+          "tasks": 200,
+          "solved": 47,
+          "solve_rate": 0.235,
+          "mean_nodes": 16627.955
+        }
+      }
+    },
+    "8003": {
+      "seed": 8003,
+      "train_seconds": 4.36,
+      "training": {
+        "rounds": [
+          {
+            "round": 0,
+            "op_order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "macro_count": 0,
+            "round_solved": 23,
+            "total_solved": 23
+          },
+          {
+            "round": 1,
+            "op_order": [
+              9,
+              8,
+              1,
+              11,
+              5,
+              10,
+              0,
+              2,
+              3,
+              7,
+              4,
+              6
+            ],
+            "macro_count": 0,
+            "round_solved": 23,
+            "total_solved": 46
+          },
+          {
+            "round": 2,
+            "op_order": [
+              9,
+              8,
+              1,
+              11,
+              5,
+              10,
+              7,
+              0,
+              2,
+              3,
+              4,
+              6
+            ],
+            "macro_count": 0,
+            "round_solved": 23,
+            "total_solved": 69
+          }
+        ],
+        "op_order": [
+          9,
+          8,
+          1,
+          11,
+          5,
+          10,
+          7,
+          0,
+          2,
+          3,
+          4,
+          6
+        ],
+        "operator_counts": [
+          9,
+          18,
+          9,
+          9,
+          4,
+          15,
+          3,
+          11,
+          24,
+          30,
+          12,
+          18
+        ],
+        "macro_count": 12,
+        "macro_reprs": [
+          "add_plus_1(X,sub_plus_3(X,Y))",
+          "add_plus_1(X,sub_plus_3(X,or(X,Y)))",
+          "add_plus_1(X,xor_shift_y(sub_plus_3(Y,X),Y))",
+          "and(Y,max(X,mul(X,X)))",
+          "max(X,mul(X,X))",
+          "min(X,xor(X,Y))",
+          "min(sub_plus_3(X,X),sub_plus_3(Y,X))",
+          "or(X,add_plus_1(X,Y))",
+          "or(X,sub_plus_3(X,sub(X,Y)))",
+          "or(Y,sub(xor(X,Y),Y))",
+          "or(Y,xor_shift_y(Y,Y))",
+          "sub(X,min(X,Y))"
+        ],
+        "solved_program_count": 69
+      },
+      "conditions": {
+        "C0_plain": {
+          "tasks": 200,
+          "solved": 43,
+          "solve_rate": 0.215,
+          "mean_nodes": 16240.705
+        },
+        "C1_prior_only": {
+          "tasks": 200,
+          "solved": 43,
+          "solve_rate": 0.215,
+          "mean_nodes": 16230.15
+        },
+        "C2_macros_only": {
+          "tasks": 200,
+          "solved": 43,
+          "solve_rate": 0.215,
+          "mean_nodes": 16230.505
+        },
+        "C3_prior_macros": {
+          "tasks": 200,
+          "solved": 44,
+          "solve_rate": 0.22,
+          "mean_nodes": 16218.485
+        }
+      }
+    }
+  },
+  "summary": {
+    "C0_plain": {
+      "tasks": 600,
+      "solved": 129,
+      "solve_rate": 0.215,
+      "mean_nodes": 16555.606666666667
+    },
+    "C1_prior_only": {
+      "tasks": 600,
+      "solved": 129,
+      "solve_rate": 0.215,
+      "mean_nodes": 16547.646666666667
+    },
+    "C2_macros_only": {
+      "tasks": 600,
+      "solved": 130,
+      "solve_rate": 0.21666666666666667,
+      "mean_nodes": 16560.821666666667
+    },
+    "C3_prior_macros": {
+      "tasks": 600,
+      "solved": 130,
+      "solve_rate": 0.21666666666666667,
+      "mean_nodes": 16552.991666666665
+    }
+  },
+  "elapsed_seconds": 47.112,
+  "finished_at_utc": "2026-11-09T13:45:53.675715+00:00"
+}

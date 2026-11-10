@@ -1,0 +1,2 @@
+report: /Users/blue/Projects/AXION/review-output/l1l2-rerun/l2/l2-20261110T023858Z.json
+L2 decision=learned_domain_transfer_pass rates={'C0_plain': 0.0, 'C1_brute_lookup': 0.0, 'C2_handcoded': 1.0, 'C3_learned': 1.0, 'C4_random_tables': 0.0} learned_gain=+1.0000 learned_minus_handcoded=+0.0000 setup_ok=True elapsed=109.4s dev=False

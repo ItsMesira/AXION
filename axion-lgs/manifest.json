@@ -1,0 +1,133 @@
+{
+  "manifest_version": "1.2",
+  "package": "axion-lgs",
+  "package_version": "0.1.1",
+  "pre_registration_version": "1.1",
+  "status": "prepared_not_run_v1_1",
+  "purpose": "Phase-0b G0 admissibility gate for the AXION-LGS task family (re-run after inconclusive harness-sanity failure)",
+  "prepared_at_utc": "2026-11-09T13:37:34.261261+00:00",
+  "prepared_by": "AXION primary engineering agent",
+  "authorization_required": true,
+  "run_history": [
+    {
+      "run": 1,
+      "pre_registration_version": "1.0",
+      "status": "inconclusive_harness_sanity_failed",
+      "decision": "no_decision",
+      "report": "phase0-output/phase0-gate-20261109T133555Z.json",
+      "note": "600/600 gate tasks completed, but harness sanity failed (trivial 0.767, enumeration 0.467 vs 0.95) because of harness defects D1/D2. No threshold was changed; v1.1 fixes only harness correctness/completeness. See PRE-REGISTRATION.md \u00a710."
+    }
+  ],
+  "harness_defects_fixed_in_v1_1": [
+    "D1: enumeration never checked leaf targets (size-0 sanity tasks unsolvable).",
+    "D2: trivial hand rule covered only (X,Y); now all four leaf pairings (50 candidates), which strengthens the control."
+  ],
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1200,
+    "output_dir": "phase0-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-lgs/phase0_gate.py --output-dir phase0-output --cap-seconds 1200",
+    "network": "none",
+    "installs": "none",
+    "retries": "none"
+  },
+  "gate_decision_rule": {
+    "pooled_enumeration_solve_rate_max": 0.4,
+    "worst_seed_enumeration_solve_rate_max": 0.5,
+    "pooled_random_solve_rate_max": 0.2,
+    "pooled_trivial_solve_rate_max": 0.2,
+    "sanity_min_trivial_rate": 0.95,
+    "sanity_min_enumeration_rate": 0.95,
+    "complete_run_required": true
+  },
+  "files": [
+    {
+      "path": "axion-lgs/config.py",
+      "role": "code",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "code",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/generator.py",
+      "role": "code",
+      "sha256": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "bytes": 4197
+    },
+    {
+      "path": "axion-lgs/baselines.py",
+      "role": "code",
+      "sha256": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "bytes": 4808
+    },
+    {
+      "path": "axion-lgs/phase0_gate.py",
+      "role": "code",
+      "sha256": "0a3d100fba16d2dfaae1e71e15b990dedb57b70857a0d3fead70b21b4d3441f2",
+      "bytes": 13274
+    },
+    {
+      "path": "axion-lgs/PRE-REGISTRATION.md",
+      "role": "pre-registration",
+      "sha256": "51f39374eb3bd487f12e2104ea2f1850f5086631ac01c7e82bc4d12cebb7f8c9",
+      "bytes": 8429
+    }
+  ],
+  "config_snapshot": {
+    "DEFAULT_CAP_SECONDS": 1200.0,
+    "DEFAULT_OUTPUT_DIR": "phase0-output",
+    "EASY_SANITY_MIN_ENUMERATION_RATE": 0.95,
+    "EASY_SANITY_MIN_TRIVIAL_RATE": 0.95,
+    "EASY_SANITY_TASKS": 30,
+    "ENUM_MAX_NODES_PER_TASK": 20000,
+    "ENUM_MAX_SECONDS_PER_TASK": 2.0,
+    "G0_MAX_ENUMERATION_SEED_RATE": 0.5,
+    "G0_MAX_ENUMERATION_SOLVE_RATE": 0.4,
+    "G0_MAX_RANDOM_SOLVE_RATE": 0.2,
+    "G0_MAX_TRIVIAL_SOLVE_RATE": 0.2,
+    "GATE_SEEDS": [
+      7001,
+      7002,
+      7003
+    ],
+    "MIN_COMPOSITION_DEPTH": 5,
+    "MODULUS": 16,
+    "OBSERVATION_COUNT": 6,
+    "PACKAGE_VERSION": "0.1.1",
+    "PROBE_COUNT": 4,
+    "PROGRAM_INTERNAL_NODES": 6,
+    "RANDOM_MAX_SAMPLES_PER_TASK": 2000,
+    "TASKS_PER_SEED": 200
+  },
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? phase0-output/",
+      "?? preflight-output/"
+    ]
+  },
+  "non_claims": [
+    "G0 is an admissibility test of a synthetic task family, not a learning result.",
+    "It trains nothing, proves no capability, and supports no novelty/efficiency/superiority claim.",
+    "It decides only whether Phase 1 (engine build) may proceed."
+  ],
+  "notes": [
+    "No code in this package was executed while producing this manifest.",
+    "PRE-REGISTRATION.md is currently matched by the repository .gitignore '*.md' rule; its SHA-256 here is the integrity anchor.",
+    "The run report records the same code hashes; any mismatch invalidates the run."
+  ]
+}

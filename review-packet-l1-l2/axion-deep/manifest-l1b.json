@@ -1,0 +1,161 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-deep",
+  "package_version": "0.6.0",
+  "kind": "L1b_replication_of_learned_decomposition",
+  "pre_registration": "axion-deep/L1B-REPLICATION-PRE-REGISTRATION.md",
+  "pre_registration_sha256": "783b4a97b47dce7d9a30f99673f3867bbb5b2be764f74928f552d5a7b7fdf615",
+  "status": "prepared_unrun",
+  "replicating": {
+    "experiment": "L1_learned_decomposition_from_self_solved_shallow_tasks",
+    "result_report": "l1-output/l1-20261110T015813Z.json",
+    "result": "PASS (learned 1.000 vs plain 0.0133; brute 0.000; random tables 0.000; handcoded 1.000)",
+    "original_seeds": [
+      9601,
+      9602,
+      9603
+    ]
+  },
+  "replication_seeds": [
+    9701,
+    9702,
+    9703
+  ],
+  "prepared_at_utc": "2026-11-10T02:00:02.761383+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 ('just do it').",
+    "scope": "one bounded replication run; no capability claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "cap_seconds": 1800,
+    "output_dir": "l1-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-deep/l1b_replication.py --output-dir l1-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none"
+  },
+  "frozen_rule": {
+    "setup": {
+      "plain_max": 0.2,
+      "brute_max": 0.1,
+      "handcoded_min": 0.8,
+      "outer_op_coverage_min": 0.98
+    },
+    "pass": {
+      "learned_gain_min": 0.3,
+      "learned_rate_min": 0.5
+    },
+    "fail": {
+      "learned_gain_max": 0.1
+    },
+    "no_threshold_movement": true
+  },
+  "provenance_note": "L1 harness records L1 artifact hashes only; this manifest externally attests the runner and replication pre-registration. Written before the run.",
+  "files": [
+    {
+      "path": "axion-deep/l1b_replication.py",
+      "role": "code",
+      "description": "L1b replication runner (only changes eval seeds)",
+      "sha256": "2837e831d4ae24ecd5a77d96227ba5ad167b129b3d631d8efebc8480f6e26502",
+      "bytes": 902
+    },
+    {
+      "path": "axion-deep/L1B-REPLICATION-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this replication pre-registration",
+      "sha256": "783b4a97b47dce7d9a30f99673f3867bbb5b2be764f74928f552d5a7b7fdf615",
+      "bytes": 4541
+    },
+    {
+      "path": "axion-deep/l1_experiment.py",
+      "role": "frozen_l1",
+      "description": "unchanged L1 harness",
+      "sha256": "86990b1df629ea0a635464ef678feebea9d25182936e8decc6e344d9c25c0b08",
+      "bytes": 16883
+    },
+    {
+      "path": "axion-deep/l1_config.py",
+      "role": "frozen_l1",
+      "description": "unchanged L1 config",
+      "sha256": "6318f1f979fb0cbe438ae784c34c76f6e454c8003aaf54126da5be8790653f3c",
+      "bytes": 2475
+    },
+    {
+      "path": "axion-deep/learned_decomp.py",
+      "role": "frozen_l1",
+      "description": "unchanged L1 learned-decomposition module",
+      "sha256": "c3daa59d21a2e5b16131851c64620179a23875c9b58d15c7f427775ebaf51321",
+      "bytes": 7614
+    },
+    {
+      "path": "axion-deep/deep_family.py",
+      "role": "frozen_l1",
+      "description": "unchanged G0c family generator",
+      "sha256": "2482add814702f992a33ae64b7fd2fc06f562d0e03353e1770fe5e381f41f442",
+      "bytes": 3288
+    },
+    {
+      "path": "axion-deep/deep_engine.py",
+      "role": "frozen_l1",
+      "description": "unchanged G0c arms",
+      "sha256": "f09c66ba100cf106aef48f109347771941fe87171ea2b87ff112a9f227b4b232",
+      "bytes": 9882
+    },
+    {
+      "path": "axion-deep/g0c_filter.py",
+      "role": "frozen_l1",
+      "description": "unchanged G0c-v2 filter",
+      "sha256": "69e5e5f66a181de10263de865e1eb92696dbd37c961214ade4e638449d431bc4",
+      "bytes": 1652
+    },
+    {
+      "path": "axion-lgs/config.py",
+      "role": "frozen_dependency",
+      "description": "frozen base config",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "frozen_dependency",
+      "description": "frozen DSL",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "frozen_dependency",
+      "description": "frozen motif library",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-deep/",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? g0c-output/",
+      "?? g0c2-output/",
+      "?? l1-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? phase2d-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No general capability, novelty, efficiency, robustness, language, or frontier claim.",
+    "Single machine, invoker-run, runtime unmonitored, not independently reviewed, uncommitted."
+  ]
+}

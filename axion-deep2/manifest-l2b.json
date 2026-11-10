@@ -1,0 +1,144 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-deep2",
+  "package_version": "0.7.0",
+  "kind": "L2b_replication_of_domain_transfer",
+  "pre_registration": "axion-deep2/L2B-REPLICATION-PRE-REGISTRATION.md",
+  "pre_registration_sha256": "a0a324b31a2e2dc4c10404c9f04adccd3bb67017eba1e5d4c67ea715fac0852c",
+  "status": "prepared_unrun",
+  "replicating": {
+    "experiment": "L2_domain_transfer_learned_decomposition",
+    "result_report": "l2-output/l2-20261110T022209Z.json",
+    "result": "PASS (learned 1.000 vs plain 0.000; brute 0.000; random tables 0.000; hand-coded ceiling 1.000)",
+    "original_seeds": [
+      9801,
+      9802,
+      9803
+    ]
+  },
+  "replication_seeds": [
+    9901,
+    9902,
+    9903
+  ],
+  "prepared_at_utc": "2026-11-10T02:24:10.589247+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 ('do it') approving the frozen L2 run; fresh-seed replication part of the stated post-PASS protocol.",
+    "scope": "one bounded replication run; no capability claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "cap_seconds": 1800,
+    "output_dir": "l2-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-deep2/l2b_replication.py --output-dir l2-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none"
+  },
+  "frozen_rule": {
+    "setup": {
+      "plain_max": 0.2,
+      "brute_max": 0.1,
+      "handcoded_min": 0.8,
+      "op_coverage_min": 0.98,
+      "both_argument_tables_required": true
+    },
+    "pass": {
+      "learned_gain_min": 0.3,
+      "learned_rate_min": 0.5
+    },
+    "fail": {
+      "learned_gain_max": 0.1
+    },
+    "thresholds_copied_unchanged_from_L1": true,
+    "no_threshold_movement": true
+  },
+  "provenance_note": "L2 harness records L2 artifact hashes only; this manifest externally attests the runner and replication pre-registration. Written before the run.",
+  "files": [
+    {
+      "path": "axion-deep2/l2b_replication.py",
+      "role": "code",
+      "description": "L2b replication runner (only changes eval seeds)",
+      "sha256": "4535cd7c58ef918e50903c2beddae5b877f0d0a9f28099f996f3346a09c3012b",
+      "bytes": 911
+    },
+    {
+      "path": "axion-deep2/L2B-REPLICATION-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this replication pre-registration",
+      "sha256": "a0a324b31a2e2dc4c10404c9f04adccd3bb67017eba1e5d4c67ea715fac0852c",
+      "bytes": 4379
+    },
+    {
+      "path": "axion-deep2/l2_experiment.py",
+      "role": "frozen_l2",
+      "description": "unchanged L2 harness",
+      "sha256": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "bytes": 19881
+    },
+    {
+      "path": "axion-deep2/l2_config.py",
+      "role": "frozen_l2",
+      "description": "unchanged L2 config",
+      "sha256": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "bytes": 2444
+    },
+    {
+      "path": "axion-deep2/l2_dsl.py",
+      "role": "frozen_l2",
+      "description": "unchanged Z13 DSL",
+      "sha256": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "bytes": 2799
+    },
+    {
+      "path": "axion-deep2/l2_family.py",
+      "role": "frozen_l2",
+      "description": "unchanged L2 family",
+      "sha256": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "bytes": 3746
+    },
+    {
+      "path": "axion-deep2/l2_engine.py",
+      "role": "frozen_l2",
+      "description": "unchanged L2 arms",
+      "sha256": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "bytes": 12464
+    },
+    {
+      "path": "axion-deep2/l2_filter.py",
+      "role": "frozen_l2",
+      "description": "unchanged L2 filter",
+      "sha256": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "bytes": 1105
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-deep/",
+      "?? axion-deep2/",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? g0c-output/",
+      "?? g0c2-output/",
+      "?? l1-output/",
+      "?? l2-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? phase2d-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No general capability, novelty, efficiency, robustness, language, or frontier claim.",
+    "Single machine, invoker-run, runtime unmonitored, not independently reviewed, uncommitted."
+  ]
+}

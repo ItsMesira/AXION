@@ -1,0 +1,171 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-lgs",
+  "package_version": "0.4.0",
+  "kind": "E2c_composition_only_curriculum_transfer",
+  "pre_registration": "axion-lgs/PHASE2C-PRE-REGISTRATION.md",
+  "pre_registration_version": "1.0",
+  "pre_registration_sha256": "63f1d652cf569f63a8f7110bad086ec02ec2f8e34ee41284ba1ae614e70e0ca9",
+  "status": "prepared_unrun",
+  "purpose": "Harder transfer test after E2/E2b PASS: remove the human-designed isolating curriculum. Training targets are composed TRAIN-split tasks only; ask whether the same bounded self-supervised expert iteration bootstraps a transferable function-keyed macro library.",
+  "basis": {
+    "e2_confirmatory": "phase2-output/phase2-g0b-e2-20261109T141741Z.json (PASS; C3 1.000 vs C0 0.275)",
+    "e2b_replication": "phase2-output/phase2-g0b-e2-20261109T141903Z.json (PASS; C3 1.000 vs C0 0.300)",
+    "gap_addressed": "E2's isolating curriculum directly exposed each reusable sub-skill; E2c removes that scaffold."
+  },
+  "hypotheses": {
+    "H_bootstrap": "Composition-only self-training yields enough macro library to transfer: PASS under frozen rule.",
+    "H_curriculum_needed": "No meaningful gain (<= 0.05): the human-designed isolating curriculum is load-bearing for E2.",
+    "hold": "Anything else: no claim; redesign requires new pre-registration."
+  },
+  "prepared_at_utc": "2026-11-10T00:05:21.369388+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 ('do it') for the Lead's listed next steps: designated independent review/replication of E2+E2b, then a pre-registered harder transfer test.",
+    "scope": "one bounded confirmatory G0b+E2c run on fresh seeds 9201-9203; no capability, frontier, or scaling claim"
+  },
+  "conditional_execution": "Confirmatory run proceeds only after concurrent independent-context audits of E2/E2b return no fatal validity finding; otherwise the run is cancelled before execution and reported as cancelled, not as a result.",
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "phase2c-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-lgs/phase2c_experiment.py --output-dir phase2c-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none",
+    "runtime_integrity": "harness verifies these hashes and the pre-registration hash at runtime; mismatch => harness_error exit 2"
+  },
+  "frozen_rule": {
+    "g0b": {
+      "max_plain_solve_rate": 0.5,
+      "min_oracle_macro_solve_rate": 0.8
+    },
+    "e2c": {
+      "pass": {
+        "c3_minus_c0_min": 0.15,
+        "c3_gte_oracle_minus": 0.15
+      },
+      "fail": {
+        "c3_minus_c0_max": 0.05
+      },
+      "no_threshold_movement": true,
+      "thresholds_copied_unchanged_from_e2": true
+    },
+    "diagnostics_only_not_decision_relevant": [
+      "learned motif coverage by full 256-input function identity",
+      "training solved counts per round",
+      "learned op order and macro reprs"
+    ]
+  },
+  "experiment_config": {
+    "curriculum": "composition_only",
+    "seeds": [
+      9201,
+      9202,
+      9203
+    ],
+    "train_task_count": 200,
+    "train_task_source": "structured.make_structured_task(seed, i, 'train') for i in 0..199 (TRAIN motif pairs only)",
+    "eval_task_index_start": 1000,
+    "eval_task_count": 200,
+    "expert_rounds": 2,
+    "node_budget_per_task": 20000,
+    "seconds_per_task": 2.0,
+    "macro_min_size": 2,
+    "macro_max_size": 2,
+    "macro_min_count": 3,
+    "macro_max_count": 8,
+    "op_prior_pseudocount": 1.0,
+    "example_count_actual": 24,
+    "metadata_note": "E2/E2b reports recorded config.family.example_count=10 (base config var) while tasks used 24; E2c records 24 (reporting-only correction)."
+  },
+  "files": [
+    {
+      "path": "axion-lgs/config.py",
+      "role": "frozen_dependency",
+      "description": "Phase-0 base config (modulus, budgets, G0 gate constants)",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "frozen_dependency",
+      "description": "12-op binary DSL over Z16 with exact interpreter",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/generator.py",
+      "role": "frozen_dependency",
+      "description": "Phase-0 random depth-6 program generator (not used for E2c tasks)",
+      "sha256": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "bytes": 4197
+    },
+    {
+      "path": "axion-lgs/baselines.py",
+      "role": "frozen_dependency",
+      "description": "frozen Phase-0 behavior-equivalence helper used by engine",
+      "sha256": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "bytes": 4808
+    },
+    {
+      "path": "axion-lgs/engine.py",
+      "role": "frozen_dependency",
+      "description": "engine v0.2.2: expert iteration, function-keyed macros, reuse pass",
+      "sha256": "8f879b915def24ff7e5243ccf0953777a1763127b1ac3a5e20e27a50a42f0785",
+      "bytes": 10443
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "frozen_dependency",
+      "description": "structured-skill family: 8 human-authored motifs, pair splits, task builder",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-lgs/phase2c_config.py",
+      "role": "code",
+      "description": "E2c frozen config (curriculum=composition_only; E2 values copied unchanged)",
+      "sha256": "b1ecc54676e8826b4d4be4c56ff9a158a94132bbf77569df6fa93bddd44904e7",
+      "bytes": 2100
+    },
+    {
+      "path": "axion-lgs/phase2c_experiment.py",
+      "role": "code",
+      "description": "E2c G0b + composition-only transfer screen harness",
+      "sha256": "5994ff6d40ce84d15c15547c64289b810827910151d67d3830ceb7d63311162f",
+      "bytes": 20520
+    },
+    {
+      "path": "axion-lgs/PHASE2C-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this pre-registration (frozen before the confirmatory run)",
+      "sha256": "63f1d652cf569f63a8f7110bad086ec02ec2f8e34ee41284ba1ae614e70e0ca9",
+      "bytes": 9931
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No general capability, novelty, efficiency, language, or assistant-superiority claim.",
+    "No frontier comparison exists; the frontier arm remains not_run under the no-spend/no-API rule.",
+    "A PASS would be a narrow synthetic mechanism result requiring independent replication and review; a FAIL is equally narrow."
+  ]
+}

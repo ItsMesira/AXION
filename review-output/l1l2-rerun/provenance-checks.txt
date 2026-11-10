@@ -1,0 +1,31 @@
+packet: AXION L1/L1b + L2/L2b independent review packet created: 2026-11-10T02:31:22.354027+00:00
+
+[1] Archived reports: workspace original vs review-manifest vs packet copy
+l1-output/l1-20261110T015813Z.json
+  workspace=93964572e64e36113b6c03d586bbb1df16dadc64c925788dbacdc4eb469c5026
+  packet   =93964572e64e36113b6c03d586bbb1df16dadc64c925788dbacdc4eb469c5026
+  manifest =93964572e64e36113b6c03d586bbb1df16dadc64c925788dbacdc4eb469c5026
+  all_equal=True
+l1-output/l1-20261110T020002Z.json
+  workspace=5d1f5902acb957d5b3d11666db8f5cc900f3c6f3c8869f3656de9e44cdbed2e1
+  packet   =5d1f5902acb957d5b3d11666db8f5cc900f3c6f3c8869f3656de9e44cdbed2e1
+  manifest =5d1f5902acb957d5b3d11666db8f5cc900f3c6f3c8869f3656de9e44cdbed2e1
+  all_equal=True
+l2-output/l2-20261110T022209Z.json
+  workspace=16594a289877aca00cd603e92d66574157522e007bf3a287bed2b0a63351e917
+  packet   =16594a289877aca00cd603e92d66574157522e007bf3a287bed2b0a63351e917
+  manifest =16594a289877aca00cd603e92d66574157522e007bf3a287bed2b0a63351e917
+  all_equal=True
+l2-output/l2-20261110T022410Z.json
+  workspace=d3162c038ace535503ce2ba295cb29ac97b9b959c37603694730b228ef4e3b6f
+  packet   =d3162c038ace535503ce2ba295cb29ac97b9b959c37603694730b228ef4e3b6f
+  manifest =d3162c038ace535503ce2ba295cb29ac97b9b959c37603694730b228ef4e3b6f
+  all_equal=True
+
+[2] External replication manifests attest runner + prereg (current files)
+axion-deep/manifest-l1b.json: prereg_sha=783b4a97b47dce7d9a30f99673f3867bbb5b2be764f74928f552d5a7b7fdf615 prereg_current=783b4a97b47dce7d9a30f99673f3867bbb5b2be764f74928f552d5a7b7fdf615 match=True
+  axion-deep/l1b_replication.py: current=2837e831d4ae24ecd5a77d96227ba5ad167b129b3d631d8efebc8480f6e26502 manifest=2837e831d4ae24ecd5a77d96227ba5ad167b129b3d631d8efebc8480f6e26502 match=True
+  axion-deep/L1B-REPLICATION-PRE-REGISTRATION.md: current=783b4a97b47dce7d9a30f99673f3867bbb5b2be764f74928f552d5a7b7fdf615 manifest=783b4a97b47dce7d9a30f99673f3867bbb5b2be764f74928f552d5a7b7fdf615 match=True
+axion-deep2/manifest-l2b.json: prereg_sha=a0a324b31a2e2dc4c10404c9f04adccd3bb67017eba1e5d4c67ea715fac0852c prereg_current=a0a324b31a2e2dc4c10404c9f04adccd3bb67017eba1e5d4c67ea715fac0852c match=True
+  axion-deep2/l2b_replication.py: current=4535cd7c58ef918e50903c2beddae5b877f0d0a9f28099f996f3346a09c3012b manifest=4535cd7c58ef918e50903c2beddae5b877f0d0a9f28099f996f3346a09c3012b match=True
+  axion-deep2/L2B-REPLICATION-PRE-REGISTRATION.md: current=a0a324b31a2e2dc4c10404c9f04adccd3bb67017eba1e5d4c67ea715fac0852c manifest=a0a324b31a2e2dc4c10404c9f04adccd3bb67017eba1e5d4c67ea715fac0852c match=True

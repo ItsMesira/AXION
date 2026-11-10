@@ -1,0 +1,45 @@
+{
+  "verdict": "FAIL",
+  "execution_status": "executed_by_invoker_not_independently_reviewed",
+  "pass_gates": {
+    "C1_query_accuracy": true,
+    "C2_family_accuracy": true,
+    "C3_margin_over_amsr": true,
+    "C4_family_margin": true,
+    "C5_primitive_recovery": false,
+    "C6_symbolic_oracle_gap": true,
+    "C7_oracle_dag_consistency": true
+  },
+  "hold_gates": {
+    "H1_query_accuracy": true,
+    "H2_family_accuracy": true,
+    "H3_margin_over_amsr": true,
+    "H4_seeds_beating_amsr": true,
+    "H5_primitive_recovery": false
+  },
+  "metrics": {
+    "bsrn_query_mean": 0.9094509548611112,
+    "bsrn_query_min_seed": 0.8621419270833334,
+    "amsr_query_mean": 0.3511827256944444,
+    "margin_mean": 0.5582682291666667,
+    "seed_margins": [
+      0.513671875,
+      0.49853515625000006,
+      0.66259765625
+    ],
+    "family_margins": {
+      "F1": 0.5946180555555556,
+      "F2": 0.5794270833333334,
+      "F3": 0.6338975694444444,
+      "F4": 0.42513020833333337
+    },
+    "bsrn_recovery": {
+      "fraction_mean": 0.7777777777777777,
+      "fraction_min_seed": 0.6666666666666666,
+      "entry_accuracy_mean": 0.9175347222222222,
+      "matched_mean": 4.666666666666667
+    },
+    "oracle_gap": 0.09054904513888884,
+    "oracle_dag_margin": -0.00027126736111116045
+  }
+}

@@ -1,0 +1,4 @@
+l1b exit=0 elapsed_wall=79s
+l2b exit=0 elapsed_wall=110s
+l1 exit=0 elapsed_wall=156s
+l2 exit=0 elapsed_wall=109s

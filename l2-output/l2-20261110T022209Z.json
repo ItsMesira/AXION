@@ -1,0 +1,526 @@
+{
+  "experiment": "L2_domain_transfer_learned_decomposition",
+  "package_version": "0.7.0",
+  "started_at_utc": "2026-11-10T02:22:09.603302+00:00",
+  "status": "pass",
+  "decision": "learned_domain_transfer_pass",
+  "dev_mode": false,
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "cap_seconds": 1800.0,
+    "output_dir": "/Users/blue/Projects/AXION/l2-output",
+    "note": "Bounded pre-registered run; no capability claim; owner instruction 2026-11-10 (domain-transfer requirements)."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "numpy_used": false
+  },
+  "artifacts": {
+    "pre_registration_sha256": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+    "manifest_sha256": "b28dfcbabc52b0c090e115dbf7f4483622740c7b669e6a65eeeeea9fe191b276",
+    "code_sha256": {
+      "axion-deep2/l2_config.py": "fc06e0a8e443f0ded6e2733c9ca64a3347e7fd5c3dcfe01a32ed758c9f9a867f",
+      "axion-deep2/l2_dsl.py": "2a450a3ff752accfcd3ddf259991cab2c734e3cbf2f8904d28e7eb6c561ab21c",
+      "axion-deep2/l2_family.py": "a33a67c83554429c575467d7253fa7f8a8fc82860ffd4eeeeaa82c362ce889cf",
+      "axion-deep2/l2_engine.py": "906b0d52afdccfe50a6dd1d00163b65d524b6ec530d74a10b63e3da13e321f40",
+      "axion-deep2/l2_filter.py": "58e22d88486616b60c4482eb8cdc8b0ea9b780aecfb0cfa03dc98f3710b67755",
+      "axion-deep2/l2_experiment.py": "6d5748e225ad899b56318ee140dbcc8514c8cc4f5a6c29dd347cf41d24ed46ea",
+      "axion-deep2/L2-PRE-REGISTRATION.md": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2"
+    }
+  },
+  "freeze_integrity": {
+    "manifest_present": true,
+    "manifest_sha256": "b28dfcbabc52b0c090e115dbf7f4483622740c7b669e6a65eeeeea9fe191b276",
+    "files_checked": 7,
+    "files_matched": 7,
+    "mismatches": [],
+    "pre_registration_sha256": "a9e23c79ec19e24afe6bf06d5b670aaa84ef1213cb908244d583b054f5e55ce2",
+    "pre_registration_match": true,
+    "passed": true
+  },
+  "config": {
+    "package_version": "0.7.0",
+    "domain": "Z_13 arithmetic (prime); entirely different operator set from L1",
+    "operator_names": [
+      "sum",
+      "diff",
+      "shift3",
+      "lin2a",
+      "lin5a",
+      "lin7a",
+      "diff4b",
+      "lin3a",
+      "prod",
+      "prod2",
+      "square",
+      "prod3a"
+    ],
+    "invertible_ops": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "motifs": [
+      "shift3(lin5a(X,X),Y)",
+      "shift3(lin5a(X,Y),Y)",
+      "lin2a(lin7a(X,Y),X)",
+      "lin2a(lin7a(Y,Y),X)",
+      "lin5a(diff4b(X,X),Y)",
+      "lin5a(diff4b(Y,X),Y)",
+      "lin7a(lin3a(X,Y),Y)",
+      "lin3a(shift3(X,Y),X)"
+    ],
+    "task_shape": {
+      "depth1": "op1(motif_i, motif_j) (size 5)",
+      "depth3": "op3(op2(motif_k, op1(motif_i, motif_j)), motif_l) (size 11, second-argument inner inversion)"
+    },
+    "seeds": [
+      9801,
+      9802,
+      9803
+    ],
+    "eval_task_count": 100,
+    "eval_op_budget": 480000,
+    "degeneracy_filter_op_budget": 2000000,
+    "train_task_count": 3000,
+    "train_op_budget": 480000,
+    "train_index_start": 200000,
+    "required_op_coverage": 0.98,
+    "pass_margin_over_plain": 0.3,
+    "pass_min_learned_rate": 0.5,
+    "fail_margin_over_plain": 0.1,
+    "thresholds_copied_unchanged_from_L1": true,
+    "arms": [
+      "C0_plain",
+      "C1_brute_lookup",
+      "C2_handcoded",
+      "C3_learned",
+      "C4_random_tables"
+    ]
+  },
+  "sanity": {
+    "motifs_distinct_and_non_degenerate": true,
+    "task_shapes_ok": true,
+    "distinct_eval_task_hashes": 50,
+    "distinct_tasks_ok": true,
+    "passed": true
+  },
+  "l2": {
+    "per_seed": {
+      "9801": {
+        "C0_plain": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C1_brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C2_handcoded": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 52102.32,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C3_learned": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 55770.24,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C4_random_tables": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 130560.0,
+          "reasons": {
+            "exhausted": 100
+          }
+        }
+      },
+      "9802": {
+        "C0_plain": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C1_brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C2_handcoded": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 49373.52,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C3_learned": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 52319.76,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C4_random_tables": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 130560.0,
+          "reasons": {
+            "exhausted": 100
+          }
+        }
+      },
+      "9803": {
+        "C0_plain": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C1_brute_lookup": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 480024.0,
+          "reasons": {
+            "op_cap": 100
+          }
+        },
+        "C2_handcoded": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 51870.96,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C3_learned": {
+          "tasks": 100,
+          "solved": 100,
+          "solve_rate": 1.0,
+          "mean_ops": 55629.36,
+          "reasons": {
+            "solved": 100
+          }
+        },
+        "C4_random_tables": {
+          "tasks": 100,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "mean_ops": 130560.0,
+          "reasons": {
+            "exhausted": 100
+          }
+        }
+      }
+    },
+    "summary": {
+      "C0_plain": {
+        "tasks": 300,
+        "solved": 0,
+        "solve_rate": 0.0
+      },
+      "C1_brute_lookup": {
+        "tasks": 300,
+        "solved": 0,
+        "solve_rate": 0.0
+      },
+      "C2_handcoded": {
+        "tasks": 300,
+        "solved": 300,
+        "solve_rate": 1.0
+      },
+      "C3_learned": {
+        "tasks": 300,
+        "solved": 300,
+        "solve_rate": 1.0
+      },
+      "C4_random_tables": {
+        "tasks": 300,
+        "solved": 0,
+        "solve_rate": 0.0
+      }
+    },
+    "checks": {
+      "plain_hard": true,
+      "brute_not_forced": true,
+      "headroom_exists": true,
+      "table_setup_ok": true
+    },
+    "setup": {
+      "per_seed": {
+        "9801": {
+          "model": {
+            "train_attempts": 3000,
+            "train_solved": 3000,
+            "train_seconds": 2.516,
+            "usable_arg1": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "usable_arg2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "conflict_arg1": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "conflict_arg2": [
+              8,
+              9,
+              11
+            ],
+            "coverage_arg1": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0,
+              "6": 1.0,
+              "7": 1.0,
+              "8": 0.929,
+              "9": 0.929,
+              "10": 0.5385,
+              "11": 0.929
+            },
+            "coverage_arg2": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0,
+              "6": 1.0,
+              "7": 1.0,
+              "8": 0.929,
+              "9": 0.929,
+              "10": 1.0,
+              "11": 0.929
+            }
+          },
+          "coverage_ok": true,
+          "usable_ok": true
+        },
+        "9802": {
+          "model": {
+            "train_attempts": 3000,
+            "train_solved": 3000,
+            "train_seconds": 2.516,
+            "usable_arg1": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "usable_arg2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "conflict_arg1": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "conflict_arg2": [
+              8,
+              9,
+              11
+            ],
+            "coverage_arg1": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0,
+              "6": 1.0,
+              "7": 1.0,
+              "8": 0.929,
+              "9": 0.929,
+              "10": 0.5385,
+              "11": 0.929
+            },
+            "coverage_arg2": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0,
+              "6": 1.0,
+              "7": 1.0,
+              "8": 0.929,
+              "9": 0.929,
+              "10": 1.0,
+              "11": 0.929
+            }
+          },
+          "coverage_ok": true,
+          "usable_ok": true
+        },
+        "9803": {
+          "model": {
+            "train_attempts": 3000,
+            "train_solved": 3000,
+            "train_seconds": 2.488,
+            "usable_arg1": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "usable_arg2": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10
+            ],
+            "conflict_arg1": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "conflict_arg2": [
+              8,
+              9,
+              11
+            ],
+            "coverage_arg1": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0,
+              "6": 1.0,
+              "7": 1.0,
+              "8": 0.929,
+              "9": 0.929,
+              "10": 0.5385,
+              "11": 0.929
+            },
+            "coverage_arg2": {
+              "0": 1.0,
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0,
+              "6": 1.0,
+              "7": 1.0,
+              "8": 0.929,
+              "9": 0.929,
+              "10": 1.0,
+              "11": 0.929
+            }
+          },
+          "coverage_ok": true,
+          "usable_ok": true
+        }
+      },
+      "coverage_ok": true,
+      "usable_ok": true,
+      "checks": {
+        "plain_hard": true,
+        "brute_not_forced": true,
+        "headroom_exists": true,
+        "table_setup_ok": true
+      },
+      "ok": true
+    },
+    "learned_gain": 1.0,
+    "learned_minus_handcoded": 0.0,
+    "learned_minus_random": 1.0,
+    "decision": "learned_domain_transfer_pass",
+    "status": "pass",
+    "exit_code": 0
+  },
+  "elapsed_seconds": 99.729,
+  "finished_at_utc": "2026-11-10T02:23:49.332662+00:00"
+}

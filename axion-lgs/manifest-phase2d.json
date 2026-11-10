@@ -1,0 +1,211 @@
+{
+  "manifest_version": "1.0",
+  "package": "axion-lgs",
+  "package_version": "0.4.2",
+  "kind": "E2d_reuse_pass_ablation_guidance_attribution",
+  "pre_registration": "axion-lgs/PHASE2D-PRE-REGISTRATION.md",
+  "pre_registration_version": "1.0",
+  "pre_registration_sha256": "6879b82373ef960f3e136106846a56878ffc639269ba4efd5a965eed6dae9fff",
+  "status": "prepared_unrun",
+  "purpose": "Attribute the E2/E2b gain: do learned abstractions guide bounded search, or is the gain entirely the exhaustive reuse-pass composition table? Evaluated with the reuse pass disabled for test conditions.",
+  "basis": {
+    "e2_report": "phase2-output/phase2-g0b-e2-20261109T141741Z.json (PASS, narrowed by audit)",
+    "e2b_report": "phase2-output/phase2-g0b-e2-20261109T141903Z.json (PASS, narrowed by audit)",
+    "e2c_report": "phase2c-output/phase2c-g0b-e2c-20261110T001258Z.json (HOLD; composition-only curriculum)",
+    "audit_record": "axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md (reuse pass makes E2 outcome structurally forced)",
+    "gap_addressed": "Audit-prescribed direction 3 of 3: reuse-pass ablation."
+  },
+  "hypotheses": {
+    "guide_positive": "Learned macros raise no-reuse bounded-search solve rate by >= +0.15 over plain.",
+    "composition_only": "Gain <= +0.05: E2 gain is the exhaustive reuse-pass composition table; learned abstractions do not measurably guide search.",
+    "hold": "Anything else: no claim; new pre-registration required."
+  },
+  "prepared_at_utc": "2026-11-10T00:35:40.436662+00:00",
+  "authorization": {
+    "basis": "Owner instruction 2026-11-10 ('continue') following the reported next step: one non-forced pre-registration frozen before any dev smoke on its confirmatory seeds.",
+    "scope": "one bounded confirmatory G0b+E2d mechanism-attribution run on fresh seeds 9301-9303; no capability or scaling claim"
+  },
+  "proposed_run": {
+    "interpreter": "/opt/homebrew/bin/python3.14",
+    "python_version_expected": "3.14.7",
+    "dependencies": "Python standard library only (no numpy)",
+    "cap_seconds": 1800,
+    "output_dir": "phase2d-output",
+    "command": "/opt/homebrew/bin/python3.14 axion-lgs/phase2d_experiment.py --output-dir phase2d-output --cap-seconds 1800",
+    "network": "none",
+    "installs": "none",
+    "retries": "none",
+    "runtime_integrity": "harness verifies these hashes and the pre-registration hash at runtime; mismatch => harness_error exit 2"
+  },
+  "frozen_rule": {
+    "g0b": {
+      "max_plain_solve_rate": 0.5,
+      "min_oracle_macro_solve_rate": 0.8
+    },
+    "setup": {
+      "required_per_seed_coverage": 7,
+      "required_pooled_coverage": 8,
+      "min_reference_reuse_rate": 0.8,
+      "equivalence_probe_tasks_per_seed": 20,
+      "equivalence_required": true,
+      "failure_result": "no attribution (exit 2 if equivalence mismatch, exit 3 if setup not reproduced)"
+    },
+    "primary": {
+      "comparison": "C2_macros_no_reuse - C0_plain_no_reuse",
+      "guidance_positive_min": 0.15,
+      "reuse_composition_only_max": 0.05,
+      "no_threshold_movement": true
+    }
+  },
+  "conditions": {
+    "C0_plain_no_reuse": {
+      "op_order": "default",
+      "macros": "none",
+      "reuse_pass": false
+    },
+    "C1_prior_no_reuse": {
+      "op_order": "learned",
+      "macros": "none",
+      "reuse_pass": false
+    },
+    "C2_macros_no_reuse": {
+      "op_order": "default",
+      "macros": "learned",
+      "reuse_pass": false,
+      "role": "primary"
+    },
+    "C3_prior_macros_no_reuse": {
+      "op_order": "learned",
+      "macros": "learned",
+      "reuse_pass": false
+    },
+    "C4_reference_table": {
+      "op_order": "default",
+      "macros": "learned",
+      "reuse_pass": true,
+      "role": "E2 reference"
+    }
+  },
+  "experiment_config": {
+    "curriculum": "isolated_motifs (same as E2)",
+    "seeds": [
+      9301,
+      9302,
+      9303
+    ],
+    "dev_seeds": [
+      8301,
+      8302,
+      8303
+    ],
+    "train_task_count": 200,
+    "eval_task_index_start": 1000,
+    "eval_task_count": 200,
+    "expert_rounds": 2,
+    "node_budget_per_task": 20000,
+    "seconds_per_task": 2.0,
+    "macro_min_size": 2,
+    "macro_max_size": 2,
+    "macro_min_count": 3,
+    "macro_max_count": 8,
+    "op_prior_pseudocount": 1.0,
+    "example_count_actual": 24,
+    "dev_smoke": "phase2d-output/phase2d-dev-20261110T003447Z.json (dev seeds only; not evidence)"
+  },
+  "files": [
+    {
+      "path": "axion-lgs/config.py",
+      "role": "frozen_dependency",
+      "description": "Phase-0 base config",
+      "sha256": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "bytes": 1757
+    },
+    {
+      "path": "axion-lgs/dsl.py",
+      "role": "frozen_dependency",
+      "description": "12-op binary DSL over Z16 with exact interpreter",
+      "sha256": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "bytes": 2655
+    },
+    {
+      "path": "axion-lgs/generator.py",
+      "role": "frozen_dependency",
+      "description": "Phase-0 random program generator (not used for E2d tasks)",
+      "sha256": "51a21aa6ff1f3c03ed31a621256529ff2f4bcfee3238d49eadabc9b774b2667c",
+      "bytes": 4197
+    },
+    {
+      "path": "axion-lgs/baselines.py",
+      "role": "frozen_dependency",
+      "description": "frozen behavior-equivalence helper used by engine",
+      "sha256": "847a0f5de3317c838163e323a06fe8713700af8437e55684b09dd67be12123e6",
+      "bytes": 4808
+    },
+    {
+      "path": "axion-lgs/engine.py",
+      "role": "frozen_dependency",
+      "description": "engine v0.2.2: expert iteration, macros, reuse pass (training + stage A)",
+      "sha256": "8f879b915def24ff7e5243ccf0953777a1763127b1ac3a5e20e27a50a42f0785",
+      "bytes": 10443
+    },
+    {
+      "path": "axion-lgs/structured.py",
+      "role": "frozen_dependency",
+      "description": "structured-skill family (8 motifs, pair splits, task builder)",
+      "sha256": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c",
+      "bytes": 5449
+    },
+    {
+      "path": "axion-lgs/phase2d_config.py",
+      "role": "code",
+      "description": "E2d frozen config (ablation; E2 values copied unchanged)",
+      "sha256": "3be76765a5bfdceceb913aa4acb9a0c58c483660ccc924823ec2417d8389d5fa",
+      "bytes": 3182
+    },
+    {
+      "path": "axion-lgs/phase2d_engine.py",
+      "role": "code",
+      "description": "faithful enumeration variant with reuse PASS ON/OFF + outcome attribution",
+      "sha256": "17d451170c03906aa3449d410621c84739893b93b95e040768e78c70dbd6db6f",
+      "bytes": 6053
+    },
+    {
+      "path": "axion-lgs/phase2d_experiment.py",
+      "role": "code",
+      "description": "E2d G0b + reuse-pass ablation harness",
+      "sha256": "d9aa6ed0379e1f78033aa7afdf818a26c6235f1c82dd3c9bf20e9321bc096dd8",
+      "bytes": 23276
+    },
+    {
+      "path": "axion-lgs/PHASE2D-PRE-REGISTRATION.md",
+      "role": "protocol",
+      "description": "this pre-registration (frozen before the confirmatory run)",
+      "sha256": "6879b82373ef960f3e136106846a56878ffc639269ba4efd5a965eed6dae9fff",
+      "bytes": 9291
+    }
+  ],
+  "git": {
+    "head": "6c782e9460f7cd0b38b7e3088c8b918dd5b0842e",
+    "head_short": "6c782e9",
+    "status_porcelain": [
+      "M README.md",
+      " M axion-engine-next/IMPLEMENTATION-NOTES.md",
+      " M axion-engine-next/decision.md",
+      "?? axion-engine-next/preflight.py",
+      "?? axion-lgs/",
+      "?? benchmark-output/",
+      "?? phase0-output/",
+      "?? phase1-output/",
+      "?? phase2-output/",
+      "?? phase2c-output/",
+      "?? phase2d-output/",
+      "?? preflight-output/",
+      "?? review-output/"
+    ]
+  },
+  "non_claims": [
+    "No general capability, novelty, efficiency, language, or assistant-superiority claim.",
+    "No frontier comparison exists; the frontier arm remains not_run under the no-spend/no-API rule.",
+    "Either outcome is a narrow synthetic mechanism-attribution result; it does not warrant scaling."
+  ]
+}
