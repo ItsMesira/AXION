@@ -311,15 +311,15 @@
       "path": "axion-engine-next/decision.md",
       "role": "decision_record_corrected",
       "description": "ADRs incl. ADR-015",
-      "sha256": "da178cb55fbc41a6bd9cdcb167ad1203deff07dd20f8816cc596afa8b7f869b5",
-      "bytes": 37929
+      "sha256": "9907f459f6ea93a90c51114ea67586d89012a7c921b1fcacc5693e3eddcd44c5",
+      "bytes": 38038
     },
     {
       "path": "AXION-CURRENT-PLAN-AND-CONTEXT.md",
       "role": "context_corrected",
       "description": "§32 review / corrected boundary",
-      "sha256": "15194a69e48b9824fbc58eae39b7591e14005ea3bb33260ac4073636aac3979d",
-      "bytes": 140585
+      "sha256": "3b525d54a40b2917e42fa9f7a86bcedada2735562490eb4f28934026842e1f32",
+      "bytes": 140816
     },
     {
       "path": "axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md",
