@@ -272,3 +272,19 @@ Record the curve as a **narrow descriptive result**: within this frozen syntheti
 ### Evidence paths
 
 `axion-deep4/DATAEFF-PRE-REGISTRATION.md`, `axion-deep4/manifest-dataeff.json`, `axion-deep4/DATAEFF-RESULTS-2026-11-10.md`, `dataeff-output/dataeff-20261110T131541Z.json`, project context §34.
+
+---
+
+## ADR-017: G0d Non-Forced Design Line Closed for the Tabular Mechanism After Three Rejected Dev Designs
+
+### Context
+
+Following ADR-015, the audit-prescribed genuinely non-forced test was pursued in AXION-deep3 (G0d family-admissibility gate covering audit conditions (a)–(d)). Three designs were built and **dev-piloted only** (no confirmatory seeds, no frozen preregistration): v1 fixed chain (template-forced, P1 = 0.983; admission filter restored the invertible-outer-operator bias); v2 variable shapes at 4×-budget admission (P1 = 0.467 but C2@gate = 0.633 < 0.80 and non-first-invertible root 0.233 < 0.25); v3 equal-depth shapes, 2× admission tier, invertibility-aware solver scheduling and a shallow-representation probe (6 of 7 checks; C2@gate = 0.8000 marginal, P1 = 0.4667, all 12 ops and all 4 shapes present with homogeneous depth; structural (i) non-first-invertible root = 0.1833 < 0.25 failed).
+
+### Decision
+
+**Close the G0d non-forced design line for the current tabular inverse-table mechanism.** The blocker is mechanistic, not a threshold-tuning issue: every equal-depth shape forces a root+middle decomposition, so the truly non-invertible operators {mul, and, or, max, min} have no generic structured route and enter the admitted set only through accidental alternative 24-example representations; invertibility-based headroom and audit condition (b) are in direct tension for this mechanism. No G0d pre-registration was ever frozen, no G0d confirmatory seeds were run, no threshold was moved, and no NF1 learning arm exists. Retain the negative design result. **Reopening requires a new mechanism proposal whose headroom does not depend on operator invertibility** (e.g. learned search guidance over a general solver, with its own design — E2d found no guidance signal in the LGS line), or an explicit owner decision to change the family spec/thresholds before any freeze with the bias disclosed. No further G0d redesign is planned without such a decision.
+
+### Evidence paths
+
+`axion-deep3/G0D-V1-DEV-PILOT-NOTES.md`, `axion-deep3/G0D-V2-DEV-PILOT-NOTES.md`, `axion-deep3/G0D-V3-DEV-PILOT-NOTES.md`, the `g0d-output/` dev reports (v1/v2/v3, all `dev_mode: true`), project context §33.

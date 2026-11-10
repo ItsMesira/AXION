@@ -98,6 +98,8 @@ def family_name_for(family_version: str) -> str:
         return C.V1_FAMILY_NAME
     if family_version == "G0d-v2":
         return C.V2_FAMILY_NAME
+    if family_version == "G0d-v3":
+        return C.V3_FAMILY_NAME
     raise ValueError(f"unknown family_version {family_version!r}")
 
 
@@ -108,26 +110,35 @@ def config_snapshot(
     cap_seconds: float,
     family_version: str = C.FAMILY_VERSION,
 ) -> dict:
-    v2 = family_version == "G0d-v2"
+    v1 = family_version == "G0d-v1"
+    shapes = F.shapes_for(family_version)
+    if family_version == "G0d-v2":
+        shape_text = (
+            "uniform over the 5 full-binary-tree shapes over 4 motif leaves "
+            "and 3 composition ops (v2)"
+        )
+        depth_text = "varies by shape: %s" % (C.PROGRAM_DEPTH_RANGE,)
+    elif family_version == "G0d-v3":
+        shape_text = (
+            "uniform over the 4 equal-depth full-binary-tree shapes over 4 motif "
+            "leaves and 3 composition ops (v3; depth-4 balanced shape dropped)"
+        )
+        depth_text = C.V1_PROGRAM_DEPTH
+    else:
+        shape_text = "fixed left-comb chain op3(op2(op1(motif_i,motif_j),motif_k),motif_l) (v1)"
+        depth_text = C.V1_PROGRAM_DEPTH
     return {
         "package_version": C.PACKAGE_VERSION,
         "harness_version": C.HARNESS_VERSION,
         "family_version": family_version,
         "family": {
             "name": family_name_for(family_version),
-            "shape": (
-                "uniform over the 5 full-binary-tree shapes over 4 motif leaves "
-                "and 3 composition ops (v2)"
-                if v2
-                else "fixed left-comb chain op3(op2(op1(motif_i,motif_j),motif_k),motif_l) (v1)"
-            ),
-            "shapes": list(C.SHAPES) if v2 else ["left_comb"],
-            "shape_draw": "uniform over shapes" if v2 else "fixed",
+            "shape": shape_text,
+            "shapes": list(shapes),
+            "shape_draw": "uniform over shapes" if not v1 else "fixed",
             "chain_depth": C.CHAIN_DEPTH,
             "program_nodes": C.PROGRAM_NODES,
-            "program_depth": (
-                "varies by shape: %s" % (C.PROGRAM_DEPTH_RANGE,) if v2 else C.V1_PROGRAM_DEPTH
-            ),
+            "program_depth": depth_text,
             "examples": C.EXAMPLE_COUNT,
             "motifs": C.N_MOTIFS,
             "operator_set": list(C.OPERATOR_SET),
@@ -154,6 +165,17 @@ def config_snapshot(
             "brute_filter_seconds": C.BRUTE_FILTER_SECONDS,
             "structured_filter_op_budget": F.structured_filter_op_budget(family_version),
             "structured_filter_seconds": C.C2_FILTER_SECONDS,
+            "shallow_probe": (
+                {
+                    "max_size": C.SHALLOW_PROBE_MAX_SIZE,
+                    "op_budget": C.SHALLOW_PROBE_OP_BUDGET,
+                    "seconds": C.SHALLOW_PROBE_SECONDS,
+                    "leaves": "8 motif atoms + X/Y leaves",
+                    "coverage_note": "declared cheaper proxy: size-1 fully, deterministic prefix of size-2 within the sub-budget",
+                }
+                if family_version == "G0d-v3"
+                else None
+            ),
             "filter_evaluation_order": list(C.FILTER_EVALUATION_ORDER),
         },
         "solver_bounds": {
@@ -165,6 +187,13 @@ def config_snapshot(
                 "M2 guessed one-level operand + exact inverse tables",
                 "M3 guess-and-check for non-invertible operators (bounded K1 forward candidates + exact preimage masks)",
             ],
+            "c2_scheduling": (
+                "v3 invertibility-aware root-op scheduling: phase 1 interleaves "
+                "M1 for invertible candidate root ops with BOUNDED M3 (%d guesses/"
+                "orientation) at non-invertible candidate root ops; phase 2 extends "
+                "M3; phase 3 runs M2. No full M2/M1 sweep precedes the M3 chance."
+                % C.V3_M3_INITIAL_GUESSES_PER_ORIENTATION
+            ),
         },
         "thresholds": {
             "gate_max_plain_solve_rate": C.GATE_MAX_PLAIN_SOLVE_RATE,
@@ -173,7 +202,7 @@ def config_snapshot(
             "p1_template_forced_threshold": C.P1_TEMPLATE_FORCED_THRESHOLD,
         },
         "structural_checks": {
-            "applicable": v2,
+            "applicable": not v1,
             "min_non_first_invertible_root_fraction": C.STRUCT_MIN_NON_FIRST_INVERTIBLE_ROOT_FRACTION,
             "require_all_12_ops_at_composition_positions": C.STRUCT_REQUIRE_ALL_12_OPS,
             "require_all_5_shapes": C.STRUCT_REQUIRE_ALL_5_SHAPES,
@@ -265,10 +294,14 @@ def freeze_integrity() -> dict:
 # Sanity checks (harness integrity; must pass before any gate evaluation).
 # ---------------------------------------------------------------------------
 def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
+    v1 = family_version == "G0d-v1"
     v2 = family_version == "G0d-v2"
-    depth_min, depth_max = (
-        C.PROGRAM_DEPTH_RANGE if v2 else (C.V1_PROGRAM_DEPTH, C.V1_PROGRAM_DEPTH)
-    )
+    v3 = family_version == "G0d-v3"
+    expected_shapes = F.shapes_for(family_version)
+    if v2:
+        depth_min, depth_max = C.PROGRAM_DEPTH_RANGE
+    else:
+        depth_min = depth_max = C.V1_PROGRAM_DEPTH
     probes = [
         F.make_candidate(seed, candidate_id, family_version) for candidate_id in range(3)
     ]
@@ -289,7 +322,7 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
         and len(probe["examples"]) == C.EXAMPLE_COUNT
         and len({(x, y) for x, y, _ in probe["examples"]}) == C.EXAMPLE_COUNT
         and all(0 <= op < C.N_OPERATORS for op in probe["ops"])
-        and (probe["shape"] in C.SHAPES if v2 else probe["shape"] == "left_comb")
+        and probe["shape"] in expected_shapes
         for probe in probes
     )
 
@@ -314,7 +347,7 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
     )
 
     # Raw-draw diversity: no invertibility restriction anywhere in generation,
-    # and (v2) all shapes are drawn.
+    # and all shapes for the version are drawn.
     raw_ops = set()
     raw_shapes = set()
     for candidate_id in range(64):
@@ -322,9 +355,7 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
         raw_ops.update(candidate["ops"])
         raw_shapes.add(candidate["shape"])
     operator_diversity_ok = len(raw_ops) == C.N_OPERATORS
-    shape_diversity_ok = (
-        len(raw_shapes) == C.N_SHAPES if v2 else raw_shapes == {"left_comb"}
-    )
+    shape_diversity_ok = len(raw_shapes) == len(expected_shapes)
 
     # The admission-tier structured solver must actually solve the probe task at
     # the version's tier budget and its solution must verify on the examples.
@@ -337,6 +368,38 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
         solved_program is not None and F.program_behavior_is_target(solved_program, task_a)
     )
 
+    # v3 shallow-representation probe sanity: a synthetic size-1 atom
+    # composition must be caught by the bounded probe.
+    shallow_probe_ok = True
+    shallow_probe_detail = None
+    if v3:
+        from dsl import node as _node
+        from structured import MOTIFS as _MOTIFS
+
+        shallow_program = _node(0, _MOTIFS[0], _MOTIFS[1])
+        shallow_task = {
+            "examples": task_a["examples"],
+            "target_behavior": E.program_behavior(shallow_program, task_a["examples"]),
+        }
+        sp_program, sp_ops, sp_reason, sp_info = E.shallow_probe(
+            shallow_task,
+            C.SHALLOW_PROBE_OP_BUDGET,
+            C.SHALLOW_PROBE_SECONDS,
+            C.SHALLOW_PROBE_MAX_SIZE,
+        )
+        shallow_probe_ok = sp_program is not None
+        shallow_probe_detail = {
+            "synthetic_size1_atom_composition_caught": sp_program is not None,
+            "reason": sp_reason,
+            "probe_ops": sp_ops,
+            "info": sp_info,
+            "declared": {
+                "max_size": C.SHALLOW_PROBE_MAX_SIZE,
+                "op_budget": C.SHALLOW_PROBE_OP_BUDGET,
+                "seconds": C.SHALLOW_PROBE_SECONDS,
+            },
+        }
+
     inverse_sanity = E.inverse_tables_sanity()
     depth2 = F.depth_le_2_diagnostics()
     budget_ok = (
@@ -348,7 +411,10 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
         and 0.0 <= C.GATE_MIN_STRUCTURED_SOLVE_RATE <= 1.0
         and 0.0 < C.P1_TEMPLATE_FORCED_THRESHOLD <= 1.0
         and (C.C2_FILTER_OP_BUDGET == 4 * C.OP_BUDGET_PER_TASK if v2 else True)
+        and (C.C3_FILTER_OP_BUDGET == 2 * C.OP_BUDGET_PER_TASK if v3 else True)
+        and (C.SHALLOW_PROBE_OP_BUDGET < C.OP_BUDGET_PER_TASK if v3 else True)
         and (len(C.SHAPES) == 5 if v2 else True)
+        and (len(C.V3_SHAPES) == 4 if v3 else True)
     )
     seeds_ok = (
         len(set(C.DEV_SEEDS)) == 3
@@ -359,7 +425,7 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
         "shape_ok": {
             "passed": shape_ok,
             "probes": probe_shapes,
-            "note": "program size 11, depth in the version's allowed range, 24 unique example pairs, ops in full 0-11 set",
+            "note": "program size 11, homogeneous version depth, 24 unique example pairs, ops in full 0-11 set",
         },
         "determinism_ok": {"passed": determinism_ok},
         "admission_probe_ok": {
@@ -377,7 +443,8 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
         "shape_diversity_ok": {
             "passed": shape_diversity_ok,
             "shapes_seen": sorted(raw_shapes),
-            "note": "v2 draws uniformly over all 5 full-binary-tree shapes",
+            "shapes_expected": list(expected_shapes),
+            "note": "v2 draws 5 shapes; v3 draws the 4 equal-depth shapes",
         },
         "structured_solver_ok": {
             "passed": structured_ok,
@@ -385,6 +452,11 @@ def sanity_checks(seed: int, family_version: str = C.FAMILY_VERSION) -> dict:
             "ops": solver_ops,
             "tier_op_budget": tier_budget,
             "note": "the admission-tier C2 solved the admitted probe task and its solution verifies on the visible examples",
+        },
+        "shallow_probe_sanity": {
+            "passed": shallow_probe_ok,
+            "detail": shallow_probe_detail,
+            "note": "v3 shallow-representation probe catches a synthetic size-1 atom composition within the declared sub-budget",
         },
         "inverse_table_sanity": inverse_sanity,
         "full_domain_degeneracy_table": depth2,
@@ -441,6 +513,43 @@ def _per_shape_rates(seed_blocks, arm_names) -> dict:
     return per_shape
 
 
+def _per_root_op_rates(seed_blocks, arm_names) -> dict:
+    """C2/C0/C1/P1 rates grouped by the generator's ROOT composition operator."""
+    per_root = {}
+    for block in seed_blocks.values():
+        for record in block["per_task"]:
+            entry = per_root.setdefault(
+                str(record["root_op"]),
+                {
+                    "tasks": 0,
+                    "root_op_first_invertible": record["root_op_first_invertible"],
+                    "arms": {name: {"solved": 0} for name in arm_names},
+                },
+            )
+            entry["tasks"] += 1
+            for name in arm_names:
+                if record[name]["solved"]:
+                    entry["arms"][name]["solved"] += 1
+    for entry in per_root.values():
+        for name in arm_names:
+            entry["arms"][name]["solve_rate"] = (
+                entry["arms"][name]["solved"] / entry["tasks"] if entry["tasks"] else 0.0
+            )
+    return per_root
+
+
+def _c2_solved_by_path(seed_blocks) -> dict:
+    paths = {}
+    for block in seed_blocks.values():
+        for record in block["per_task"]:
+            c2 = record["c2_structured"]
+            if not c2["solved"]:
+                continue
+            path = c2["reason"]
+            paths[path] = paths.get(path, 0) + 1
+    return paths
+
+
 def run_gate(
     seeds,
     eval_count: int,
@@ -449,7 +558,9 @@ def run_gate(
     family_version: str = C.FAMILY_VERSION,
 ) -> dict:
     started = time.monotonic()
+    v1 = family_version == "G0d-v1"
     v2 = family_version == "G0d-v2"
+    v3 = family_version == "G0d-v3"
     arms_for_seed = list(E.gate_arms_for(family_version)) + (
         list(E.PROBE_ARMS) if include_p1 else []
     )
@@ -461,6 +572,8 @@ def run_gate(
         "generation_attempts": 0,
         "rejections": {reason: 0 for reason in C.FILTER_EVALUATION_ORDER},
         "degenerate_detail": {mode: 0 for mode in C.DEGENERACY_CHECK_MODES},
+        "shallow_probe_admitted_probe_ops": 0,
+        "shallow_probe_admitted_probe_creations": 0,
         "candidates_drawn": 0,
     }
     admitted_tasks_all = []
@@ -503,6 +616,9 @@ def run_gate(
                 "family_version": family_version,
                 "shape": task["shape"],
                 "root_op": task["ops_by_position"]["root"][0],
+                "root_op_first_invertible": (
+                    task["ops_by_position"]["root"][0] in E.FIRST_INVERTIBLE_OPS
+                ),
                 "ops_generator": task["ops"],
                 "ops_by_position": task["ops_by_position"],
                 "motif_indices": task["motif_indices"],
@@ -524,6 +640,13 @@ def run_gate(
             filter_totals["rejections"][reason] += value
         for reason, value in filter_stats["degenerate_detail"].items():
             filter_totals["degenerate_detail"][reason] += value
+        if filter_stats.get("shallow_probe"):
+            filter_totals["shallow_probe_admitted_probe_ops"] += filter_stats[
+                "shallow_probe"
+            ]["admitted_task_probe_ops_total"]
+            filter_totals["shallow_probe_admitted_probe_creations"] += filter_stats[
+                "shallow_probe"
+            ]["admitted_task_probe_creations_total"]
 
     summary = {}
     for name in arm_names:
@@ -545,8 +668,10 @@ def run_gate(
         "headroom_ok": summary["c2_structured"]["solve_rate"] >= C.GATE_MIN_STRUCTURED_SOLVE_RATE,
     }
     family_ops = F.op_histograms(admitted_tasks_all)
-    structural_admitted = F.structural_stats(admitted_tasks_all)
+    structural_admitted = F.structural_stats(admitted_tasks_all, family_version)
     per_shape = _per_shape_rates(seed_blocks, arm_names)
+    per_root_op = _per_root_op_rates(seed_blocks, arm_names)
+    c2_solved_by_path = _c2_solved_by_path(seed_blocks)
     p1_rate = summary["p1_template"]["solve_rate"] if include_p1 else None
     forcedness = {
         "probe": "p1_template",
@@ -559,7 +684,7 @@ def run_gate(
             and p1_rate >= C.P1_TEMPLATE_FORCED_THRESHOLD
         ),
         "note": (
-            "v1: report-only forcedness probe per draft section 1; v2: structural "
+            "v1: report-only forcedness probe per draft section 1; v2/v3: structural "
             "check (iv) requires P1 < the same threshold on the admitted set."
         ),
     }
@@ -572,14 +697,15 @@ def run_gate(
         "op3_first_invertible_fraction": family_ops["invertible_counts"]["op3_first_invertible"]
         / max(1, len(admitted_tasks_all)),
         "note": (
-            "Back-compatible flat op-slot view (v1 semantics). For v2 the "
+            "Back-compatible flat op-slot view (v1 semantics). For v2/v3 the "
             "authoritative admitted-set structure is the 'structural' section "
             "(root/middle/inner op distributions, shapes, non-first-invertible root fraction)."
         ),
     }
     structural_checks = {}
-    structural_applicable = v2
+    structural_applicable = not v1
     if structural_applicable:
+        shape_check_key = "all_4_shapes_ok" if v3 else "all_5_shapes_ok"
         structural_checks = {
             "non_first_invertible_root_fraction_ok": (
                 structural_admitted["non_first_invertible_root_fraction"]
@@ -588,7 +714,7 @@ def run_gate(
             "all_12_ops_at_composition_positions_ok": bool(
                 structural_admitted["all_12_ops_at_composition_positions"]
             ),
-            "all_5_shapes_ok": bool(structural_admitted["all_shapes_present"]),
+            shape_check_key: bool(structural_admitted["all_shapes_present"]),
             "p1_below_forcedness_threshold_ok": bool(
                 include_p1
                 and p1_rate is not None
@@ -600,23 +726,68 @@ def run_gate(
         "family_version": family_version,
         "admitted_set": structural_admitted,
         "per_shape_arm_rates": per_shape,
+        "per_root_op_arm_rates": per_root_op,
+        "c2_gate_solved_by_path": c2_solved_by_path,
+        "c2_gate_rate_by_root_invertibility": (
+            {
+                "first_invertible_root": (
+                    sum(
+                        1
+                        for block in seed_blocks.values()
+                        for record in block["per_task"]
+                        if record["root_op_first_invertible"]
+                        and record["c2_structured"]["solved"]
+                    )
+                    / max(
+                        1,
+                        sum(
+                            1
+                            for block in seed_blocks.values()
+                            for record in block["per_task"]
+                            if record["root_op_first_invertible"]
+                        ),
+                    )
+                ),
+                "non_first_invertible_root": (
+                    sum(
+                        1
+                        for block in seed_blocks.values()
+                        for record in block["per_task"]
+                        if not record["root_op_first_invertible"]
+                        and record["c2_structured"]["solved"]
+                    )
+                    / max(
+                        1,
+                        sum(
+                            1
+                            for block in seed_blocks.values()
+                            for record in block["per_task"]
+                            if not record["root_op_first_invertible"]
+                        ),
+                    )
+                ),
+            }
+            if not v1
+            else None
+        ),
         "checks": structural_checks,
         "passed": all(structural_checks.values()) if structural_applicable else None,
     }
     filter_guarantees = {
         "c1_solve_rate_filter_guaranteed": True,
-        "c2_solve_rate_filter_guaranteed": not v2,
+        "c2_solve_rate_filter_guaranteed": v1,
         "interpretation": (
             "C1 is filter-guaranteed near 0 by the brute-resistance admission filter. "
             + (
                 "v1: C2@gate was filter-guaranteed to 1.000 by the gate-budget "
                 "structured-solvability filter (circular; the v1 pilot failure). "
-                "v2: the structured-solvability filter is a 4x-gate-budget existence "
-                "tier, so C2@gate is MEASURED and is not filter-guaranteed."
-                if v2
+                "v2/v3: the structured-solvability filter is an existence tier "
+                "(v2 4x, v3 2x gate budget), so C2@gate is MEASURED and is not "
+                "filter-guaranteed."
+                if not v1
                 else ""
             )
-            + " The load-bearing v2 numbers are C0, C2@gate, P1, and the admitted-set "
+            + " The load-bearing numbers are C0, C2@gate, P1, and the admitted-set "
             "structural checks."
         ),
     }
@@ -658,6 +829,20 @@ def run_gate(
             "degenerate_detail": filter_totals["degenerate_detail"],
             "degeneracy_check_modes": list(C.DEGENERACY_CHECK_MODES),
             "structured_filter_op_budget": F.structured_filter_op_budget(family_version),
+            "shallow_probe": (
+                {
+                    "max_size": C.SHALLOW_PROBE_MAX_SIZE,
+                    "op_budget": C.SHALLOW_PROBE_OP_BUDGET,
+                    "admitted_task_probe_ops_total": filter_totals[
+                        "shallow_probe_admitted_probe_ops"
+                    ],
+                    "admitted_task_probe_creations_total": filter_totals[
+                        "shallow_probe_admitted_probe_creations"
+                    ],
+                }
+                if v3
+                else None
+            ),
             "admitted_fraction_of_draws": (
                 filter_totals["tasks"] / filter_totals["candidates_drawn"]
                 if filter_totals["candidates_drawn"]
@@ -766,6 +951,8 @@ def write_report(
     stamp = datetime.strptime(started_utc[:19], "%Y-%m-%dT%H:%M:%S").strftime("%Y%m%dT%H%M%SZ")
     if family_version == "G0d-v2":
         prefix = C.V2_DEV_REPORT_PREFIX if dev_mode else C.V2_REPORT_PREFIX
+    elif family_version == "G0d-v3":
+        prefix = C.V3_DEV_REPORT_PREFIX if dev_mode else C.V3_REPORT_PREFIX
     else:
         prefix = C.DEV_REPORT_PREFIX if dev_mode else C.REPORT_PREFIX
     path = output_dir / f"{prefix}-{stamp}.json"
@@ -826,7 +1013,9 @@ def main(argv=None) -> int:
 
     dev_mode = bool(args.dev_mode)
     family_version = args.family_version
+    v1 = family_version == "G0d-v1"
     v2 = family_version == "G0d-v2"
+    v3 = family_version == "G0d-v3"
     seeds = C.DEV_SEEDS if dev_mode else C.CONFIRMATORY_SEEDS
     eval_count = C.DEV_TASK_COUNT if dev_mode else C.EVAL_TASK_COUNT
     requested_cap = float(args.cap_seconds)
@@ -908,8 +1097,9 @@ def main(argv=None) -> int:
             "structured_filter_tier_note": (
                 "v1 admission required C2 at the GATE budget (filter-guaranteed; the "
                 "documented v1 pilot failure). v2 admission is a 4x-gate-budget "
-                "existence tier, so C2@gate is measured, not guaranteed."
-                if v2
+                "existence tier and v3 a 2x-gate-budget existence tier, so C2@gate is "
+                "measured, not guaranteed."
+                if not v1
                 else "v1: C2 at the gate budget (kept verbatim for reruns)."
             ),
             "order_note": (
@@ -926,11 +1116,11 @@ def main(argv=None) -> int:
                 "non_forcedness_ok": "c1_brute solve_rate <= %s" % C.GATE_MAX_BRUTE_SOLVE_RATE,
                 "headroom_ok": "c2_structured solve_rate >= %s" % C.GATE_MIN_STRUCTURED_SOLVE_RATE,
             },
-            "v2_structural_checks": {
+            "structural_checks_v2_v3": {
                 "non_first_invertible_root_fraction_ok": ">= %s"
                 % C.STRUCT_MIN_NON_FIRST_INVERTIBLE_ROOT_FRACTION,
                 "all_12_ops_at_composition_positions_ok": True,
-                "all_5_shapes_ok": True,
+                "all_4_shapes_ok_v3_or_all_5_shapes_ok_v2": True,
                 "p1_below_forcedness_threshold_ok": "p1 template solve_rate < %s"
                 % C.STRUCT_P1_MAX_SOLVE_RATE,
             },
@@ -983,7 +1173,7 @@ def main(argv=None) -> int:
                     deadline - started, 3
                 )
                 gate = report["gate"]
-                if v2:
+                if not v1:
                     checks_all = dict(gate["checks"])
                     checks_all.update(gate["structural"]["checks"])
                     failed_checks = [name for name, value in checks_all.items() if not value]
@@ -995,7 +1185,7 @@ def main(argv=None) -> int:
                         report["status"] = "gate_failed"
                         report["decision"] = "family_not_admissible"
                         report["decision_reason"] = (
-                            "failed v2 checks: " + ", ".join(failed_checks)
+                            "failed structural checks: " + ", ".join(failed_checks)
                         )
                         exit_code = 1
                 else:

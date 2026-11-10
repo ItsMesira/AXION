@@ -43,8 +43,8 @@ FAMILY VERSIONS (config switch ``FAMILY_VERSION``; gate override
     positions; the P1 chain-template probe is a structural check (P1 < 0.95).
 """
 
-PACKAGE_VERSION = "0.2.0"
-HARNESS_VERSION = "G0d-draft-harness-v0.2"
+PACKAGE_VERSION = "0.3.0"
+HARNESS_VERSION = "G0d-draft-harness-v0.3"
 
 # ---------------------------------------------------------------------------
 # Frozen read-only dependency imports (paths relative to the workspace root).
@@ -75,13 +75,19 @@ FROZEN_DEPENDENCY_PATHS = (
 # IMPORTANT (non-forcedness condition (b) of the draft): operators are drawn
 # uniformly from the FULL 12-operator set at all composition positions.
 # ---------------------------------------------------------------------------
-FAMILY_VERSION = "G0d-v2"
-SUPPORTED_FAMILY_VERSIONS = ("G0d-v1", "G0d-v2")
+FAMILY_VERSION = "G0d-v3"
+SUPPORTED_FAMILY_VERSIONS = ("G0d-v1", "G0d-v2", "G0d-v3")
 V1_FAMILY_NAME = "G0d-depth3-chain-full-12op"   # v1 committed family name (back-compatible)
 V2_FAMILY_NAME = "G0d-v2-variable-shape-depth3-full-12op"
-FAMILY_NAME = V2_FAMILY_NAME        # resolved from FAMILY_VERSION at runtime
+V3_FAMILY_NAME = "G0d-v3-equal-depth-variable-shape-full-12op"
+FAMILY_NAME = V3_FAMILY_NAME        # resolved from FAMILY_VERSION at runtime
+# v2 shapes: all 5 full-binary-tree shapes over 4 motif leaves (program depth 4 or 5).
 SHAPES = ("left_comb", "mixed_left", "balanced", "mixed_right", "right_comb")
 N_SHAPES = len(SHAPES)
+# v3 shapes: the four composition-depth-3 shapes (DSL program depth homogeneous 5);
+# the depth-4 balanced shape is DROPPED (v2 pilot: it is shallower and forcedness-leaky).
+V3_SHAPES = ("left_comb", "mixed_left", "mixed_right", "right_comb")
+N_V3_SHAPES = len(V3_SHAPES)
 N_MOTIFS = 8
 N_OPERATORS = 12
 N_LEAVES = 2
@@ -151,10 +157,24 @@ BRUTE_FILTER_OP_BUDGET = 2_000_000          # 4x gate budget
 BRUTE_FILTER_MAX_ROUNDS = 3                 # same composition arm as eval C1
 BRUTE_FILTER_SECONDS = 3.0
 C2_FILTER_OP_BUDGET = 4 * OP_BUDGET_PER_TASK    # v2: 1,920,000 ops existence tier
+C3_FILTER_OP_BUDGET = 2 * OP_BUDGET_PER_TASK    # v3: 960,000 ops existence tier
 C2_FILTER_SECONDS = 5.0                          # generation-time time cap, C2 tier
 V1_C2_FILTER_OP_BUDGET = OP_BUDGET_PER_TASK      # v1: gate budget (preserved)
+# v3 shallow-representation filter ("shallow probe"): plain bounded bottom-up
+# enumeration over the atom library (8 motifs + the two leaves as atoms) up to
+# SHALLOW_PROBE_MAX_SIZE compound operator nodes, with a declared generation-time
+# sub-budget (charged in elementary ops; NOT part of the 480k arm budget).  A
+# candidate whose 24-example behavior is matched by such a shallow program is
+# rejected ("shallow_representable").  The sub-budget is deliberately bounded:
+# within it the probe covers compound size 1 fully and only the deterministic
+# prefix of size 2; this is recorded (explored creations / partial coverage) and
+# is a declared cheaper proxy for a full size<=7 check.
+SHALLOW_PROBE_MAX_SIZE = 7
+SHALLOW_PROBE_OP_BUDGET = 240_000
+SHALLOW_PROBE_SECONDS = 2.0
 FILTER_EVALUATION_ORDER = (
     "degenerate_full_domain",               # full 256-input shallowness checks
+    "shallow_representable",                # v3 shallow probe (atoms+leaves, size<=7, sub-budget)
     "structured_unsolvable",                # C2 at the version's filter tier
     "brute_solvable",                       # C1 at 4x gate budget
 )
@@ -177,6 +197,10 @@ FILTER_EVALUATION_ORDER = (
 # ---------------------------------------------------------------------------
 C2_MAX_COMPOUND_DEPTH = 3
 P1_MAX_COMPOUND_DEPTH = 3           # template-given probe (report-only)
+# v3 C2 scheduling fix: in phase 1, a non-invertible root operator gets a
+# BOUNDED guess-and-check attempt at its position in the root-op loop (before
+# any full M2/M1 sweep); phase 2 then extends M3 with the remaining budget.
+V3_M3_INITIAL_GUESSES_PER_ORIENTATION = 120
 
 # ---------------------------------------------------------------------------
 # v2 pre-registered-style STRUCTURAL checks on the admitted set (report, and
@@ -218,6 +242,8 @@ REPORT_PREFIX = "g0d-gate"                 # v1 report prefix (back-compatible)
 DEV_REPORT_PREFIX = "g0d-gate-dev"
 V2_REPORT_PREFIX = "g0d-v2-gate"
 V2_DEV_REPORT_PREFIX = "g0d-v2-gate-dev"
+V3_REPORT_PREFIX = "g0d-v3-gate"
+V3_DEV_REPORT_PREFIX = "g0d-v3-gate-dev"
 
 # ---------------------------------------------------------------------------
 # Freeze / manifest machinery.  The confirmatory run REQUIRES both markers and
@@ -260,25 +286,31 @@ OP_ACCOUNTING = {
         "noninvertible_guess_and_check_m3_per_guess": 2 * EXAMPLE_COUNT,
         "candidate_verification": "program_size * %d" % EXAMPLE_COUNT,
         "atom_composition_table_build": (N_LEAVES + N_MOTIFS) ** 2 * N_OPERATORS * EXAMPLE_COUNT,
+        "shallow_probe_generation_time_only": 1,
     },
     "uncharged": (
         "precomputed motif/leaf atom behaviors (same convention as E2 macro atoms); "
         "code-generated exact inverse tables; dict/set lookups and control flow"
     ),
     "enforcement": "checked before each spend; no arm may exceed OP_BUDGET_PER_TASK",
+    "generation_time_probes": (
+        "the v3 shallow-representation probe is charged in the same elementary-op unit "
+        "but is generation-time only (not part of any arm's 480,000-op budget); its "
+        "declared sub-budget is SHALLOW_PROBE_OP_BUDGET"
+    ),
 }
 
 # ---------------------------------------------------------------------------
 # Non-claims / status markers repeated in every report.
 # ---------------------------------------------------------------------------
 STATUS_NOTE = (
-    "DRAFT harness v0.2 implementing the G0d design of "
-    "axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md plus the v2 variable-shape "
-    "family (FAMILY_VERSION switch) after the v1 dev pilot showed the fixed "
-    "chain family was still template-forced. The draft is NOT frozen, no "
-    "confirmatory run is authorized, no manifest is written, and a dev smoke "
-    "is disclosed dev-only evidence (never a gate verdict). No learning arm "
-    "(NF1) is implemented."
+    "DRAFT harness v0.3 implementing the G0d design of "
+    "axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md plus the v2/v3 variable-shape "
+    "families (FAMILY_VERSION switch) after the v1 dev pilot showed the fixed "
+    "chain family was still template-forced and the v2 pilot showed headroom/"
+    "structural failures. The draft is NOT frozen, no confirmatory run is "
+    "authorized, no manifest is written, and a dev smoke is disclosed dev-only "
+    "evidence (never a gate verdict). No learning arm (NF1) is implemented."
 )
 NON_CLAIMS = (
     "No learning, guidance, transfer, capability, novelty, efficiency, "

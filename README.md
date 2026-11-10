@@ -131,14 +131,20 @@ only** — never confirmatory seeds:
 |---|---|---|
 | **G0d v1** — fixed depth-3 chain, full 12-op draws, admit only tasks the generic structured solver solves at the gate budget | C0 plain 0.00 · C1 brute 0.00 · C2 structured 1.00 (filter-guaranteed) · **P1 template probe 0.983** | Template still fits (P1 ≥ 0.95), and the admission filter quietly re-imposed the invertible-outer-operator restriction (admitted op3 first-invertible fraction **1.00**) — condition (b) fails in effect |
 | **G0d v2** — variable-shape family (5 binary-tree shapes), 4×-budget admission | C0 0.00 · C1 0.00 · **C2@gate 0.633 (< 0.80)** · P1 0.467 (< 0.95) · **non-first-invertible root 0.233 (< 0.25)** | Template dominance is broken, but the equal-budget headroom is missing (tasks admitted at 4× budget are not reachable at the gate budget) and structural non-forcedness is short; new risk: example-level shallow representations are not caught by the degeneracy filters |
+| **G0d v3** — equal-depth shapes, 2×-budget admission, invertibility-aware solver scheduling, shallow probe | C0 0.00 · C1 0.00 · **C2@gate 0.80** (pass, marginal) · P1 0.467 (pass) · all 12 ops and all 4 shapes present, depth homogeneous · **non-first-invertible root 0.183 (< 0.25)** | Only structural root-operator diversity fails: all four equal-depth shapes force a root+middle decomposition, so truly non-invertible ops (mul/and/or/max/min) have no generic structured route; the residual shallow/alternative-representation channel is too weak to count |
 
-**Status:** design phase only. **No pre-registration was frozen, no confirmatory seeds (11201–11203) were run, no NF1 learning arm
-exists, and no threshold was moved.** Both pilots are recorded as a **negative design finding** in
-[`G0D-V1-DEV-PILOT-NOTES.md`](axion-deep3/G0D-V1-DEV-PILOT-NOTES.md) and
-[`G0D-V2-DEV-PILOT-NOTES.md`](axion-deep3/G0D-V2-DEV-PILOT-NOTES.md), with the harness in [`axion-deep3/`](axion-deep3/).
-Under the owner's standing approval the G0d line is **paused**; the next pre-registered step is a cheaper descriptive
-**data-efficiency curve** for the existing (architecture-forced) learned-table mechanism, which makes no non-forcedness or
-capability claim.
+**Status: design line closed (2026-11-10).** Three dev-only admissibility designs were rejected: v1 was template-forced, v2 lacked
+equal-budget headroom, and v3 — which passed 6 of 7 checks, including marginal C2@gate = 0.80 and P1 = 0.467 — still could not
+satisfy the structural condition that outer operators not be *effectively* restricted to invertible ones. **No pre-registration was
+frozen, no confirmatory seeds (11201–11203) were run, no NF1 learning arm exists, and no threshold was moved.** All three pilots are
+recorded as a **negative design finding** in [`G0D-V1-DEV-PILOT-NOTES.md`](axion-deep3/G0D-V1-DEV-PILOT-NOTES.md),
+[`G0D-V2-DEV-PILOT-NOTES.md`](axion-deep3/G0D-V2-DEV-PILOT-NOTES.md) and
+[`G0D-V3-DEV-PILOT-NOTES.md`](axion-deep3/G0D-V3-DEV-PILOT-NOTES.md). The blocker is mechanistic: an inverse-table mechanism's
+structured headroom depends on operator invertibility, so it cannot admit a meaningful share of truly non-invertible root operators
+without falling back on shallow/alternative representations. Reopening the non-forced line requires a **different mechanism proposal**
+whose headroom does not depend on invertibility, or an explicit owner decision to change the family spec/thresholds before any
+freeze with the bias disclosed. The completed descriptive AXION-deep4 data-efficiency study above is the cheaper,
+non-forcedness-free fallback.
 
 ## AXION-deep4 — data-efficiency curve (2026-11-10, descriptive)
 
@@ -177,11 +183,13 @@ The progress meter above moves only through evidenced milestones. In priority or
 
 1. **Designated external/human independent review** of the L1/L2 packet (and the deep4 curve) — worth **+15** on the meter; the
    package is ready, but an outside reviewer has to be designated (owner action; not a local run).
-2. **Genuinely non-forced validation** — worth **+20** and the only local research path that can raise the claim ceiling. The G0d
-   line is paused after two rejected dev-only designs (v1 template-forced; v2 insufficient headroom/structural); a bounded **v3**
-   design attempt is in progress (equal-depth shapes, cheaper admission tier, non-invertible-root-first solver scheduling, shallow
-   representation filter). If v3's dev pilot fails, the line is closed with its negative design result and no further redesign is
-   attempted without a new owner decision.
+2. **Genuinely non-forced validation** — worth **+20** and the only local research path that can raise the claim ceiling. This is
+   **closed for the current tabular inverse-table mechanism**: three dev-only admissibility designs (v1 template-forced; v2
+   headroom/structural; v3 structural root-operator bias, 6/7 checks) failed, with the blocker mechanistic — invertibility-based
+   headroom cannot admit a meaningful share of truly non-invertible root operators. Reopening requires a **new mechanism proposal**
+   whose headroom does not depend on operator invertibility (e.g. learned search guidance over a general solver — note E2d found no
+   guidance signal in the LGS line, so it needs its own design), or an explicit owner spec/threshold change before any freeze with the
+   bias disclosed.
 3. **Learned guidance / transfer evidence** — worth **+10**; no supporting signal exists yet (E2d: +0.0000), so this stays at 0
    unless a new pre-registered mechanism test is designed.
 4. **Descriptive follow-ups that add knowledge but move no points** (each requires its own pre-registration + freeze): depth-4
@@ -264,7 +272,7 @@ locally at `5b42abd` and is not part of the template).
 | [`axion-deep/`](axion-deep/) | Current line: G0c/G0c2 admissibility and executed L1/L1b learned-decomposition runs (committed locally 2026-11-10 and pushed to `origin/main`, invoker-run; review-corrected to architecture-forced) |
 | [`axion-deep2/`](axion-deep2/) | Same mechanism re-instantiated in a Z₁₃ domain; executed L2/L2b runs (committed locally 2026-11-10 and pushed to `origin/main`, invoker-run; review-corrected: re-instantiation, not transfer) |
 | [`review-packet-l1-l2/`](review-packet-l1-l2/) | Independent-context review packet v2 for L1/L1b + L2/L2b (audit record + bundle); external/human review still absent |
-| [`axion-deep3/`](axion-deep3/) | Non-forced test design phase: G0d admissibility harness + two dev-only pilots (both designs rejected); no frozen pre-registration, no confirmatory run, no claim |
+| [`axion-deep3/`](axion-deep3/) | Non-forced test design **closed**: G0d harness + three dev-only pilots (v1/v2/v3 rejected on forcedness/headroom/structural checks); no frozen pre-registration, no confirmatory run, no claim |
 | [`g0d-output/`](g0d-output/) | Dev-only G0d pilot reports (`dev_mode: true`) — design diagnostics, not gate evidence |
 | [`axion-deep4/`](axion-deep4/) | Descriptive data-efficiency curve: frozen pre-registration + manifest + confirmatory run on fresh seeds 12001–12003; no claim change |
 | [`dataeff-output/`](dataeff-output/) | Confirmatory curve report (`dataeff-20261110T131541Z.json`); dev-smoke reports are not evidence |
@@ -319,6 +327,7 @@ flag is not runtime monitoring.
    `axion-deep/L1-PRE-REGISTRATION.md`, `axion-deep2/L2-PRE-REGISTRATION.md`,
    `review-packet-l1-l2/AUDIT-RECORD-2026-11-10.md`,
    `axion-deep3/G0D-V1-DEV-PILOT-NOTES.md`, `axion-deep3/G0D-V2-DEV-PILOT-NOTES.md`,
+   `axion-deep3/G0D-V3-DEV-PILOT-NOTES.md`,
    `axion-deep4/DATAEFF-PRE-REGISTRATION.md`, `axion-deep4/DATAEFF-RESULTS-2026-11-10.md`,
    `axion-engine-next/decision.md` (ADR-008–ADR-016), and project context §25–§34.
 
@@ -345,7 +354,7 @@ flag is not runtime monitoring.
 | 3 | Admissible deep family + learned-decomposition demonstration — G0c-v2, L1/L1b, L2/L2b | 10 | 10 | ✅ executed · claims narrowed |
 | 4 | Independent-context model review + claim correction — packet v2, ADR-015, context §32 | 7 | 7 | ✅ complete |
 | 5 | Designated external/human independent review | 15 | 0 | ⏳ not started · owner designates reviewer |
-| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⏳ design phase · two G0d admissibility designs rejected in dev; no confirmatory run |
+| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⛔ closed for the tabular mechanism · three dev-only designs rejected (v1/v2/v3); no confirmatory run |
 | 7 | Learned guidance / transfer evidence | 10 | 0 | ⛔ no supporting signal — E2d: +0.0000 without the reuse pass |
 | 8 | Capability or efficiency claim at a matched budget | 10 | 0 | ⛔ none supported by current evidence |
 | 9 | Scale-up / frontier comparison | 5 | 0 | ⛔ not authorized |
@@ -360,4 +369,4 @@ descriptive studies (such as AXION-deep4) add real knowledge but do not move tho
 
 <sub>The `??` placeholder resolves through this ledger: **35 / 100** weighted points. Progress counts documented programme milestones — not capability, novelty, or efficiency. The meter moves only when a weighted row is evidenced, and an independent-context model review does **not** satisfy the external/human-review row.</sub>
 
-<sub>**Next waypoints:** external/human review **+15** → genuinely non-forced validation **+20** → learned guidance/transfer evidence **+10**. The non-forced design is paused after two rejected dev designs. A descriptive data-efficiency curve (**AXION-deep4**) is complete outside this ledger (N50 = 1000, N90 = 2000 tasks/seed; randomized control 0.000 throughout); it moves no milestone points and changes no claim.</sub>
+<sub>**Next waypoints:** external/human review **+15** → genuinely non-forced validation **+20** → learned guidance/transfer evidence **+10**. The non-forced design is closed for the tabular mechanism after three rejected dev designs; reopening needs a different mechanism proposal. A descriptive data-efficiency curve (**AXION-deep4**) is complete outside this ledger (N50 = 1000, N90 = 2000 tasks/seed; randomized control 0.000 throughout); it moves no milestone points and changes no claim.</sub>

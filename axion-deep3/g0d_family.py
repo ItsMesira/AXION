@@ -5,9 +5,14 @@ v1 (``G0d-v1``) fixed chain (kept verbatim for reruns):
 
     T = op3(op2(op1(m_i, m_j), m_k), m_l)     -- 11 nodes, DSL depth 5
 
-v2 (``G0d-v2``, default) variable shape: any full binary tree over 4 motif
-leaves and 3 composition ops (5 shapes: left_comb, mixed_left, balanced,
-mixed_right, right_comb).  11 internal nodes (4 motifs x 2 + 3 ops), 24
+v2 (``G0d-v2``) variable shape: any full binary tree over 4 motif leaves and 3
+composition ops (5 shapes: left_comb, mixed_left, balanced, mixed_right,
+right_comb; balanced is DSL depth 4, the rest depth 5).
+
+v3 (``G0d-v3``, default) equal-depth variable shape: only the four
+composition-depth-3 shapes (left_comb, mixed_left, mixed_right, right_comb),
+so DSL program depth is homogeneous 5; admission tier is 2x the gate budget
+(960,000 ops) and a bounded shallow-representation probe is added.  11 internal nodes (4 motifs x 2 + 3 ops), 24
 visible examples over Z_16; the shape is drawn uniformly from the 5 shapes and
 all 3 composition operators are drawn uniformly from the FULL frozen
 12-operator set (NO invertibility restriction at any position); motifs are
@@ -85,6 +90,17 @@ def _rng(seed: int, index: int, salt: int) -> random.Random:
     return random.Random((seed * 1_000_003) ^ (index * 9_176) ^ (salt * 65_537))
 
 
+def shapes_for(family_version: str) -> tuple:
+    """The shape set drawn by the generator for a family version."""
+    if family_version in ("G0d-v1",):
+        return ("left_comb",)
+    if family_version == "G0d-v2":
+        return C.SHAPES
+    if family_version == "G0d-v3":
+        return C.V3_SHAPES
+    raise ValueError(f"unknown family_version {family_version!r}")
+
+
 def _build_v1_chain(motifs, ops):
     """v1 fixed left-comb chain: op[2](op[1](op[0](m0,m1),m2),m3)."""
     level1 = node(ops[0], motifs[0], motifs[1])
@@ -145,7 +161,8 @@ def make_candidate(
             [MOTIFS[index] for index in motif_indices], ops
         )
     else:
-        shape = C.SHAPES[rng.randrange(C.N_SHAPES)]
+        shapes = shapes_for(family_version)
+        shape = shapes[rng.randrange(len(shapes))]
         motif_indices = [rng.randrange(N_MOTIFS) for _ in range(4)]
         ops = [rng.randrange(len(C.OPERATOR_SET)) for _ in range(3)]
         program, ops_by_position = _build_v2_tree(
@@ -366,7 +383,11 @@ def structured_filter_op_budget(family_version: str) -> int:
     """Admission-tier counted budget for the structured-solvability filter."""
     if family_version == "G0d-v1":
         return C.V1_C2_FILTER_OP_BUDGET
-    return C.C2_FILTER_OP_BUDGET
+    if family_version == "G0d-v2":
+        return C.C2_FILTER_OP_BUDGET
+    if family_version == "G0d-v3":
+        return C.C3_FILTER_OP_BUDGET
+    raise ValueError(f"unknown family_version {family_version!r}")
 
 
 def make_admissible_task(
@@ -398,9 +419,26 @@ def make_admissible_task(
             degenerate_detail[degenerate_reason] += 1
             continue
 
+        # Filter 1b (v3 only): shallow-representation probe -- reject candidates
+        # whose 24-example behavior is matched by a bounded plain enumeration
+        # over the atom library up to size C.SHALLOW_PROBE_MAX_SIZE within the
+        # declared sub-budget C.SHALLOW_PROBE_OP_BUDGET (cheaper proxy; the
+        # probe covers size 1 fully and only the deterministic size-2 prefix).
+        shallow_info = None
+        if family_version == "G0d-v3":
+            shallow_program, shallow_ops, shallow_reason, shallow_info = E.shallow_probe(
+                candidate,
+                C.SHALLOW_PROBE_OP_BUDGET,
+                C.SHALLOW_PROBE_SECONDS,
+                C.SHALLOW_PROBE_MAX_SIZE,
+            )
+            if shallow_program is not None:
+                rejections["shallow_representable"] += 1
+                continue
+
         # Filter 2: structured-solvable at the version's budget TIER
-        # (v1: gate budget -> filter-guaranteed; v2: 4x gate budget -> existence
-        # only, so C2@gate is measured rather than guaranteed).
+        # (v1: gate budget -> filter-guaranteed; v2/v3: existence tiers only,
+        # so C2@gate is measured rather than guaranteed).
         structured_program, structured_ops, structured_reason = structured_solver(
             candidate, tier_budget, C.C2_FILTER_SECONDS
         )
@@ -427,8 +465,18 @@ def make_admissible_task(
             "candidate_ids_attempted": attempted_ids,
             "rejections": dict(rejections),
             "degenerate_detail": dict(degenerate_detail),
+            "shallow_check": shallow_info,
             "gate_op_budget": C.OP_BUDGET_PER_TASK,
             "structured_filter_op_budget": tier_budget,
+            "shallow_probe": (
+                {
+                    "op_budget": C.SHALLOW_PROBE_OP_BUDGET,
+                    "max_size": C.SHALLOW_PROBE_MAX_SIZE,
+                    "seconds": C.SHALLOW_PROBE_SECONDS,
+                }
+                if family_version == "G0d-v3"
+                else None
+            ),
             "brute_filter_op_budget": C.BRUTE_FILTER_OP_BUDGET,
             "degeneracy_checks": list(C.DEGENERACY_CHECK_MODES),
             "degeneracy_depth_limit": C.DEGENERACY_DEPTH_LIMIT,
@@ -454,6 +502,8 @@ def make_eval_tasks(
     attempts_total = 0
     rejection_totals = {reason: 0 for reason in C.FILTER_EVALUATION_ORDER}
     degenerate_detail_totals = {DEGENERACY_REASON_DSL: 0, DEGENERACY_REASON_COMPOUND: 0}
+    shallow_probe_ops_total = 0
+    shallow_explored_creations_total = 0
     for index in range(count):
         task = make_admissible_task(
             seed, index, family_version=family_version, deadline=deadline
@@ -464,6 +514,9 @@ def make_eval_tasks(
             rejection_totals[reason] += value
         for reason, value in task["filter"]["degenerate_detail"].items():
             degenerate_detail_totals[reason] += value
+        if task["filter"].get("shallow_check"):
+            shallow_probe_ops_total += task["filter"]["shallow_check"]["explored_creations"] * C.EXAMPLE_COUNT
+            shallow_explored_creations_total += task["filter"]["shallow_check"]["explored_creations"]
     drawn = len(tasks) + sum(rejection_totals.values())
     stats = {
         "seed": seed,
@@ -474,6 +527,17 @@ def make_eval_tasks(
         "mean_attempts_per_task": attempts_total / len(tasks) if tasks else 0.0,
         "rejections": rejection_totals,
         "degenerate_detail": degenerate_detail_totals,
+        "shallow_probe": (
+            {
+                "op_budget": C.SHALLOW_PROBE_OP_BUDGET,
+                "max_size": C.SHALLOW_PROBE_MAX_SIZE,
+                "seconds": C.SHALLOW_PROBE_SECONDS,
+                "admitted_task_probe_ops_total": shallow_probe_ops_total,
+                "admitted_task_probe_creations_total": shallow_explored_creations_total,
+            }
+            if family_version == "G0d-v3"
+            else None
+        ),
         "candidates_drawn": drawn,
         "admitted_fraction_of_draws": len(tasks) / drawn if drawn else 0.0,
         "max_generation_attempts": C.MAX_GENERATION_ATTEMPTS,
@@ -514,9 +578,11 @@ def op_histograms(tasks) -> dict:
     }
 
 
-def structural_stats(tasks) -> dict:
-    """Structural distribution of the ADMITTED set (v2 non-forcedness audit)."""
+def structural_stats(tasks, family_version: str = C.FAMILY_VERSION) -> dict:
+    """Structural distribution of the ADMITTED set (non-forcedness audit)."""
+    expected_shapes = shapes_for(family_version)
     shapes = {}
+    depth_distribution = {}
     root_ops = {}
     middle_ops = {}
     inner_ops = {}
@@ -525,6 +591,9 @@ def structural_stats(tasks) -> dict:
     non_first_inv_root = 0
     for task in tasks:
         shapes[task["shape"]] = shapes.get(task["shape"], 0) + 1
+        depth_distribution[str(task["program_depth"])] = (
+            depth_distribution.get(str(task["program_depth"]), 0) + 1
+        )
         positions = task["ops_by_position"]
         for position, histogram in (
             ("root", root_ops),
@@ -541,8 +610,9 @@ def structural_stats(tasks) -> dict:
         "tasks": count,
         "shapes": shapes,
         "shapes_seen": sorted(shapes),
-        "shapes_expected": list(C.SHAPES),
-        "all_shapes_present": sorted(shapes) == sorted(C.SHAPES),
+        "shapes_expected": list(expected_shapes),
+        "all_shapes_present": sorted(shapes) == sorted(expected_shapes),
+        "program_depth_distribution": depth_distribution,
         "root_ops": root_ops,
         "middle_ops": middle_ops,
         "inner_ops": inner_ops,

@@ -822,20 +822,22 @@ def structured_solver_for(family_version: str):
         return structured_search
     if family_version == "G0d-v2":
         return structured_search_v2
+    if family_version == "G0d-v3":
+        return structured_search_v3
     raise ValueError(f"unknown family_version {family_version!r}")
 
 
 def brute_solver_for(family_version: str):
-    """Select the C1 brute arm for a family version (both orientations in v2)."""
+    """Select the C1 brute arm for a family version (both orientations in v2/v3)."""
     if family_version == "G0d-v1":
         return brute_composition
-    if family_version == "G0d-v2":
-        def v2_brute(task, op_budget, max_seconds):
+    if family_version in ("G0d-v2", "G0d-v3"):
+        def both_orientation_brute(task, op_budget, max_seconds):
             return brute_composition(
                 task, op_budget, max_seconds, both_orientations=True
             )
 
-        return v2_brute
+        return both_orientation_brute
     raise ValueError(f"unknown family_version {family_version!r}")
 
 
@@ -846,3 +848,345 @@ def gate_arms_for(family_version: str):
         ("c1_brute", brute_solver_for(family_version)),
         ("c2_structured", structured_solver_for(family_version)),
     )
+
+
+# ===========================================================================
+# G0d-v3 additions: shallow-representation probe + invertibility-scheduled C2.
+# v1/v2 code above is untouched (the selectors at the end are extended).
+# ===========================================================================
+
+def shallow_probe(
+    task: dict,
+    op_budget: int = C.SHALLOW_PROBE_OP_BUDGET,
+    max_seconds: float = C.SHALLOW_PROBE_SECONDS,
+    max_size: int = C.SHALLOW_PROBE_MAX_SIZE,
+):
+    """Bounded plain bottom-up enumeration over the atom library as leaves.
+
+    Generation-time shallow-representation filter (v3).  Leaves = the 10 frozen
+    atoms (8 motifs + X/Y leaves); internal nodes = the frozen 12-operator DSL;
+    programs are enumerated by increasing compound size 1..max_size in the same
+    deterministic order as the plain arm, with dedup by 24-example behavior.  A
+    candidate is rejected if this probe matches its visible behavior within the
+    declared sub-budget (charged in elementary ops; generation-time only, NOT
+    part of any arm's 480,000-op budget).
+
+    The sub-budget is deliberately bounded, so the probe is a DECLARED CHEAPER
+    PROXY for a full size<=7 check: within it compound size 1 is enumerated
+    fully and only the deterministic prefix of size 2; diagnostics record the
+    explored creations and the largest fully-enumerated size.
+    """
+    examples = task["examples"]
+    target = tuple(task["target_behavior"])
+    budget = _Budget(op_budget, max_seconds)
+    atoms = atom_behaviors(task)
+    levels = [dict() for _ in range(max_size + 1)]
+    seen = set()
+    for behavior, program in atoms:
+        if behavior not in seen:
+            seen.add(behavior)
+            levels[0][behavior] = program
+    explored = 0
+    max_complete_size = 0
+    stop_size = 0
+    try:
+        for size in range(1, max_size + 1):
+            stop_size = size
+            current = {}
+            split_order = sorted(
+                range(size),
+                key=lambda left_size: len(levels[left_size])
+                * len(levels[size - 1 - left_size]),
+            )
+            for left_size in split_order:
+                right_size = size - 1 - left_size
+                for left_behavior, left_program in levels[left_size].items():
+                    for right_behavior, right_program in levels[right_size].items():
+                        for op_index in ALL_OPS:
+                            budget.must(EXAMPLE_COUNT)
+                            explored += 1
+                            behavior = _behavior(op_index, left_behavior, right_behavior)
+                            if behavior == target:
+                                return (
+                                    node(op_index, left_program, right_program),
+                                    budget.ops,
+                                    "solved",
+                                    {
+                                        "explored_creations": explored,
+                                        "max_complete_size": max_complete_size,
+                                        "size_at_stop": size,
+                                        "declared_sub_budget": op_budget,
+                                    },
+                                )
+                            if behavior in seen:
+                                continue
+                            seen.add(behavior)
+                            current[behavior] = node(
+                                op_index, left_program, right_program
+                            )
+            levels[size] = current
+            max_complete_size = size
+    except _BudgetExceeded as exc:
+        return (
+            None,
+            budget.ops,
+            exc.reason,
+            {
+                "explored_creations": explored,
+                "max_complete_size": max_complete_size,
+                "size_at_stop": stop_size,
+                "declared_sub_budget": op_budget,
+            },
+        )
+    return (
+        None,
+        budget.ops,
+        "exhausted",
+        {
+            "explored_creations": explored,
+            "max_complete_size": max_complete_size,
+            "size_at_stop": stop_size,
+            "declared_sub_budget": op_budget,
+        },
+    )
+
+
+def structured_search_v3(task: dict, op_budget: int, max_seconds: float):
+    """C2 v3 -- generic bounded tree search with invertibility-aware scheduling.
+
+    Template-free: the solver receives only the frozen operator set, the frozen
+    atom library behaviors, the charged single-op atom-composition table (K1),
+    code-generated exact first/second inverse tables and exact preimage masks.
+
+    Scheduling (the v2 root-cause fix):
+      phase 1 (interleaved per candidate ROOT operator, no full sweep first):
+        * first/second-argument-invertible -> M1 one-level atom peels with the
+          exact inverse tables (the structural route for equal-depth shapes);
+        * not invertible in either position -> a BOUNDED M3 guess-and-check
+          attempt at that operator's position in the loop
+          (C.V3_M3_INITIAL_GUESSES_PER_ORIENTATION guesses per orientation);
+      phase 2 (levels==3 only): extend M3 for non-invertible operators with the
+        remaining budget;
+      phase 3 (levels>=3): M2 guessed-one-level + exact-inverse moves for
+        invertible operators with the remaining budget.
+
+    The returned reason is ``solved_m1`` / ``solved_m2`` / ``solved_m3`` /
+    ``solved_base`` so the report can record which path solved each task.
+    """
+    examples = task["examples"]
+    target = task["target_behavior"]
+    budget = _Budget(op_budget, max_seconds)
+    atoms = atom_behaviors(task)
+
+    try:
+        k1 = {}
+        for op_index in ALL_OPS:
+            for left_behavior, left_program in atoms:
+                for right_behavior, right_program in atoms:
+                    budget.must(EXAMPLE_COUNT)
+                    behavior = _behavior(op_index, left_behavior, right_behavior)
+                    if behavior not in k1:
+                        k1[behavior] = node(op_index, left_program, right_program)
+        k1_items = list(k1.items())
+        index_state = {"built": False}
+
+        def k1_index():
+            if not index_state["built"]:
+                index = [dict() for _ in range(EXAMPLE_COUNT)]
+                for candidate, (behavior, _program) in enumerate(k1_items):
+                    bit = 1 << candidate
+                    for example_index, value in enumerate(behavior):
+                        index[example_index][value] = (
+                            index[example_index].get(value, 0) | bit
+                        )
+                budget.must(len(k1_items) * EXAMPLE_COUNT)
+                index_state["index"] = index
+                index_state["all_bits"] = (1 << len(k1_items)) - 1
+                index_state["built"] = True
+            return index_state
+
+        def m3_attempt(goal: tuple, op_index: int, guess_limit):
+            state = k1_index()
+            all_bits = state["all_bits"]
+            for orientation in ("guess_left", "guess_right"):
+                guesses = 0
+                for guess_behavior, guess_program in k1_items:
+                    if guess_limit is not None and guesses >= guess_limit:
+                        break
+                    guesses += 1
+                    budget.must(2 * EXAMPLE_COUNT)
+                    bits = all_bits
+                    for i in range(EXAMPLE_COUNT):
+                        if orientation == "guess_left":
+                            allowed = PRE_SECOND[op_index][guess_behavior[i]][goal[i]]
+                        else:
+                            allowed = PRE_FIRST[op_index][guess_behavior[i]][goal[i]]
+                        bits &= _mask_values_bits(allowed, i, state["index"])
+                        if not bits:
+                            break
+                    if not bits:
+                        continue
+                    other = (bits & -bits).bit_length() - 1
+                    if orientation == "guess_left":
+                        candidate = node(op_index, guess_program, k1_items[other][1])
+                    else:
+                        candidate = node(op_index, k1_items[other][1], guess_program)
+                    budget.must(program_size(candidate) * EXAMPLE_COUNT)
+                    if program_behavior(candidate, examples) == goal:
+                        return candidate
+            return None
+
+        def solve_level(goal: tuple, levels: int):
+            """Recursive solve for levels 0..2 (no scheduling phases needed)."""
+            if levels <= 0:
+                for behavior, program in atoms:
+                    if behavior == goal:
+                        return program
+                return None
+            hit = k1.get(goal)
+            if hit is not None:
+                return hit
+            if levels < 2:
+                return None
+            for op_index in ALL_OPS:
+                row = INV_FIRST[op_index]
+                if row is not None:
+                    for behavior, program in atoms:
+                        budget.must(EXAMPLE_COUNT)
+                        sub_goal = tuple(
+                            row[behavior[i]][goal[i]] for i in range(EXAMPLE_COUNT)
+                        )
+                        sub_program = solve_level(sub_goal, levels - 1)
+                        if sub_program is None:
+                            continue
+                        candidate = node(op_index, sub_program, program)
+                        budget.must(program_size(candidate) * EXAMPLE_COUNT)
+                        if program_behavior(candidate, examples) == goal:
+                            return candidate
+                row = INV_SECOND[op_index]
+                if row is not None:
+                    for behavior, program in atoms:
+                        budget.must(EXAMPLE_COUNT)
+                        sub_goal = tuple(
+                            row[behavior[i]][goal[i]] for i in range(EXAMPLE_COUNT)
+                        )
+                        sub_program = solve_level(sub_goal, levels - 1)
+                        if sub_program is None:
+                            continue
+                        candidate = node(op_index, program, sub_program)
+                        budget.must(program_size(candidate) * EXAMPLE_COUNT)
+                        if program_behavior(candidate, examples) == goal:
+                            return candidate
+            return None
+
+        def m1_attempt(goal: tuple, op_index: int, sub_levels: int):
+            row = INV_FIRST[op_index]
+            if row is not None:
+                for behavior, program in atoms:
+                    budget.must(EXAMPLE_COUNT)
+                    sub_goal = tuple(
+                        row[behavior[i]][goal[i]] for i in range(EXAMPLE_COUNT)
+                    )
+                    sub_program = solve_level(sub_goal, sub_levels)
+                    if sub_program is None:
+                        continue
+                    candidate = node(op_index, sub_program, program)
+                    budget.must(program_size(candidate) * EXAMPLE_COUNT)
+                    if program_behavior(candidate, examples) == goal:
+                        return candidate
+            row = INV_SECOND[op_index]
+            if row is not None:
+                for behavior, program in atoms:
+                    budget.must(EXAMPLE_COUNT)
+                    sub_goal = tuple(
+                        row[behavior[i]][goal[i]] for i in range(EXAMPLE_COUNT)
+                    )
+                    sub_program = solve_level(sub_goal, sub_levels)
+                    if sub_program is None:
+                        continue
+                    candidate = node(op_index, program, sub_program)
+                    budget.must(program_size(candidate) * EXAMPLE_COUNT)
+                    if program_behavior(candidate, examples) == goal:
+                        return candidate
+            return None
+
+        def m2_attempt(goal: tuple, op_index: int, sub_levels: int):
+            row = INV_FIRST[op_index]
+            if row is not None:
+                for behavior, program in k1_items:
+                    budget.must(EXAMPLE_COUNT)
+                    sub_goal = tuple(
+                        row[behavior[i]][goal[i]] for i in range(EXAMPLE_COUNT)
+                    )
+                    sub_program = solve_level(sub_goal, sub_levels)
+                    if sub_program is None:
+                        continue
+                    candidate = node(op_index, sub_program, program)
+                    budget.must(program_size(candidate) * EXAMPLE_COUNT)
+                    if program_behavior(candidate, examples) == goal:
+                        return candidate
+            row = INV_SECOND[op_index]
+            if row is not None:
+                for behavior, program in k1_items:
+                    budget.must(EXAMPLE_COUNT)
+                    sub_goal = tuple(
+                        row[behavior[i]][goal[i]] for i in range(EXAMPLE_COUNT)
+                    )
+                    sub_program = solve_level(sub_goal, sub_levels)
+                    if sub_program is None:
+                        continue
+                    candidate = node(op_index, program, sub_program)
+                    budget.must(program_size(candidate) * EXAMPLE_COUNT)
+                    if program_behavior(candidate, examples) == goal:
+                        return candidate
+            return None
+
+        for levels in range(1, C.C2_MAX_COMPOUND_DEPTH + 1):
+            if levels == 1:
+                hit = k1.get(target)
+                if hit is not None:
+                    return hit, budget.ops, "solved_base"
+                continue
+            if levels == 2:
+                for op_index in ALL_OPS:
+                    candidate = m1_attempt(target, op_index, 1)
+                    if candidate is not None:
+                        return candidate, budget.ops, "solved_m1"
+                continue
+            # levels == 3: phase 1 interleaved root-operator scheduling.
+            for op_index in ALL_OPS:
+                if (
+                    INV_FIRST[op_index] is not None
+                    or INV_SECOND[op_index] is not None
+                ):
+                    candidate = m1_attempt(target, op_index, 2)
+                    if candidate is not None:
+                        return candidate, budget.ops, "solved_m1"
+                else:
+                    candidate = m3_attempt(
+                        target, op_index, C.V3_M3_INITIAL_GUESSES_PER_ORIENTATION
+                    )
+                    if candidate is not None:
+                        return candidate, budget.ops, "solved_m3"
+            # Phase 2: extend M3 for non-invertible operators.
+            for op_index in ALL_OPS:
+                if (
+                    INV_FIRST[op_index] is None
+                    and INV_SECOND[op_index] is None
+                ):
+                    candidate = m3_attempt(target, op_index, None)
+                    if candidate is not None:
+                        return candidate, budget.ops, "solved_m3"
+            # Phase 3: M2 for invertible operators.
+            for op_index in ALL_OPS:
+                if (
+                    INV_FIRST[op_index] is not None
+                    or INV_SECOND[op_index] is not None
+                ):
+                    candidate = m2_attempt(target, op_index, 1)
+                    if candidate is not None:
+                        return candidate, budget.ops, "solved_m2"
+    except _BudgetExceeded as exc:
+        return None, budget.ops, exc.reason
+    return None, budget.ops, "exhausted"
+
