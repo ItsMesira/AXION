@@ -198,6 +198,22 @@ The progress meter above moves only through evidenced milestones. In priority or
 No further run is implied here: every item above either needs a new frozen pre-registration or an owner-designated external
 reviewer, and the hard constraints (no spend, no cloud/GPU, no data upload, no public release) are unchanged.
 
+## Is the overall goal feasible? (2026-11-10)
+
+A candid answer, separated by claim level:
+
+| Goal level | Feasible under current rules? | Why |
+|---|---|---|
+| "Better than Claude/ChatGPT" overall | **No** | frontier pretraining is ~10²⁵ FLOPs vs ~10¹⁸–10¹⁹ for a CPU-year (6–7 orders of magnitude before the data gap), and no-spend/no-GPU/no-data-collection constraints remain in force |
+| General capability (language/agent) | **No** | same compute, data, and evaluation-access constraints |
+| Narrow mechanism claim on synthetic/procedural tasks at matched budget | **Possible in principle, unproven** | every positive signal so far is architecture-forced, exact search, or a forced composition; no genuinely non-forced positive result exists yet |
+| Non-forced learned guidance / transfer | **Open** | needs a new mechanism class; the inverse-table route is closed for this program (ADR-017) |
+
+The full memo — evidence ledger, what would make the narrow goal possible, and the three explicit decisions (pursue narrow
+mechanism science / change the constraints / close with a lessons memo) — is
+[`FEASIBILITY-ASSESSMENT-2026-11-10.md`](FEASIBILITY-ASSESSMENT-2026-11-10.md). The 35% meter tracks **claim-readiness**, not the
+probability that the program succeeds.
+
 ## Models
 
 | Key | Kind | Role |
