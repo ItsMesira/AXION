@@ -186,7 +186,7 @@ locally at `5b42abd` and is not part of the template).
 | [`benchmark-protocol.md`](axion-engine-next/benchmark-protocol.md) | Pre-run specification; thresholds frozen before and after the run |
 | [`run-results.json`](axion-engine-next/run-results.json) | Null template (`execution_status: not_run`); not overwritten by the run |
 | Empirical results | One bounded local run (committed locally 2026-11-10 and pushed to `origin/main`, `executed_by_invoker_not_independently_reviewed`); runtime `not_monitored_at_runtime` |
-| Repository state | Local snapshot committed 2026-11-10 (`5b42abd` + handoff commits; branch `main`). Remote `origin/main` = `b649258` (pushed 2026-11-10, owner action); commits after that are local-only. See context §14 `repository_state`. |
+| Repository state | Local snapshot committed 2026-11-10 (`5b42abd` + handoff commits; branch `main`). The owner publishes to `origin/main` as they choose; audit the current remote with `git ls-remote`, and note that local commits may be unpushed. See context §14 `repository_state`. |
 | [`axion-lgs/`](axion-lgs/) | Closed line (K10 stop pending owner decision): frozen pre-registrations, manifests, engine, and executed G0/E1/E2/E2b/E2c/E2d runs (committed locally 2026-11-10 and pushed to `origin/main`, invoker-run) |
 | [`axion-deep/`](axion-deep/) | Current line: G0c/G0c2 admissibility and executed L1/L1b learned-decomposition runs (committed locally 2026-11-10 and pushed to `origin/main`, invoker-run; review-corrected to architecture-forced) |
 | [`axion-deep2/`](axion-deep2/) | Same mechanism re-instantiated in a Z₁₃ domain; executed L2/L2b runs (committed locally 2026-11-10 and pushed to `origin/main`, invoker-run; review-corrected: re-instantiation, not transfer) |
