@@ -166,6 +166,30 @@ holds only against brute composition; the randomized-table control is the clean 
 [`axion-deep4/DATAEFF-RESULTS-2026-11-10.md`](axion-deep4/DATAEFF-RESULTS-2026-11-10.md), pre-registration
 [`axion-deep4/DATAEFF-PRE-REGISTRATION.md`](axion-deep4/DATAEFF-PRE-REGISTRATION.md).
 
+An independent-context read-only audit (2026-11-10) reproduced the freeze hashes, the pooled/per-seed numbers and the N50/N90
+endpoints, and found no overclaim (provenance PASS; claim boundary PASS-WITH-CONCERNS). It flagged only documentation metadata
+(frozen dev-scope strings in the report and a few missing reporting items), corrected in the results record; this is
+**independent-context model review, not external/human review**, and no rerun was needed.
+
+## What's next (2026-11-10)
+
+The progress meter above moves only through evidenced milestones. In priority order:
+
+1. **Designated external/human independent review** of the L1/L2 packet (and the deep4 curve) — worth **+15** on the meter; the
+   package is ready, but an outside reviewer has to be designated (owner action; not a local run).
+2. **Genuinely non-forced validation** — worth **+20** and the only local research path that can raise the claim ceiling. The G0d
+   line is paused after two rejected dev-only designs (v1 template-forced; v2 insufficient headroom/structural); a bounded **v3**
+   design attempt is in progress (equal-depth shapes, cheaper admission tier, non-invertible-root-first solver scheduling, shallow
+   representation filter). If v3's dev pilot fails, the line is closed with its negative design result and no further redesign is
+   attempted without a new owner decision.
+3. **Learned guidance / transfer evidence** — worth **+10**; no supporting signal exists yet (E2d: +0.0000), so this stays at 0
+   unless a new pre-registered mechanism test is designed.
+4. **Descriptive follow-ups that add knowledge but move no points** (each requires its own pre-registration + freeze): depth-4
+   extrapolation, fewer visible examples, or another domain. The completed deep4 curve is an example of this class.
+
+No further run is implied here: every item above either needs a new frozen pre-registration or an owner-designated external
+reviewer, and the hard constraints (no spend, no cloud/GPU, no data upload, no public release) are unchanged.
+
 ## Models
 
 | Key | Kind | Role |
@@ -327,6 +351,12 @@ flag is not runtime monitoring.
 | 9 | Scale-up / frontier comparison | 5 | 0 | ⛔ not authorized |
 | 10 | Robustness and independent replication | 5 | 0 | ⛔ single machine, invoker-run, runtime unmonitored |
 | | **Total** | **100** | **35** | **35% Done** |
+
+**Why 35%?** The meter is deliberately weighted toward the *unproven and unauthorized* parts: 65 of the 100 points sit behind the
+designated external/human review (15), genuinely non-forced validation (20), learned-guidance/transfer evidence (10), a supported
+capability or efficiency claim (10), scale-up (5), and robustness/independent replication (5). Screens, negative results, and
+descriptive studies (such as AXION-deep4) add real knowledge but do not move those points; only evidenced milestones do. This is a
+**claim-readiness meter, not an effort or code-completeness meter**.
 
 <sub>The `??` placeholder resolves through this ledger: **35 / 100** weighted points. Progress counts documented programme milestones — not capability, novelty, or efficiency. The meter moves only when a weighted row is evidenced, and an independent-context model review does **not** satisfy the external/human-review row.</sub>
 
