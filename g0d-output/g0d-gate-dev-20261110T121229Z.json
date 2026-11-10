@@ -1,0 +1,314 @@
+{
+  "experiment": "G0d_depth3_chain_family_admissibility_gate",
+  "harness_version": "G0d-draft-harness-v0.1",
+  "package_version": "0.1.0",
+  "status": "incomplete",
+  "decision": "inconclusive_incomplete",
+  "decision_scope": "dev_smoke_only_not_gate_evidence",
+  "dev_mode": true,
+  "started_at_utc": "2026-11-10T12:12:29.598820+00:00",
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "requested_cap_seconds": 4.0,
+    "effective_cap_seconds": 4.0,
+    "cap_semantics": "single internal deadline = run start + effective cap; applies to sanity checks, task generation, and every arm evaluation",
+    "output_dir": "/Users/blue/Projects/AXION/g0d-output",
+    "run_scope": "dev smoke on declared dev seeds only; pre-freeze; not gate evidence",
+    "note": "DRAFT harness v0.1 implementing the G0d design of axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md. The draft is NOT frozen, no confirmatory run is authorized, and a dev smoke is disclosed dev-only evidence (never a gate verdict). No learning arm (NF1) is implemented."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false,
+    "dev_smoke": true
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "stdlib_only": true,
+    "numpy_used": false,
+    "network_used": false
+  },
+  "artifacts": {
+    "code_sha256": {
+      "axion-deep3/g0d_config.py": "78c4e420980472834e5fce7fb6aaa92e2030cc360ca5f6d4c0a5f77f669d77bc",
+      "axion-deep3/g0d_engine.py": "a3c283bd1ac3185237429c43c65060f8b08c9f74088d5247be51ff6a87a41d65",
+      "axion-deep3/g0d_family.py": "cfd011acf9ae9e75ad2bed44f692f2348210ef73656441367ed92a6d107e36bc",
+      "axion-deep3/g0d_gate.py": "2a2811d4f23765f02f363fee4c8c267e51568f0a64861c54a8f658aaeb00a64a",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c"
+    },
+    "manifest_sha256": null,
+    "draft_preregistration_sha256": "4182d88f6fc74a0072e7910d8b84d6b49d72dde18e85e042856b41e0add162c5",
+    "frozen_preregistration_sha256": null
+  },
+  "freeze_integrity": {
+    "required_for_confirmatory": [
+      "/Users/blue/Projects/AXION/axion-deep3/G0D-PRE-REGISTRATION.md",
+      "/Users/blue/Projects/AXION/axion-deep3/manifest-g0d1.json"
+    ],
+    "manifest_present": false,
+    "frozen_preregistration_present": false,
+    "frozen_preregistration_sha256": null,
+    "draft_preregistration_present": true,
+    "draft_preregistration_sha256": "4182d88f6fc74a0072e7910d8b84d6b49d72dde18e85e042856b41e0add162c5",
+    "draft_preregistration_status": "draft_not_frozen",
+    "passed": false,
+    "status": "manifest_absent",
+    "note": "No freeze manifest: confirmatory seeds refused; permitted only for a dev smoke (dev_mode true, not gate evidence)."
+  },
+  "config": {
+    "package_version": "0.1.0",
+    "harness_version": "G0d-draft-harness-v0.1",
+    "family": {
+      "name": "G0d-depth3-chain-full-12op",
+      "shape": "op3(op2(op1(motif_i,motif_j),motif_k),motif_l)",
+      "chain_depth": 3,
+      "program_nodes": 11,
+      "program_depth": 5,
+      "examples": 24,
+      "motifs": 8,
+      "operator_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "operator_restriction": "none (full 12-op set at all three levels)",
+      "modulus": 16
+    },
+    "seeds": [
+      11101,
+      11102,
+      11103
+    ],
+    "dev_seeds": [
+      11101,
+      11102,
+      11103
+    ],
+    "confirmatory_seeds": [
+      11201,
+      11202,
+      11203
+    ],
+    "dev_mode": true,
+    "eval_task_count": 20,
+    "node_budget_per_task": 20000,
+    "op_budget_per_task": 480000,
+    "seconds_per_task": 2.0,
+    "cap_seconds": 4.0,
+    "generation": {
+      "max_generation_attempts": 1000,
+      "candidate_stride": 1000,
+      "candidate_draw": "candidate_id = index*1000 + attempt, deterministic",
+      "degeneracy_depth_limit": 2,
+      "brute_filter_op_budget": 2000000,
+      "brute_filter_max_rounds": 3,
+      "brute_filter_seconds": 3.0,
+      "filter_evaluation_order": [
+        "degenerate_full_domain",
+        "structured_unsolvable",
+        "brute_solvable"
+      ]
+    },
+    "solver_bounds": {
+      "c0_max_program_nodes": 11,
+      "c2_max_compound_depth": 3,
+      "p1_max_compound_depth": 3
+    },
+    "thresholds": {
+      "gate_max_plain_solve_rate": 0.2,
+      "gate_max_brute_solve_rate": 0.1,
+      "gate_min_structured_solve_rate": 0.8,
+      "p1_template_forced_threshold": 0.95
+    },
+    "arms": [
+      "c0_plain",
+      "c1_brute",
+      "c2_structured"
+    ],
+    "report_only_probes": [
+      "p1_template"
+    ],
+    "output_dir": "/Users/blue/Projects/AXION/g0d-output",
+    "manifest_path": "/Users/blue/Projects/AXION/axion-deep3/manifest-g0d1.json",
+    "frozen_preregistration_path": "/Users/blue/Projects/AXION/axion-deep3/G0D-PRE-REGISTRATION.md",
+    "draft_preregistration_path": "/Users/blue/Projects/AXION/axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md",
+    "op_accounting": {
+      "unit": "one DSL primitive applied to one visible example",
+      "charged": {
+        "created_node": 24,
+        "inverse_table_application": 24,
+        "candidate_verification": "program_size * 24",
+        "atom_composition_table_build": 28800
+      },
+      "uncharged": "precomputed motif/leaf atom behaviors (same convention as E2 macro atoms); code-generated exact inverse tables; dict/set lookups and control flow",
+      "enforcement": "checked before each spend; no arm may exceed OP_BUDGET_PER_TASK"
+    }
+  },
+  "op_accounting": {
+    "unit": "one DSL primitive applied to one visible example",
+    "charged": {
+      "created_node": 24,
+      "inverse_table_application": 24,
+      "candidate_verification": "program_size * 24",
+      "atom_composition_table_build": 28800
+    },
+    "uncharged": "precomputed motif/leaf atom behaviors (same convention as E2 macro atoms); code-generated exact inverse tables; dict/set lookups and control flow",
+    "enforcement": "checked before each spend; no arm may exceed OP_BUDGET_PER_TASK"
+  },
+  "filter_documentation": {
+    "evaluation_order": [
+      "degenerate_full_domain",
+      "structured_unsolvable",
+      "brute_solvable"
+    ],
+    "draft_section_2_listed_order": [
+      "degenerate_full_domain",
+      "brute_solvable",
+      "structured_solvable"
+    ],
+    "order_note": "The filters are conjunctive; the harness evaluates them cheapest/most selective first for runtime. Reordering a conjunction cannot change the admitted set. Per-reason rejection counts are recorded below."
+  },
+  "sanity": {
+    "checks": {
+      "shape_ok": {
+        "passed": true,
+        "probes": [
+          {
+            "candidate_id": 0,
+            "program_size": 11,
+            "program_depth": 5,
+            "examples": 24,
+            "ops": [
+              5,
+              0,
+              5
+            ]
+          },
+          {
+            "candidate_id": 1,
+            "program_size": 11,
+            "program_depth": 5,
+            "examples": 24,
+            "ops": [
+              2,
+              7,
+              8
+            ]
+          },
+          {
+            "candidate_id": 2,
+            "program_size": 11,
+            "program_depth": 5,
+            "examples": 24,
+            "ops": [
+              10,
+              6,
+              2
+            ]
+          }
+        ],
+        "note": "program size 11, depth 5, 24 unique example pairs, ops in full 0-11 set"
+      },
+      "determinism_ok": {
+        "passed": true
+      },
+      "admission_probe_ok": {
+        "passed": true,
+        "candidate_index": 3,
+        "attempts": 4
+      },
+      "operator_diversity_ok": {
+        "passed": true,
+        "distinct_ops_in_48_draws": 12,
+        "ops_seen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "note": "generation draws uniformly from the full 12-op set (no invertibility restriction)"
+      },
+      "inverse_table_sanity": {
+        "passed": true,
+        "first_invertible_ops": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "second_invertible_ops": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          10,
+          11
+        ],
+        "full_domain_checks": 3328
+      },
+      "full_domain_degeneracy_table": {
+        "passed": true,
+        "programs_considered": 30050,
+        "distinct_behaviors": 5281,
+        "build_seconds": 0.051,
+        "table_size": 5281,
+        "size1_program_in_table": true,
+        "sample_raw_candidate_in_table": false,
+        "sample_candidate_id": 0,
+        "note": "depth<=2 full-domain table grew from 30,050 enumerated programs; a raw depth-3 candidate is expected NOT to be in it unless it is a true degeneracy"
+      },
+      "budget_arithmetic_ok": {
+        "passed": true
+      },
+      "seed_disjointness_ok": {
+        "passed": true
+      }
+    },
+    "passed": true,
+    "probe_seed": 11101
+  },
+  "gate": null,
+  "decision_rule": {
+    "gate_checks": {
+      "hardness_ok": "c0_plain solve_rate <= 0.2",
+      "non_forcedness_ok": "c1_brute solve_rate <= 0.1",
+      "headroom_ok": "c2_structured solve_rate >= 0.8"
+    },
+    "forcedness_rejection": "p1_template solve_rate >= 0.95 => family rejected upstream (draft section 3)",
+    "dev_mode_note": "dev-mode outcomes are disclosed dev-only and cannot move thresholds"
+  },
+  "elapsed_seconds": 4.604,
+  "error": "wall-clock cap reached while generating seed=11101 index=2",
+  "finished_at_utc": "2026-11-10T12:12:34.203865+00:00",
+  "cap_tolerance_seconds": 3.0,
+  "cap_honored": true,
+  "non_claims": [
+    "No learning, guidance, transfer, capability, novelty, efficiency, robustness, language, or frontier claim is made or implied.",
+    "A dev smoke result is not gate evidence and cannot move thresholds.",
+    "G0d would only establish family admissibility for a future separately pre-registered NF1 test; it is not a learning result."
+  ]
+}

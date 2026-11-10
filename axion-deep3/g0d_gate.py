@@ -1,0 +1,848 @@
+#!/usr/bin/env python3
+"""AXION-deep3 G0d admissibility-gate runner (draft harness v0.1).
+
+Implements the G0d (family admissibility) measurement of
+``axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md`` sections 1-3, and nothing of
+NF1 (no learning arm is implemented).  The draft is NOT frozen and authorizes
+nothing; this harness therefore:
+
+  * runs CONFIRMATORY seeds (11201-11203) only when a valid freeze manifest
+    (``axion-deep3/manifest-g0d1.json``) and a frozen, owner-approved
+    pre-registration (``axion-deep3/G0D-PRE-REGISTRATION.md``) are present and
+    hash-matched; otherwise it refuses and writes a harness_error report;
+  * runs DEV seeds (11101-11103) pre-freeze, but a dev report is labelled
+    ``dev_mode: true`` and is never gate evidence;
+  * is bounded by an internal wall-clock deadline (``--cap-seconds``, default
+    1800 s; dev mode is additionally ceilinged at ``DEV_CAP_SECONDS`` = 300 s);
+  * writes one JSON report under ``g0d-output/`` and touches nothing else;
+  * is stdlib-only, network-free, install-free, deterministic for a given
+    config/seed set, and does not auto-scale.
+
+Arms (equal counted 480,000 elementary-DSL-op budget/task, 2.0 s/task cap):
+  C0 plain generic bounded search       (gate check: rate <= 0.20)
+  C1 brute-force composition            (gate check: rate <= 0.10; filter-guaranteed)
+  C2 generic structured search + exact inverse tables (gate check: rate >= 0.80;
+     filter-guaranteed by admission filter 2)
+  P1 template-given + complete-table probe (report-only; >= 0.95 => the family is
+     rejected upstream per draft section 3)
+
+Exit codes: 0 gate passed, 1 gate failed/rejected, 3 incomplete (cap reached),
+2 harness error / missing freeze marker.
+
+The counted-op accounting, the filter evaluation order, and the non-forcedness
+caveats are recorded verbatim in the report.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+PACKAGE_DIR = Path(__file__).resolve().parent
+WORKSPACE_DIR = PACKAGE_DIR.parent
+if str(PACKAGE_DIR) not in sys.path:
+    sys.path.insert(0, str(PACKAGE_DIR))
+
+import g0d_config as C  # noqa: E402
+import g0d_engine as E  # noqa: E402
+import g0d_family as F  # noqa: E402
+
+DRAFT_PREREGISTRATION_PATH = WORKSPACE_DIR / C.DRAFT_PREREGISTRATION_PATH
+FROZEN_PREREGISTRATION_PATH = WORKSPACE_DIR / C.FROZEN_PREREGISTRATION_PATH
+MANIFEST_PATH = WORKSPACE_DIR / C.MANIFEST_PATH
+DEFAULT_OUTPUT_DIR = WORKSPACE_DIR / C.DEFAULT_OUTPUT_DIR
+
+
+def iso_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def sha256_file(path: Path):
+    if not path.is_file():
+        return None
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def sha256_bytes(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# Config snapshot / freeze integrity.
+# ---------------------------------------------------------------------------
+def config_snapshot(seeds, dev_mode: bool, eval_count: int, cap_seconds: float) -> dict:
+    return {
+        "package_version": C.PACKAGE_VERSION,
+        "harness_version": C.HARNESS_VERSION,
+        "family": {
+            "name": C.FAMILY_NAME,
+            "shape": "op3(op2(op1(motif_i,motif_j),motif_k),motif_l)",
+            "chain_depth": C.CHAIN_DEPTH,
+            "program_nodes": C.PROGRAM_NODES,
+            "program_depth": C.PROGRAM_DEPTH,
+            "examples": C.EXAMPLE_COUNT,
+            "motifs": C.N_MOTIFS,
+            "operator_set": list(C.OPERATOR_SET),
+            "operator_restriction": "none (full 12-op set at all three levels)",
+            "modulus": 16,
+        },
+        "seeds": list(seeds),
+        "dev_seeds": list(C.DEV_SEEDS),
+        "confirmatory_seeds": list(C.CONFIRMATORY_SEEDS),
+        "dev_mode": bool(dev_mode),
+        "eval_task_count": eval_count,
+        "node_budget_per_task": C.NODE_BUDGET_PER_TASK,
+        "op_budget_per_task": C.OP_BUDGET_PER_TASK,
+        "seconds_per_task": C.SECONDS_PER_TASK,
+        "cap_seconds": cap_seconds,
+        "generation": {
+            "max_generation_attempts": C.MAX_GENERATION_ATTEMPTS,
+            "candidate_stride": C.CANDIDATE_STRIDE,
+            "candidate_draw": "candidate_id = index*1000 + attempt, deterministic",
+            "degeneracy_depth_limit": C.DEGENERACY_DEPTH_LIMIT,
+            "degeneracy_check_modes": list(C.DEGENERACY_CHECK_MODES),
+            "brute_filter_op_budget": C.BRUTE_FILTER_OP_BUDGET,
+            "brute_filter_max_rounds": C.BRUTE_FILTER_MAX_ROUNDS,
+            "brute_filter_seconds": C.BRUTE_FILTER_SECONDS,
+            "filter_evaluation_order": list(C.FILTER_EVALUATION_ORDER),
+        },
+        "solver_bounds": {
+            "c0_max_program_nodes": C.PROGRAM_NODES,
+            "c2_max_compound_depth": C.C2_MAX_COMPOUND_DEPTH,
+            "p1_max_compound_depth": C.P1_MAX_COMPOUND_DEPTH,
+        },
+        "thresholds": {
+            "gate_max_plain_solve_rate": C.GATE_MAX_PLAIN_SOLVE_RATE,
+            "gate_max_brute_solve_rate": C.GATE_MAX_BRUTE_SOLVE_RATE,
+            "gate_min_structured_solve_rate": C.GATE_MIN_STRUCTURED_SOLVE_RATE,
+            "p1_template_forced_threshold": C.P1_TEMPLATE_FORCED_THRESHOLD,
+        },
+        "arms": [name for name, _ in E.GATE_ARMS],
+        "report_only_probes": [name for name, _ in E.PROBE_ARMS],
+        "output_dir": str(DEFAULT_OUTPUT_DIR),
+        "manifest_path": str(MANIFEST_PATH),
+        "frozen_preregistration_path": str(FROZEN_PREREGISTRATION_PATH),
+        "draft_preregistration_path": str(DRAFT_PREREGISTRATION_PATH),
+        "op_accounting": C.OP_ACCOUNTING,
+    }
+
+
+def freeze_integrity() -> dict:
+    """Check the freeze markers required for a confirmatory run.
+
+    Required: a frozen owner-approved pre-registration at
+    ``axion-deep3/G0D-PRE-REGISTRATION.md`` and a manifest at
+    ``axion-deep3/manifest-g0d1.json`` whose listed file hashes all match the
+    current harness and whose pre-registration hash matches the frozen
+    pre-registration.  A dev smoke may run without them (disclosed dev-only).
+    """
+    frozen_present = FROZEN_PREREGISTRATION_PATH.is_file()
+    frozen_sha = sha256_file(FROZEN_PREREGISTRATION_PATH)
+    draft_sha = sha256_file(DRAFT_PREREGISTRATION_PATH)
+    result = {
+        "required_for_confirmatory": [
+            str(FROZEN_PREREGISTRATION_PATH),
+            str(MANIFEST_PATH),
+        ],
+        "manifest_present": MANIFEST_PATH.is_file(),
+        "frozen_preregistration_present": frozen_present,
+        "frozen_preregistration_sha256": frozen_sha,
+        "draft_preregistration_present": DRAFT_PREREGISTRATION_PATH.is_file(),
+        "draft_preregistration_sha256": draft_sha,
+        "draft_preregistration_status": "draft_not_frozen",
+        "passed": False,
+    }
+    if not MANIFEST_PATH.is_file():
+        result["status"] = "manifest_absent"
+        result["note"] = (
+            "No freeze manifest: confirmatory seeds refused; permitted only for "
+            "a dev smoke (dev_mode true, not gate evidence)."
+        )
+        return result
+    result["manifest_sha256"] = sha256_file(MANIFEST_PATH)
+    try:
+        with open(MANIFEST_PATH, encoding="utf-8") as handle:
+            manifest = json.load(handle)
+    except (OSError, json.JSONDecodeError) as exc:
+        result["status"] = "manifest_unreadable"
+        result["error"] = f"{type(exc).__name__}: {exc}"
+        return result
+    expected = {}
+    for entry in manifest.get("files", []):
+        expected[entry.get("path")] = entry.get("sha256")
+    mismatches = []
+    matched = 0
+    for relative in C.MANIFEST_PATHS:
+        actual = sha256_file(WORKSPACE_DIR / relative)
+        wanted = expected.get(relative)
+        if wanted is None or actual != wanted:
+            mismatches.append({"file": relative, "expected": wanted, "actual": actual})
+        else:
+            matched += 1
+    manifest_prereg_sha = manifest.get("pre_registration_sha256")
+    prereg_match = (
+        frozen_sha is not None and manifest_prereg_sha is not None and frozen_sha == manifest_prereg_sha
+    )
+    result.update(
+        {
+            "files_checked": len(C.MANIFEST_PATHS),
+            "files_matched": matched,
+            "mismatches": mismatches,
+            "manifest_pre_registration_sha256": manifest_prereg_sha,
+            "pre_registration_match": prereg_match,
+            "manifest_status_field": manifest.get("status"),
+            "status": "verified" if (not mismatches and prereg_match) else "mismatch",
+            "passed": bool(not mismatches and prereg_match),
+        }
+    )
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Sanity checks (harness integrity; must pass before any gate evaluation).
+# ---------------------------------------------------------------------------
+def sanity_checks(seed: int) -> dict:
+    probes = [F.make_candidate(seed, candidate_id) for candidate_id in range(3)]
+    probe_shapes = [
+        {
+            "candidate_id": probe["candidate_index"],
+            "program_size": probe["program_size"],
+            "program_depth": probe["program_depth"],
+            "examples": len(probe["examples"]),
+            "ops": probe["ops"],
+        }
+        for probe in probes
+    ]
+    shape_ok = all(
+        probe["program_size"] == C.PROGRAM_NODES
+        and probe["program_depth"] == C.PROGRAM_DEPTH
+        and len(probe["examples"]) == C.EXAMPLE_COUNT
+        and len({(x, y) for x, y, _ in probe["examples"]}) == C.EXAMPLE_COUNT
+        and all(0 <= op < C.N_OPERATORS for op in probe["ops"])
+        for probe in probes
+    )
+
+    # Determinism: identical re-generation and identical filtered task hash.
+    repeat = F.make_candidate(seed, probes[0]["candidate_index"])
+    determinism_ok = (
+        repeat["program_repr"] == probes[0]["program_repr"]
+        and repeat["target_behavior"] == probes[0]["target_behavior"]
+        and repeat["examples"] == probes[0]["examples"]
+    )
+    task_a = F.make_admissible_task(seed, 0)
+    task_b = F.make_admissible_task(seed, 0)
+    determinism_ok = determinism_ok and (F.task_sha256(task_a) == F.task_sha256(task_b))
+    probe_ok = (
+        isinstance(task_a.get("filter"), dict)
+        and task_a["filter"]["attempts"] >= 1
+        and task_a["program_depth"] == C.PROGRAM_DEPTH
+        and len(F.task_sha256(task_a)) == 64
+        and len(task_a["target_function_sha256"]) == 64
+    )
+
+    # Operator diversity of the drawn family (evidence that no invertibility
+    # restriction exists in generation; evaluator-side filtering is reported).
+    raw_ops = set()
+    for candidate_id in range(48):
+        raw_ops.update(F.make_candidate(seed, candidate_id)["ops"])
+    operator_diversity_ok = len(raw_ops) >= 10
+
+    # The admission filter's structured-solver path must actually solve the probe
+    # task at the gate budget and its solution must verify on the examples.
+    solved_program, solver_ops, solver_reason = E.structured_search(
+        task_a, C.OP_BUDGET_PER_TASK, C.SECONDS_PER_TASK
+    )
+    structured_ok = bool(
+        solved_program is not None and F.program_behavior_is_target(solved_program, task_a)
+    )
+
+    inverse_sanity = E.inverse_tables_sanity()
+    depth2 = F.depth_le_2_diagnostics()
+    budget_ok = (
+        C.OP_BUDGET_PER_TASK == C.NODE_BUDGET_PER_TASK * C.EXAMPLE_COUNT == 480_000
+        and C.EXAMPLE_COUNT == 24
+        and C.SECONDS_PER_TASK == 2.0
+        and 0.0 <= C.GATE_MAX_PLAIN_SOLVE_RATE <= 1.0
+        and 0.0 <= C.GATE_MAX_BRUTE_SOLVE_RATE <= 1.0
+        and 0.0 <= C.GATE_MIN_STRUCTURED_SOLVE_RATE <= 1.0
+        and 0.0 < C.P1_TEMPLATE_FORCED_THRESHOLD <= 1.0
+    )
+    seeds_ok = (
+        len(set(C.DEV_SEEDS)) == 3
+        and len(set(C.CONFIRMATORY_SEEDS)) == 3
+        and not (set(C.DEV_SEEDS) & set(C.CONFIRMATORY_SEEDS))
+    )
+    checks = {
+        "shape_ok": {
+            "passed": shape_ok,
+            "probes": probe_shapes,
+            "note": "program size 11, depth 5, 24 unique example pairs, ops in full 0-11 set",
+        },
+        "determinism_ok": {"passed": determinism_ok},
+        "admission_probe_ok": {
+            "passed": probe_ok,
+            "candidate_index": task_a["candidate_index"],
+            "attempts": task_a["filter"]["attempts"],
+        },
+        "operator_diversity_ok": {
+            "passed": operator_diversity_ok,
+            "distinct_ops_in_48_draws": len(raw_ops),
+            "ops_seen": sorted(raw_ops),
+            "note": "generation draws uniformly from the full 12-op set (no invertibility restriction)",
+        },
+        "structured_solver_ok": {
+            "passed": structured_ok,
+            "reason": solver_reason,
+            "ops": solver_ops,
+            "note": "C2 solved the admitted probe task and its solution verifies on the visible examples",
+        },
+        "inverse_table_sanity": inverse_sanity,
+        "full_domain_degeneracy_table": depth2,
+        "budget_arithmetic_ok": {"passed": budget_ok},
+        "seed_disjointness_ok": {"passed": seeds_ok},
+    }
+    passed = all(
+        value["passed"] if isinstance(value, dict) else bool(value) for value in checks.values()
+    )
+    return {"checks": checks, "passed": passed, "probe_seed": seed}
+
+
+# ---------------------------------------------------------------------------
+# Gate run: admitted family per seed, then C0/C1/C2 (gate arms) and P1 (probe).
+# ---------------------------------------------------------------------------
+def _arm_summary(arm_result: dict) -> dict:
+    return {
+        "arm": arm_result["arm"],
+        "op_budget": arm_result["op_budget"],
+        "tasks": arm_result["tasks"],
+        "solved": arm_result["solved"],
+        "solve_rate": arm_result["solve_rate"],
+        "mean_ops": arm_result["mean_ops"],
+        "max_ops": arm_result["max_ops"],
+        "reasons": arm_result["reasons"],
+    }
+
+
+def run_gate(seeds, eval_count: int, deadline: float, include_p1: bool) -> dict:
+    started = time.monotonic()
+    seed_blocks = {}
+    arm_totals = {name: {"tasks": 0, "solved": 0, "ops_total": 0, "max_ops": 0} for name, _ in E.ALL_ARMS}
+    filter_totals = {
+        "tasks": 0,
+        "generation_attempts": 0,
+        "rejections": {reason: 0 for reason in C.FILTER_EVALUATION_ORDER},
+        "degenerate_detail": {mode: 0 for mode in C.DEGENERACY_CHECK_MODES},
+        "candidates_drawn": 0,
+    }
+    admitted_tasks_all = []
+    tasks = []
+    for seed in seeds:
+        if time.monotonic() > deadline:
+            raise TimeoutError("wall-clock cap reached before seed task generation")
+        seed_tasks, filter_stats = F.make_eval_tasks(seed, eval_count, deadline=deadline)
+        per_seed = {
+            "filter_stats": filter_stats,
+            "family_ops": F.op_histograms(seed_tasks),
+            "arms": {},
+            "per_task": [],
+        }
+        arms_for_seed = list(E.GATE_ARMS) + (list(E.PROBE_ARMS) if include_p1 else [])
+        arm_results = {}
+        if time.monotonic() > deadline:
+            raise TimeoutError("wall-clock cap reached before arm evaluation")
+        for arm_name, solve_fn in arms_for_seed:
+            result = E.evaluate_arm(
+                seed_tasks,
+                arm_name,
+                solve_fn,
+                op_budget=C.OP_BUDGET_PER_TASK,
+                max_seconds=C.SECONDS_PER_TASK,
+                deadline=deadline,
+            )
+            arm_results[arm_name] = result
+            per_seed["arms"][arm_name] = _arm_summary(result)
+            totals = arm_totals[arm_name]
+            totals["tasks"] += result["tasks"]
+            totals["solved"] += result["solved"]
+            totals["ops_total"] += result["mean_ops"] * result["tasks"]
+            totals["max_ops"] = max(totals["max_ops"], result["max_ops"])
+        for index, task in enumerate(seed_tasks):
+            record = {
+                "seed": seed,
+                "index": task["index"],
+                "candidate_index": task["candidate_index"],
+                "ops_generator": task["ops"],
+                "motif_indices": task["motif_indices"],
+                "program_repr": task["program_repr"],
+                "task_sha256": F.task_sha256(task),
+                "target_function_sha256": task["target_function_sha256"],
+                "filter_attempts": task["filter"]["attempts"],
+            }
+            for arm_name, _ in arms_for_seed:
+                record[arm_name] = arm_results[arm_name]["per_task"][index]
+            per_seed["per_task"].append(record)
+        seed_blocks[str(seed)] = per_seed
+        tasks.extend(seed_tasks)
+        admitted_tasks_all.extend(seed_tasks)
+        filter_totals["tasks"] += filter_stats["tasks"]
+        filter_totals["generation_attempts"] += filter_stats["generation_attempts"]
+        filter_totals["candidates_drawn"] += filter_stats["candidates_drawn"]
+        for reason, value in filter_stats["rejections"].items():
+            filter_totals["rejections"][reason] += value
+        for reason, value in filter_stats["degenerate_detail"].items():
+            filter_totals["degenerate_detail"][reason] += value
+
+    summary = {}
+    for name, _ in E.ALL_ARMS:
+        totals = arm_totals[name]
+        if not totals["tasks"]:
+            continue
+        summary[name] = {
+            "op_budget": C.OP_BUDGET_PER_TASK,
+            "tasks": totals["tasks"],
+            "solved": totals["solved"],
+            "solve_rate": totals["solved"] / totals["tasks"],
+            "mean_ops": totals["ops_total"] / totals["tasks"],
+            "max_ops": totals["max_ops"],
+        }
+
+    checks = {
+        "hardness_ok": summary["c0_plain"]["solve_rate"] <= C.GATE_MAX_PLAIN_SOLVE_RATE,
+        "non_forcedness_ok": summary["c1_brute"]["solve_rate"] <= C.GATE_MAX_BRUTE_SOLVE_RATE,
+        "headroom_ok": summary["c2_structured"]["solve_rate"] >= C.GATE_MIN_STRUCTURED_SOLVE_RATE,
+    }
+    family_ops = F.op_histograms(admitted_tasks_all)
+    counts = {
+        key: family_ops["invertible_counts"][key]
+        for key in ("op1_first_invertible", "op2_first_invertible", "op3_first_invertible")
+    }
+    total = max(1, len(admitted_tasks_all))
+    admission_bias = {
+        "admitted_tasks": len(admitted_tasks_all),
+        "op1_first_invertible_fraction": counts["op1_first_invertible"] / total,
+        "op2_first_invertible_fraction": counts["op2_first_invertible"] / total,
+        "op3_first_invertible_fraction": counts["op3_first_invertible"] / total,
+        "op3_restricted_to_first_invertible": counts["op3_first_invertible"] / total >= 0.99,
+        "op2_mostly_first_invertible": counts["op2_first_invertible"] / total >= 0.90,
+        "effective_outer_operator_restriction": (
+            counts["op3_first_invertible"] / total >= 0.99
+            and counts["op2_first_invertible"] / total >= 0.90
+        ),
+        "note": (
+            "Diagnostic: the pre-registered headroom filter admits only candidates "
+            "that the generic structured-search arm solves at the gate budget. If the "
+            "admitted op2/op3 fractions are ~1.0 for the first-argument-invertible set, "
+            "the effective family violates draft non-forcedness condition (b) even "
+            "though generation draws the full 12-op set; P1 quantifies the residual "
+            "template-forcedness."
+        ),
+    }
+    forcedness = {
+        "probe": "p1_template",
+        "included": include_p1,
+        "p1_solve_rate": summary["p1_template"]["solve_rate"] if include_p1 else None,
+        "p1_threshold": C.P1_TEMPLATE_FORCED_THRESHOLD,
+        "template_forced": bool(
+            include_p1 and summary["p1_template"]["solve_rate"] >= C.P1_TEMPLATE_FORCED_THRESHOLD
+        ),
+        "note": (
+            "Report-only forcedness probe per draft section 1; per draft section 3, "
+            "P1 >= threshold rejects the family upstream (NF1 is not registered)."
+        ),
+    }
+    filter_guarantees = {
+        "c1_solve_rate_filter_guaranteed": True,
+        "c2_solve_rate_filter_guaranteed": True,
+        "interpretation": (
+            "Admission filters reject brute-solvable candidates (so C1 on admitted tasks "
+            "is ~0 by construction) and admit only C2-solvable candidates (so C2 on "
+            "admitted tasks is 1.000 by construction). These two rates are consistency "
+            "checks, not independent measurements. The load-bearing measurements are "
+            "the C0 hardness rate, the P1 forcedness probe, and the admitted-operator "
+            "distribution above."
+        ),
+    }
+    passed = all(checks.values())
+    budget_equality = {
+        "op_budget_per_task": C.OP_BUDGET_PER_TASK,
+        "node_budget_equivalent": C.NODE_BUDGET_PER_TASK,
+        "examples": C.EXAMPLE_COUNT,
+        "arm_max_ops": {name: entry["max_ops"] for name, entry in summary.items()},
+        "all_arms_within_budget": all(
+            entry["max_ops"] <= C.OP_BUDGET_PER_TASK for entry in summary.values()
+        ),
+        "note": "budget spend is checked before each charge; no arm can exceed the counted budget",
+    }
+    return {
+        "seeds": list(seeds),
+        "eval_task_count": eval_count,
+        "per_seed": seed_blocks,
+        "summary": summary,
+        "checks": checks,
+        "passed": passed,
+        "budget_equality": budget_equality,
+        "forcedness": forcedness,
+        "admission_bias": admission_bias,
+        "family_ops": family_ops,
+        "filter_guarantees": filter_guarantees,
+        "filter_stats": {
+            "tasks": filter_totals["tasks"],
+            "generation_attempts": filter_totals["generation_attempts"],
+            "candidates_drawn": filter_totals["candidates_drawn"],
+            "rejections": filter_totals["rejections"],
+            "degenerate_detail": filter_totals["degenerate_detail"],
+            "degeneracy_check_modes": list(C.DEGENERACY_CHECK_MODES),
+            "admitted_fraction_of_draws": (
+                filter_totals["tasks"] / filter_totals["candidates_drawn"]
+                if filter_totals["candidates_drawn"]
+                else 0.0
+            ),
+            "evaluation_order": list(C.FILTER_EVALUATION_ORDER),
+        },
+        "elapsed_arm_seconds": round(time.monotonic() - started, 3),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Manifest helper (--write-manifest; not run unless asked).
+# ---------------------------------------------------------------------------
+def write_manifest(force: bool = False) -> int:
+    if MANIFEST_PATH.is_file() and not force:
+        print(
+            f"g0d_gate: {MANIFEST_PATH} already exists; refusing to overwrite a "
+            "freeze marker (pass --force-manifest only if intentionally re-freezing "
+            "before any run).",
+            file=sys.stderr,
+        )
+        return 2
+    config = config_snapshot(
+        C.SEEDS, dev_mode=False, eval_count=C.EVAL_TASK_COUNT, cap_seconds=C.DEFAULT_CAP_SECONDS
+    )
+    frozen_sha = sha256_file(FROZEN_PREREGISTRATION_PATH)
+    files = []
+    for relative in C.MANIFEST_PATHS:
+        path = WORKSPACE_DIR / relative
+        files.append(
+            {
+                "path": relative,
+                "sha256": sha256_file(path),
+                "bytes": path.stat().st_size if path.is_file() else None,
+            }
+        )
+    draft_sha = sha256_file(DRAFT_PREREGISTRATION_PATH)
+    files.append(
+        {
+            "path": C.DRAFT_PREREGISTRATION_PATH,
+            "role": "draft_protocol",
+            "sha256": draft_sha,
+            "bytes": (
+                DRAFT_PREREGISTRATION_PATH.stat().st_size
+                if DRAFT_PREREGISTRATION_PATH.is_file()
+                else None
+            ),
+        }
+    )
+    if FROZEN_PREREGISTRATION_PATH.is_file():
+        files.append(
+            {
+                "path": C.FROZEN_PREREGISTRATION_PATH,
+                "role": "frozen_protocol",
+                "sha256": frozen_sha,
+                "bytes": FROZEN_PREREGISTRATION_PATH.stat().st_size,
+            }
+        )
+    manifest = {
+        "manifest_version": "1.0",
+        "package": "axion-deep3",
+        "package_version": C.PACKAGE_VERSION,
+        "kind": "G0d1_admissibility_gate_harness",
+        "generated_at_utc": iso_now(),
+        "config": config,
+        "pre_registration": C.FROZEN_PREREGISTRATION_PATH,
+        "pre_registration_sha256": frozen_sha,
+        "draft_pre_registration": C.DRAFT_PREREGISTRATION_PATH,
+        "draft_pre_registration_sha256": draft_sha,
+        "files": files,
+        "status": (
+            "complete_freeze_candidate"
+            if frozen_sha is not None
+            else "incomplete_missing_frozen_pre_registration"
+        ),
+        "note": (
+            "Written by the harness --write-manifest helper. A confirmatory run also "
+            "requires the frozen pre-registration above and explicit owner "
+            "authorization naming interpreter, cap, output directory, and stop "
+            "conditions."
+        ),
+        "non_claims": list(C.NON_CLAIMS),
+    }
+    with open(MANIFEST_PATH, "w", encoding="utf-8") as handle:
+        json.dump(manifest, handle, indent=2)
+        handle.write("\n")
+    print(f"manifest: {MANIFEST_PATH} status={manifest['status']}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# Report writing / CLI.
+# ---------------------------------------------------------------------------
+def write_report(report: dict, output_dir: Path, started_utc: str, dev_mode: bool) -> Path:
+    stamp = datetime.strptime(started_utc[:19], "%Y-%m-%dT%H:%M:%S").strftime("%Y%m%dT%H%M%SZ")
+    prefix = C.DEV_REPORT_PREFIX if dev_mode else C.REPORT_PREFIX
+    path = output_dir / f"{prefix}-{stamp}.json"
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(report, handle, indent=2)
+        handle.write("\n")
+    return path
+
+
+def parse_args(argv=None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="AXION-deep3 G0d depth-3 composition family admissibility gate (draft harness)."
+    )
+    parser.add_argument(
+        "--output-dir",
+        default=str(DEFAULT_OUTPUT_DIR),
+        help="isolated report directory (default: g0d-output)",
+    )
+    parser.add_argument(
+        "--cap-seconds",
+        type=float,
+        default=C.DEFAULT_CAP_SECONDS,
+        help="internal wall-clock cap in seconds (default: 1800; dev ceiling 300)",
+    )
+    parser.add_argument(
+        "--dev-mode",
+        action="store_true",
+        help="non-confirmatory smoke on DEV_SEEDS only (dev_mode true in report)",
+    )
+    parser.add_argument(
+        "--no-p1",
+        action="store_true",
+        help="skip the report-only P1 template probe (not recommended; P1 is cheap)",
+    )
+    parser.add_argument(
+        "--write-manifest",
+        action="store_true",
+        help="write axion-deep3/manifest-g0d1.json freeze-markers manifest and exit",
+    )
+    parser.add_argument(
+        "--force-manifest",
+        action="store_true",
+        help="with --write-manifest, overwrite an existing manifest (re-freeze)",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None) -> int:
+    args = parse_args(argv)
+    if args.write_manifest:
+        return write_manifest(force=args.force_manifest)
+
+    dev_mode = bool(args.dev_mode)
+    seeds = C.DEV_SEEDS if dev_mode else C.CONFIRMATORY_SEEDS
+    eval_count = C.DEV_TASK_COUNT if dev_mode else C.EVAL_TASK_COUNT
+    requested_cap = float(args.cap_seconds)
+    cap_seconds = min(requested_cap, C.DEV_CAP_SECONDS) if dev_mode else requested_cap
+    started_utc = iso_now()
+    started = time.monotonic()
+    # The internal wall-clock deadline covers the whole run (sanity + gate).
+    deadline = started + cap_seconds
+    output_dir = Path(args.output_dir).expanduser().resolve()
+
+    report: dict = {
+        "experiment": "G0d_depth3_chain_family_admissibility_gate",
+        "harness_version": C.HARNESS_VERSION,
+        "package_version": C.PACKAGE_VERSION,
+        "status": "running",
+        "decision": None,
+        "decision_scope": (
+            "dev_smoke_only_not_gate_evidence" if dev_mode else "confirmatory_gate"
+        ),
+        "dev_mode": dev_mode,
+        "started_at_utc": started_utc,
+        "authorization": {
+            "interpreter": sys.executable,
+            "python_version": platform.python_version(),
+            "requested_cap_seconds": requested_cap,
+            "effective_cap_seconds": cap_seconds,
+            "cap_semantics": (
+                "single internal deadline = run start + effective cap; applies to sanity "
+                "checks, task generation, and every arm evaluation"
+            ),
+            "output_dir": str(output_dir),
+            "run_scope": (
+                "dev smoke on declared dev seeds only; pre-freeze; not gate evidence"
+                if dev_mode
+                else "confirmatory seeds require freeze markers and explicit owner authorization"
+            ),
+            "note": C.STATUS_NOTE,
+        },
+        "evidence_status": {
+            "executed_by_invoker": True,
+            "independently_reviewed": False,
+            "runtime_monitored": False,
+            "dev_smoke": dev_mode,
+        },
+        "environment": {
+            "platform": platform.platform(),
+            "python_version": platform.python_version(),
+            "stdlib_only": True,
+            "numpy_used": False,
+            "network_used": False,
+        },
+        "artifacts": {
+            "code_sha256": {
+                name: sha256_file(WORKSPACE_DIR / name) for name in C.MANIFEST_PATHS
+            },
+            "manifest_sha256": sha256_file(MANIFEST_PATH),
+            "draft_preregistration_sha256": sha256_file(DRAFT_PREREGISTRATION_PATH),
+            "frozen_preregistration_sha256": sha256_file(FROZEN_PREREGISTRATION_PATH),
+        },
+        "freeze_integrity": None,
+        "config": config_snapshot(seeds, dev_mode, eval_count, cap_seconds),
+        "op_accounting": C.OP_ACCOUNTING,
+        "filter_documentation": {
+            "evaluation_order": list(C.FILTER_EVALUATION_ORDER),
+            "draft_section_2_listed_order": [
+                "degenerate_full_domain",
+                "brute_solvable",
+                "structured_solvable",
+            ],
+            "degeneracy_check_modes": list(C.DEGENERACY_CHECK_MODES),
+            "degeneracy_reading_note": (
+                "The draft's 'full 256-input function is not representable by a "
+                "program of depth <= 2' is implemented under BOTH readings as generic "
+                "full-domain brute checks; a candidate is rejected if either fires."
+            ),
+            "order_note": (
+                "The filters are conjunctive; the harness evaluates them cheapest/most "
+                "selective first for runtime. Reordering a conjunction cannot change the "
+                "admitted set. Per-reason rejection counts are recorded below."
+            ),
+        },
+        "sanity": None,
+        "gate": None,
+        "decision_rule": {
+            "gate_checks": {
+                "hardness_ok": "c0_plain solve_rate <= %s" % C.GATE_MAX_PLAIN_SOLVE_RATE,
+                "non_forcedness_ok": "c1_brute solve_rate <= %s" % C.GATE_MAX_BRUTE_SOLVE_RATE,
+                "headroom_ok": "c2_structured solve_rate >= %s" % C.GATE_MIN_STRUCTURED_SOLVE_RATE,
+            },
+            "forcedness_rejection": (
+                "p1_template solve_rate >= %s => family rejected upstream (draft section 3)"
+                % C.P1_TEMPLATE_FORCED_THRESHOLD
+            ),
+            "dev_mode_note": "dev-mode outcomes are disclosed dev-only and cannot move thresholds",
+        },
+        "elapsed_seconds": None,
+    }
+
+    try:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        report["freeze_integrity"] = freeze_integrity()
+        if not dev_mode and not report["freeze_integrity"]["passed"]:
+            report["status"] = "harness_error"
+            report["decision"] = "no_decision_freeze_mismatch"
+            report["decision_reason"] = (
+                "confirmatory seeds refused: required freeze manifest and/or frozen "
+                "pre-registration absent or mismatched; dev mode is the only permitted use"
+            )
+            exit_code = 2
+        else:
+            report["sanity"] = sanity_checks(seeds[0])
+            if not report["sanity"]["passed"]:
+                failed = [
+                    name
+                    for name, value in report["sanity"]["checks"].items()
+                    if not (value["passed"] if isinstance(value, dict) else bool(value))
+                ]
+                report["status"] = "harness_error"
+                report["decision"] = "no_decision_sanity_failed"
+                report["decision_reason"] = f"failed sanity checks: {failed}"
+                exit_code = 2
+            else:
+                gate_phase_started = time.monotonic()
+                report["gate"] = run_gate(
+                    seeds, eval_count, deadline, include_p1=not args.no_p1
+                )
+                report["gate"]["wall_clock_seconds"] = round(
+                    time.monotonic() - gate_phase_started, 3
+                )
+                report["gate"]["seconds_per_task_cap"] = C.SECONDS_PER_TASK
+                report["gate"]["internal_deadline_utc_offset_seconds"] = round(
+                    deadline - started, 3
+                )
+                checks = report["gate"]["checks"]
+                forcedness = report["gate"]["forcedness"]
+                if not all(checks.values()):
+                    report["status"] = "gate_failed"
+                    report["decision"] = "family_not_admissible"
+                    exit_code = 1
+                elif forcedness["template_forced"]:
+                    report["status"] = "gate_failed_forcedness"
+                    report["decision"] = "family_rejected_by_forcedness_probe"
+                    exit_code = 1
+                else:
+                    report["status"] = "gate_passed"
+                    report["decision"] = "family_admissible_for_nf1"
+                    exit_code = 0
+                if time.monotonic() > deadline:
+                    raise TimeoutError("wall-clock cap exceeded after gate completion")
+    except TimeoutError as exc:
+        report["status"] = "incomplete"
+        report["decision"] = "inconclusive_incomplete"
+        report["error"] = str(exc)
+        exit_code = 3
+    except Exception as exc:  # noqa: BLE001 - harness must record unexpected errors
+        report["status"] = "harness_error"
+        report["decision"] = "no_decision"
+        report["error"] = f"{type(exc).__name__}: {exc}"
+        report["traceback"] = traceback.format_exc()
+        exit_code = 2
+
+    report["elapsed_seconds"] = round(time.monotonic() - started, 3)
+    report["finished_at_utc"] = iso_now()
+    cap_tolerance = C.SECONDS_PER_TASK + 1.0  # one in-flight task + bookkeeping
+    report["cap_tolerance_seconds"] = cap_tolerance
+    report["cap_honored"] = report["elapsed_seconds"] <= cap_seconds + cap_tolerance
+    report["non_claims"] = list(C.NON_CLAIMS)
+    try:
+        path = write_report(report, output_dir, started_utc, dev_mode)
+        print(f"report: {path}")
+    except OSError as exc:
+        print(f"g0d_gate: could not write report: {exc}", file=sys.stderr)
+        exit_code = 2
+
+    if report["gate"] is not None:
+        rates = {
+            name: round(entry["solve_rate"], 4)
+            for name, entry in report["gate"]["summary"].items()
+        }
+        print(
+            f"G0d decision={report['decision']} dev_mode={dev_mode} rates={rates} "
+            f"checks={report['gate']['checks']} "
+            f"p1_forced={report['gate']['forcedness']['template_forced']} "
+            f"elapsed={report['elapsed_seconds']:.1f}s cap={cap_seconds:.0f}s"
+        )
+    else:
+        print(
+            f"G0d status={report['status']} decision={report['decision']} "
+            f"dev_mode={dev_mode} elapsed={report['elapsed_seconds']:.1f}s"
+        )
+    return exit_code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

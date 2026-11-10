@@ -1,0 +1,3289 @@
+{
+  "experiment": "G0d_depth3_chain_family_admissibility_gate",
+  "harness_version": "G0d-draft-harness-v0.1",
+  "package_version": "0.1.0",
+  "status": "gate_failed_forcedness",
+  "decision": "family_rejected_by_forcedness_probe",
+  "decision_scope": "dev_smoke_only_not_gate_evidence",
+  "dev_mode": true,
+  "started_at_utc": "2026-11-10T12:17:19.637781+00:00",
+  "authorization": {
+    "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.7",
+    "requested_cap_seconds": 300.0,
+    "effective_cap_seconds": 300.0,
+    "cap_semantics": "single internal deadline = run start + effective cap; applies to sanity checks, task generation, and every arm evaluation",
+    "output_dir": "/Users/blue/Projects/AXION/g0d-output",
+    "run_scope": "dev smoke on declared dev seeds only; pre-freeze; not gate evidence",
+    "note": "DRAFT harness v0.1 implementing the G0d design of axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md. The draft is NOT frozen, no confirmatory run is authorized, and a dev smoke is disclosed dev-only evidence (never a gate verdict). No learning arm (NF1) is implemented."
+  },
+  "evidence_status": {
+    "executed_by_invoker": true,
+    "independently_reviewed": false,
+    "runtime_monitored": false,
+    "dev_smoke": true
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python_version": "3.14.7",
+    "stdlib_only": true,
+    "numpy_used": false,
+    "network_used": false
+  },
+  "artifacts": {
+    "code_sha256": {
+      "axion-deep3/g0d_config.py": "a29afe2a246135adc45360d5178266df43288216daf534adf2623aef7ee1c770",
+      "axion-deep3/g0d_engine.py": "a3c283bd1ac3185237429c43c65060f8b08c9f74088d5247be51ff6a87a41d65",
+      "axion-deep3/g0d_family.py": "b780c417276a83ee5145af68d9e3be1bd1ff61c28e893412c78ee7873f54efd2",
+      "axion-deep3/g0d_gate.py": "2fd317f2e474d0822a442481227dd57119972aee03c64b0fcf3d4318636a34e6",
+      "axion-lgs/config.py": "f08fe71c8f93162d7e1bcf71e1e8fcc273ae86b6afaf8f93577fa30c80c02fa9",
+      "axion-lgs/dsl.py": "9b258e85dba0f961d5f47ce06b20d252466594730548d6d1571ef92357865549",
+      "axion-lgs/structured.py": "2c79dd4c0517ba24b491e8ccab658463e44a64be597fb9aa205103af20d4b01c"
+    },
+    "manifest_sha256": null,
+    "draft_preregistration_sha256": "4182d88f6fc74a0072e7910d8b84d6b49d72dde18e85e042856b41e0add162c5",
+    "frozen_preregistration_sha256": null
+  },
+  "freeze_integrity": {
+    "required_for_confirmatory": [
+      "/Users/blue/Projects/AXION/axion-deep3/G0D-PRE-REGISTRATION.md",
+      "/Users/blue/Projects/AXION/axion-deep3/manifest-g0d1.json"
+    ],
+    "manifest_present": false,
+    "frozen_preregistration_present": false,
+    "frozen_preregistration_sha256": null,
+    "draft_preregistration_present": true,
+    "draft_preregistration_sha256": "4182d88f6fc74a0072e7910d8b84d6b49d72dde18e85e042856b41e0add162c5",
+    "draft_preregistration_status": "draft_not_frozen",
+    "passed": false,
+    "status": "manifest_absent",
+    "note": "No freeze manifest: confirmatory seeds refused; permitted only for a dev smoke (dev_mode true, not gate evidence)."
+  },
+  "config": {
+    "package_version": "0.1.0",
+    "harness_version": "G0d-draft-harness-v0.1",
+    "family": {
+      "name": "G0d-depth3-chain-full-12op",
+      "shape": "op3(op2(op1(motif_i,motif_j),motif_k),motif_l)",
+      "chain_depth": 3,
+      "program_nodes": 11,
+      "program_depth": 5,
+      "examples": 24,
+      "motifs": 8,
+      "operator_set": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "operator_restriction": "none (full 12-op set at all three levels)",
+      "modulus": 16
+    },
+    "seeds": [
+      11101,
+      11102,
+      11103
+    ],
+    "dev_seeds": [
+      11101,
+      11102,
+      11103
+    ],
+    "confirmatory_seeds": [
+      11201,
+      11202,
+      11203
+    ],
+    "dev_mode": true,
+    "eval_task_count": 20,
+    "node_budget_per_task": 20000,
+    "op_budget_per_task": 480000,
+    "seconds_per_task": 2.0,
+    "cap_seconds": 300.0,
+    "generation": {
+      "max_generation_attempts": 1000,
+      "candidate_stride": 1000,
+      "candidate_draw": "candidate_id = index*1000 + attempt, deterministic",
+      "degeneracy_depth_limit": 2,
+      "degeneracy_check_modes": [
+        "dsl_program_depth_le_2",
+        "compound_levels_le_2_over_atoms"
+      ],
+      "brute_filter_op_budget": 2000000,
+      "brute_filter_max_rounds": 3,
+      "brute_filter_seconds": 3.0,
+      "filter_evaluation_order": [
+        "degenerate_full_domain",
+        "structured_unsolvable",
+        "brute_solvable"
+      ]
+    },
+    "solver_bounds": {
+      "c0_max_program_nodes": 11,
+      "c2_max_compound_depth": 3,
+      "p1_max_compound_depth": 3
+    },
+    "thresholds": {
+      "gate_max_plain_solve_rate": 0.2,
+      "gate_max_brute_solve_rate": 0.1,
+      "gate_min_structured_solve_rate": 0.8,
+      "p1_template_forced_threshold": 0.95
+    },
+    "arms": [
+      "c0_plain",
+      "c1_brute",
+      "c2_structured"
+    ],
+    "report_only_probes": [
+      "p1_template"
+    ],
+    "output_dir": "/Users/blue/Projects/AXION/g0d-output",
+    "manifest_path": "/Users/blue/Projects/AXION/axion-deep3/manifest-g0d1.json",
+    "frozen_preregistration_path": "/Users/blue/Projects/AXION/axion-deep3/G0D-PRE-REGISTRATION.md",
+    "draft_preregistration_path": "/Users/blue/Projects/AXION/axion-deep3/G0D-NF1-DRAFT-PRE-REGISTRATION.md",
+    "op_accounting": {
+      "unit": "one DSL primitive applied to one visible example",
+      "charged": {
+        "created_node": 24,
+        "inverse_table_application": 24,
+        "candidate_verification": "program_size * 24",
+        "atom_composition_table_build": 28800
+      },
+      "uncharged": "precomputed motif/leaf atom behaviors (same convention as E2 macro atoms); code-generated exact inverse tables; dict/set lookups and control flow",
+      "enforcement": "checked before each spend; no arm may exceed OP_BUDGET_PER_TASK"
+    }
+  },
+  "op_accounting": {
+    "unit": "one DSL primitive applied to one visible example",
+    "charged": {
+      "created_node": 24,
+      "inverse_table_application": 24,
+      "candidate_verification": "program_size * 24",
+      "atom_composition_table_build": 28800
+    },
+    "uncharged": "precomputed motif/leaf atom behaviors (same convention as E2 macro atoms); code-generated exact inverse tables; dict/set lookups and control flow",
+    "enforcement": "checked before each spend; no arm may exceed OP_BUDGET_PER_TASK"
+  },
+  "filter_documentation": {
+    "evaluation_order": [
+      "degenerate_full_domain",
+      "structured_unsolvable",
+      "brute_solvable"
+    ],
+    "draft_section_2_listed_order": [
+      "degenerate_full_domain",
+      "brute_solvable",
+      "structured_solvable"
+    ],
+    "degeneracy_check_modes": [
+      "dsl_program_depth_le_2",
+      "compound_levels_le_2_over_atoms"
+    ],
+    "degeneracy_reading_note": "The draft's 'full 256-input function is not representable by a program of depth <= 2' is implemented under BOTH readings as generic full-domain brute checks; a candidate is rejected if either fires.",
+    "order_note": "The filters are conjunctive; the harness evaluates them cheapest/most selective first for runtime. Reordering a conjunction cannot change the admitted set. Per-reason rejection counts are recorded below."
+  },
+  "sanity": {
+    "checks": {
+      "shape_ok": {
+        "passed": true,
+        "probes": [
+          {
+            "candidate_id": 0,
+            "program_size": 11,
+            "program_depth": 5,
+            "examples": 24,
+            "ops": [
+              5,
+              0,
+              5
+            ]
+          },
+          {
+            "candidate_id": 1,
+            "program_size": 11,
+            "program_depth": 5,
+            "examples": 24,
+            "ops": [
+              2,
+              7,
+              8
+            ]
+          },
+          {
+            "candidate_id": 2,
+            "program_size": 11,
+            "program_depth": 5,
+            "examples": 24,
+            "ops": [
+              10,
+              6,
+              2
+            ]
+          }
+        ],
+        "note": "program size 11, depth 5, 24 unique example pairs, ops in full 0-11 set"
+      },
+      "determinism_ok": {
+        "passed": true
+      },
+      "admission_probe_ok": {
+        "passed": true,
+        "candidate_index": 3,
+        "attempts": 4
+      },
+      "operator_diversity_ok": {
+        "passed": true,
+        "distinct_ops_in_48_draws": 12,
+        "ops_seen": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "note": "generation draws uniformly from the full 12-op set (no invertibility restriction)"
+      },
+      "inverse_table_sanity": {
+        "passed": true,
+        "first_invertible_ops": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          11
+        ],
+        "second_invertible_ops": [
+          0,
+          1,
+          3,
+          8,
+          9,
+          10,
+          11
+        ],
+        "full_domain_checks": 3328
+      },
+      "full_domain_degeneracy_table": {
+        "passed": true,
+        "checks": [
+          "dsl_program_depth_le_2",
+          "compound_levels_le_2_over_atoms"
+        ],
+        "dsl_program_depth_le_2": {
+          "programs_considered": 30050,
+          "distinct_behaviors": 5281,
+          "build_seconds": 0.0567
+        },
+        "compound_levels_le_2_over_atoms": {
+          "atoms": 10,
+          "level1_programs": 1200,
+          "level1_distinct_behaviors": 663,
+          "level2_programs": 159120,
+          "level2_distinct_digests": 81855,
+          "level2_membership": "blake2b-64 digest set",
+          "build_seconds": 0.5566
+        },
+        "size1_program_in_dsl_table": true,
+        "sample_raw_candidate_degenerate": false,
+        "sample_raw_candidate_degenerate_reason": null,
+        "sample_candidate_id": 0,
+        "note": "both full-domain tables are fixed by the frozen DSL + motif library and are independent of candidates; a raw depth-3 candidate is expected NOT to be degenerate unless the chain collapsed (repeated/cancelling motifs)"
+      },
+      "budget_arithmetic_ok": {
+        "passed": true
+      },
+      "seed_disjointness_ok": {
+        "passed": true
+      }
+    },
+    "passed": true,
+    "probe_seed": 11101
+  },
+  "gate": {
+    "seeds": [
+      11101,
+      11102,
+      11103
+    ],
+    "eval_task_count": 20,
+    "per_seed": {
+      "11101": {
+        "filter_stats": {
+          "seed": 11101,
+          "tasks": 20,
+          "generation_attempts": 81,
+          "mean_attempts_per_task": 4.05,
+          "rejections": {
+            "degenerate_full_domain": 10,
+            "structured_unsolvable": 51,
+            "brute_solvable": 0
+          },
+          "degenerate_detail": {
+            "dsl_program_depth_le_2": 2,
+            "compound_levels_le_2_over_atoms": 8
+          },
+          "candidates_drawn": 81,
+          "admitted_fraction_of_draws": 0.24691358024691357,
+          "max_generation_attempts": 1000,
+          "candidate_stride": 1000,
+          "filter_evaluation_order": [
+            "degenerate_full_domain",
+            "structured_unsolvable",
+            "brute_solvable"
+          ],
+          "degeneracy_checks": [
+            "dsl_program_depth_le_2",
+            "compound_levels_le_2_over_atoms"
+          ],
+          "degeneracy_depth_limit": 2,
+          "brute_filter_op_budget": 2000000,
+          "gate_op_budget": 480000
+        },
+        "family_ops": {
+          "op_counts": {
+            "op1": {
+              "7": 1,
+              "9": 3,
+              "5": 1,
+              "0": 1,
+              "11": 3,
+              "8": 3,
+              "10": 2,
+              "2": 2,
+              "3": 3,
+              "6": 1
+            },
+            "op2": {
+              "8": 4,
+              "9": 4,
+              "1": 4,
+              "11": 2,
+              "0": 4,
+              "3": 2
+            },
+            "op3": {
+              "8": 4,
+              "0": 5,
+              "11": 3,
+              "9": 4,
+              "1": 3,
+              "3": 1
+            }
+          },
+          "first_invertible_ops": [
+            0,
+            1,
+            3,
+            8,
+            9,
+            11
+          ],
+          "invertible_counts": {
+            "op1_first_invertible": 13,
+            "op2_first_invertible": 20,
+            "op3_first_invertible": 20
+          }
+        },
+        "arms": {
+          "c0_plain": {
+            "arm": "c0_plain",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "mean_ops": 480000.0,
+            "max_ops": 480000,
+            "reasons": {
+              "op_cap": 20
+            }
+          },
+          "c1_brute": {
+            "arm": "c1_brute",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "mean_ops": 480000.0,
+            "max_ops": 480000,
+            "reasons": {
+              "op_cap": 20
+            }
+          },
+          "c2_structured": {
+            "arm": "c2_structured",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_ops": 167563.2,
+            "max_ops": 401808,
+            "reasons": {
+              "solved": 20
+            }
+          },
+          "p1_template": {
+            "arm": "p1_template",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_ops": 62848.8,
+            "max_ops": 113376,
+            "reasons": {
+              "solved": 20
+            }
+          }
+        },
+        "per_task": [
+          {
+            "seed": 11101,
+            "index": 0,
+            "candidate_index": 3,
+            "ops_generator": [
+              7,
+              8,
+              8
+            ],
+            "motif_indices": [
+              3,
+              7,
+              6,
+              0
+            ],
+            "program_repr": "add_plus_1(add_plus_1(min(add(add_plus_1(Y,Y),Y),add(max(X,Y),Y)),add(max(X,Y),X)),add(add_plus_1(X,X),X))",
+            "task_sha256": "d3e9a39ee5a5fe2996c201ff66880fc2949dc948ef13fe8c03486b99035871ba",
+            "target_function_sha256": "00996001f99cb506d84eb22c0019e432737d1991073b3f69591f5d9b6b54f0c6",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 228984,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 76872,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 1,
+            "candidate_index": 1004,
+            "ops_generator": [
+              9,
+              9,
+              0
+            ],
+            "motif_indices": [
+              5,
+              7,
+              6,
+              6
+            ],
+            "program_repr": "add(sub_plus_3(sub_plus_3(add(and(X,Y),Y),add(max(X,Y),Y)),add(max(X,Y),X)),add(max(X,Y),X))",
+            "task_sha256": "52c6f2fc4e3074b42dcd45fb762f23a9079714d6cad7fff399b23974eb21ef23",
+            "target_function_sha256": "1a2940a67cc164a046b4366390080482c744344f14916e8ac7dc611ef7f7bed6",
+            "filter_attempts": 5,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 34200,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 29976,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 2,
+            "candidate_index": 2011,
+            "ops_generator": [
+              5,
+              1,
+              11
+            ],
+            "motif_indices": [
+              3,
+              1,
+              5,
+              2
+            ],
+            "program_repr": "xor_shift_y(sub(or(add(add_plus_1(Y,Y),Y),add(add_plus_1(X,X),Y)),add(and(X,Y),Y)),add(add_plus_1(X,Y),Y))",
+            "task_sha256": "94dede658776ef02e6a4f7fb1714d59a2e3a5b29685a424e4657c9552020c808",
+            "target_function_sha256": "51a648b046b2f84537810598bb01eea8d8998d3d1c873cfbb74605eb34443dce",
+            "filter_attempts": 12,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 391488,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 108576,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 3,
+            "candidate_index": 3004,
+            "ops_generator": [
+              0,
+              9,
+              9
+            ],
+            "motif_indices": [
+              6,
+              2,
+              1,
+              0
+            ],
+            "program_repr": "sub_plus_3(sub_plus_3(add(add(max(X,Y),X),add(add_plus_1(X,Y),Y)),add(add_plus_1(X,X),Y)),add(add_plus_1(X,X),X))",
+            "task_sha256": "b0e49a59fc773747d101b2c7fd14b21453daed57604e607bca92771dfccf5293",
+            "target_function_sha256": "7f343232e674894d731cbc190ebd8378d190fb90936562d3779f52422c1526b9",
+            "filter_attempts": 5,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 34200,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 29976,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 4,
+            "candidate_index": 4008,
+            "ops_generator": [
+              9,
+              11,
+              9
+            ],
+            "motif_indices": [
+              7,
+              3,
+              5,
+              6
+            ],
+            "program_repr": "sub_plus_3(xor_shift_y(sub_plus_3(add(max(X,Y),Y),add(add_plus_1(Y,Y),Y)),add(and(X,Y),Y)),add(max(X,Y),X))",
+            "task_sha256": "dd9e63fba25ccfa1cbd8445a9ed1418578361d40ba8e6938a62586c6bd773886",
+            "target_function_sha256": "abb42f51d40c7078f1b1bbea8c279ee2811eae6a8e2feb2495559906fd644e27",
+            "filter_attempts": 9,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 311904,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 100752,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 5,
+            "candidate_index": 5002,
+            "ops_generator": [
+              11,
+              0,
+              1
+            ],
+            "motif_indices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "program_repr": "sub(add(xor_shift_y(add(add_plus_1(X,X),X),add(add_plus_1(X,X),Y)),add(add_plus_1(X,X),Y)),add(add_plus_1(X,Y),Y))",
+            "task_sha256": "f614ef7e6c659f72db4504d06054abc50b22ddc87413eb9ca9efab97ee4fd03b",
+            "target_function_sha256": "c321c3d675a0f51e112b63f33427fb97a7c74378214d2042dcabaa4cce5bc2ea",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 32784,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 29280,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 6,
+            "candidate_index": 6001,
+            "ops_generator": [
+              8,
+              0,
+              8
+            ],
+            "motif_indices": [
+              1,
+              7,
+              4,
+              4
+            ],
+            "program_repr": "add_plus_1(add(add_plus_1(add(add_plus_1(X,X),Y),add(max(X,Y),Y)),add(and(X,Y),X)),add(and(X,Y),X))",
+            "task_sha256": "4c094138f0d9490cb0802500b844d1b280ccb31286fd43fe1c869e8728a595e3",
+            "target_function_sha256": "556ea5987e902c587fe0c757f1e6d4a9ada9f364ba27096d4f1fe568d4f23972",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 40296,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 32904,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 7,
+            "candidate_index": 7003,
+            "ops_generator": [
+              10,
+              1,
+              0
+            ],
+            "motif_indices": [
+              6,
+              2,
+              5,
+              6
+            ],
+            "program_repr": "add(sub(two_a_plus_b(add(max(X,Y),X),add(add_plus_1(X,Y),Y)),add(and(X,Y),Y)),add(max(X,Y),X))",
+            "task_sha256": "e6b1c30bed90babcab9d1374e4e719197f6d1caf927192c2eaa4bc6d21454c22",
+            "target_function_sha256": "942a5393f4f1293e4ba8f2deecb1273bcd576b91f7cecd6b73f0e392df4c0bbd",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 39336,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 32424,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 8,
+            "candidate_index": 8002,
+            "ops_generator": [
+              10,
+              8,
+              1
+            ],
+            "motif_indices": [
+              6,
+              2,
+              1,
+              5
+            ],
+            "program_repr": "sub(add_plus_1(two_a_plus_b(add(max(X,Y),X),add(add_plus_1(X,Y),Y)),add(add_plus_1(X,X),Y)),add(and(X,Y),Y))",
+            "task_sha256": "334a0ff20d8f6709a1e04ff209ed5fa45849567ac284c3626a939c2f02346eed",
+            "target_function_sha256": "00b7abaa087769eaac62417ecbc83e817f407fadf21da176401aa65a80b97329",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 115656,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 53304,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 9,
+            "candidate_index": 9000,
+            "ops_generator": [
+              11,
+              11,
+              0
+            ],
+            "motif_indices": [
+              1,
+              6,
+              1,
+              4
+            ],
+            "program_repr": "add(xor_shift_y(xor_shift_y(add(add_plus_1(X,X),Y),add(max(X,Y),X)),add(add_plus_1(X,X),Y)),add(and(X,Y),X))",
+            "task_sha256": "7a90e82aa5470d632a8894de481d8b81c1ea3fa445694c55db56df53a958758f",
+            "target_function_sha256": "759c32309f6a92aed464e1ce8fc0032b1cfff913c95aebec8a7e427f46ef310b",
+            "filter_attempts": 1,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 54000,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 39168,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 10,
+            "candidate_index": 10002,
+            "ops_generator": [
+              2,
+              3,
+              1
+            ],
+            "motif_indices": [
+              2,
+              6,
+              5,
+              5
+            ],
+            "program_repr": "sub(xor(mul(add(add_plus_1(X,Y),Y),add(max(X,Y),X)),add(and(X,Y),Y)),add(and(X,Y),Y))",
+            "task_sha256": "1cf7ab4afe206cc996ed75c72561f95468acb12521307abb5be4ce3d0b47c15a",
+            "target_function_sha256": "34af7ff083c9e3ba136536cab4a18ca82020d1ac5bf756a81ed36057e6b178f2",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 118440,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 54648,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 11,
+            "candidate_index": 11000,
+            "ops_generator": [
+              2,
+              9,
+              3
+            ],
+            "motif_indices": [
+              0,
+              3,
+              4,
+              3
+            ],
+            "program_repr": "xor(sub_plus_3(mul(add(add_plus_1(X,X),X),add(add_plus_1(Y,Y),Y)),add(and(X,Y),X)),add(add_plus_1(Y,Y),Y))",
+            "task_sha256": "243585f05d6d287ff7a3b87d2b263aaf15040fc7774df0b5c3da4c7926b3dd8c",
+            "target_function_sha256": "1cd4365856c15e234fe21191a632f9194f836eb3d9c295fe35181e6e7c77e70a",
+            "filter_attempts": 1,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 175968,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 66816,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 12,
+            "candidate_index": 12002,
+            "ops_generator": [
+              3,
+              1,
+              0
+            ],
+            "motif_indices": [
+              7,
+              0,
+              0,
+              4
+            ],
+            "program_repr": "add(sub(xor(add(max(X,Y),Y),add(add_plus_1(X,X),X)),add(add_plus_1(X,X),X)),add(and(X,Y),X))",
+            "task_sha256": "7ea431b9c9d2111071d25930ff1b983ea033792063d77831683345ee2e48a9c5",
+            "target_function_sha256": "071f2fdc25528fd951b04141eccc0e8edeb35fa3855b502496bddade898d4164",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 51816,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 38184,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 13,
+            "candidate_index": 13002,
+            "ops_generator": [
+              9,
+              9,
+              9
+            ],
+            "motif_indices": [
+              7,
+              7,
+              7,
+              0
+            ],
+            "program_repr": "sub_plus_3(sub_plus_3(sub_plus_3(add(max(X,Y),Y),add(max(X,Y),Y)),add(max(X,Y),Y)),add(add_plus_1(X,X),X))",
+            "task_sha256": "5da562d46f74bc27aea5a80547545c4b2cda2020d2fc1351738fe94b5753de2b",
+            "target_function_sha256": "1bd678fbe0d6cb23e676d9418f076b95f8c5837e88a4b43d52a9a91d5d5fda6d",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 285768,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 88584,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 14,
+            "candidate_index": 14006,
+            "ops_generator": [
+              6,
+              8,
+              8
+            ],
+            "motif_indices": [
+              3,
+              4,
+              4,
+              7
+            ],
+            "program_repr": "add_plus_1(add_plus_1(max(add(add_plus_1(Y,Y),Y),add(and(X,Y),X)),add(and(X,Y),X)),add(max(X,Y),Y))",
+            "task_sha256": "3fa53086dda2d5772f6181c5d0439f32ca83b658349f93a72f5175c9e780072f",
+            "target_function_sha256": "863fe9d87fa0b5126e39eaa68a5053105a4050cf665e55752cfcfdb2f7dae51b",
+            "filter_attempts": 7,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 241584,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 82752,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 15,
+            "candidate_index": 15002,
+            "ops_generator": [
+              8,
+              1,
+              9
+            ],
+            "motif_indices": [
+              3,
+              3,
+              0,
+              6
+            ],
+            "program_repr": "sub_plus_3(sub(add_plus_1(add(add_plus_1(Y,Y),Y),add(add_plus_1(Y,Y),Y)),add(add_plus_1(X,X),X)),add(max(X,Y),X))",
+            "task_sha256": "7dbecb1272fc400a4897fa4f70d5e89e2e2c9132fe76a8b9e9b4e8ac5fae36bd",
+            "target_function_sha256": "3501ff03bc376e930fc94c4dede0a1dd86e38c69b44e0af670353b839420ec05",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 103152,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 47520,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 16,
+            "candidate_index": 16001,
+            "ops_generator": [
+              3,
+              0,
+              0
+            ],
+            "motif_indices": [
+              2,
+              0,
+              7,
+              5
+            ],
+            "program_repr": "add(add(xor(add(add_plus_1(X,Y),Y),add(add_plus_1(X,X),X)),add(max(X,Y),Y)),add(and(X,Y),Y))",
+            "task_sha256": "c3b88757e8e78b635c635d3b925dd40680e3324bbb3f0fae0164a4a75d0e9448",
+            "target_function_sha256": "7a0ad54fc92a70e9047662bf6c560ef73216865a88779af01bdf5e6a4cb4d572",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 54648,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 39576,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 17,
+            "candidate_index": 17001,
+            "ops_generator": [
+              11,
+              8,
+              11
+            ],
+            "motif_indices": [
+              5,
+              7,
+              2,
+              5
+            ],
+            "program_repr": "xor_shift_y(add_plus_1(xor_shift_y(add(and(X,Y),Y),add(max(X,Y),Y)),add(add_plus_1(X,Y),Y)),add(and(X,Y),Y))",
+            "task_sha256": "c9abf1c3f73ce87cd9c774294052a1814b5c59442c13377a6eabf6c63c30f5ac",
+            "target_function_sha256": "efbfac483aed6723cc54c2cfe4f2cbb462522424fbd7c7819cc4cd320478806f",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 401808,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 113376,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 18,
+            "candidate_index": 18007,
+            "ops_generator": [
+              3,
+              0,
+              11
+            ],
+            "motif_indices": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "program_repr": "xor_shift_y(add(xor(add(add_plus_1(Y,Y),Y),add(and(X,Y),X)),add(max(X,Y),X)),add(add_plus_1(Y,Y),Y))",
+            "task_sha256": "d20978679a1b213470bdc66a6b2214a873f7e0b36ff909fec8da801effe8942f",
+            "target_function_sha256": "a7c58e311c3342c8b68dec444577eac92711a048e632e6f3a8d9edeabda6f7af",
+            "filter_attempts": 8,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 394176,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 109824,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11101,
+            "index": 19,
+            "candidate_index": 19000,
+            "ops_generator": [
+              8,
+              3,
+              8
+            ],
+            "motif_indices": [
+              2,
+              5,
+              5,
+              4
+            ],
+            "program_repr": "add_plus_1(xor(add_plus_1(add(add_plus_1(X,Y),Y),add(and(X,Y),Y)),add(and(X,Y),Y)),add(and(X,Y),X))",
+            "task_sha256": "8d1b090052a87763c11f19c91bb06a5af9a3c86d466e6f538a48bb2a75b505aa",
+            "target_function_sha256": "18b06cf5dfab700f10610e9cc9aaa05f0fce59d9c424952aa083fe1237b68f47",
+            "filter_attempts": 1,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 241056,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 82464,
+              "reason": "solved"
+            }
+          }
+        ]
+      },
+      "11102": {
+        "filter_stats": {
+          "seed": 11102,
+          "tasks": 20,
+          "generation_attempts": 97,
+          "mean_attempts_per_task": 4.85,
+          "rejections": {
+            "degenerate_full_domain": 21,
+            "structured_unsolvable": 55,
+            "brute_solvable": 1
+          },
+          "degenerate_detail": {
+            "dsl_program_depth_le_2": 1,
+            "compound_levels_le_2_over_atoms": 20
+          },
+          "candidates_drawn": 97,
+          "admitted_fraction_of_draws": 0.20618556701030927,
+          "max_generation_attempts": 1000,
+          "candidate_stride": 1000,
+          "filter_evaluation_order": [
+            "degenerate_full_domain",
+            "structured_unsolvable",
+            "brute_solvable"
+          ],
+          "degeneracy_checks": [
+            "dsl_program_depth_le_2",
+            "compound_levels_le_2_over_atoms"
+          ],
+          "degeneracy_depth_limit": 2,
+          "brute_filter_op_budget": 2000000,
+          "gate_op_budget": 480000
+        },
+        "family_ops": {
+          "op_counts": {
+            "op1": {
+              "0": 2,
+              "9": 3,
+              "2": 3,
+              "6": 2,
+              "3": 2,
+              "8": 2,
+              "10": 3,
+              "4": 2,
+              "7": 1
+            },
+            "op2": {
+              "9": 4,
+              "10": 1,
+              "3": 4,
+              "8": 2,
+              "1": 4,
+              "4": 1,
+              "11": 4
+            },
+            "op3": {
+              "8": 2,
+              "1": 4,
+              "11": 6,
+              "0": 5,
+              "3": 2,
+              "9": 1
+            }
+          },
+          "first_invertible_ops": [
+            0,
+            1,
+            3,
+            8,
+            9,
+            11
+          ],
+          "invertible_counts": {
+            "op1_first_invertible": 9,
+            "op2_first_invertible": 18,
+            "op3_first_invertible": 20
+          }
+        },
+        "arms": {
+          "c0_plain": {
+            "arm": "c0_plain",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "mean_ops": 480000.0,
+            "max_ops": 480000,
+            "reasons": {
+              "op_cap": 20
+            }
+          },
+          "c1_brute": {
+            "arm": "c1_brute",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "mean_ops": 480000.0,
+            "max_ops": 480000,
+            "reasons": {
+              "op_cap": 20
+            }
+          },
+          "c2_structured": {
+            "arm": "c2_structured",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_ops": 159864.0,
+            "max_ops": 407136,
+            "reasons": {
+              "solved": 20
+            }
+          },
+          "p1_template": {
+            "arm": "p1_template",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_ops": 61584.0,
+            "max_ops": 115824,
+            "reasons": {
+              "solved": 20
+            }
+          }
+        },
+        "per_task": [
+          {
+            "seed": 11102,
+            "index": 0,
+            "candidate_index": 20,
+            "ops_generator": [
+              0,
+              9,
+              8
+            ],
+            "motif_indices": [
+              1,
+              1,
+              7,
+              7
+            ],
+            "program_repr": "add_plus_1(sub_plus_3(add(add(add_plus_1(X,X),Y),add(add_plus_1(X,X),Y)),add(max(X,Y),Y)),add(max(X,Y),Y))",
+            "task_sha256": "c71e44d8dbedb3d672092d77c6043a5adb531b67e6e889de432c0a3cd41d3285",
+            "target_function_sha256": "e0357f240300e929db7f842b6c424cacfe72efb80fabc692cb78f10a629f39e0",
+            "filter_attempts": 21,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 33768,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 29784,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 1,
+            "candidate_index": 1003,
+            "ops_generator": [
+              9,
+              10,
+              1
+            ],
+            "motif_indices": [
+              6,
+              4,
+              5,
+              6
+            ],
+            "program_repr": "sub(two_a_plus_b(sub_plus_3(add(max(X,Y),X),add(and(X,Y),X)),add(and(X,Y),Y)),add(max(X,Y),X))",
+            "task_sha256": "fa25f60ab3f7a74632e99b442eea2887de86c0d0342d9c76caf78c81a0a2f659",
+            "target_function_sha256": "07bbb90d25b2f3d0b468c3dc3c031d6b65b087df4aedd961740d3e66a5f8adc0",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 34200,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 29976,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 2,
+            "candidate_index": 2005,
+            "ops_generator": [
+              2,
+              3,
+              11
+            ],
+            "motif_indices": [
+              7,
+              1,
+              5,
+              6
+            ],
+            "program_repr": "xor_shift_y(xor(mul(add(max(X,Y),Y),add(add_plus_1(X,X),Y)),add(and(X,Y),Y)),add(max(X,Y),X))",
+            "task_sha256": "d859ed3a932fd46f6586decc21dfed7c5b9111da3c1b91adfb7f39599896bea7",
+            "target_function_sha256": "01f425b47b4f64d8bb1d1654a42a3ca4f72ee503ea913cf1d825f57e1edb068d",
+            "filter_attempts": 6,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 183024,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 70032,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 3,
+            "candidate_index": 3000,
+            "ops_generator": [
+              6,
+              8,
+              0
+            ],
+            "motif_indices": [
+              7,
+              0,
+              5,
+              0
+            ],
+            "program_repr": "add(add_plus_1(max(add(max(X,Y),Y),add(add_plus_1(X,X),X)),add(and(X,Y),Y)),add(add_plus_1(X,X),X))",
+            "task_sha256": "06faf8ef483e5440134f7893808fb233006a57b9b14688644cab6ac2ac995f16",
+            "target_function_sha256": "46267b607c22bcc118475da8443d3c64799adcd2dc4c862fba5ad71c5540320c",
+            "filter_attempts": 1,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 40320,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 32928,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 4,
+            "candidate_index": 4005,
+            "ops_generator": [
+              0,
+              1,
+              1
+            ],
+            "motif_indices": [
+              3,
+              7,
+              4,
+              0
+            ],
+            "program_repr": "sub(sub(add(add(add_plus_1(Y,Y),Y),add(max(X,Y),Y)),add(and(X,Y),X)),add(add_plus_1(X,X),X))",
+            "task_sha256": "c3ee56b6db173811a3cde04dd8e4bb96fbc579613f2f2440f3dbafe0a07bdca7",
+            "target_function_sha256": "74ee309aed4d494922780c2cedc46e5ba0a474dfd801324225d4ec00ea25b4fd",
+            "filter_attempts": 6,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 48672,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 36720,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 5,
+            "candidate_index": 5001,
+            "ops_generator": [
+              3,
+              4,
+              1
+            ],
+            "motif_indices": [
+              5,
+              7,
+              7,
+              3
+            ],
+            "program_repr": "sub(and(xor(add(and(X,Y),Y),add(max(X,Y),Y)),add(max(X,Y),Y)),add(add_plus_1(Y,Y),Y))",
+            "task_sha256": "fe033f8871a30ed0eda39fd97fc8b9b150dedc23d3bdd053aa3fdea8f82356af",
+            "target_function_sha256": "88cee1c19ed9a4248b4060e36cac36301ce412c4e61057ac4e79ae8bb73f0771",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 108792,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 51480,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 6,
+            "candidate_index": 6001,
+            "ops_generator": [
+              2,
+              9,
+              1
+            ],
+            "motif_indices": [
+              1,
+              2,
+              3,
+              1
+            ],
+            "program_repr": "sub(sub_plus_3(mul(add(add_plus_1(X,X),Y),add(add_plus_1(X,Y),Y)),add(add_plus_1(Y,Y),Y)),add(add_plus_1(X,X),Y))",
+            "task_sha256": "a319bfdd4dfbe0f59e3a3079b7f2a300a737074307daf892e189313dd8b2b6c6",
+            "target_function_sha256": "05964451ed33cc17b3627c080a22ee3fa5b8abeb210b27871b2b02321a1d5b72",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 106776,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 49224,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 7,
+            "candidate_index": 7000,
+            "ops_generator": [
+              8,
+              11,
+              0
+            ],
+            "motif_indices": [
+              7,
+              3,
+              5,
+              6
+            ],
+            "program_repr": "add(xor_shift_y(add_plus_1(add(max(X,Y),Y),add(add_plus_1(Y,Y),Y)),add(and(X,Y),Y)),add(max(X,Y),X))",
+            "task_sha256": "14c0079050be10d70be1ff57b7d63dbc7600f7e997afad0c6fda959fbb068c32",
+            "target_function_sha256": "cfe963b6cb55bc7183b8906ae4de0d5b52d41477b7536bc5bd6d1521a2b3e539",
+            "filter_attempts": 1,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 60384,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 42192,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 8,
+            "candidate_index": 8007,
+            "ops_generator": [
+              6,
+              8,
+              11
+            ],
+            "motif_indices": [
+              5,
+              0,
+              6,
+              1
+            ],
+            "program_repr": "xor_shift_y(add_plus_1(max(add(and(X,Y),Y),add(add_plus_1(X,X),X)),add(max(X,Y),X)),add(add_plus_1(X,X),Y))",
+            "task_sha256": "595fe2e5969660d7cc4a28d8e132f3f833778b8460494f6f05c47639123abf46",
+            "target_function_sha256": "7eed006f895c0dc380fb46563420eff55544a963c66197949928095ac5b29f6e",
+            "filter_attempts": 8,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 389328,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 107616,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 9,
+            "candidate_index": 9001,
+            "ops_generator": [
+              9,
+              11,
+              3
+            ],
+            "motif_indices": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "program_repr": "xor(xor_shift_y(sub_plus_3(add(max(X,Y),X),add(add_plus_1(X,X),X)),add(add_plus_1(X,X),X)),add(add_plus_1(X,X),X))",
+            "task_sha256": "2d0fe95a7914fb5c4f66f8285e990dc1c129aeec678638f875ec504b4399ffe5",
+            "target_function_sha256": "a05cecb31c30da51cbb2927732f7593d95515fe4ec72df552699986aaa3ebebe",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 167160,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 62568,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 10,
+            "candidate_index": 10007,
+            "ops_generator": [
+              10,
+              1,
+              11
+            ],
+            "motif_indices": [
+              1,
+              4,
+              6,
+              2
+            ],
+            "program_repr": "xor_shift_y(sub(two_a_plus_b(add(add_plus_1(X,X),Y),add(and(X,Y),X)),add(max(X,Y),X)),add(add_plus_1(X,Y),Y))",
+            "task_sha256": "ea6d660b0c393f11bf12b85e7b59345b5af8aeddcc264b76780c37e05f2a83ce",
+            "target_function_sha256": "0c6408e50ec3f2a3c17b363071b5bccc70635db33c71e9f80534ee28d097c94a",
+            "filter_attempts": 8,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 391512,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 108600,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 11,
+            "candidate_index": 11003,
+            "ops_generator": [
+              2,
+              3,
+              11
+            ],
+            "motif_indices": [
+              2,
+              0,
+              4,
+              7
+            ],
+            "program_repr": "xor_shift_y(xor(mul(add(add_plus_1(X,Y),Y),add(add_plus_1(X,X),X)),add(and(X,Y),X)),add(max(X,Y),Y))",
+            "task_sha256": "4478234b8146a8b6a2690c39f5ed0686f39631262e71ce1ea3ce3cbd4f78886d",
+            "target_function_sha256": "8d4b1e6349c1acf976182f3caaacc596f43d062fb58fa9ea4e74d776cb354957",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 179904,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 68592,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 12,
+            "candidate_index": 12001,
+            "ops_generator": [
+              10,
+              1,
+              3
+            ],
+            "motif_indices": [
+              7,
+              3,
+              4,
+              0
+            ],
+            "program_repr": "xor(sub(two_a_plus_b(add(max(X,Y),Y),add(add_plus_1(Y,Y),Y)),add(and(X,Y),X)),add(add_plus_1(X,X),X))",
+            "task_sha256": "68e6567dc2335eb674fdd9804a44859eda1a40cc4a5326fd9613a2de36be30db",
+            "target_function_sha256": "6685edbe7f2ce41f121d73317c0022f2de1d1a9a15cdbdb2ac8369c7ded44aa1",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 165096,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 61704,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 13,
+            "candidate_index": 13001,
+            "ops_generator": [
+              8,
+              11,
+              0
+            ],
+            "motif_indices": [
+              7,
+              2,
+              1,
+              3
+            ],
+            "program_repr": "add(xor_shift_y(add_plus_1(add(max(X,Y),Y),add(add_plus_1(X,Y),Y)),add(add_plus_1(X,X),Y)),add(add_plus_1(Y,Y),Y))",
+            "task_sha256": "299dcf5c30509a773172738fe3e1c298bbf94dfc617eabc7f085aec95d122a99",
+            "target_function_sha256": "92b369b062cebfd9c29cbf87bfad77cd640ec6ceece868b01e788fde4e428c1e",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 50856,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 37704,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 14,
+            "candidate_index": 14001,
+            "ops_generator": [
+              10,
+              3,
+              0
+            ],
+            "motif_indices": [
+              7,
+              6,
+              5,
+              1
+            ],
+            "program_repr": "add(xor(two_a_plus_b(add(max(X,Y),Y),add(max(X,Y),X)),add(and(X,Y),Y)),add(add_plus_1(X,X),Y))",
+            "task_sha256": "1d4cb2cdbe94561ea05fe6a629e4244b3c0df6bbc6b1d48bed123e7fc81932ee",
+            "target_function_sha256": "94fcf889b3deba6c93471437c6eedb236c0193a67758ed91054d228fcf3e8eb7",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 42984,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 34152,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 15,
+            "candidate_index": 15008,
+            "ops_generator": [
+              9,
+              3,
+              11
+            ],
+            "motif_indices": [
+              7,
+              2,
+              7,
+              2
+            ],
+            "program_repr": "xor_shift_y(xor(sub_plus_3(add(max(X,Y),Y),add(add_plus_1(X,Y),Y)),add(max(X,Y),Y)),add(add_plus_1(X,Y),Y))",
+            "task_sha256": "0613f5276098c5c34a67f26c81cacec7b2b6fbff4b42c0304608c26450f4af67",
+            "target_function_sha256": "bcd9e4bf717c9a71bc89a339ed1e364fb92dc0e473d9e6a2ca7d509b1b8c1535",
+            "filter_attempts": 9,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 189216,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 72864,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 16,
+            "candidate_index": 16007,
+            "ops_generator": [
+              4,
+              9,
+              8
+            ],
+            "motif_indices": [
+              5,
+              6,
+              6,
+              3
+            ],
+            "program_repr": "add_plus_1(sub_plus_3(and(add(and(X,Y),Y),add(max(X,Y),X)),add(max(X,Y),X)),add(add_plus_1(Y,Y),Y))",
+            "task_sha256": "4f19c625ad53a16779d554edb30b399cea7b9e3b901920a78cca2a0205f270c0",
+            "target_function_sha256": "2bf78b3027c60968be37324a14cc0394cf0879b6f054340150815dc940204997",
+            "filter_attempts": 8,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 238896,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 81504,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 17,
+            "candidate_index": 17002,
+            "ops_generator": [
+              7,
+              9,
+              0
+            ],
+            "motif_indices": [
+              4,
+              0,
+              0,
+              5
+            ],
+            "program_repr": "add(sub_plus_3(min(add(and(X,Y),X),add(add_plus_1(X,X),X)),add(add_plus_1(X,X),X)),add(and(X,Y),Y))",
+            "task_sha256": "76670ce6851372edad672d76239732fc7d67bc968ae2360dc3d1447689fa9fe3",
+            "target_function_sha256": "e02ec0dbb7ca405fcfb0152cb43277151321c4df9d15177ec89aef76c119b6b0",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 53616,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 40368,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 18,
+            "candidate_index": 18003,
+            "ops_generator": [
+              4,
+              11,
+              9
+            ],
+            "motif_indices": [
+              1,
+              4,
+              6,
+              4
+            ],
+            "program_repr": "sub_plus_3(xor_shift_y(and(add(add_plus_1(X,X),Y),add(and(X,Y),X)),add(max(X,Y),X)),add(and(X,Y),X))",
+            "task_sha256": "41b5ca0c1126bf7318dbac8ad83fc564a476350dc931360b489bdc00ac3c5875",
+            "target_function_sha256": "2bb0690805999f7e9124c34459f49317616c91d2ffc5ba40e3ef8ccdf75f068c",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 305640,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 97848,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11102,
+            "index": 19,
+            "candidate_index": 19001,
+            "ops_generator": [
+              3,
+              1,
+              11
+            ],
+            "motif_indices": [
+              2,
+              5,
+              2,
+              7
+            ],
+            "program_repr": "xor_shift_y(sub(xor(add(add_plus_1(X,Y),Y),add(and(X,Y),Y)),add(add_plus_1(X,Y),Y)),add(max(X,Y),Y))",
+            "task_sha256": "361b472355626c87e49f76aba7f03d3f7469ade2978f8e376a56f0dbaec9281e",
+            "target_function_sha256": "527cd7f5556d3ccd0f583660b6fb47b7707f9ffac2e07fc3302816889b7241ab",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 407136,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 115824,
+              "reason": "solved"
+            }
+          }
+        ]
+      },
+      "11103": {
+        "filter_stats": {
+          "seed": 11103,
+          "tasks": 20,
+          "generation_attempts": 89,
+          "mean_attempts_per_task": 4.45,
+          "rejections": {
+            "degenerate_full_domain": 9,
+            "structured_unsolvable": 59,
+            "brute_solvable": 1
+          },
+          "degenerate_detail": {
+            "dsl_program_depth_le_2": 1,
+            "compound_levels_le_2_over_atoms": 8
+          },
+          "candidates_drawn": 89,
+          "admitted_fraction_of_draws": 0.2247191011235955,
+          "max_generation_attempts": 1000,
+          "candidate_stride": 1000,
+          "filter_evaluation_order": [
+            "degenerate_full_domain",
+            "structured_unsolvable",
+            "brute_solvable"
+          ],
+          "degeneracy_checks": [
+            "dsl_program_depth_le_2",
+            "compound_levels_le_2_over_atoms"
+          ],
+          "degeneracy_depth_limit": 2,
+          "brute_filter_op_budget": 2000000,
+          "gate_op_budget": 480000
+        },
+        "family_ops": {
+          "op_counts": {
+            "op1": {
+              "8": 3,
+              "4": 2,
+              "5": 4,
+              "7": 1,
+              "3": 3,
+              "9": 2,
+              "10": 2,
+              "0": 2,
+              "6": 1
+            },
+            "op2": {
+              "11": 3,
+              "0": 4,
+              "9": 4,
+              "1": 4,
+              "3": 2,
+              "8": 2,
+              "10": 1
+            },
+            "op3": {
+              "1": 5,
+              "9": 5,
+              "11": 3,
+              "3": 4,
+              "0": 1,
+              "8": 2
+            }
+          },
+          "first_invertible_ops": [
+            0,
+            1,
+            3,
+            8,
+            9,
+            11
+          ],
+          "invertible_counts": {
+            "op1_first_invertible": 10,
+            "op2_first_invertible": 19,
+            "op3_first_invertible": 20
+          }
+        },
+        "arms": {
+          "c0_plain": {
+            "arm": "c0_plain",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "mean_ops": 480000.0,
+            "max_ops": 480000,
+            "reasons": {
+              "op_cap": 20
+            }
+          },
+          "c1_brute": {
+            "arm": "c1_brute",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 0,
+            "solve_rate": 0.0,
+            "mean_ops": 480000.0,
+            "max_ops": 480000,
+            "reasons": {
+              "op_cap": 20
+            }
+          },
+          "c2_structured": {
+            "arm": "c2_structured",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 20,
+            "solve_rate": 1.0,
+            "mean_ops": 154870.8,
+            "max_ops": 400920,
+            "reasons": {
+              "solved": 20
+            }
+          },
+          "p1_template": {
+            "arm": "p1_template",
+            "op_budget": 480000,
+            "tasks": 20,
+            "solved": 19,
+            "solve_rate": 0.95,
+            "mean_ops": 62568.0,
+            "max_ops": 116640,
+            "reasons": {
+              "solved": 19,
+              "exhausted": 1
+            }
+          }
+        },
+        "per_task": [
+          {
+            "seed": 11103,
+            "index": 0,
+            "candidate_index": 3,
+            "ops_generator": [
+              8,
+              11,
+              1
+            ],
+            "motif_indices": [
+              2,
+              2,
+              5,
+              7
+            ],
+            "program_repr": "sub(xor_shift_y(add_plus_1(add(add_plus_1(X,Y),Y),add(add_plus_1(X,Y),Y)),add(and(X,Y),Y)),add(max(X,Y),Y))",
+            "task_sha256": "8a9540a08fd113980d02bac9bbe0d5e2fca8783c9ddb9d1fd2b83e51a71e5e96",
+            "target_function_sha256": "16f3a8e1954b1d56628fc0f8a6980e424b0b9b26c08f39aea4a6112cb917e271",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 126408,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 58296,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 1,
+            "candidate_index": 1007,
+            "ops_generator": [
+              4,
+              0,
+              1
+            ],
+            "motif_indices": [
+              5,
+              2,
+              1,
+              0
+            ],
+            "program_repr": "sub(add(and(add(and(X,Y),Y),add(add_plus_1(X,Y),Y)),add(add_plus_1(X,X),Y)),add(add_plus_1(X,X),X))",
+            "task_sha256": "80ca48fceb470dde6b35731112154b542e5e7ca40a357fd54af9e402e0843e98",
+            "target_function_sha256": "79efb6235806fbfae6ba72adc3b9eee50bf35b2fa54ff9c8381956199ffa4f5f",
+            "filter_attempts": 8,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 35904,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 30720,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 2,
+            "candidate_index": 2004,
+            "ops_generator": [
+              8,
+              0,
+              9
+            ],
+            "motif_indices": [
+              1,
+              1,
+              2,
+              4
+            ],
+            "program_repr": "sub_plus_3(add(add_plus_1(add(add_plus_1(X,X),Y),add(add_plus_1(X,X),Y)),add(add_plus_1(X,Y),Y)),add(and(X,Y),X))",
+            "task_sha256": "91526caaf1a7ef03c413cc54d478f971af7bba0acb8ff6d9c15fe9fed2fbea4a",
+            "target_function_sha256": "93a8c8f8df821bac00ca1561320426de8684df9faf85c1a3094f4b44e18bd5d7",
+            "filter_attempts": 5,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 40224,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 32832,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 3,
+            "candidate_index": 3002,
+            "ops_generator": [
+              5,
+              0,
+              11
+            ],
+            "motif_indices": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "program_repr": "xor_shift_y(add(or(add(add_plus_1(X,X),Y),add(and(X,Y),X)),add(add_plus_1(X,X),X)),add(add_plus_1(X,X),X))",
+            "task_sha256": "149c49a7f429960095e4d0dba0d403774cab06b9f5f1791c96aee736d1e2d07a",
+            "target_function_sha256": "0b1c4e543dab9218246d54468649992ac7f86699a4251470a317583c9880dea4",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 384600,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 105288,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 4,
+            "candidate_index": 4002,
+            "ops_generator": [
+              7,
+              11,
+              3
+            ],
+            "motif_indices": [
+              1,
+              4,
+              0,
+              0
+            ],
+            "program_repr": "xor(xor_shift_y(min(add(add_plus_1(X,X),Y),add(and(X,Y),X)),add(add_plus_1(X,X),X)),add(add_plus_1(X,X),X))",
+            "task_sha256": "37c858abeb39a6ddddc51c904349440f33378f7ba59894a76a3ef09c1012013b",
+            "target_function_sha256": "bcf2cc51fb446a1fcfeb3f35bd1e20dd64fb4684a5b66cbf248705701c1eaeda",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 167160,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 62568,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 5,
+            "candidate_index": 5004,
+            "ops_generator": [
+              3,
+              9,
+              9
+            ],
+            "motif_indices": [
+              5,
+              0,
+              1,
+              0
+            ],
+            "program_repr": "sub_plus_3(sub_plus_3(xor(add(and(X,Y),Y),add(add_plus_1(X,X),X)),add(add_plus_1(X,X),Y)),add(add_plus_1(X,X),X))",
+            "task_sha256": "1468cb2d9ba2777da78967c26045007a1b277504f84253f77e15a49b2689566b",
+            "target_function_sha256": "33d201140eaa6843aa13442bc889efc6695f3e9d876ad4ca8beb2d993d0dff19",
+            "filter_attempts": 5,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 292224,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 91632,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 6,
+            "candidate_index": 6000,
+            "ops_generator": [
+              3,
+              1,
+              0
+            ],
+            "motif_indices": [
+              0,
+              5,
+              0,
+              4
+            ],
+            "program_repr": "add(sub(xor(add(add_plus_1(X,X),X),add(and(X,Y),Y)),add(add_plus_1(X,X),X)),add(and(X,Y),X))",
+            "task_sha256": "d1156a334e532220964672ef23096603e6bf6e31f212b022091ef7d35d28f201",
+            "target_function_sha256": "ca7fb0dab39f6aa38a8e2a02b27603663f8b94df9c8110113f5f7a4c645828f2",
+            "filter_attempts": 1,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 51816,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 38184,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 7,
+            "candidate_index": 7003,
+            "ops_generator": [
+              3,
+              9,
+              3
+            ],
+            "motif_indices": [
+              7,
+              3,
+              3,
+              0
+            ],
+            "program_repr": "xor(sub_plus_3(xor(add(max(X,Y),Y),add(add_plus_1(Y,Y),Y)),add(add_plus_1(Y,Y),Y)),add(add_plus_1(X,X),X))",
+            "task_sha256": "d20d4fa42ef4b2444030887cebb8290644a701886efe1d9f74a59622bbf9c24e",
+            "target_function_sha256": "2a72822c35a083752e9186503f722ae382379cac64e61ee2d686e7eacdd58189",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 166512,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 62400,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 8,
+            "candidate_index": 8004,
+            "ops_generator": [
+              9,
+              3,
+              11
+            ],
+            "motif_indices": [
+              7,
+              1,
+              4,
+              4
+            ],
+            "program_repr": "xor_shift_y(xor(sub_plus_3(add(max(X,Y),Y),add(add_plus_1(X,X),Y)),add(and(X,Y),X)),add(and(X,Y),X))",
+            "task_sha256": "1fe43cddf2b9d9c430d02aa3e99eac57943edf5fd1acceeffd020db53a1efb04",
+            "target_function_sha256": "83ab03776d46eb09c271dec96c10d92e21a497b5afb13fbd7298b3180c3ea62e",
+            "filter_attempts": 5,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 179832,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 68520,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 9,
+            "candidate_index": 9002,
+            "ops_generator": [
+              9,
+              9,
+              3
+            ],
+            "motif_indices": [
+              1,
+              4,
+              7,
+              5
+            ],
+            "program_repr": "xor(sub_plus_3(sub_plus_3(add(add_plus_1(X,X),Y),add(and(X,Y),X)),add(max(X,Y),Y)),add(and(X,Y),Y))",
+            "task_sha256": "a00ccc52b99e08d4575dea5656c9c4920e40eb5f2d06a9f9881e2c462c8a9794",
+            "target_function_sha256": "0c4a1e880fea5be59d05817fbc5c02ad8d565e8bb599dc88a69d4acf8e4984c1",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 182256,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 69744,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 10,
+            "candidate_index": 10003,
+            "ops_generator": [
+              10,
+              11,
+              3
+            ],
+            "motif_indices": [
+              7,
+              7,
+              5,
+              2
+            ],
+            "program_repr": "xor(xor_shift_y(two_a_plus_b(add(max(X,Y),Y),add(max(X,Y),Y)),add(and(X,Y),Y)),add(add_plus_1(X,Y),Y))",
+            "task_sha256": "d3bb03789d99cec533afe41ea7a54e62c330b94a996710a126a66da6565f5b7e",
+            "target_function_sha256": "a2117a708984bda1a9725d4188aecf5af23ca0c3b11a99bf07a4c9f5ae40de42",
+            "filter_attempts": 4,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 173568,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 65616,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 11,
+            "candidate_index": 11000,
+            "ops_generator": [
+              0,
+              8,
+              9
+            ],
+            "motif_indices": [
+              5,
+              7,
+              5,
+              0
+            ],
+            "program_repr": "sub_plus_3(add_plus_1(add(add(and(X,Y),Y),add(max(X,Y),Y)),add(and(X,Y),Y)),add(add_plus_1(X,X),X))",
+            "task_sha256": "fbb8b8bbd257f03da31ee23bbd4c55445098cab1ace31d03c24e9f9248c2ad87",
+            "target_function_sha256": "5fc785153ae24c675ae1b51cc2464fad8cdcd796d151b39fac9e6fd6eedbd2ad",
+            "filter_attempts": 1,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 56040,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 40248,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 12,
+            "candidate_index": 12004,
+            "ops_generator": [
+              10,
+              0,
+              9
+            ],
+            "motif_indices": [
+              3,
+              4,
+              7,
+              1
+            ],
+            "program_repr": "sub_plus_3(add(two_a_plus_b(add(add_plus_1(Y,Y),Y),add(and(X,Y),X)),add(max(X,Y),Y)),add(add_plus_1(X,X),Y))",
+            "task_sha256": "c43483cde518db8116315268f11dad4f2360a7a652b60fb2c6967ff3d8b3d1eb",
+            "target_function_sha256": "67052db133cbe6d8a674309808cfcd2768b7e0874a93ba87beaca0071bf24a88",
+            "filter_attempts": 5,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 50208,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 37536,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 13,
+            "candidate_index": 13001,
+            "ops_generator": [
+              5,
+              3,
+              9
+            ],
+            "motif_indices": [
+              0,
+              3,
+              3,
+              2
+            ],
+            "program_repr": "sub_plus_3(xor(or(add(add_plus_1(X,X),X),add(add_plus_1(Y,Y),Y)),add(add_plus_1(Y,Y),Y)),add(add_plus_1(X,Y),Y))",
+            "task_sha256": "e5fd3e25614b3d1cdf288136784f180f60f85db0349ba13a9ff5ab86293d4799",
+            "target_function_sha256": "dcfae58bc95f10c5cb951b6e5fa68668ac59528f9052f0ed3106a01eca48180b",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 109920,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 50688,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 14,
+            "candidate_index": 14011,
+            "ops_generator": [
+              0,
+              10,
+              8
+            ],
+            "motif_indices": [
+              4,
+              2,
+              6,
+              6
+            ],
+            "program_repr": "add_plus_1(two_a_plus_b(add(add(and(X,Y),X),add(add_plus_1(X,Y),Y)),add(max(X,Y),X)),add(max(X,Y),X))",
+            "task_sha256": "eb60da88a6672614541aa7a051b3a5bd3d6bbd9e1d0db515b665ba0bb3aabdf7",
+            "target_function_sha256": "3b68830b2d8b8f31b19308a26423e52dbf68790b669e621d11e665a3c92c705e",
+            "filter_attempts": 12,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 229896,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": false,
+              "ops": 116640,
+              "reason": "exhausted"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 15,
+            "candidate_index": 15002,
+            "ops_generator": [
+              8,
+              8,
+              1
+            ],
+            "motif_indices": [
+              7,
+              6,
+              2,
+              4
+            ],
+            "program_repr": "sub(add_plus_1(add_plus_1(add(max(X,Y),Y),add(max(X,Y),X)),add(add_plus_1(X,Y),Y)),add(and(X,Y),X))",
+            "task_sha256": "4d5e406be3bcf0b45422b427d7804a6f5bcc23f107792e4a04a273dcc8b243d6",
+            "target_function_sha256": "510185410751fc2a970a972cf9877a0b16a19f249f2dc1a472dd1dcab4d70119",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 115680,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 53328,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 16,
+            "candidate_index": 16005,
+            "ops_generator": [
+              4,
+              1,
+              8
+            ],
+            "motif_indices": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "program_repr": "add_plus_1(sub(and(add(add_plus_1(X,X),X),add(add_plus_1(X,Y),Y)),add(add_plus_1(Y,Y),Y)),add(and(X,Y),X))",
+            "task_sha256": "638007cec984de7a3823b07ed6544530e7376bccf2f51e463053c6b12fb1c2fa",
+            "target_function_sha256": "4212f118d7ca3e1ffbc4fce69913e3268eddeb2ae18dbcefda3ff18b8e7d597e",
+            "filter_attempts": 6,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 112608,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 51936,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 17,
+            "candidate_index": 17001,
+            "ops_generator": [
+              5,
+              1,
+              1
+            ],
+            "motif_indices": [
+              4,
+              5,
+              2,
+              4
+            ],
+            "program_repr": "sub(sub(or(add(and(X,Y),X),add(and(X,Y),Y)),add(add_plus_1(X,Y),Y)),add(and(X,Y),X))",
+            "task_sha256": "d27ea92b5e7dafa6f940ef188d88a3e9ddbf155085ae747de4f75c84b28b48ac",
+            "target_function_sha256": "949f56790ac03f834efaf1f3043b0f484b0d277f7a04352dbefa76e3e4d726d4",
+            "filter_attempts": 2,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 105384,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 48552,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 18,
+            "candidate_index": 18009,
+            "ops_generator": [
+              6,
+              9,
+              1
+            ],
+            "motif_indices": [
+              0,
+              5,
+              4,
+              5
+            ],
+            "program_repr": "sub(sub_plus_3(max(add(add_plus_1(X,X),X),add(and(X,Y),Y)),add(and(X,Y),X)),add(and(X,Y),Y))",
+            "task_sha256": "80eb23e525ef7187a1a19e56cc7e99b6eb854c45a9870b8ae03f1f27f938cd16",
+            "target_function_sha256": "6104d0a98755b459dfb421246d62bd067a169d1e8abc866cd97bac533f5a37bd",
+            "filter_attempts": 10,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 116256,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 53664,
+              "reason": "solved"
+            }
+          },
+          {
+            "seed": 11103,
+            "index": 19,
+            "candidate_index": 19002,
+            "ops_generator": [
+              5,
+              1,
+              11
+            ],
+            "motif_indices": [
+              3,
+              1,
+              5,
+              5
+            ],
+            "program_repr": "xor_shift_y(sub(or(add(add_plus_1(Y,Y),Y),add(add_plus_1(X,X),Y)),add(and(X,Y),Y)),add(and(X,Y),Y))",
+            "task_sha256": "3fe61c8d0de70d38380cc87841ad35225c761c7955e857372b0428ec5f2453d3",
+            "target_function_sha256": "9208762f24201b98ea01adf14d79c6f2d5f18358896da33c4464fd82bc0a0654",
+            "filter_attempts": 3,
+            "c0_plain": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c1_brute": {
+              "solved": false,
+              "ops": 480000,
+              "reason": "op_cap"
+            },
+            "c2_structured": {
+              "solved": true,
+              "ops": 400920,
+              "reason": "solved"
+            },
+            "p1_template": {
+              "solved": true,
+              "ops": 112968,
+              "reason": "solved"
+            }
+          }
+        ]
+      }
+    },
+    "summary": {
+      "c0_plain": {
+        "op_budget": 480000,
+        "tasks": 60,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "mean_ops": 480000.0,
+        "max_ops": 480000
+      },
+      "c1_brute": {
+        "op_budget": 480000,
+        "tasks": 60,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "mean_ops": 480000.0,
+        "max_ops": 480000
+      },
+      "c2_structured": {
+        "op_budget": 480000,
+        "tasks": 60,
+        "solved": 60,
+        "solve_rate": 1.0,
+        "mean_ops": 160766.0,
+        "max_ops": 407136
+      },
+      "p1_template": {
+        "op_budget": 480000,
+        "tasks": 60,
+        "solved": 59,
+        "solve_rate": 0.9833333333333333,
+        "mean_ops": 62333.6,
+        "max_ops": 116640
+      }
+    },
+    "checks": {
+      "hardness_ok": true,
+      "non_forcedness_ok": true,
+      "headroom_ok": true
+    },
+    "passed": true,
+    "budget_equality": {
+      "op_budget_per_task": 480000,
+      "node_budget_equivalent": 20000,
+      "examples": 24,
+      "arm_max_ops": {
+        "c0_plain": 480000,
+        "c1_brute": 480000,
+        "c2_structured": 407136,
+        "p1_template": 116640
+      },
+      "all_arms_within_budget": true,
+      "note": "budget spend is checked before each charge; no arm can exceed the counted budget"
+    },
+    "forcedness": {
+      "probe": "p1_template",
+      "included": true,
+      "p1_solve_rate": 0.9833333333333333,
+      "p1_threshold": 0.95,
+      "template_forced": true,
+      "note": "Report-only forcedness probe per draft section 1; per draft section 3, P1 >= threshold rejects the family upstream (NF1 is not registered)."
+    },
+    "admission_bias": {
+      "admitted_tasks": 60,
+      "op1_first_invertible_fraction": 0.5333333333333333,
+      "op2_first_invertible_fraction": 0.95,
+      "op3_first_invertible_fraction": 1.0,
+      "op3_restricted_to_first_invertible": true,
+      "op2_mostly_first_invertible": true,
+      "effective_outer_operator_restriction": true,
+      "note": "Diagnostic: the pre-registered headroom filter admits only candidates that the generic structured-search arm solves at the gate budget. If the admitted op2/op3 fractions are ~1.0 for the first-argument-invertible set, the effective family violates draft non-forcedness condition (b) even though generation draws the full 12-op set; P1 quantifies the residual template-forcedness."
+    },
+    "family_ops": {
+      "op_counts": {
+        "op1": {
+          "7": 3,
+          "9": 8,
+          "5": 5,
+          "0": 5,
+          "11": 3,
+          "8": 8,
+          "10": 7,
+          "2": 5,
+          "3": 8,
+          "6": 4,
+          "4": 4
+        },
+        "op2": {
+          "8": 8,
+          "9": 12,
+          "1": 12,
+          "11": 9,
+          "0": 8,
+          "3": 8,
+          "10": 2,
+          "4": 1
+        },
+        "op3": {
+          "8": 8,
+          "0": 11,
+          "11": 12,
+          "9": 10,
+          "1": 12,
+          "3": 7
+        }
+      },
+      "first_invertible_ops": [
+        0,
+        1,
+        3,
+        8,
+        9,
+        11
+      ],
+      "invertible_counts": {
+        "op1_first_invertible": 32,
+        "op2_first_invertible": 57,
+        "op3_first_invertible": 60
+      }
+    },
+    "filter_guarantees": {
+      "c1_solve_rate_filter_guaranteed": true,
+      "c2_solve_rate_filter_guaranteed": true,
+      "interpretation": "Admission filters reject brute-solvable candidates (so C1 on admitted tasks is ~0 by construction) and admit only C2-solvable candidates (so C2 on admitted tasks is 1.000 by construction). These two rates are consistency checks, not independent measurements. The load-bearing measurements are the C0 hardness rate, the P1 forcedness probe, and the admitted-operator distribution above."
+    },
+    "filter_stats": {
+      "tasks": 60,
+      "generation_attempts": 267,
+      "candidates_drawn": 267,
+      "rejections": {
+        "degenerate_full_domain": 40,
+        "structured_unsolvable": 165,
+        "brute_solvable": 2
+      },
+      "degenerate_detail": {
+        "dsl_program_depth_le_2": 4,
+        "compound_levels_le_2_over_atoms": 36
+      },
+      "degeneracy_check_modes": [
+        "dsl_program_depth_le_2",
+        "compound_levels_le_2_over_atoms"
+      ],
+      "admitted_fraction_of_draws": 0.2247191011235955,
+      "evaluation_order": [
+        "degenerate_full_domain",
+        "structured_unsolvable",
+        "brute_solvable"
+      ]
+    },
+    "elapsed_arm_seconds": 80.387,
+    "wall_clock_seconds": 80.388,
+    "seconds_per_task_cap": 2.0,
+    "internal_deadline_utc_offset_seconds": 300.0
+  },
+  "decision_rule": {
+    "gate_checks": {
+      "hardness_ok": "c0_plain solve_rate <= 0.2",
+      "non_forcedness_ok": "c1_brute solve_rate <= 0.1",
+      "headroom_ok": "c2_structured solve_rate >= 0.8"
+    },
+    "forcedness_rejection": "p1_template solve_rate >= 0.95 => family rejected upstream (draft section 3)",
+    "dev_mode_note": "dev-mode outcomes are disclosed dev-only and cannot move thresholds"
+  },
+  "elapsed_seconds": 83.108,
+  "finished_at_utc": "2026-11-10T12:18:42.745891+00:00",
+  "cap_tolerance_seconds": 3.0,
+  "cap_honored": true,
+  "non_claims": [
+    "No learning, guidance, transfer, capability, novelty, efficiency, robustness, language, or frontier claim is made or implied.",
+    "A dev smoke result is not gate evidence and cannot move thresholds.",
+    "G0d would only establish family admissibility for a future separately pre-registered NF1 test; it is not a learning result."
+  ]
+}
