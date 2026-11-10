@@ -1,118 +1,143 @@
-# AXION-search — Mechanism-class proposal (Stage 1, v0.1 draft)
+# AXION-search — Mechanism-class proposal (Stage 1, v0.2 — integrates independent scout input)
 
 **Status: DRAFT Stage-1 deliverable, 2026-11-10. Design document only — no code, no experiments, no claim.**
-Companion: `axion-search/PROGRAM-PROTOCOL.md` (five gated stages). This proposal will be revised after an independent mechanism-scout
-input and before Stage 2; it is not a pre-registration and authorizes nothing.
+Companion: `axion-search/PROGRAM-PROTOCOL.md`. v0.2 integrates the independent `mechanism-scout` input (which materially refined
+candidate definitions, the shared frame, and Stage-2 obligations). It is not a pre-registration and authorizes no run.
 
-## 1. The hypothesis space we are allowed to test
+## 1. What is being proposed
 
-The 2026-11-10 audit conditions are binding: (a) the evaluation template must not be given, (b) the operator set must not be the
-hand-coded invertible set, (c) no setup gate may guarantee the solve, (d) fresh seeds. The mechanism must therefore be a **learned
-search policy** whose benefit comes from *ordering/pruning/proposing* inside a **generic** solver, trained only from the system's own
-solved easier tasks, on a family whose success is not guaranteed by the evaluation architecture.
+A **self-supervised learned search policy** for a *generic* program-construction searcher, trained only from the system's own solved
+easier tasks. The mechanism class must be invertibility-free (no inverse tables, no operator inversion), must not be given the
+evaluation template, and must not be guaranteed by any setup/coverage gate. The candidate classes were re-derived under the audit
+conditions (context §32) and the project's negative lessons (E2d guidance +0.0000; G0d invertibility trap; L1/L2 architecture-forced;
+deep4 realistic self-supervision budget N50≈1000/N90≈2000).
 
-The target mechanism class is: **self-supervised learned search guidance** — the system solves easier tasks with a generic bounded
-searcher, learns from its own successful search traces how to prioritize work, and uses that learned policy to solve harder tasks
-where the unguided solver exhausts the same budget. Operator invertibility is irrelevant in this class: nothing needs to be inverted.
+## 2. Shared experimental frame (frozen design intent for all candidates)
 
-## 2. Candidate mechanism classes
+**Family.** Frozen human-authored Z₁₆ DSL (12 binary ops, including the 5 truly non-first-invertible ops `mul, and, or, max, min`)
+plus the 8 human-authored size-2 motif atoms; depth-3 and depth-4 **mixed-shape** programs; 24 visible examples; a solve is a
+24-example behavioral match. Admission filters are mechanism-agnostic (they never consult the learned arm): full-domain
+non-degeneracy, brute-resistance at 4× budget, homogeneous target depth where applicable, and 24-example alternative-representation
+diagnostics. **No filter-guaranteed headroom** (the G0c C2=1.0 anti-pattern).
 
-### M1 (recommended) — Self-imitation **expansion ordering**
+**Budget and accounting.** 480,000 elementary ops/task = 20,000 paid constructions; 1 op = one DSL primitive applied to one visible
+example (so one construction = 24 ops); identical accounting for every arm. Training compute is reported separately and matched
+across the learned and label-shuffled controls. The **accounting contract** must be frozen in Stage 2 and must close the
+*surrogate-evaluator loophole*: a learned model may not evaluate the DSL semantics of unpaid constructions. Permitted inference is
+limited to declared scalar features of paid behaviors and search state; priority computation is **not** charged to the op budget but
+CPU time is reported separately for every arm (no unauditable charging).
 
-- **What is learned:** a scoring/ranking function `f(state, examples) → priority` over search states (candidate programs/partial
-  behaviors), used by a generic best-first/bottom-up searcher. Parameters: small linear/logistic model over interpretable features
-  (example-match count, novel-behavior flag, depth/size, operator statistics, partial-consistency, and a behavior-frequency/novelty
-  term). No family template, no operator-inversion tables.
-- **Training signal (self-supervised):** on a distribution of *easier* tasks solved by the plain bounded searcher, record the search
-  trace and label expansions that lie on the found solution path as positives and explored-but-off-path expansions as negatives;
-  fit the ranker to reproduce the successful ordering. No teacher, no oracle labels, no target program at eval time.
-- **Generic solver:** best-first over the same grammar with the same counted budget; the policy only reorders the open list. It knows
-  nothing about the family's composition shape.
-- **Why not architecture-forced:** the solver is a generic searcher (no family planner); no template is supplied; no setup/coverage gate
-  exists; all 12 operators are legal at every position; success depends on whether the learned ordering transfers to unseen harder
-  tasks. A perfect test can fail: if the ordering signal does not transfer, the learned policy ≈ randomized policy at equal budget.
-- **Headroom sketch:** construct (in Stage 2) a family of larger programs where the plain size/lexicographic order must enumerate a
-  combinatorial prefix before reaching a solution (plain solve rate ≤ α at budget), while an oracle ordering that knows which
-  expansions are on a solution path reaches it early (oracle rate ≥ β). The headroom gap is **ordering information**, not extra
-  compute or template knowledge. The learning bet is that path-membership is predictable from the cheap features learned from easier
-  tasks (shared subgoal statistics across depths).
-- **Controls:** plain solver; randomized-priority policy with the same score distribution; shuffled-label policy (same features,
-  permuted training labels); feature-ablation policy (remove each feature group); oracle-path policy (headroom ceiling); fixed
-  hand-designed heuristic (to show learned content adds beyond a hand-coded rule); equal-feature-access control (random policy gets
-  the same features but random weights); equal-budget and equal-training-data controls.
-- **Failure modes/leaks:** target leakage through features (features may only use the current candidate, visible examples, and static
-  DSL properties); training/eval overlap (fresh seeds and disjoint task indices); family construction accidentally encoding the
-  ordering rule (forcedness probe); oracle gap real but unlearnable (learned ≈ random/shuffled); policy overfitting to training depth
-  (test at two depths); compute accounting must charge feature/priority computation to the guided arm.
-- **CPU cost:** small: tabular/linear ranker over features, online search traces, toy grammar — feasible on one CPU in minutes.
-- **Negative result:** learned policy's solve rate is not distinguishable from randomized/shuffled policy at equal budget on fresh
-  confirmatory seeds, or the gain disappears when any single feature group is ablated/charged, or a template/setup probe explains the
-  gain. Then the class fails and is recorded; no claim.
+**Equal information.** Every arm receives the same 10 precomputed atoms (8 motifs + X, Y); the classic "C0 gets no library" asymmetry
+is removed (the audit's C3 finding). An optional withheld-motif ablation can test library generalization as a secondary diagnostic.
 
-### M2 — Learned **subgoal proposal**
+**One generic solver.** One frozen budget-counted construction search used by every arm: a paid action builds one candidate
+`(state_left, state_right, op)` at 24 ops; the solver may compose **any two pool states with any operator** (not atom-extension-only
+— that would silently encode the chain template and repeat G0d v1). No evaluation-time template, no grammar-enumerating planner, no
+inverse tables.
 
-- **What is learned:** a proposal model that, from visible examples, emits candidate intermediate behaviors/subprograms for a generic
-  top-down search to verify; search is generic, proposals are learned from subprograms observed on solution paths of easier self-solved
-  tasks.
-- **Why different:** no inversion, no template; the learned component narrows the search space by proposing plausible subgoals.
-- **Headroom sketch:** oracle proposals reduce branching drastically; plain search must enumerate the same subgoals. Headroom is
-  proposal quality.
-- **Risks:** proposal space is large and toy training data are small; validating a proposal costs ops; a proposal model over behaviors
-  can become a lookup table of the training distribution. Good candidate but harder to make headroom-provable at this scale.
+**Control ladder (graded, not one binary oracle).** plain size-ordered | random-action | shuffled-label learned | feature-ablated
+learned | hand-coded heuristic (no learning) | graded hints H1 = root operator, H2 = root operator + outer atom, H3 = full solution
+(eval-only ceiling) | oracle-gap capture. A binary oracle gap is vacuous (E2 lesson); graded hints quantify how much guidance is
+enough.
 
-### M3 — Learned **behavior-novelty/utility pruning**
+**Audit conditions.** (a) template not given; (b) full 12-op draws with a target of ≥ 40% non-invertible root operators and per-op
+reporting; (c) no setup gate on the learned state (scored as-is; shuffled/random arms may fail); (d) fresh dev/confirmatory seeds,
+freeze before any confirmatory smoke. **Correction:** fresh seeds and disjoint task indices do **not** prevent behavioral overlap —
+depth-1/2 training tasks can be behaviorally identical to eval-target subtrees. A declared behavioral-overlap diagnostic plus a
+coverage-matched control are required (see §6).
 
-- **What is learned:** a utility/novelty classifier decides which candidate behaviors to keep in a bounded bottom-up frontier (reducing
-  waste from low-value expansions); trained from self-search traces (which kept behaviors later appear on solution paths).
-- **Why different:** the generic solver is unchanged except for a learned retention policy; no invertibility.
-- **Headroom sketch:** on families where most expansions are behaviorally redundant, oracle pruning reaches the solution within budget
-  while plain enumeration wastes it.
-- **Risks:** dedupe-by-behavior is already a hand-coded baseline; the learned component must beat exact-behavior memoization plus
-  simple novelty rules; signal may be too weak to matter at toy scale.
+## 3. M1 (primary) — distance-conditioned on-path value ranking ("self-imitation construction ordering")
 
-### M4 — Learned **restart/portfolio scheduling**
+- **What is learned:** `V(b(s), b(t), k) → P(state s is on a solution path with k compositions left)`, a small std-lib
+  logistic/linear ranker over ~30–40 quantized features of the paid behaviors (target/state match statistics, histograms, novelty,
+  size, operators/atoms used, remaining capacity `k`). No pretrained weights, no DSL-surrogate computation.
+- **Solver integration:** rank pool states and candidate constructions by `V`; only the top-k candidates are paid. Everything else is
+  the frozen generic solver.
+- **Training signal (self-supervised):** per seed, self-solve depth-1 and depth-2 tasks with the frozen plain solver at a declared
+  training budget; label traced constructions as on-path iff their behavior equals a subtree behavior of the system's *own* found
+  solution; `k` = remaining compositions to the root. **Depth-ladder curriculum:** depth-2 traces supply k = 0,1,2 and both atom and
+  depth-1 composite states; evaluation at depth 3/4 requires k up to 3–4, i.e. one-to-two composition levels of extrapolation that
+  must be *tested*, not assumed.
+- **Why it is not architecture-forced:** same generic solver for every arm; the template/mixed-shape grammar is never given; no setup
+  or coverage gate; forward-only construction actions; full 12-op family; no inverse tables. A perfect-looking result can fail: if the
+  ranking does not transfer, the learned arm must land at the shuffled-label/random level at equal budget.
+- **Headroom sketch (Stage 2 must make this rigorous):**
+  - *Counting lemma:* plain size order must complete the depth-2 level (≈288,000 constructions = ≈6.9M ops) before reaching depth 3,
+    far above the 20,000-construction budget; the depth-1 level alone is ≈1,200 constructions (28,800 ops). A hidden-solution
+    construction order builds a depth-3/4 target in 3–4 paid constructions (≈72–96 ops), giving headroom.
+  - *Non-vacuity:* random expansion is not 0 — expanding one random depth-1 state with all atoms costs ~240 constructions, and the
+    budget permits ~78 such expansions after level 1, so the random baseline is ~6% (needs a pre-declared margin).
+  - *Conditional cost lemma:* with on-path ranking precision `p` at a declared cutoff, expected paid constructions ≤ path_len / p; a
+    dev-measured precision threshold therefore implies budget sufficiency.
+  - *Learnability premise:* the depth-transfer of the ranking is an empirical premise; Stage 2 must exhibit a dev-only
+    separation/top-k-precision measurement (§7) or stop.
+- **Controls:** full ladder plus `V`-without-`k` ablation (tests the distance-ladder claim), per-op/shape/depth/k reporting, and a
+  coverage-matched/held-out-composition control to separate learning from literal subtree coverage.
+- **Failure modes / leaks:** labels may be trivial ("bigger/newer is useful" mimics size order → E2d-like null); k=2 composite-state
+  transfer is the crux; behavior-hash memorization (feature blacklist); 24-example degeneracy; the surrogate-evaluator loophole;
+  invertibility-confounded gains (gain only on first-invertible-root tasks ⇒ negative, not a learning result); behavioral train/eval
+  overlap.
+- **Negative result (pre-declared in Stage 4):** `V_learned − V_shuffled ≤ +0.03` pooled is FAIL (HOLD in (0.03, 0.10]); a FAIL with
+  plain/random ≈ 0 and the graded oracle ≈ 1.0 is an interpretable "depth transfer failed" negative. The design is cheap enough
+  (minutes on one CPU) that a clean negative is acceptable and useful.
 
-- **What is learned:** a scheduler chooses search orders/restarts budgets based on task features; trained from self-run outcomes.
-- **Why different:** meta-level control, no invertibility.
-- **Risks:** likely weak at this scale; learning signal is coarse and noisy; kept only as a control/portfolio baseline, not primary.
+## 4. Component candidates, controls, and dark horses
 
-## 3. Ranking (pre-scout, to be revised)
+- **M3 (learned pruning):** only variant **B1**, the same on-path scorer used as a *pre-construction filter* (a component/ablation of
+  M1, not an independent mechanism). Optional **B2** — a bounded Stage-2 feasibility probe of a learned coarse
+  equivalence/symmetry reduction — is allowed only if it can exhibit a non-trivial sound learned group; otherwise it is dropped. A
+  matched-rate random-prune control is mandatory.
+- **M2 (learned subgoal/syntax proposal):** retained **as a control/ablation for M1 only**. Target-independent proposals are learned
+  op/macro priors (E2d measured +0.0000 guidance for that), and target-conditioned proposals drift toward inverse-like decomposition
+  (the G0d trap) and are confounded with library acquisition (audit C3).
+- **M4 (portfolio/restart scheduling):** control/baseline only. Portfolio complementarity cannot create headroom that no generic
+  config has; it is diagnostic, not the mechanism.
+- **Rejected dark horse:** learned example-order/lazy-verification policy — it optimizes paid-op accounting, not capability.
 
-1. **M1 self-imitation expansion ordering** — cleanest non-forcedness story (generic solver, ordering-only), cheapest CPU, headroom
-   gap is provable as an ordering gap, and its failure is informative (guidance does not transfer). Recommended primary.
-2. **M3 learned pruning** — cheap fallback; must beat hand-coded dedupe/novelty baselines.
-3. **M2 learned subgoal proposal** — most ambitious; headroom proof harder at toy scale.
-4. **M4 portfolio scheduling** — control, not primary.
+## 5. Ranking
 
-## 4. Proposed Stage-2 obligations for M1 (what the headroom proof must establish)
+**Primary: M1 (distance-conditioned on-path ranking).** Only candidate whose headroom proof is constructible and whose
+non-forcedness is clean. **M3-B1** as a component/ablation; **M2** and **M4** as controls. Stage 2 is to be written **for M1 only**;
+a Stage-2 failure stops the class.
 
-1. **Formal generic solver and budget:** define the best-first searcher, the op-counting model (including feature/priority computation),
-   and the plain ordering. No family planner, no template.
-2. **Constructive headroom family:** a family ℱ (deterministic generator, no template mirroring) and budget B such that
-   plain solve rate ≤ α and oracle-path ordering ≥ β, with the gap arising only from ordering.
-3. **Learnability argument:** show why path-membership is predictable from the declared features on ℱ, from self-solved easier
-   tasks, without target leakage — ideally a constructive sketch: a subgoal-statistics model shared between easy and hard distributions,
-   and a demonstration that the ranking is not a target lookup.
-4. **Forcedness accounting:** every potential shortcut (template probes, setup gates, example-level shallow representations, seed
-   reuse, oracle information in the learned arm) is listed and excluded or bounded; the family/task admission must not guarantee
-   success.
-5. **Failure thresholds (pre-declared, before any run):** minimum oracle gap, maximum randomized/shuffled-policy rate relative to
-   learned, minimum fresh-seed stability, and rejection criteria if the ablated/charged learned arm loses its gain.
+## 6. Stage-2 obligations (what the headroom proof must contain)
 
-## 5. Open questions for the scout / adversarial review
+1. **Formal solver, family, and accounting contract** — including the surrogate-evaluator rule and the equal-information/equal-capacity
+   controls.
+2. **Constructive, non-vacuous headroom** — plain/random baselines measured/derived (not asserted), graded oracle hints, and the
+   counting/cost lemmas above; no headroom by filter construction.
+3. **Learnability/depth-transfer premise** — a pre-declared measurement (AUC/top-k precision ranking shallow states) and the cost-lemma
+   threshold it must meet; if it cannot be exhibited, M1 stops at Stage 2 with a negative design result.
+4. **Attribution vs coverage** — behavioral-overlap diagnostic and coverage-matched/held-out-composition/smaller-training-set controls
+   such that any gain cannot be explained by literal train/eval subtree overlap or by the shared atom library.
+5. **Forcedness/leakage ledger** — every shortcut listed and excluded or bounded (template probe, setup gate, example-level shallow
+   representations, seed reuse, target leakage, surrogate evaluation, invertibility-confounded gains).
+6. **Pre-declared failure thresholds** — minimum oracle gap, maximum shuffled/random rates relative to learned, per-op/shape stability,
+   and the exact conditions that would make the Stage-2 result a stop.
 
-- Is there a family where the success of a *learned* ordering (not just an oracle ordering) is plausible at this scale, without
-  smuggling in a hand-designed feature that encodes the solution?
-- Can the fixed hand-designed heuristic control be made genuinely equal-information, so that "learned beats random" cannot be
-  explained by feature access alone?
-- How should feature/priority computation be charged so the guided arm is not silently given more compute?
-- Does the M1 design repeat the E2d failure (learned abstractions not guiding search), and what exactly differs? The difference claimed
-  here is direct online ordering of expansions trained on successful traces, not a static macro library/prior; this must be shown, not
-  assumed.
-- What is the smallest non-trivially-forced family where plain search provably fails and a *learned* ordering has a fair chance?
+## 7. Governance amendment for the learnability premise
 
-## 6. Non-claims
+PROGRAM-PROTOCOL Stage 2 says "no runs". The learnability/depth-transfer premise cannot be honestly asserted analytically without
+smuggling in family construction. **Amendment (2026-11-10, recorded in the protocol and context):** Stage 2 may run **one bounded,
+dev-only signal-feasibility probe** — self-solve dev-seed shallow tasks, fit `V`, and measure dev-only AUC/top-k precision — under
+these conditions: dev seeds only; no eval/confirmatory seeds touched; declared interpreter/cap/output/stop conditions; disclosed as a
+design diagnostic, **not evidence**; its outcome only gates proceed/stop (it cannot be cited as a learning result, cannot move any
+threshold, and cannot become a prereg outcome). This is the minimum honest way to test the premise the whole design rests on.
+
+## 8. Hardest open questions for Stage 2 (from the independent scout)
+
+1. **Depth transfer:** can a ranker trained on k = 0,1,2 labels from depth-1/2 traces rank k = 2 composite states and k = 3 states
+   above chance without inversion in disguise? If not, M1 stops cleanly.
+2. **Non-vacuous and non-forced simultaneously:** plain/random near 0 (with the random-expansion ~6% floor accounted), graded headroom
+   not filter-guaranteed, ≥ 40% non-invertible roots, no template/setup gate, and a genuinely generic solver (any two states + any
+   op) — possibly forcing mixed-shape tasks and a recount of the 20,000-construction budget.
+3. **Attribution:** training on depth-1/2 tasks literally trains on eval-target subtrees; can a gain be distinguished from coverage and
+   lookup via the pre-declared coverage-matched/smaller-training-set controls? If not, no positive result can be attributed to a
+   learning mechanism.
+4. **Accounting:** freeze the surrogate-evaluator contract so the learned arm cannot compute unpaid DSL semantics; report CPU separately
+   for all arms.
+
+## 9. Non-claims
 
 This is a design proposal. It makes no claim about learning, guidance, capability, novelty, efficiency, robustness, language, or
-frontier performance. No experiment has been run for this line; no result exists. Any future run is gated by the program protocol
-(headroom proof → adversarial review → frozen preregistration → independent design review → execution).
+frontier performance. No experiment has been run for this line; no result exists. Any future run is gated by the program protocol.

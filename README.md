@@ -181,12 +181,13 @@ endpoints, and found no overclaim (provenance PASS; claim boundary PASS-WITH-CON
 
 The owner adopted Option 1 from the feasibility memo. The project question is now **not** "can we beat Claude/ChatGPT?" but
 **"can we discover a genuinely new learning mechanism that demonstrates non-forced capability under controlled conditions?"**
-Work moves through five gated stages; **no experiment runs until the design survives scrutiny**:
+Work moves through five gated stages; **no confirmatory experiment runs until the design survives scrutiny** (one bounded dev-only
+learnability probe is permitted during the Stage-2 proof as a design diagnostic, not evidence):
 
 | Stage | Deliverable | Gate | Status |
 |---|---|---|---|
-| 1. Mechanism-class proposal | [`axion-search/MECHANISM-CLASS-PROPOSAL.md`](axion-search/MECHANISM-CLASS-PROPOSAL.md) | ranked candidate classes + Stage-2 proof obligations | **in progress** (independent scout input being integrated) |
-| 2. Headroom proof | `axion-search/HEADROOM-PROOF.md` | mathematical room to succeed under audit conditions (template not given, no hand-coded invertible set, no solve-guaranteeing setup gate, fresh seeds) | pending |
+| 1. Mechanism-class proposal | [`axion-search/MECHANISM-CLASS-PROPOSAL.md`](axion-search/MECHANISM-CLASS-PROPOSAL.md) | ranked candidate classes + Stage-2 proof obligations | **complete (v0.2)** — independent scout integrated; **M1 distance-conditioned on-path ranking** chosen as primary; M3-B1 component, M2/M4 controls |
+| 2. Headroom proof | `axion-search/HEADROOM-PROOF.md` | mathematical room to succeed under audit conditions (template not given, no hand-coded invertible set, no solve-guaranteeing setup gate, fresh seeds) | **in progress** — M1 only; one bounded dev-only learnability probe permitted (design diagnostic, not evidence) |
 | 3. Adversarial review | `axion-search/ADVERSARIAL-REVIEW.md` | independent-context reviewer tries to break forcedness/leakage/benchmark exploitation | pending |
 | 4. Pre-registration | `axion-search/<MECH>-PRE-REGISTRATION.md` + freeze manifest | hypotheses, metrics, controls, rejection criteria frozen and hash-bound | pending |
 | 5. Execution | single confirmatory run | only after **independent design review**; one run exactly as frozen | blocked |
@@ -197,12 +198,15 @@ mechanism (the BSRN/LGS/L1-L2 lesson). External/human review of the earlier pack
 
 ## What's next (2026-11-10)
 
-1. **Finish Stage 1** — integrate the independent mechanism-scout input, run an internal first-principles critique, and choose the
-   mechanism class (current draft ranks M1 self-imitation **expansion ordering** first; M3 learned pruning second; M2 learned subgoal
-   proposal third; M4 portfolio scheduling is a control only).
-2. **Stage 2 — headroom proof** — construct the family/budget where plain search provably fails and an oracle ordering succeeds, and
-   argue that the ordering signal is learnable from the system's own solved easier tasks without target leakage. This is the decisive
-   stage: if the headroom cannot be shown, the class stops.
+1. **Stage 1 complete (v0.2)** — independent scout integrated; **M1 distance-conditioned on-path ranking** over a generic construction
+   searcher is the primary mechanism class (invertibility-free, self-imitation from own solved shallow tasks). M3-B1 is a
+   component/ablation; M2 and M4 are controls only. The scout's honest forecast is recorded: best of a weak candidate set; a clean
+   negative on depth-3/4 is plausible and cheap.
+2. **Stage 2 — headroom proof (in progress)** — the proof must contain the counting/cost lemmas, the graded-hint headroom ladder, the
+   equal-information/equal-capacity controls, the behavioral-overlap attribution controls, and the learnability/depth-transfer
+   premise. Per the protocol amendment, **one bounded dev-only signal-feasibility probe** (dev seeds only; AUC/top-k precision;
+   disclosed as a design diagnostic, not evidence) may be used to test that premise. If it cannot be exhibited, the class stops with a
+   negative design result.
 3. **Stage 3 — adversarial review** by an independent-context reviewer (forcedness, memorization, leakage, benchmark exploitation,
    compute accounting); then Stage 4 freeze and Stage 5 independent design review before any run.
 4. **Separate, owner-dependent items**: designated external/human review of the L1/L2 packet and deep4 curve (the package is ready;

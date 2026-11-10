@@ -51,8 +51,15 @@ obligations. If no candidate survives a first-principles critique, the line stop
    learnable-signal argument refuted; forcedness probe triggered).
 
 **Exit criteria:** the proof is reviewed by an independent-context critic (Stage 3 can double as this), and either survives or the
-design class is revised/stops. **No runs in Stage 2** other than pure analysis; any numerical pilot needed to *check* a mathematical
-claim is itself a run and must be treated as Stage-5-style (bounded, dev seeds, disclosed) or avoided.
+design class is revised/stops.
+
+**Amendment (2026-11-10, owner standing approval): bounded dev-only signal-feasibility probe.** The learnability/depth-transfer
+premise cannot be honestly asserted analytically without smuggling in family construction. Stage 2 therefore permits **one** bounded,
+dev-only probe: self-solve dev-seed shallow tasks, fit the candidate policy, and measure dev-only AUC/top-k precision. Conditions: dev
+seeds only (no evaluation/confirmatory seeds generated or scored); declared interpreter, cap, output directory, and stop conditions;
+isolated, network-free, time-capped; disclosed as a **design diagnostic, not evidence**; its outcome only gates proceed/stop and may
+not be cited as a learning result or used to move any threshold. If the premise cannot be exhibited, Stage 2 ends as a negative design
+result. No other runs are permitted in Stage 2.
 
 ## 3. Stage 3 — Adversarial review
 
