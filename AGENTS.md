@@ -13,7 +13,7 @@
 - The engine must start from random initialization and be trained from scratch. No pretrained foundation weights, distillation, external assistant APIs, teacher answers, or model-powered retrieval may be counted as AXION capability.
 - Initial training data must be human-authored with source-level provenance. Unknown, generated, or unlicensed data is ineligible.
 - Do not spend money, use paid APIs, rent cloud/GPU, collect or upload data, run paid benchmarks, launch large-scale training, or release publicly without separate explicit owner authorization naming exact scope, provider, cost, duration, and stop conditions. The context file alone authorizes none of this.
-- Do not run code or experiments — even local, free, synthetic ones — without explicit owner authorization for that run. Writing code, a plan, or a review does not authorize execution.
+- **Owner standing approval (2026-11-10):** bounded local, network-free, time-capped, synthetic experiments under the documented envelope may proceed **without per-item approval requests** (context §4). Still record interpreter, cap, output directory, and stop conditions; keep runs isolated and non-auto-scaling; never move frozen thresholds. Destructive/dangerous actions, spending, paid APIs, cloud/GPU, data collection/upload, large-scale training, and public release still require explicit owner authorization. Writing code, a plan, or a review does not by itself authorize anything beyond these bounds.
 - Astra 6 is excluded from assistant comparisons unless the owner reverses that instruction.
 - Never silently change these principles. Record owner-approved changes in the context file.
 

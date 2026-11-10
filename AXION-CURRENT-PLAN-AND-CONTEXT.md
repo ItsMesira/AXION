@@ -65,6 +65,8 @@ It does **not** authorize:
 
 Any later proposal involving money, external compute, real datasets, large training, or public release needs a separate explicit human decision with exact scope, data, provider, maximum cost, duration, monitoring, stop conditions, and accountable owner. This context document does not authorize those actions.
 
+- **Owner standing approval (2026-11-10, session instruction):** all AXION research work — including bounded local, network-free, time-capped, synthetic experiments under the existing envelope — may proceed **without per-item approval requests**. This standing approval does **NOT** cover destructive or dangerous actions (e.g., mass deletion, irreversible/destructive changes), and it does **not** authorize spending, paid APIs, cloud/GPU rental, data collection or uploads, large-scale training, or public release; those still require separate explicit owner authorization naming exact scope, provider, cost, duration, and stop conditions. Every run remains isolated, time-capped, recorded, and non-auto-scaling, and no frozen threshold may move after seeing results.
+
 ## 5. Why the “new engine” idea matters
 
 The owner’s intuition is that current AI may share common foundations and that AXION should attempt a new way to learn, rather than simply repeat the same large-compute recipe. That is the project’s motivating belief, not a verified claim that all current AI systems are identical.
@@ -521,6 +523,7 @@ The project instruction says all files in `sources/` are read-only. This new con
   },
   "static_review_pass_2": "found_and_fixed_bsrn_phase1_callback_arity_mismatch_and_missing_heldout_index_pair_binding_in_evaluator; not_runtime_validated",
   "assistant_comparison": "not_tested; Astra 6 excluded",
+  "owner_standing_approval": "2026-11-10 (owner session instruction): research work and bounded local, network-free, time-capped, synthetic experiments under the documented envelope may proceed without per-item approval requests. Destructive/dangerous actions, spending, paid APIs, cloud/GPU, data collection/upload, large-scale training, and public release still require explicit owner authorization (context §4). No frozen threshold moves.",
   "spending_authorized": false,
   "paid_compute_authorized": false,
   "large_scale_training_authorized": false,
