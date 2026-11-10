@@ -39,6 +39,7 @@
 - Keep the comparison framed as matched schedule, not matched compute. Do not infer compute efficiency or use the old `ops_ratio = 1.00` claim.
 - KRΔ is retired as lead; VPR was not scaled. Both are controls only, not evidence for or against AXION.
 - **Repository state (2026-11-10):** all current artifacts are committed locally at `5b42abd`, with subsequent handoff commits (branch `main`). The owner publishes to `origin/main` as they choose; local commits may be unpushed — verify the current remote state from git refs (`origin/main`, `git ls-remote`), not assumptions. Details in context §14 `repository_state`.
+- **AXION-search line (new; design stage, no runs; owner decision 2026-11-10):** the project question is now *"can we discover a genuinely new learning mechanism that demonstrates non-forced capability under controlled conditions?"* (context §36), not frontier superiority. Work proceeds through a gated five-stage pipeline (mechanism-class proposal → headroom proof → adversarial review → pre-registration → execution), with artifacts under `axion-search/`. **No run for this line is authorized until the design passes the headroom proof and independent design review.** The next experiment must earn its positive result; no impressive-numbers-but-unestablished-mechanism runs.
 
 ## Working conventions
 

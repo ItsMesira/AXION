@@ -177,26 +177,39 @@ endpoints, and found no overclaim (provenance PASS; claim boundary PASS-WITH-CON
 (frozen dev-scope strings in the report and a few missing reporting items), corrected in the results record; this is
 **independent-context model review, not external/human review**, and no rerun was needed.
 
+## New direction (owner decision, 2026-11-10): five-stage mechanism discovery
+
+The owner adopted Option 1 from the feasibility memo. The project question is now **not** "can we beat Claude/ChatGPT?" but
+**"can we discover a genuinely new learning mechanism that demonstrates non-forced capability under controlled conditions?"**
+Work moves through five gated stages; **no experiment runs until the design survives scrutiny**:
+
+| Stage | Deliverable | Gate | Status |
+|---|---|---|---|
+| 1. Mechanism-class proposal | [`axion-search/MECHANISM-CLASS-PROPOSAL.md`](axion-search/MECHANISM-CLASS-PROPOSAL.md) | ranked candidate classes + Stage-2 proof obligations | **in progress** (independent scout input being integrated) |
+| 2. Headroom proof | `axion-search/HEADROOM-PROOF.md` | mathematical room to succeed under audit conditions (template not given, no hand-coded invertible set, no solve-guaranteeing setup gate, fresh seeds) | pending |
+| 3. Adversarial review | `axion-search/ADVERSARIAL-REVIEW.md` | independent-context reviewer tries to break forcedness/leakage/benchmark exploitation | pending |
+| 4. Pre-registration | `axion-search/<MECH>-PRE-REGISTRATION.md` + freeze manifest | hypotheses, metrics, controls, rejection criteria frozen and hash-bound | pending |
+| 5. Execution | single confirmatory run | only after **independent design review**; one run exactly as frozen | blocked |
+
+The full rules are in [`axion-search/PROGRAM-PROTOCOL.md`](axion-search/PROGRAM-PROTOCOL.md). The owner's hard requirement is
+explicit: **the next experiment must earn its positive result** — no more impressive numbers that fail to establish the intended
+mechanism (the BSRN/LGS/L1-L2 lesson). External/human review of the earlier packet remains a separate, still-open step.
+
 ## What's next (2026-11-10)
 
-The progress meter above moves only through evidenced milestones. In priority order:
+1. **Finish Stage 1** — integrate the independent mechanism-scout input, run an internal first-principles critique, and choose the
+   mechanism class (current draft ranks M1 self-imitation **expansion ordering** first; M3 learned pruning second; M2 learned subgoal
+   proposal third; M4 portfolio scheduling is a control only).
+2. **Stage 2 — headroom proof** — construct the family/budget where plain search provably fails and an oracle ordering succeeds, and
+   argue that the ordering signal is learnable from the system's own solved easier tasks without target leakage. This is the decisive
+   stage: if the headroom cannot be shown, the class stops.
+3. **Stage 3 — adversarial review** by an independent-context reviewer (forcedness, memorization, leakage, benchmark exploitation,
+   compute accounting); then Stage 4 freeze and Stage 5 independent design review before any run.
+4. **Separate, owner-dependent items**: designated external/human review of the L1/L2 packet and deep4 curve (the package is ready;
+   an outside reviewer has to be designated); formal LGS K10 disposition; publish local commits when ready.
 
-1. **Designated external/human independent review** of the L1/L2 packet (and the deep4 curve) — worth **+15** on the meter; the
-   package is ready, but an outside reviewer has to be designated (owner action; not a local run).
-2. **Genuinely non-forced validation** — worth **+20** and the only local research path that can raise the claim ceiling. This is
-   **closed for the current tabular inverse-table mechanism**: three dev-only admissibility designs (v1 template-forced; v2
-   headroom/structural; v3 structural root-operator bias, 6/7 checks) failed, with the blocker mechanistic — invertibility-based
-   headroom cannot admit a meaningful share of truly non-invertible root operators. Reopening requires a **new mechanism proposal**
-   whose headroom does not depend on operator invertibility (e.g. learned search guidance over a general solver — note E2d found no
-   guidance signal in the LGS line, so it needs its own design), or an explicit owner spec/threshold change before any freeze with the
-   bias disclosed.
-3. **Learned guidance / transfer evidence** — worth **+10**; no supporting signal exists yet (E2d: +0.0000), so this stays at 0
-   unless a new pre-registered mechanism test is designed.
-4. **Descriptive follow-ups that add knowledge but move no points** (each requires its own pre-registration + freeze): depth-4
-   extrapolation, fewer visible examples, or another domain. The completed deep4 curve is an example of this class.
-
-No further run is implied here: every item above either needs a new frozen pre-registration or an owner-designated external
-reviewer, and the hard constraints (no spend, no cloud/GPU, no data upload, no public release) are unchanged.
+The 35% meter will move only if this new line eventually produces a non-forced mechanism result (+20) and external review (+15). It
+is claim-readiness, not a success probability, and it can stay where it is if the design does not survive.
 
 ## Is the overall goal feasible? (2026-11-10)
 
@@ -345,7 +358,8 @@ flag is not runtime monitoring.
    `axion-deep3/G0D-V1-DEV-PILOT-NOTES.md`, `axion-deep3/G0D-V2-DEV-PILOT-NOTES.md`,
    `axion-deep3/G0D-V3-DEV-PILOT-NOTES.md`,
    `axion-deep4/DATAEFF-PRE-REGISTRATION.md`, `axion-deep4/DATAEFF-RESULTS-2026-11-10.md`,
-   `axion-engine-next/decision.md` (ADR-008–ADR-016), and project context §25–§34.
+   `axion-search/PROGRAM-PROTOCOL.md`, `axion-search/MECHANISM-CLASS-PROPOSAL.md`,
+   `axion-engine-next/decision.md` (ADR-008–ADR-017), and project context §25–§36.
 
 ---
 
@@ -370,7 +384,7 @@ flag is not runtime monitoring.
 | 3 | Admissible deep family + learned-decomposition demonstration — G0c-v2, L1/L1b, L2/L2b | 10 | 10 | ✅ executed · claims narrowed |
 | 4 | Independent-context model review + claim correction — packet v2, ADR-015, context §32 | 7 | 7 | ✅ complete |
 | 5 | Designated external/human independent review | 15 | 0 | ⏳ not started · owner designates reviewer |
-| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⛔ closed for the tabular mechanism · three dev-only designs rejected (v1/v2/v3); no confirmatory run |
+| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⛔ closed for tabular mechanism · new mechanism-class line in Stage-1 design (five-stage gate; no runs) |
 | 7 | Learned guidance / transfer evidence | 10 | 0 | ⛔ no supporting signal — E2d: +0.0000 without the reuse pass |
 | 8 | Capability or efficiency claim at a matched budget | 10 | 0 | ⛔ none supported by current evidence |
 | 9 | Scale-up / frontier comparison | 5 | 0 | ⛔ not authorized |
@@ -385,4 +399,4 @@ descriptive studies (such as AXION-deep4) add real knowledge but do not move tho
 
 <sub>The `??` placeholder resolves through this ledger: **35 / 100** weighted points. Progress counts documented programme milestones — not capability, novelty, or efficiency. The meter moves only when a weighted row is evidenced, and an independent-context model review does **not** satisfy the external/human-review row.</sub>
 
-<sub>**Next waypoints:** external/human review **+15** → genuinely non-forced validation **+20** → learned guidance/transfer evidence **+10**. The non-forced design is closed for the tabular mechanism after three rejected dev designs; reopening needs a different mechanism proposal. A descriptive data-efficiency curve (**AXION-deep4**) is complete outside this ledger (N50 = 1000, N90 = 2000 tasks/seed; randomized control 0.000 throughout); it moves no milestone points and changes no claim.</sub>
+<sub>**Next waypoints:** external/human review **+15** → genuinely non-forced validation **+20** → learned guidance/transfer evidence **+10**. The non-forced design is closed for the tabular mechanism; reopening is now the new mechanism-class line (`axion-search/`, five-stage gate — no runs until the design survives headroom proof, adversarial review, and independent design review). A descriptive data-efficiency curve (**AXION-deep4**) is complete outside this ledger (N50 = 1000, N90 = 2000 tasks/seed; randomized control 0.000 throughout); it moves no milestone points and changes no claim.</sub>

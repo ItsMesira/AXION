@@ -318,8 +318,8 @@
       "path": "AXION-CURRENT-PLAN-AND-CONTEXT.md",
       "role": "context_corrected",
       "description": "§32 review / corrected boundary",
-      "sha256": "a8f97839b3dc7f1e365a6a6bba58ff894672e0dc081f324a343bc2fd585d8ef9",
-      "bytes": 152546
+      "sha256": "15524a285cdd9e5018ac405a836b060bea00f26b6263cbf356bc7f4c29f016e5",
+      "bytes": 154508
     },
     {
       "path": "axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md",

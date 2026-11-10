@@ -1072,3 +1072,17 @@ Three fresh-context reviewer instances (same model family, no shared conversatio
   - **Non-forced learned guidance/transfer:** **open**; needs a new mechanism class (the inverse-table route is closed for this program, ADR-017; E2d found no guidance signal in the LGS line).
 - **Meter semantics:** the 35% README meter is claim-readiness, not the probability that the program succeeds; it may never reach 100% under the current constraints.
 - **Explicit decisions recorded in the memo:** (1) pursue the narrow mechanism-science goal (recommended if research continues; accept no frontier claim), (2) change the constraints with a named owner authorization (compute/data/evaluation scope with cost/duration/stop conditions — not currently authorized), or (3) close with a lessons/negative memo. Continuing descriptive local studies while leaving the frontier claim implicit is explicitly discouraged.
+
+---
+
+## 36. Owner decision (2026-11-10): pursue Option 1 — discover a new learning mechanism, five-stage gated design
+
+- **Owner instruction (2026-11-10, session):** adopts **Option 1** from the feasibility memo. The project question changes from *"can we build something better than Claude/ChatGPT?"* to *"can we discover a genuinely new learning mechanism that demonstrates non-forced capability under controlled conditions?"* The owner explicitly does **not** treat the 35% claim-readiness meter as a failure indicator; the willingness to reject our own claims is treated as progress in rigor.
+- **Five stages, gated, no executions until the design survives scrutiny:**
+  1. **Mechanism-class proposal** — explore learned search policies that do not rely on operator invertibility.
+  2. **Headroom proof** — demonstrate mathematically that the proposed mechanism has room to succeed without violating the audit constraints (template not given; no hand-coded invertible outer set; no setup gate that guarantees the solve; fresh seeds).
+  3. **Adversarial review** — actively try to show the mechanism could be architecture-forced, memorizing, or exploiting the benchmark.
+  4. **Pre-registration** — freeze hypotheses, metrics, controls, and rejection criteria.
+  5. **Execution** — only after independent review of the design.
+- **Owner's hard requirement:** no more experiments that produce impressive numbers but fail to establish the intended mechanism (the BSRN/LGS/L1-L2 lesson). **The next experiment must earn its positive result.**
+- **Status:** Stage 1 started 2026-11-10. New line artifacts live under `axion-search/` (`MECHANISM-CLASS-PROPOSAL.md`, `PROGRAM-PROTOCOL.md`). **No run of any kind for this line is authorized until the design passes Stages 2–4 and an independent design review.** Existing frozen artifacts and prior lines are unchanged; the closed G0d non-forced line for the tabular mechanism remains closed (ADR-017).
