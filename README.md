@@ -1,8 +1,8 @@
 # AXION
 
-**Status: BSRN-Joint retired as lead (2026-11-09); AXION-LGS was the active narrow line (2026-11-09 → 2026-11-10) and is now stopped by its own K10 rule. A new AXION-deep line (2026-11-10) has passed its G0c admissibility gate for a depth-3 composition family (plain search 0.013, brute composition 0.000, hand-coded decomposition planner 1.000 at equal 480k-op budget); its follow-up learned-decomposition test **L1** then passed and replicated: per-operator inverse tables learned from the system's own solved shallow tasks reached **1.000** on depth-3 tasks where plain search (0.013) and brute composition (0.000) fail, matching the hand-coded ceiling, with a randomized-table control at 0.000. A 2026-11-10 independent-context review narrowed the L1/L2 claims to an **architecture-forced tabular-mechanism demonstration**: non-forcedness holds only against brute composition (filter-guaranteed), and L2 is a mechanism re-instantiation, not knowledge transfer; the clean learned-content contrast is C3−C4 = +1.000. It remains narrow, synthetic, tabular per-operator knowledge — not a capability or frontier claim. The BSRN screen ran once and its frozen verdict was `FAIL`, localized to C5/H5 primitive recovery. The LGS structured-skill screen E2/E2b passed (+0.725 / +0.700), but a 2026-11-10 independent-context audit narrowed that to a mechanism demonstration (the 1.000 is structurally forced once the latent motifs are recovered); the pre-registered composition-only follow-up E2c returned HOLD (gain +0.0867, coverage 4/8); and the pre-registered reuse-pass ablation E2d resolved `reuse_composition_only` — with the exhaustive composition pass disabled, learned macros + prior give +0.0000 gain (C0=C1=C2=C3=0.3233) while the reuse-ON reference is 1.000, so E2's effect is the composition table, not learned search guidance. The LGS engine-search line therefore meets its own K10 stop/pivot rule and is stopped pending owner decision. All results are local, invoker-run, committed locally and pushed to `origin/main` (2026-11-10), and runtime `not_monitored_at_runtime`; L1/L2 had independent-context model review, not external/human review. A follow-up genuinely non-forced test (**AXION-deep3**) is in design phase: two admissibility designs were rejected by dev-only pilots (v1 template-forced; v2 insufficient headroom and structural checks), and no confirmatory run has occurred. A descriptive data-efficiency curve (**AXION-deep4**, confirmatory, 2026-11-10) then measured the learned-table mechanism's sample requirement: pooled learned solve rate 0.34 at N=500 → 0.89 at N=1000 → 1.00 at N=2000 self-solved depth-1 tasks/seed (randomized-table control 0.000 throughout; descriptive endpoints N50=1000, N90=2000). Nothing here is a capability, efficiency, or frontier claim.**
+**Status: BSRN-Joint retired as lead (2026-11-09); AXION-LGS was the active narrow line (2026-11-09 → 2026-11-10) and is now stopped by its own K10 rule. A new AXION-deep line (2026-11-10) has passed its G0c admissibility gate for a depth-3 composition family (plain search 0.013, brute composition 0.000, hand-coded decomposition planner 1.000 at equal 480k-op budget); its follow-up learned-decomposition test **L1** then passed and replicated: per-operator inverse tables learned from the system's own solved shallow tasks reached **1.000** on depth-3 tasks where plain search (0.013) and brute composition (0.000) fail, matching the hand-coded ceiling, with a randomized-table control at 0.000. A 2026-11-10 independent-context review narrowed the L1/L2 claims to an **architecture-forced tabular-mechanism demonstration**: non-forcedness holds only against brute composition (filter-guaranteed), and L2 is a mechanism re-instantiation, not knowledge transfer; the clean learned-content contrast is C3−C4 = +1.000. It remains narrow, synthetic, tabular per-operator knowledge — not a capability or frontier claim. The BSRN screen ran once and its frozen verdict was `FAIL`, localized to C5/H5 primitive recovery. The LGS structured-skill screen E2/E2b passed (+0.725 / +0.700), but a 2026-11-10 independent-context audit narrowed that to a mechanism demonstration (the 1.000 is structurally forced once the latent motifs are recovered); the pre-registered composition-only follow-up E2c returned HOLD (gain +0.0867, coverage 4/8); and the pre-registered reuse-pass ablation E2d resolved `reuse_composition_only` — with the exhaustive composition pass disabled, learned macros + prior give +0.0000 gain (C0=C1=C2=C3=0.3233) while the reuse-ON reference is 1.000, so E2's effect is the composition table, not learned search guidance. The LGS engine-search line therefore meets its own K10 stop/pivot rule and is stopped pending owner decision. All results are local, invoker-run, committed locally and pushed to `origin/main` (2026-11-10), and runtime `not_monitored_at_runtime`; L1/L2 had independent-context model review, not external/human review. A follow-up genuinely non-forced test (**AXION-deep3**) was pursued through three dev-only admissibility designs; all were rejected (v1 template-forced; v2 insufficient headroom and structural checks; v3 structural root-operator bias), and the G0d design line is closed for the tabular mechanism (ADR-017). A descriptive data-efficiency curve (**AXION-deep4**, confirmatory, 2026-11-10) then measured the learned-table mechanism's sample requirement: pooled learned solve rate 0.34 at N=500 → 0.89 at N=1000 → 1.00 at N=2000 self-solved depth-1 tasks/seed (randomized-table control 0.000 throughout; descriptive endpoints N50=1000, N90=2000). Nothing here is a capability, efficiency, or frontier claim.**
 
-**Current direction (owner decision, 2026-11-10):** the project follows the [`axion-search/`](axion-search/PROGRAM-PROTOCOL.md) five-stage mechanism-discovery gate. Stage 1 is complete (M1: distance-conditioned learned on-path value ranking driving a generic construction searcher); the Stage-2 headroom-proof draft is committed (`9ce5bac`, analysis only) and an independent-context adversarial review is in progress. **No experiment for this line has been run**, and none is authorized until the design survives review and a frozen pre-registration — the next experiment must earn its positive result.
+**Current direction (owner decision, 2026-11-10; updated 2026-11-11):** the project follows the [`axion-search/`](axion-search/PROGRAM-PROTOCOL.md) five-stage mechanism-discovery gate. Stage 1 is complete (M1: distance-conditioned learned on-path value ranking driving a generic construction searcher). The Stage-2 v0.1 headroom proof (`9ce5bac`) was then **killed by its own independent Stage-3 review** (FATAL A1: the guided solver's realized action set was atom-extension-only — the family grammar in policy clothing), so the gate worked before any compute was spent ([`ADVERSARIAL-REVIEW.md`](axion-search/ADVERSARIAL-REVIEW.md); designer response [`DESIGNER-RESPONSE.md`](axion-search/DESIGNER-RESPONSE.md)). The owner has accepted the constructed-label self-supervision regime and authorized **exactly one bounded Stage-2 v0.2 redesign** (mixed-shape family + genuinely generic any-two-state action; analysis only, no runs). **No experiment for this line has been run**, and none is authorized until v0.2 survives a fresh independent review, the single dev-only diagnostic probe, a frozen pre-registration, and the Stage-5 independent design review — the next experiment must earn its positive result.
 
 AXION is a research effort to build a **from-scratch learning engine** that acquires and reuses
 capabilities across task families with less compute than conventional approaches. This repository
@@ -189,8 +189,8 @@ learnability probe is permitted during the Stage-2 proof as a design diagnostic,
 | Stage | Deliverable | Gate | Status |
 |---|---|---|---|
 | 1. Mechanism-class proposal | [`axion-search/MECHANISM-CLASS-PROPOSAL.md`](axion-search/MECHANISM-CLASS-PROPOSAL.md) | ranked candidate classes + Stage-2 proof obligations | **complete (v0.2)** — independent scout integrated; **M1 distance-conditioned on-path ranking** chosen as primary; M3-B1 component, M2/M4 controls |
-| 2. Headroom proof | [`axion-search/HEADROOM-PROOF.md`](axion-search/HEADROOM-PROOF.md) | mathematical room to succeed under audit conditions (template not given, no hand-coded invertible set, no solve-guaranteeing setup gate, fresh seeds) | **draft complete (v0.1, committed `9ce5bac`, analysis only)** — counting/cost lemmas, corrected random floors, four disclosed corrections (C1–C4), 13-row forcedness ledger, ST1–ST9 stop rules; bounded dev-only probe **specified but not run** |
-| 3. Adversarial review | `axion-search/ADVERSARIAL-REVIEW.md` | independent-context reviewer tries to break forcedness/leakage/benchmark exploitation | **in progress (2026-11-11)** — independent-context reviewer dispatched; read-only, no runs |
+| 2. Headroom proof | [`axion-search/HEADROOM-PROOF.md`](axion-search/HEADROOM-PROOF.md) → v0.2 (pending) | mathematical room to succeed under audit conditions (template not given, no hand-coded invertible set, no solve-guaranteeing setup gate, fresh seeds) | **v0.1 rejected at Stage-3 review (2026-11-11; FATAL A1 template-conditioned solver, ADR-018), then one bounded v0.2 redesign authorized — analysis only, no runs** |
+| 3. Adversarial review | [`axion-search/ADVERSARIAL-REVIEW.md`](axion-search/ADVERSARIAL-REVIEW.md) + [`DESIGNER-RESPONSE.md`](axion-search/DESIGNER-RESPONSE.md) | independent-context reviewer tries to break forcedness/leakage/benchmark exploitation | **complete for v0.1 (2026-11-11)** — verdict `DOES-NOT-SURVIVE`; designer accepted FATAL A1 + all 15 material findings; **v0.2 needs a fresh independent review before any probe** |
 | 4. Pre-registration | `axion-search/<MECH>-PRE-REGISTRATION.md` + freeze manifest | hypotheses, metrics, controls, rejection criteria frozen and hash-bound | pending |
 | 5. Execution | single confirmatory run | only after **independent design review**; one run exactly as frozen | blocked |
 
@@ -198,30 +198,32 @@ The full rules are in [`axion-search/PROGRAM-PROTOCOL.md`](axion-search/PROGRAM-
 explicit: **the next experiment must earn its positive result** — no more impressive numbers that fail to establish the intended
 mechanism (the BSRN/LGS/L1-L2 lesson). External/human review of the earlier packet remains a separate, still-open step.
 
-## What's next (2026-11-10)
+## What's next (2026-11-11)
 
 1. **Stage 1 complete (v0.2)** — independent scout integrated; **M1 distance-conditioned on-path ranking** over a generic construction
    searcher is the primary mechanism class (invertibility-free, self-imitation from own solved shallow tasks). M3-B1 is a
    component/ablation; M2 and M4 are controls only. The scout's honest forecast is recorded: best of a weak candidate set; a clean
    negative on depth-3/4 is plausible and cheap.
-2. **Stage 2 — headroom proof (draft complete, 2026-11-11)** — committed at `9ce5bac` (analysis only, no runs). The
-   plain-unattainability lemma holds: a strict size-ordered searcher cannot reach a depth-3/4 target (202,800 constructions =
-   10.1× the 20,000-construction budget; 6.7× even after commutativity canonicalization), so plain solve rate is 0 conditional on the
-   exact size-≤2 filter F2. The draft discloses four corrections it found in its own v0.2 sketch rather than silently patching them:
-   **C1** the old "random ≈6%" floor is withdrawn (corrected floors ≈10⁻³–10⁻⁴, so non-vacuity must rest on an absolute learned-rate
-   floor); **C2** the "expected ≤ path_len/p" cost bound is invalid for a rank-order policy and is replaced by a cutoff lemma (solve
-   iff Σm ≤ 78 batches ⇒ top-39 for depth-3, top-26 for depth-4); **C3** the shallow curriculum contains no composite k=2 labels —
-   exactly the class eval ranking needs — so a declared self-composition augmentation is proposed (provenance contested at review);
-   **C4** a generic value-domain-inversion baseline plausibly solves ≈25–30% of unfiltered depth-3 tasks at ≈25% budget, forcing
-   admission filter F4 and a baseline arm. The **one** bounded dev-only signal-feasibility probe (dev seeds only) is **specified but
-   not run** — it is permitted only after review, and only as a design diagnostic, never evidence.
-3. **Stage 3 — adversarial review (in progress)** — an independent-context reviewer is attacking the depth-homogeneous family and the
-   shared batch macro (covert template?), the C1–C4 corrections, the C3 augmentation provenance, the C4 inversion shortcut and F4
-   completeness, surrogate-evaluator enforceability, probe-to-threshold leakage, and statistical power. If no fatal attack survives,
-   the bounded dev-only probe is implemented and run once to test the learnability premise; then Stage 4 freeze and Stage 5
-   independent design review before any confirmatory run. A clean stop is an acceptable, informative outcome; nothing is authorized
-   ahead of the gates.
-4. **Separate, owner-dependent items**: designated external/human review of the L1/L2 packet and deep4 curve (the package is ready;
+2. **Stage 2 v0.1 — completed, then killed by its own Stage-3 review (2026-11-11).** The headroom proof (`9ce5bac`) is
+   retained as a negative artifact. Its counting/accounting core was independently verified (plain strict-order unattainability
+   202,800 constructions = 10.1× the budget; 134,400 = 6.7× canonicalized; batch-oracle cost 8.4%/9.6%; 78 batches; corrected random
+   floors ≈10⁻³–10⁻⁴), but the guided solver's realized action set was atom-extension-only — the depth-homogeneous family's own
+   composition step — so the absolute headroom and oracle completeness were template-conditioned, contradicting the Stage-1
+   generic-solver requirement (FATAL A1). The required template probe was missing; 15 material defects were recorded (plain-as-control,
+   C3 augmentation provenance/shape bias, probe fit leakage/dynamic-rank optimism/marginal joint gate, ST4 contradiction, C4/B_inv
+   count off 2× = ≈213k ops ≈44.4%, AC5 enforceability, hidden k, underspecified family, probe cap ≈1,240 s > 900 s).
+3. **Owner decision (2026-11-11): constructed-label self-supervision accepted; one bounded v0.2 redesign authorized.** v0.2 scope:
+   mixed-shape non-comb-closed family (5 depth-3 + 14 depth-4 Catalan shapes), a genuinely generic any-two-state construction action
+   for every arm, a declared shell policy (not a restricted action set), a specified P1 template probe (expected ≈0 at budget),
+   corrected B_inv/F4, hash-bound feature annex + surrogate audit, operational ρ instead of hidden k, frozen one-shot probe
+   statistics, and the generic-action headroom re-derivation (oracle 1,202–1,203 constructions = 6.0% of budget; chain-like shell
+   Σr ≤ 78; probe ≈470 s < 900 s cap). It must pass a **fresh independent Stage-3 review** before the probe; the probe is a one-shot
+   dev-only diagnostic (dev seeds 13001–13003; cap-hit = STOP; not evidence; cannot move thresholds). A fresh-review FATAL or probe
+   STOP ends M1 with a documented negative design result — no further redesign.
+4. **Gates still ahead:** Stage 4 frozen pre-registration → Stage 5 independent design review → at most one confirmatory run.
+   Nothing is authorized ahead of the gates. The designer's honest odds are recorded: fresh-review survival ≈35–45%, probe proceed
+   ≈25–35%, eventual non-forced positive ≈10–15%.
+5. **Separate, owner-dependent items**: designated external/human review of the L1/L2 packet and deep4 curve (the package is ready;
    an outside reviewer has to be designated); formal LGS K10 disposition; publish local commits when ready.
 
 The 35% meter will move only if this new line eventually produces a non-forced mechanism result (+20) and external review (+15). It
@@ -375,7 +377,8 @@ flag is not runtime monitoring.
    `axion-deep3/G0D-V3-DEV-PILOT-NOTES.md`,
    `axion-deep4/DATAEFF-PRE-REGISTRATION.md`, `axion-deep4/DATAEFF-RESULTS-2026-11-10.md`,
    `axion-search/PROGRAM-PROTOCOL.md`, `axion-search/MECHANISM-CLASS-PROPOSAL.md`,
-   `axion-search/HEADROOM-PROOF.md`, `axion-engine-next/decision.md` (ADR-008–ADR-017), and project context §25–§36.
+   `axion-search/HEADROOM-PROOF.md`, `axion-search/ADVERSARIAL-REVIEW.md`, `axion-search/DESIGNER-RESPONSE.md`,
+   `axion-engine-next/decision.md` (ADR-008–ADR-018), and project context §25–§37.
 
 ---
 
@@ -400,7 +403,7 @@ flag is not runtime monitoring.
 | 3 | Admissible deep family + learned-decomposition demonstration — G0c-v2, L1/L1b, L2/L2b | 10 | 10 | ✅ executed · claims narrowed |
 | 4 | Independent-context model review + claim correction — packet v2, ADR-015, context §32 | 7 | 7 | ✅ complete |
 | 5 | Designated external/human independent review | 15 | 0 | ⏳ not started · owner designates reviewer |
-| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⛔ closed for tabular mechanism · new mechanism-class line (five-stage gate): Stage-2 headroom proof committed, adversarial review in progress, no runs |
+| 6 | Genuinely non-forced validation — evaluation template not given, non-hand-coded outer ops, no solve-guaranteeing setup | 20 | 0 | ⛔ closed for tabular mechanism · new mechanism-class line (five-stage gate): Stage-2 v0.1 rejected at independent Stage-3 review (template-conditioned solver); owner authorized one bounded v0.2 redesign; no runs |
 | 7 | Learned guidance / transfer evidence | 10 | 0 | ⛔ no supporting signal — E2d: +0.0000 without the reuse pass |
 | 8 | Capability or efficiency claim at a matched budget | 10 | 0 | ⛔ none supported by current evidence |
 | 9 | Scale-up / frontier comparison | 5 | 0 | ⛔ not authorized |
