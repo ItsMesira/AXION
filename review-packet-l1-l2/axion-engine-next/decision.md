@@ -1,7 +1,7 @@
 # AXION Engineering Decisions: Architecture, Benchmarks, and Controls
 
-**Document Status:** Architectural decision record, 2026-11-09. Historical ADR-001/ADR-002 observations are not re-run or verified by this package. ADR-007 records the executed screening result and the retirement of BSRN-Joint as lead candidate; ADR-008 records the AXION-LGS E1 negative result and the closure of the lightweight LGS direction; ADR-009–ADR-015 record the structured-skill transfer screens, E2c/E2d, the AXION-deep G0c/L1/L2 line, and the 2026-11-10 independent-review correction (ADR-015 is authoritative on the corrected boundary). Repository handoff (2026-11-10): the full local snapshot is committed at `5b42abd` (branch `main`), with subsequent handoff commits; the owner publishes to `origin/main` as they choose (verify the current remote with `git ls-remote`; local commits may be unpushed); `uncommitted` wording inside an individual ADR records its decision-time state.  
-**Decisions Covered:** ADR-001 through ADR-015.
+**Document Status:** Architectural decision record, 2026-11-09. Historical ADR-001/ADR-002 observations are not re-run or verified by this package. ADR-007 records the executed screening result and the retirement of BSRN-Joint as lead candidate; ADR-008 records the AXION-LGS E1 negative result and the closure of the lightweight LGS direction; ADR-009–ADR-015 record the structured-skill transfer screens, E2c/E2d, the AXION-deep G0c/L1/L2 line, and the 2026-11-10 independent-review correction (ADR-015 is authoritative on the corrected boundary). ADR-016 records the deep4 descriptive data-efficiency curve; ADR-017 closes the G0d non-forced design line for the tabular mechanism; ADR-018 records the AXION-search Stage-3 rejection of M1 v0.1 and the owner-authorized bounded v0.2 redesign. Repository handoff (2026-11-10): the full local snapshot is committed at `5b42abd` (branch `main`), with subsequent handoff commits; the owner publishes to `origin/main` as they choose (verify the current remote with `git ls-remote`; local commits may be unpushed); `uncommitted` wording inside an individual ADR records its decision-time state.  
+**Decisions Covered:** ADR-001 through ADR-018.
 
 ---
 
@@ -288,3 +288,33 @@ Following ADR-015, the audit-prescribed genuinely non-forced test was pursued in
 ### Evidence paths
 
 `axion-deep3/G0D-V1-DEV-PILOT-NOTES.md`, `axion-deep3/G0D-V2-DEV-PILOT-NOTES.md`, `axion-deep3/G0D-V3-DEV-PILOT-NOTES.md`, the `g0d-output/` dev reports (v1/v2/v3, all `dev_mode: true`), project context §33.
+
+---
+
+## ADR-018: AXION-search M1 v0.1 Rejected at Stage 3 (Template-Conditioned Solver); Owner Authorizes One Bounded v0.2 Redesign
+
+### Context
+
+Following the owner's Option-1 decision (context §36), mechanism class M1 ("distance-conditioned on-path value ranking" over a budget-counted construction search) was specified in the Stage-2 headroom proof (`axion-search/HEADROOM-PROOF.md` v0.1, committed `9ce5bac`, 2026-11-10; analysis only, no runs). Its counting core was well-formed: Lemma 1 plain strict-order unattainability (202,800 constructions = 10.14× the 20,000-construction budget; 134,400 = 6.72× canonicalized), Lemma 2 batch-oracle cost (8.4%/9.6%), corrected random floors (≈1.1×10⁻³ / 1.5×10⁻⁴), cutoff Lemma 3 (Σm ≤ 78 ⇒ m ≤ 39/26), and a declared accounting contract were independently re-verified by the reviewer.
+
+A fresh **independent-context adversarial review** (`axion-search/ADVERSARIAL-REVIEW.md`, committed `f1c0078`, read-only, no runs) returned **`DOES-NOT-SURVIVE`**. **FATAL A1:** every guided arm's realized action set was atom-extension-only (`E(s) = {op(s,a), op(a,s)}`), and the depth-homogeneous family is exactly that action's closure — so the batch oracle's completeness, the absolute headroom, and the learnability premise were template-conditioned. That contradicts the Stage-1 requirement that the solver "may compose any two pool states with any operator (not atom-extension-only — that would silently encode the chain template and repeat G0d v1)" and protocol audit condition (a) "template not given". The required template probe was missing. **15 MATERIAL findings** were also recorded (plain=0 is a hardness bound not a fair primary control; C3 augmentation construction-derived/shape-biased; probe fit-list leakage, canonical-trajectory optimism, marginal-only gate, depth-4 threshold below the β-implied 0.585; ST4/§5.4 contradiction and probe→threshold circularity; C4/B_inv count off 2× ⇒ ≈213,120 ops ≈44.4%; AC5 honor-system feature route; hidden k = target depth; family/filters underspecified; probe cap likely ≈1,240 s > 900 s; stop rules mostly not Stage-2-firable; no pre-declared power/per-seed/CI), plus 1 MINOR and 3 PASS (Lemma 1/2 arithmetic verified; no-run evidence consistent; batch is paid and learned-vs-random isolates V).
+
+The designer's point-by-point response (`axion-search/DESIGNER-RESPONSE.md`, committed `921297f`, 2026-11-11; analysis only) accepted A1 and every material finding, supplied fixes, and quantified the generic-action alternative: generic any-two-state oracle = 1,202/1,203 constructions = 28,848/28,872 ops = 6.0% of budget; chain-like shell Σr ≤ 78; balanced depth-3 expected ≈13,680 constructions ≈68%; depth-4 mixed likely infeasible for the learned arm; P1 template probe (shape-aware, no ranking) expected ≈0 at budget, while a probe supplying the on-path ranking is the oracle ceiling; probe ≈1.6B ops ≈470 s < 900 s. The owner then decided (2026-11-11, recorded from the owner's answer): accept the **constructed-label self-supervision regime** and authorize **exactly one bounded Stage-2 v0.2 redesign**.
+
+### Decision
+
+1. **Close M1 v0.1 as a Stage-3 negative design result.** It cannot go to Stage 4. No threshold is softened; no template-conditioned reframing is accepted. The counting/accounting core, the C1/C2 corrections, the corrected C4 arithmetic, and the design lessons are retained.
+2. **Accept the constructed-label self-supervision regime** for this line, as a methodology decision: synthetic depth-3/4 training tasks are built by composing the system's own solved depth-2 programs with atoms on the human-authored DSL/8-motif library; labels are known by construction; no teacher, oracle answers, or external data; derived from training seeds only, never from eval tasks. This decision is about the synthetic curriculum for this line and does not relax any other hard constraint.
+3. **Authorize one bounded Stage-2 v0.2 redesign** with: mixed-shape non-comb-closed Catalan family (5 depth-3 + 14 depth-4 shapes); a genuinely generic any-two-state construction action for every arm; a declared shell policy heuristic over that action set (not a restricted action set); a specified P1 template probe expected ≈0; corrected B_inv and branching-variant arm; hash-bound feature annex and surrogate audit; operational ρ replacing hidden k; corrected stop-rule split; pre-declared statistics; and a frozen one-shot dev-only probe with cap-hit = STOP.
+4. **The gate order is binding:** fresh independent-context Stage-3 review of v0.2 → one-shot dev-only diagnostic probe (dev seeds 13001–13003; ≈470 s; `dev_diagnostic_not_evidence`; cannot move thresholds) → Stage 4 frozen pre-registration → Stage 5 independent design review → at most one confirmatory run. A fresh-review FATAL or probe STOP ends M1 with a documented negative design result; no further redesign is authorized.
+5. **Honest odds recorded** (designer judgment, not evidence): fresh-Stage-3 survival ≈0.35–0.45; probe PROCEED ≈0.25–0.35; eventual non-forced positive ≈0.10–0.15.
+
+### Consequences
+
+- No run of any kind has occurred for this line. The next possible run remains the bounded dev-only probe, only after the fresh v0.2 review; the probe is not evidence and cannot move any frozen number.
+- If v0.2 is killed at review or the probe stops, the recorded result is: "M1's absolute headroom was template-conditioned; the generic-action v0.2 redesign was defined but its central composite k=2 ranking premise did not survive the gates." No capability, novelty, efficiency, robustness, language, or frontier claim follows.
+- Prior lines' frozen artifacts are untouched; the L1/L2 review packet is resynced only for the context/decision copies (no frozen code, pre-registration, manifest, or run report changes).
+
+### Evidence paths
+
+`axion-search/HEADROOM-PROOF.md` (v0.1, `9ce5bac`), `axion-search/ADVERSARIAL-REVIEW.md` (`f1c0078`), `axion-search/DESIGNER-RESPONSE.md` (`921297f`), `axion-search/HEADROOM-PROOF-V0.2.md` (pending), `axion-search/PROGRAM-PROTOCOL.md`, project context §36–§37.

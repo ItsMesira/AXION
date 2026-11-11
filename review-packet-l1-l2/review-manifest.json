@@ -1,8 +1,8 @@
 {
   "packet": "AXION L1/L1b + L2/L2b independent review packet",
-  "packet_version": "2.0-post-audit-corrections",
-  "packet_note": "v2 re-issues the packet after the independent review: adds the audit record, corrected L1/L2 results records, corrected decision/context documents, and five manifest-referenced frozen files omitted from v1. Frozen code, pre-registrations, manifests, and run reports are unchanged. Post-issue consistency pass (2026-11-10): normalized the audit-record path, corrected the artifact map and review-time file counts, fixed a replay-timing typo, and synced the corrected context/decision copies; no frozen code, pre-registration, manifest, or run report changed.",
-  "curated_at_utc": "2026-11-10T11:15:06+00:00",
+  "packet_version": "2.1-post-stage3-resync",
+  "packet_note": "v2 re-issues the packet after the independent review: adds the audit record, corrected L1/L2 results records, corrected decision/context documents, and five manifest-referenced frozen files omitted from v1. Frozen code, pre-registrations, manifests, and run reports are unchanged. Post-issue consistency pass (2026-11-10): normalized the audit-record path, corrected the artifact map and review-time file counts, fixed a replay-timing typo, and synced the corrected context/decision copies; no frozen code, pre-registration, manifest, or run report changed. Post-issue resync (2026-11-11): the context/decision copies were synced to the AXION-search Stage-3 outcome and ADR-018 record; no frozen code, pre-registration, manifest, or run report changed.",
+  "curated_at_utc": "2026-11-11T08:17:09+00:00",
   "prepared_by": "AXION primary engineering agent (DeepSeek Harness Lead)",
   "why": "Independent inspection of two self-supervised mechanism results before further claims or runs.",
   "claim_boundary": "Architecture-forced tabular-mechanism demonstration: in two hand-designed synthetic families with a human-designed decomposition template mirroring the family grammar, per-operator inverse tables can be recovered without hand-coded inverses from ~3,000 self-solved depth-1 tasks and then used by that template (300/300 admitted tasks at a 480k-op cap, matching the hand-coded planner; randomized-table and brute controls fail; fresh-seed reruns reproduce payloads). NOT supported: non-forcedness, learned search guidance, knowledge transfer, capability, novelty, efficiency, robustness, language, or frontier claims.",
@@ -311,15 +311,15 @@
       "path": "axion-engine-next/decision.md",
       "role": "decision_record_corrected",
       "description": "ADRs incl. ADR-015",
-      "sha256": "5407f9439275692c564c50a9227b66bbc7d5d4ad8ff6d61019efa228d62d8dfa",
-      "bytes": 42896
+      "sha256": "0f1f209d7462b319bfec7037c884110eda5c3d673d4a5dea60dbd76badab0ec6",
+      "bytes": 49293
     },
     {
       "path": "AXION-CURRENT-PLAN-AND-CONTEXT.md",
       "role": "context_corrected",
       "description": "§32 review / corrected boundary",
-      "sha256": "23ffc57888f73ad8ba4c9152c6fd7d1746636d88fb1ee64c03cd431794b153e8",
-      "bytes": 155540
+      "sha256": "ea1c583b54b57ab92befec50fc77e0f22a12b3d4a8a8a0cf920698c4fab996c6",
+      "bytes": 163247
     },
     {
       "path": "axion-lgs/INDEPENDENT-AUDIT-2026-11-10.md",
