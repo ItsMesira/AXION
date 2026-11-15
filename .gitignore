@@ -2,7 +2,7 @@
 .DS_Store
 __pycache__/
 *.pyc
-
+.freebuff/
 # Repository handoff policy (2026-11-10): all project documentation,
 # pre-registrations, manifests, results records, raw run reports, and review
 # packets are tracked in-repo. There is no blanket markdown ignore.

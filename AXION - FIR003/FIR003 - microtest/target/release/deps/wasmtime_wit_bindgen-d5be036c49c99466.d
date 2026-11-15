@@ -1,0 +1,10 @@
+/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/deps/wasmtime_wit_bindgen-d5be036c49c99466.d: /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/lib.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/rust.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/source.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/types.rs
+
+/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/deps/libwasmtime_wit_bindgen-d5be036c49c99466.rlib: /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/lib.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/rust.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/source.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/types.rs
+
+/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/deps/libwasmtime_wit_bindgen-d5be036c49c99466.rmeta: /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/lib.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/rust.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/source.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/types.rs
+
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/lib.rs:
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/rust.rs:
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/source.rs:
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wasmtime-wit-bindgen-24.0.0/src/types.rs:

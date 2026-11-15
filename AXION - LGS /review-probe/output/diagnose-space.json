@@ -1,0 +1,202 @@
+{
+  "dev_tasks": 12,
+  "by_size": {
+    "4": 3,
+    "6": 4,
+    "7": 4,
+    "8": 1
+  },
+  "solved_rate_at_20k": {
+    "S": 1.0,
+    "R": 1.0,
+    "O": 1.0
+  },
+  "median_evals_to_solve": {
+    "S": 157,
+    "R": 1237,
+    "O": 7
+  },
+  "max_evals_to_solve_S": 3264,
+  "rows": [
+    {
+      "size": 7,
+      "S": {
+        "solved": true,
+        "evals": 955
+      },
+      "R": {
+        "solved": true,
+        "evals": 461
+      },
+      "O": {
+        "solved": true,
+        "evals": 220
+      }
+    },
+    {
+      "size": 4,
+      "S": {
+        "solved": true,
+        "evals": 47
+      },
+      "R": {
+        "solved": true,
+        "evals": 2298
+      },
+      "O": {
+        "solved": true,
+        "evals": 5
+      }
+    },
+    {
+      "size": 7,
+      "S": {
+        "solved": true,
+        "evals": 144
+      },
+      "R": {
+        "solved": true,
+        "evals": 454
+      },
+      "O": {
+        "solved": true,
+        "evals": 8
+      }
+    },
+    {
+      "size": 6,
+      "S": {
+        "solved": true,
+        "evals": 50
+      },
+      "R": {
+        "solved": true,
+        "evals": 18
+      },
+      "O": {
+        "solved": true,
+        "evals": 6
+      }
+    },
+    {
+      "size": 7,
+      "S": {
+        "solved": true,
+        "evals": 3264
+      },
+      "R": {
+        "solved": true,
+        "evals": 1930
+      },
+      "O": {
+        "solved": true,
+        "evals": 8
+      }
+    },
+    {
+      "size": 4,
+      "S": {
+        "solved": true,
+        "evals": 58
+      },
+      "R": {
+        "solved": true,
+        "evals": 923
+      },
+      "O": {
+        "solved": true,
+        "evals": 5
+      }
+    },
+    {
+      "size": 6,
+      "S": {
+        "solved": true,
+        "evals": 284
+      },
+      "R": {
+        "solved": true,
+        "evals": 3060
+      },
+      "O": {
+        "solved": true,
+        "evals": 7
+      }
+    },
+    {
+      "size": 4,
+      "S": {
+        "solved": true,
+        "evals": 42
+      },
+      "R": {
+        "solved": true,
+        "evals": 467
+      },
+      "O": {
+        "solved": true,
+        "evals": 5
+      }
+    },
+    {
+      "size": 7,
+      "S": {
+        "solved": true,
+        "evals": 464
+      },
+      "R": {
+        "solved": true,
+        "evals": 1552
+      },
+      "O": {
+        "solved": true,
+        "evals": 8
+      }
+    },
+    {
+      "size": 8,
+      "S": {
+        "solved": true,
+        "evals": 3230
+      },
+      "R": {
+        "solved": true,
+        "evals": 2130
+      },
+      "O": {
+        "solved": true,
+        "evals": 9
+      }
+    },
+    {
+      "size": 6,
+      "S": {
+        "solved": true,
+        "evals": 104
+      },
+      "R": {
+        "solved": true,
+        "evals": 2502
+      },
+      "O": {
+        "solved": true,
+        "evals": 7
+      }
+    },
+    {
+      "size": 6,
+      "S": {
+        "solved": true,
+        "evals": 170
+      },
+      "R": {
+        "solved": true,
+        "evals": 46
+      },
+      "O": {
+        "solved": true,
+        "evals": 7
+      }
+    }
+  ]
+}

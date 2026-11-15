@@ -1,0 +1,1 @@
+{"rustc":4729267665118638530,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[4899080583175475170,"build_script_build",false,6032924367567857045]],"local":[{"RerunIfChanged":{"output":"release/build/semver-52320c62e6b785a2/output","paths":["build.rs"]}}],"rustflags":[],"config":0,"compile_kind":0}

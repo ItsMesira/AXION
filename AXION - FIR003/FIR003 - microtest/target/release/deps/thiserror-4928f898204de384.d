@@ -1,0 +1,14 @@
+/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/deps/thiserror-4928f898204de384.d: /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs /Users/blue/Projects/AXION/AXION\ -\ FIB002/FIB002\ -\ microtest/target/release/build/thiserror-88dc226793372e61/out/private.rs
+
+/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/deps/libthiserror-4928f898204de384.rlib: /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs /Users/blue/Projects/AXION/AXION\ -\ FIB002/FIB002\ -\ microtest/target/release/build/thiserror-88dc226793372e61/out/private.rs
+
+/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/deps/libthiserror-4928f898204de384.rmeta: /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs /Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs /Users/blue/Projects/AXION/AXION\ -\ FIB002/FIB002\ -\ microtest/target/release/build/thiserror-88dc226793372e61/out/private.rs
+
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs:
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs:
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs:
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs:
+/Users/blue/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs:
+/Users/blue/Projects/AXION/AXION\ -\ FIB002/FIB002\ -\ microtest/target/release/build/thiserror-88dc226793372e61/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/build/thiserror-88dc226793372e61/out

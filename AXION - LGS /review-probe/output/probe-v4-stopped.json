@@ -1,0 +1,25 @@
+{
+  "status": "STOPPED_GATE_INVALID",
+  "version": 4,
+  "dev_gate": {
+    "1500": {
+      "s_S": 0.8333333333333334,
+      "s_O": 1.0,
+      "frontier_exhausted_count": 0
+    },
+    "3000": {
+      "s_S": 0.8333333333333334,
+      "s_O": 1.0,
+      "frontier_exhausted_count": 0
+    },
+    "6000": {
+      "s_S": 1.0,
+      "s_O": 1.0,
+      "frontier_exhausted_count": 0
+    }
+  },
+  "selected_budget": 1500,
+  "gate_ok": false,
+  "note": "instrument gate failed; no evaluation run performed; no fifth family",
+  "wall_clock_s": 0.3
+}

@@ -1,0 +1,10 @@
+{
+  "status": "STOPPED_NON_DISCRIMINATING",
+  "dev_union_solve_rate": {
+    "700": 1.0,
+    "1200": 1.0,
+    "2000": 1.0
+  },
+  "selected_budget": 700,
+  "note": "no budget landed in [0.15,0.85]; no evaluation run performed"
+}
