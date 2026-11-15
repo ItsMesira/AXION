@@ -1,2 +1,0 @@
-cargo:rerun-if-changed=build.rs
-cargo:rustc-env=DEBUG_OUTPUT_DIR=/Users/blue/Projects/AXION/AXION - FIB002/FIB002 - microtest/target/release/build/wasmtime-component-macro-fed60dce0a8476aa/out

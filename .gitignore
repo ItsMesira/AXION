@@ -3,6 +3,8 @@
 __pycache__/
 *.pyc
 .freebuff/
+# Rust build output (cargo target dirs are not source)
+AXION - FIR003/FIR003 - microtest/target/
 # Repository handoff policy (2026-11-10): all project documentation,
 # pre-registrations, manifests, results records, raw run reports, and review
 # packets are tracked in-repo. There is no blanket markdown ignore.
