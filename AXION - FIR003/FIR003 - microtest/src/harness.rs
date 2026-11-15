@@ -12,8 +12,9 @@ use wasmtime::{
     StoreLimitsBuilder, TypedFunc, Val,
 };
 
-pub const MAX_WASM_PAGES: usize = 2048; // 128 MiB hard cap
+pub const MAX_WASM_PAGES: usize = 2048;
 pub const STEP_PBO_WATCHDOG_CAP: u64 = 500_000;
+pub const DISC_PBO_CAP: u64 = 40_000_000_000;
 pub const TIER_PBO_CAP: u64 = 10_000_000_000;
 
 struct HostState {
@@ -29,6 +30,8 @@ pub struct WasmSandbox {
     memory: Memory,
     fn_init: TypedFunc<i64, ()>,
     fn_act: TypedFunc<(i32, i32, i32), i32>,
+    fn_export_state: Option<TypedFunc<i32, i32>>,
+    fn_import_state: Option<TypedFunc<(i32, i32), ()>>,
     fn_query_prob: Option<TypedFunc<(i32, i32), i32>>,
     fn_core_ptr: Option<TypedFunc<(), i32>>,
     fn_core_len: Option<TypedFunc<(), i32>>,
@@ -109,6 +112,12 @@ impl WasmSandbox {
         let fn_act = instance
             .get_typed_func::<(i32, i32, i32), i32>(&mut store, "act")
             .map_err(|e| e.to_string())?;
+        let fn_export_state = instance
+            .get_typed_func::<i32, i32>(&mut store, "export_state")
+            .ok();
+        let fn_import_state = instance
+            .get_typed_func::<(i32, i32), ()>(&mut store, "import_state")
+            .ok();
         let fn_query_prob = instance
             .get_typed_func::<(i32, i32), i32>(&mut store, "query_prequential_q24")
             .ok();
@@ -131,6 +140,8 @@ impl WasmSandbox {
             memory,
             fn_init,
             fn_act,
+            fn_export_state,
+            fn_import_state,
             fn_query_prob,
             fn_core_ptr,
             fn_core_len,
@@ -154,9 +165,61 @@ impl WasmSandbox {
         Ok(self.read_step_pbo())
     }
 
+    /// Export serialized M_snapshot via collision-free scratch pages above guest memory.
+    pub fn export_snapshot(&mut self) -> Result<Vec<u8>, String> {
+        let Some(f_exp) = self.fn_export_state.clone() else {
+            return Ok(Vec::new());
+        };
+        let base_bytes = self.memory.data_size(&self.store);
+        self.memory
+            .grow(&mut self.store, 16) // 1 MiB temporary export buffer
+            .map_err(|e| e.to_string())?;
+        let _ = self.g_pbo_step.set(&mut self.store, Val::I64(0));
+        let _ = self
+            .g_pbo_cap
+            .set(&mut self.store, Val::I64((STEP_PBO_WATCHDOG_CAP * 10) as i64));
+        let len = f_exp
+            .call(&mut self.store, base_bytes as i32)
+            .map_err(|e| e.to_string())?;
+        if len <= 0 {
+            return Ok(Vec::new());
+        }
+        let ulen = (len as usize).min(16 * 65536);
+        let data = self.memory.data(&self.store);
+        Ok(data[base_bytes..base_bytes + ulen].to_vec())
+    }
+
+    /// Import M_snapshot into a freshly initialized sandbox instance.
+    pub fn import_snapshot(&mut self, snap: &[u8]) -> Result<(), String> {
+        if snap.is_empty() {
+            return Ok(());
+        }
+        let Some(f_imp) = self.fn_import_state.clone() else {
+            return Ok(());
+        };
+        let pages_needed = ((snap.len() + 65535) / 65536) as u64;
+        let base_bytes = self.memory.data_size(&self.store);
+        self.memory
+            .grow(&mut self.store, pages_needed)
+            .map_err(|e| e.to_string())?;
+        self.memory.data_mut(&mut self.store)[base_bytes..base_bytes + snap.len()]
+            .copy_from_slice(snap);
+        let _ = self.g_pbo_step.set(&mut self.store, Val::I64(0));
+        let _ = self
+            .g_pbo_cap
+            .set(&mut self.store, Val::I64((STEP_PBO_WATCHDOG_CAP * 10) as i64));
+        f_imp
+            .call(&mut self.store, (base_bytes as i32, snap.len() as i32))
+            .map_err(|e| e.to_string())?;
+        self.refresh_core_region()?;
+        Ok(())
+    }
+
     pub fn refresh_core_region(&mut self) -> Result<(), String> {
         if let (Some(fptr), Some(flen)) = (&self.fn_core_ptr, &self.fn_core_len) {
+            let _ = self.g_pbo_step.set(&mut self.store, Val::I64(0));
             let ptr = fptr.call(&mut self.store, ()).map_err(|e| e.to_string())?;
+            let _ = self.g_pbo_step.set(&mut self.store, Val::I64(0));
             let len = flen.call(&mut self.store, ()).map_err(|e| e.to_string())?;
             if ptr >= 0 && len > 0 {
                 let cptr = ptr as u32;
@@ -212,10 +275,9 @@ impl WasmSandbox {
             .max(0) as u64
     }
 
-    /// Query read-only prequential probability in Q24 (`prob = q24 / 2^24`), rolling back any RAM mutation.
     pub fn query_prequential_prob(&mut self, obs: u16, reward: u8) -> (f64, u64) {
         let Some(func) = self.fn_query_prob.clone() else {
-            return (1.0 / 131_072.0, 0); // Uniform 2^-17 fallback when optional export omitted
+            return (1.0 / 131_072.0, 0);
         };
         self.mem_backup.clear();
         self.mem_backup
@@ -243,7 +305,6 @@ impl WasmSandbox {
         }
     }
 
-    /// Execute `act` with atomic rollback on PBO watchdog trap (`> 500,000` PBOs).
     pub fn call_act_metered(
         &mut self,
         obs: u16,
@@ -255,14 +316,12 @@ impl WasmSandbox {
         self.mem_backup
             .extend_from_slice(self.memory.data(&self.store));
         let _ = self.g_pbo_step.set(&mut self.store, Val::I64(0));
-        let _ = self
-            .g_pbo_cap
-            .set(&mut self.store, Val::I64(step_cap as i64));
+        let _ = self.g_pbo_cap.set(&mut self.store, Val::I64(step_cap as i64));
 
-        match self.fn_act.call(
-            &mut self.store,
-            (obs as i32, reward as i32, freeze_core_flag),
-        ) {
+        match self
+            .fn_act
+            .call(&mut self.store, (obs as i32, reward as i32, freeze_core_flag))
+        {
             Ok(act_raw) => {
                 let pbo = self.read_step_pbo();
                 if pbo > step_cap {
@@ -282,7 +341,6 @@ impl WasmSandbox {
     }
 }
 
-/// Deterministic short smoke/verification runner producing sealed `SeedTelemetry` + trajectory digest.
 pub fn execute_single_tier_smoke(
     master_seed: u64,
     cand_id: &str,
@@ -291,11 +349,8 @@ pub fn execute_single_tier_smoke(
 ) -> Result<(SeedTelemetry, String), String> {
     let wasm_sha256 = hex::encode(Sha256::digest(raw_wasm));
     let spn = SpnBlindfold::generate(master_seed, "DISCOVERY");
-    let guest_rng = ChaCha20Rng::from_seed_and_domain(master_seed, "GUEST_INIT");
-    let guest_seed = {
-        let mut r = guest_rng;
-        r.next_u64() as i64
-    };
+    let mut guest_rng = ChaCha20Rng::from_seed_and_domain(master_seed, "GUEST_INIT");
+    let guest_seed = guest_rng.next_u64() as i64;
 
     let mut sandbox = WasmSandbox::instantiate(raw_wasm, true)?;
     let _ = sandbox.call_init(guest_seed)?;
@@ -317,7 +372,8 @@ pub fn execute_single_tier_smoke(
     for _ in 0..steps {
         let o_t = spn.apply_obs(env.raw_observation());
         let (prob, q_pbo) = sandbox.query_prequential_prob(o_t, r_prev);
-        let (u_t, a_pbo, trapped) = sandbox.call_act_metered(o_t, r_prev, 1, STEP_PBO_WATCHDOG_CAP);
+        let (u_t, a_pbo, trapped) =
+            sandbox.call_act_metered(o_t, r_prev, 1, STEP_PBO_WATCHDOG_CAP);
         if trapped {
             traps += 1;
         }
@@ -378,6 +434,7 @@ pub fn execute_single_tier_smoke(
             spn_commitment_sha256: spn.commitment_sha256,
         },
         tier_results,
+        diagnostic_probes: None,
         summary_metrics: SummaryMetricsRecord {
             scg_t2: 1.0,
             scg_t23_geom: 1.0,

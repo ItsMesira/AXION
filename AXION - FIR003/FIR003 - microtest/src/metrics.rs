@@ -238,6 +238,13 @@ pub struct SummaryMetricsRecord {
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct DiagnosticProbeRecord {
+    pub passive_prequential_bits: f64,
+    pub passive_null_kt_bits: f64,
+    pub salted_reward_rate: f64,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
 pub struct SeedTelemetry {
     pub spec_version: String,
     pub candidate_id: String,
@@ -247,5 +254,7 @@ pub struct SeedTelemetry {
     pub prior_ledger: PriorLedgerRecord,
     pub blindfold_audit: BlindfoldAuditRecord,
     pub tier_results: BTreeMap<String, TierResultRecord>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub diagnostic_probes: Option<DiagnosticProbeRecord>,
     pub summary_metrics: SummaryMetricsRecord,
 }
