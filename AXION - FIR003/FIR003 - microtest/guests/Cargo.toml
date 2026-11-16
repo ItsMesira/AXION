@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "b0_kt_enum",
+    "b1_mc_aixi_ctw",
+    "b2_knn_suffix",
+    "b3_stitch_macro",
+    "b4_gru_ppo",
+]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
