@@ -1,0 +1,81 @@
+{
+  "spec_version": "FIR-003-MICRO-1.0",
+  "candidate_id": "B0_KT_ENUM",
+  "config_mode": "FULL",
+  "master_seed": 11,
+  "wasm_sha256": "4f26f3f23ac9cc81355f87660924ed6046bdb31a0bbbd0d145f51f6a425188b3",
+  "prior_ledger": {
+    "l_prior_raw_bits": 6488,
+    "l_prior_net_bits": 5552,
+    "l_library_bits": 0
+  },
+  "blindfold_audit": {
+    "s0_nonlinearity": 96,
+    "s1_nonlinearity": 96,
+    "s0_diff_uniformity": 12,
+    "s1_diff_uniformity": 12,
+    "spn_commitment_sha256": "fcd39acfe59db14d1caedac8b44c23c29c3510890a799045495d526245c1f111"
+  },
+  "tier_results": {
+    "T1": {
+      "tau_95_step": 100000,
+      "censored": true,
+      "pbo_at_tau95": 3840822768,
+      "total_pbo": 3840822768,
+      "prequential_bits": 1700031.8387682477,
+      "mean_reward_last_10k": 0.0138,
+      "optimal_reward_rate": 0.2857142857142857
+    },
+    "T2": {
+      "tau_95_step": 100000,
+      "censored": true,
+      "pbo_at_tau95": 3655337168,
+      "total_pbo": 3655337168,
+      "prequential_bits": 1700031.7673573408,
+      "mean_reward_last_10k": 0.0009,
+      "optimal_reward_rate": 0.26046511627906976
+    },
+    "T3a": {
+      "tau_95_step": 100000,
+      "censored": true,
+      "pbo_at_tau95": 3554014112,
+      "total_pbo": 3554014112,
+      "prequential_bits": 1700031.7268022643,
+      "mean_reward_last_10k": 0.0054,
+      "optimal_reward_rate": 0.26046511627906976
+    },
+    "T3b": {
+      "tau_95_step": 100000,
+      "censored": true,
+      "pbo_at_tau95": 3593356016,
+      "total_pbo": 3593356016,
+      "prequential_bits": 1700031.7426847336,
+      "mean_reward_last_10k": 0.0001,
+      "optimal_reward_rate": 0.1946955997588909
+    },
+    "T4": {
+      "tau_95_step": 100000,
+      "censored": true,
+      "pbo_at_tau95": 3603327392,
+      "total_pbo": 3603327392,
+      "prequential_bits": 1700031.746682593,
+      "mean_reward_last_10k": 0.0024,
+      "optimal_reward_rate": 0.26046511627906976
+    }
+  },
+  "diagnostic_probes": {
+    "passive_prequential_bits": 850030.7480471489,
+    "passive_null_kt_bits": 796668.0965129453,
+    "salted_reward_rate": 0.00184
+  },
+  "summary_metrics": {
+    "scg_t2": 1.0,
+    "scg_t23_geom": 1.0,
+    "caf_marg_t23": 1.0,
+    "caf_amort_k10": 1.0,
+    "k_breakeven": null,
+    "delta_k_net_bits": -426438.26598023437,
+    "sal_t4": 0.0,
+    "timeout_traps": 0
+  }
+}
