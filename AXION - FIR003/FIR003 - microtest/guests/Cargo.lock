@@ -21,3 +21,19 @@ version = "0.1.0"
 [[package]]
 name = "b4_gru_ppo"
 version = "0.1.0"
+
+[[package]]
+name = "d2_a5_stripped"
+version = "0.1.0"
+
+[[package]]
+name = "d2_eps_transducer"
+version = "0.1.0"
+
+[[package]]
+name = "d5_a5_stripped"
+version = "0.1.0"
+
+[[package]]
+name = "d5_monoid_quot"
+version = "0.1.0"

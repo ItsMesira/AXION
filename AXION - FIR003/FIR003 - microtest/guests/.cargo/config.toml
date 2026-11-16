@@ -2,5 +2,6 @@
 target = "wasm32-unknown-unknown"
 rustflags = [
     "-C", "target-cpu=mvp",
+    "-C", "target-feature=-sign-ext,-bulk-memory,-nontrapping-fptoint,-multivalue,-reference-types",
     "-C", "link-arg=-zstack-size=32768",
 ]

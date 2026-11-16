@@ -6,6 +6,10 @@ members = [
     "b2_knn_suffix",
     "b3_stitch_macro",
     "b4_gru_ppo",
+    "d2_eps_transducer",
+    "d2_a5_stripped",
+    "d5_monoid_quot",
+    "d5_a5_stripped",
 ]
 
 [profile.release]

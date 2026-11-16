@@ -13,19 +13,17 @@ fn panic(_: &PanicInfo) -> ! {
 struct SyncState<T>(UnsafeCell<T>);
 unsafe impl<T> Sync for SyncState<T> {}
 
-const RING_CAP: usize = 8192; // 64 KiB episodic ring (8192 * 8-byte packed records)
+const RING_CAP: usize = 4096;
 const RING_MASK: usize = RING_CAP - 1;
-const SCAN_BUDGET: usize = 128;
+const SCAN_BUDGET: usize = 24;
 
 struct B2State {
-    // Each u64 packs: bits 0..47 = 3-step obs suffix, bits 48..50 = action, bits 51..63 = Q-return (u13)
     records: [u64; RING_CAP],
     head: usize,
     filled: usize,
     obs_prev1: u16,
     obs_prev2: u16,
-    last_act: u8,
-    rng: u64,
+    rng: u32,
 }
 
 static STATE: SyncState<B2State> = SyncState(UnsafeCell::new(B2State {
@@ -34,19 +32,18 @@ static STATE: SyncState<B2State> = SyncState(UnsafeCell::new(B2State {
     filled: 0,
     obs_prev1: 0,
     obs_prev2: 0,
-    last_act: 0,
     rng: 1,
 }));
 
 #[inline(always)]
-fn xorshift64(s: &mut u64) -> u64 {
+fn xorshift32(s: &mut u32) -> u32 {
     let mut x = *s;
     if x == 0 {
-        x = 0x517C_C1B7_2722_0A95;
+        x = 0x517C_C1B7;
     }
     x ^= x << 13;
-    x ^= x >> 7;
-    x ^= x << 17;
+    x ^= x >> 17;
+    x ^= x << 5;
     *s = x;
     x
 }
@@ -66,12 +63,11 @@ pub extern "C" fn core_records_len() -> i32 {
 #[no_mangle]
 pub extern "C" fn init(seed: i64) {
     let st = unsafe { &mut *STATE.0.get() };
-    st.rng = black_box((seed as u64) ^ 0x1234_5678_9ABC_DEF1);
+    st.rng = black_box(((seed as u32) ^ ((seed >> 32) as u32)) | 1);
     st.head = 0;
     st.filled = 0;
     st.obs_prev1 = 0;
     st.obs_prev2 = 0;
-    st.last_act = 0;
 }
 
 #[no_mangle]
@@ -80,9 +76,8 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
     let o_cur = (obs & 0xFFFF) as u16;
     let r_cur = (reward & 1) as u64;
 
-    // Back-propagate discounted reward trace over last 6 transitions when mutable or online binding
     if r_cur == 1 && st.filled > 0 {
-        let max_back = st.filled.min(6);
+        let max_back = st.filled.min(5);
         let mut d = 0usize;
         let mut bonus = 1024u64;
         while d < max_back {
@@ -99,23 +94,19 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
     let query_sig: u64 =
         (o_cur as u64) | ((st.obs_prev1 as u64) << 16) | ((st.obs_prev2 as u64) << 32);
 
-    // k=5 Hamming nearest-neighbor voting over suffix ring
     let mut action_votes = [1u32; 8];
     if st.filled > 0 {
         let count = st.filled.min(SCAN_BUDGET);
-        let stride = (st.filled / count).max(1);
-        let start = (xorshift64(&mut st.rng) as usize) & RING_MASK;
+        let mut idx = (xorshift32(&mut st.rng) as usize) & RING_MASK;
         let mut top_dist = [64u32; 5];
         let mut top_act = [0u8; 5];
         let mut top_q = [0u32; 5];
 
         let mut s = 0usize;
         while s < count {
-            let idx = (start + s * stride) & RING_MASK;
             if idx < st.filled {
                 let rec = st.records[idx];
-                let sig = rec & 0x0000_FFFF_FFFF_FFFF;
-                let dist = (sig ^ query_sig).count_ones();
+                let dist = ((rec & 0x0000_FFFF_FFFF_FFFF) ^ query_sig).count_ones();
                 if dist < top_dist[4] {
                     let act_rec = ((rec >> 48) & 7) as u8;
                     let q_rec = ((rec >> 51) & 0x1FFF) as u32;
@@ -131,6 +122,7 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
                     top_q[pos] = q_rec;
                 }
             }
+            idx = (idx + 173) & RING_MASK;
             s += 1;
         }
         let mut k = 0usize;
@@ -141,8 +133,8 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
         }
     }
 
-    let rnd = xorshift64(&mut st.rng);
-    let chosen = if (rnd % 10) == 0 {
+    let rnd = xorshift32(&mut st.rng);
+    let chosen = if (rnd & 15) == 0 {
         ((rnd >> 8) & 7) as u8
     } else {
         let mut best_a = 0u8;
@@ -169,7 +161,6 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
 
     st.obs_prev2 = st.obs_prev1;
     st.obs_prev1 = o_cur;
-    st.last_act = chosen;
     chosen as i32
 }
 

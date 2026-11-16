@@ -12,7 +12,7 @@ fn panic(_: &PanicInfo) -> ! {
 struct SyncState<T>(UnsafeCell<T>);
 unsafe impl<T> Sync for SyncState<T> {}
 
-const CORPUS_CAP: usize = 128;
+const CORPUS_CAP: usize = 32;
 const NUM_MACROS: usize = 8;
 const BUCKETS: usize = 256;
 const ARMS: usize = 16;
@@ -20,8 +20,6 @@ const ARMS: usize = 16;
 struct B3State {
     macros: [u64; NUM_MACROS],
     corpus: [u32; CORPUS_CAP],
-    work: [u32; CORPUS_CAP],
-    valid_mask: [u8; CORPUS_CAP],
     corpus_len: usize,
     corpus_head: usize,
     recent_acts: u32,
@@ -31,14 +29,12 @@ struct B3State {
     prev_bucket: usize,
     prev_arm: usize,
     steps: u32,
-    rng: u64,
+    rng: u32,
 }
 
 static STATE: SyncState<B3State> = SyncState(UnsafeCell::new(B3State {
     macros: [0; NUM_MACROS],
     corpus: [0; CORPUS_CAP],
-    work: [0; CORPUS_CAP],
-    valid_mask: [0; CORPUS_CAP],
     corpus_len: 0,
     corpus_head: 0,
     recent_acts: 0,
@@ -52,107 +48,64 @@ static STATE: SyncState<B3State> = SyncState(UnsafeCell::new(B3State {
 }));
 
 #[inline(always)]
-fn xorshift64(s: &mut u64) -> u64 {
+fn xorshift32(s: &mut u32) -> u32 {
     let mut x = *s;
     if x == 0 {
-        x = 0xCAFE_BABE_DEAD_BEEF;
+        x = 0xCAFE_BABE;
     }
     x ^= x << 13;
-    x ^= x >> 7;
-    x ^= x << 17;
+    x ^= x >> 17;
+    x ^= x << 5;
     *s = x;
     x
 }
 
-fn extract_stitch_macros(st: &mut B3State) {
-    if st.corpus_len < 4 {
+/// Amortized single-slot syntactic macro extraction (~45k PBOs, zero spikes).
+fn extract_one_macro_slot(st: &mut B3State, slot: usize) {
+    let n = st.corpus_len.min(CORPUS_CAP);
+    if n < 4 {
         return;
     }
-    let n = st.corpus_len.min(CORPUS_CAP);
-    let mut i = 0usize;
-    while i < n {
-        let v = unsafe { read_volatile(st.corpus.as_ptr().add(i)) };
-        unsafe {
-            write_volatile(st.work.as_mut_ptr().add(i), v);
-            write_volatile(st.valid_mask.as_mut_ptr().add(i), 0xFFu8);
-        }
-        i += 1;
-    }
+    let l = (2 + (slot & 1) + ((slot >> 2) & 1)) as u8; // length in {2, 3, 4}
+    let mask_bits = (1u32 << (l * 3)) - 1;
+    let mut best_word = 0u32;
+    let mut best_freq = 1u32;
 
-    let mut m_idx = 0usize;
-    while m_idx < NUM_MACROS {
-        let mut best_word = 0u32;
-        let mut best_len = 2u8;
-        let mut best_util = 0u32;
-
-        let mut src = 0usize;
-        while src < n {
-            let trace = st.work[src];
-            let vmask = st.valid_mask[src];
-            let mut l = 2u8;
-            while l <= 4 {
-                let mask_bits = (1u32 << (l * 3)) - 1;
-                let req_v = (1u8 << l) - 1;
-                let mut pos = 0u8;
-                while pos + l <= 8 {
-                    if ((vmask >> pos) & req_v) == req_v {
-                        let cand = (trace >> (pos * 3)) & mask_bits;
-                        let mut freq = 0u32;
-                        let mut k = 0usize;
-                        while k < n {
-                            let tr2 = st.work[k];
-                            let vm2 = st.valid_mask[k];
-                            let mut p2 = 0u8;
-                            while p2 + l <= 8 {
-                                if ((vm2 >> p2) & req_v) == req_v
-                                    && ((tr2 >> (p2 * 3)) & mask_bits) == cand
-                                {
-                                    freq += 1;
-                                    break;
-                                }
-                                p2 += 2;
-                            }
-                            k += 2;
-                        }
-                        if freq > 1 {
-                            let util = (freq - 1) * ((l - 1) as u32);
-                            if util > best_util {
-                                best_util = util;
-                                best_word = cand;
-                                best_len = l;
-                            }
-                        }
-                    }
-                    pos += 2;
-                }
-                l += 1;
+    let mut src = slot & 3;
+    while src < n {
+        let cand = (st.corpus[src] >> ((slot & 3) * 3)) & mask_bits;
+        // Skip duplicate already stored in earlier macro slots
+        let mut dup = false;
+        let mut m = 0usize;
+        while m < slot {
+            if ((st.macros[m] >> 4) as u32) == cand && ((st.macros[m] & 7) as u8) == l {
+                dup = true;
+                break;
             }
-            src += 8;
+            m += 1;
         }
-
-        if best_util == 0 {
-            break;
-        }
-        st.macros[m_idx] = (best_len as u64) | ((best_word as u64) << 4);
-
-        let mask_bits = (1u32 << (best_len * 3)) - 1;
-        let req_v = (1u8 << best_len) - 1;
-        let mut k = 0usize;
-        while k < n {
-            let tr2 = st.work[k];
-            let mut p2 = 0u8;
-            while p2 + best_len <= 8 {
-                if ((st.valid_mask[k] >> p2) & req_v) == req_v
-                    && ((tr2 >> (p2 * 3)) & mask_bits) == best_word
+        if !dup {
+            let mut freq = 0u32;
+            let mut k = 0usize;
+            while k < n {
+                let tr = st.corpus[k];
+                if (tr & mask_bits) == cand
+                    || ((tr >> 6) & mask_bits) == cand
+                    || ((tr >> 12) & mask_bits) == cand
                 {
-                    st.valid_mask[k] &= !(req_v << p2);
-                    break;
+                    freq += 1;
                 }
-                p2 += 1;
+                k += 1;
             }
-            k += 1;
+            if freq > best_freq {
+                best_freq = freq;
+                best_word = cand;
+            }
         }
-        m_idx += 1;
+        src += 4;
+    }
+    if best_freq > 1 {
+        st.macros[slot & 7] = (l as u64) | ((best_word as u64) << 4);
     }
 }
 
@@ -170,7 +123,7 @@ pub extern "C" fn core_records_len() -> i32 {
 #[no_mangle]
 pub extern "C" fn init(seed: i64) {
     let st = unsafe { &mut *STATE.0.get() };
-    st.rng = (seed as u64) ^ 0x7777_8888_9999_AAAA;
+    st.rng = ((seed as u32) ^ ((seed >> 32) as u32)) | 1;
     st.corpus_len = 0;
     st.corpus_head = 0;
     st.recent_acts = 0;
@@ -186,7 +139,8 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
     let st = unsafe { &mut *STATE.0.get() };
     st.steps = st.steps.wrapping_add(1);
     let r = reward & 1;
-    let bucket = ((((obs as u32) & 0xFFFF).wrapping_mul(0x9E37_79B9)) >> 24) as usize & 255;
+    let x = ((obs as u32) & 0xFFFF) ^ (((obs as u32) & 0xFFFF) >> 7);
+    let bucket = (x & 0xFF) as usize;
 
     if freeze_flag == 0 && r == 1 {
         st.corpus[st.corpus_head & (CORPUS_CAP - 1)] = st.recent_acts & 0x00FF_FFFF;
@@ -195,8 +149,8 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
             st.corpus_len += 1;
         }
     }
-    if freeze_flag == 0 && (st.steps & 4095) == 0 {
-        extract_stitch_macros(st);
+    if freeze_flag == 0 && (st.steps & 511) == 0 {
+        extract_one_macro_slot(st, ((st.steps >> 9) as usize) & 7);
     }
 
     if st.macro_rem > 0 && r == 0 {
@@ -220,7 +174,7 @@ pub extern "C" fn act(obs: i32, reward: i32, freeze_flag: i32) -> i32 {
     let old_q = st.q_table[st.prev_bucket & 255][st.prev_arm & 15];
     st.q_table[st.prev_bucket & 255][st.prev_arm & 15] = old_q + ((target - old_q) >> 3);
 
-    let rnd = xorshift64(&mut st.rng);
+    let rnd = xorshift32(&mut st.rng);
     let mut chosen_arm = if (rnd & 7) == 0 {
         ((rnd >> 8) & 15) as usize
     } else {
