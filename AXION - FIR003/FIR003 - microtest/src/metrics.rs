@@ -34,6 +34,23 @@ pub fn compute_scg(n_a1_censored: usize, n_full_censored: usize, both_censored: 
     }
 }
 
+/// Compute per-seed log2 margin for Kill 3 (SCG_blind / SCG_A3 >= 0.75).
+/// Closes the v1.0 censoring loophole: if the blindfolded run is right-censored on T2
+/// or achieves no positive reuse gain (scg_blind <= 1.0), it cannot pass Kill 3.
+pub fn compute_kill3_blindfold_margin(
+    scg_blind: f64,
+    blind_censored: bool,
+    scg_a3: f64,
+    _a3_censored: bool,
+) -> f64 {
+    let raw_margin = (scg_blind.max(1e-6) / scg_a3.max(1e-6)).log2() - 0.75f64.log2();
+    if blind_censored || scg_blind <= 1.0 {
+        raw_margin.min(-1.0)
+    } else {
+        raw_margin
+    }
+}
+
 pub fn compute_caf_metrics(
     c_disc_full: u64,
     c_a1_mean: f64,
@@ -186,7 +203,6 @@ pub fn compute_sal(
             }
         }
     }
-
     let active_cardinality = pre_active.len().max(post_active.len());
     if active_cardinality == 0 {
         return 0.0;
@@ -194,6 +210,46 @@ pub fn compute_sal(
     let min_hamming = hungarian_min_hamming(&pre_active, &post_active);
     let denom = (64 * active_cardinality) as f64;
     (1.0 - (min_hamming as f64) / denom).clamp(0.0, 1.0)
+}
+
+/// Joint `Q24`/`Q8` estimator for `D2`/`D5`/`A5` (exhaustively proper over all
+/// 256 x 256 x 255 = 16,711,680 parameter states).
+#[inline(always)]
+pub fn joint_q24_q8_prob(
+    hit0: bool,
+    sz0: usize,
+    hit1: bool,
+    sz1: usize,
+    reward_bit: u8,
+    p_r1_q8: u32,
+) -> i32 {
+    let s0 = sz0.clamp(1, 256) as u32;
+    let s1 = sz1.clamp(1, 256) as u32;
+    let pr1 = p_r1_q8.clamp(1, 255);
+    let p0_q12: u32 = 2 + if hit0 { 3584 / s0 } else { 0 };
+    let p1_q12: u32 = 2 + if hit1 { 3584 / s1 } else { 0 };
+    let a_q24: u64 = (p0_q12 as u64) * (p1_q12 as u64);
+    let pr_q8: u64 = if (reward_bit & 1) == 1 {
+        pr1 as u64
+    } else {
+        (256 - pr1) as u64
+    };
+    (((a_q24 * pr_q8) >> 8).max(1).min(16_777_216)) as i32
+}
+
+/// Strictly proper 17-bit sequential Q7 -> Q24 chain for B1_V2.
+/// `p_q7_steps[b]` is the predicted Q7 probability in 2..=126 for realized bit `b`
+/// (i.e., `pw1` if bit == 1 else `128 - pw1`).
+#[inline(always)]
+pub fn b1_ctw_chain_q24(p_q7_steps: &[u32; 17]) -> i32 {
+    let mut x: u64 = (1u64 << 24) - (1u64 << 17); // 16,646,144
+    let mut b = 0usize;
+    while b < 17 {
+        let p = p_q7_steps[b].clamp(2, 126) as u64;
+        x = (x * p) >> 7;
+        b += 1;
+    }
+    (1u64 + x).min(16_777_216) as i32
 }
 
 // --- Sealed Telemetry Data Schema ---
@@ -257,4 +313,20 @@ pub struct SeedTelemetry {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub diagnostic_probes: Option<DiagnosticProbeRecord>,
     pub summary_metrics: SummaryMetricsRecord,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn kill3_censoring_loophole_is_closed() {
+        // v1.0 double-censored case (1.0x / 1.0x) must strictly fail
+        assert_eq!(compute_kill3_blindfold_margin(1.0, true, 1.0, true), -1.0);
+        // Censored blindfold vs late A3 mastery (1.0x / 1.2x) must strictly fail
+        assert_eq!(compute_kill3_blindfold_margin(1.0, true, 1.2, false), -1.0);
+        // Genuine uncensored transfer retaining >= 75% passes (> 0.0)
+        let m = compute_kill3_blindfold_margin(18.0, false, 20.0, false);
+        assert!(m > 0.25);
+    }
 }

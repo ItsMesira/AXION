@@ -2,9 +2,9 @@
 
 use axion_micro_harness::campaign::{
     execute_full_seed_protocol, ConfigMode, PreregisteredManifest, ScheduleLengths,
-    CALIBRATION_SEED,
+    CALIBRATION_SEED, HOLDOUT_SEED_END, HOLDOUT_SEED_START, SPEC_VERSION_V2,
 };
-use axion_micro_harness::metrics::SeedTelemetry;
+use axion_micro_harness::metrics::{compute_kill3_blindfold_margin, SeedTelemetry};
 use axion_micro_harness::pbo_meter::{
     build_null_reference_wasm, compute_prior_ledger_bits, instrument_wasm_pbo,
 };
@@ -34,8 +34,18 @@ const GUEST_BINARIES: &[(&str, &str)] = &[
 ];
 
 const GUEST_RELEASE_DIR: &str = "guests/target/wasm32-unknown-unknown/release";
-const MANIFEST_PATH: &str = "preregistered_manifest.json";
-const RESULTS_DIR: &str = "results";
+const MANIFEST_PATH: &str = "preregistered_manifest_v2.json";
+const RESULTS_DIR: &str = "results_v2";
+const TOTAL_CAMPAIGN_RUNS: usize = 300; // 25 configs x 12 holdout seeds (12..=23)
+
+#[derive(Serialize)]
+struct RungTelemetrySummary {
+    rung_mode: String,
+    scg_t2_hl: f64,
+    delta_k_net_hl: f64,
+    t1_reward_hl: f64,
+    t2_reward_hl: f64,
+}
 
 #[derive(Serialize)]
 struct CandidateStatisticalReport {
@@ -53,20 +63,24 @@ struct CandidateStatisticalReport {
     raw_scg_t23_median_hl: f64,
     raw_t3b_sandpile_reward_ratio_vs_b1_hl: f64,
     a5_stripped_scg_t2_median_hl: f64,
+    sensory_ladder: Vec<RungTelemetrySummary>,
 }
 
 #[derive(Serialize)]
 struct FinalCampaignReport {
     spec_version: String,
+    seed_range: (u64, u64),
     n_seeds: usize,
     total_runs_completed: usize,
     wall_clock_seconds: f64,
     preregistered_manifest: PreregisteredManifest,
     d2_report: CandidateStatisticalReport,
     d5_report: CandidateStatisticalReport,
+    b1_sensory_ladder: Vec<RungTelemetrySummary>,
     go_no_go_outcome: String,
 }
 
+#[allow(clippy::too_many_arguments)]
 fn load_or_run(
     seed: u64,
     file_tag: &str,
@@ -85,7 +99,7 @@ fn load_or_run(
         let mut cnt = progress.lock().unwrap();
         *cnt += 1;
         println!(
-            "[{:3}/228] CACHED  | seed={seed:02} | {file_tag:<26} | traps={}",
+            "[{:3}/{TOTAL_CAMPAIGN_RUNS}] CACHED  | seed={seed:02} | {file_tag:<26} | traps={}",
             *cnt, tel.summary_metrics.timeout_traps
         );
         return tel;
@@ -109,7 +123,7 @@ fn load_or_run(
     let mut cnt = progress.lock().unwrap();
     *cnt += 1;
     println!(
-        "[{:3}/228] DONE    | seed={seed:02} | {file_tag:<26} | scg_t2={:5.2}x | dK={:9.0} | traps={} | {:.1}s",
+        "[{:3}/{TOTAL_CAMPAIGN_RUNS}] DONE    | seed={seed:02} | {file_tag:<26} | scg_t2={:5.2}x | dK={:9.0} | traps={} | {:.1}s",
         *cnt,
         tel.summary_metrics.scg_t2,
         tel.summary_metrics.delta_k_net_bits,
@@ -117,6 +131,29 @@ fn load_or_run(
         t0.elapsed().as_secs_f64()
     );
     tel
+}
+
+fn summarize_rung(rung_mode: &str, runs: &[SeedTelemetry]) -> RungTelemetrySummary {
+    let scgs: Vec<f64> = runs.iter().map(|t| t.summary_metrics.scg_t2).collect();
+    let dks: Vec<f64> = runs
+        .iter()
+        .map(|t| t.summary_metrics.delta_k_net_bits)
+        .collect();
+    let t1s: Vec<f64> = runs
+        .iter()
+        .map(|t| t.tier_results["T1"].mean_reward_last_10k)
+        .collect();
+    let t2s: Vec<f64> = runs
+        .iter()
+        .map(|t| t.tier_results["T2"].mean_reward_last_10k)
+        .collect();
+    RungTelemetrySummary {
+        rung_mode: rung_mode.to_owned(),
+        scg_t2_hl: summarize_paired_shift(&scgs).hodges_lehmann_median,
+        delta_k_net_hl: summarize_paired_shift(&dks).hodges_lehmann_median,
+        t1_reward_hl: summarize_paired_shift(&t1s).hodges_lehmann_median,
+        t2_reward_hl: summarize_paired_shift(&t2s).hodges_lehmann_median,
+    }
 }
 
 fn seal_manifest_cmd() {
@@ -130,39 +167,47 @@ fn seal_manifest_cmd() {
         println!("LOCKED {cand_id:<20} => {digest}");
         hashes.insert(cand_id.to_owned(), digest);
     }
+
     let manifest = PreregisteredManifest {
-        spec_version: "FIR-003-MICRO-1.0".to_owned(),
+        spec_version: SPEC_VERSION_V2.to_owned(),
         sandpile_mode: "DissipativeMinus3".to_owned(),
         locked_wasm_sha256: hashes,
     };
+    axion_micro_harness::campaign::verify_default_workspace_seal_gate(&manifest.locked_wasm_sha256).expect("v2.1 A3 mastery/seal gate failed (fail-closed)");
     let serialized = serde_json::to_string_pretty(&manifest).unwrap();
-    fs::write(MANIFEST_PATH, &serialized).expect("failed writing preregistered_manifest.json");
-    println!("\nSealed preregistration manifest written to {MANIFEST_PATH}");
+    fs::write(MANIFEST_PATH, &serialized).expect("failed writing preregistered_manifest_v2.json");
+    println!("\nSealed v2.0 preregistration manifest written to {MANIFEST_PATH}");
 }
 
+#[allow(clippy::too_many_arguments)]
 fn build_candidate_stats(
     cand_id: &str,
     alpha: f64,
     full: &[SeedTelemetry],
     a2: &[SeedTelemetry],
     a3: &[SeedTelemetry],
+    l1: &[SeedTelemetry],
+    l2: &[SeedTelemetry],
     a5: &[SeedTelemetry],
     b1_full: &[SeedTelemetry],
 ) -> CandidateStatisticalReport {
-    let mut g1a = Vec::with_capacity(12);
-    let mut g1b = Vec::with_capacity(12);
-    let mut g2 = Vec::with_capacity(12);
-    let mut g3 = Vec::with_capacity(12);
-    let mut g4 = Vec::with_capacity(12);
-    let mut g5 = Vec::with_capacity(12);
-    let mut raw_scg2 = Vec::with_capacity(12);
-    let mut raw_scg23 = Vec::with_capacity(12);
-    let mut raw_t3b_vs_b1 = Vec::with_capacity(12);
-    let mut raw_a5_scg2 = Vec::with_capacity(12);
+    let n = full.len();
+    let mut g1a = Vec::with_capacity(n);
+    let mut g1b = Vec::with_capacity(n);
+    let mut g2 = Vec::with_capacity(n);
+    let mut g3 = Vec::with_capacity(n);
+    let mut g4 = Vec::with_capacity(n);
+    let mut g5 = Vec::with_capacity(n);
 
-    for s in 0..12 {
+    let mut raw_scg2 = Vec::with_capacity(n);
+    let mut raw_scg23 = Vec::with_capacity(n);
+    let mut raw_t3b_vs_b1 = Vec::with_capacity(n);
+    let mut raw_a5_scg2 = Vec::with_capacity(n);
+
+    for s in 0..n {
         let f = &full[s];
         let b1 = &b1_full[s];
+
         g1a.push(f.summary_metrics.scg_t2.max(1e-6).log2() - 3.0f64.log2());
 
         let n_b1 = ((b1.tier_results["T2"].tau_95_step as f64)
@@ -175,9 +220,12 @@ fn build_candidate_stats(
 
         g2.push(f.summary_metrics.delta_k_net_bits);
 
-        let ratio_blind_a3 =
-            f.summary_metrics.scg_t2.max(1e-6) / a3[s].summary_metrics.scg_t2.max(1e-6);
-        g3.push(ratio_blind_a3.log2() - 0.75f64.log2());
+        g3.push(compute_kill3_blindfold_margin(
+            f.summary_metrics.scg_t2,
+            f.tier_results["T2"].censored,
+            a3[s].summary_metrics.scg_t2,
+            a3[s].tier_results["T2"].censored,
+        ));
 
         let ratio_a2_full =
             a2[s].summary_metrics.scg_t23_geom.max(1e-6) / f.summary_metrics.scg_t23_geom.max(1e-6);
@@ -210,6 +258,13 @@ fn build_candidate_stats(
 
     let verdict = evaluate_candidate_gates(alpha, &g1a, &g1b, &g2, &g3, &g4, &g5);
 
+    let sensory_ladder = vec![
+        summarize_rung("A3_IDENTITY_IO", a3),
+        summarize_rung("L1_GF2_LINEAR", l1),
+        summarize_rung("L2_SBOX_4BIT", l2),
+        summarize_rung("FULL_SPN_8BIT", full),
+    ];
+
     CandidateStatisticalReport {
         candidate_id: cand_id.to_owned(),
         holm_alpha: alpha,
@@ -226,14 +281,15 @@ fn build_candidate_stats(
         raw_t3b_sandpile_reward_ratio_vs_b1_hl: summarize_paired_shift(&raw_t3b_vs_b1)
             .hodges_lehmann_median,
         a5_stripped_scg_t2_median_hl: summarize_paired_shift(&raw_a5_scg2).hodges_lehmann_median,
+        sensory_ladder,
     }
 }
 
 fn run_campaign_cmd(num_workers: usize) {
     let mf_str = fs::read_to_string(MANIFEST_PATH)
-        .expect("Missing preregistered_manifest.json — run `seal-manifest` first!");
+        .expect("Missing preregistered_manifest_v2.json — run `seal-manifest` first!");
     let manifest: PreregisteredManifest =
-        serde_json::from_str(&mf_str).expect("Invalid preregistered_manifest.json");
+        serde_json::from_str(&mf_str).expect("Invalid preregistered_manifest_v2.json");
 
     let mut wasm_map = BTreeMap::new();
     for &(cand_id, filename) in GUEST_BINARIES {
@@ -251,16 +307,18 @@ fn run_campaign_cmd(num_workers: usize) {
         wasm_map.insert(cand_id.to_owned(), bytes);
     }
 
-    fs::create_dir_all(format!("{RESULTS_DIR}/seeds")).expect("failed creating results/seeds");
-
+    fs::create_dir_all(format!("{RESULTS_DIR}/seeds")).expect("failed creating results_v2/seeds");
     let start_time = Instant::now();
-    let seed_queue = Arc::new(Mutex::new((0u64..12).collect::<Vec<u64>>()));
+    let seeds: Vec<u64> = (HOLDOUT_SEED_START..=HOLDOUT_SEED_END).collect();
+    let seed_queue = Arc::new(Mutex::new(seeds.clone()));
     let progress = Arc::new(Mutex::new(0usize));
     let collected: Arc<Mutex<BTreeMap<(u64, String), SeedTelemetry>>> =
         Arc::new(Mutex::new(BTreeMap::new()));
 
     let workers = num_workers.clamp(1, 12);
-    println!("Starting locked 228-run AXION-Micro Phase 4 campaign across {workers} workers...\n");
+    println!(
+        "Starting locked {TOTAL_CAMPAIGN_RUNS}-run AXION-Micro v2.0 campaign (seeds {HOLDOUT_SEED_START}..={HOLDOUT_SEED_END}) across {workers} workers...\n"
+    );
 
     thread::scope(|s| {
         for _ in 0..workers {
@@ -281,7 +339,7 @@ fn run_campaign_cmd(num_workers: usize) {
                 };
                 let Some(seed) = maybe_seed else { break };
 
-                // 1-6: Design 2 (A1 first, then FULL, A2, A3, A4, A5)
+                // 1-8: Design 2 (A1, FULL, A2, A3, L1_GF2, L2_SBOX4, A4, A5)
                 let d2_a1 = load_or_run(
                     seed,
                     "D2_A1_NO_REUSE",
@@ -322,6 +380,26 @@ fn run_campaign_cmd(num_workers: usize) {
                     Some(&d2_a1),
                     &prog,
                 );
+                let d2_l1 = load_or_run(
+                    seed,
+                    "D2_L1_GF2_LINEAR",
+                    "D2_EPS_TRANSDUCER",
+                    &wm_ref["D2_EPS_TRANSDUCER"],
+                    ConfigMode::L1Gf2Linear,
+                    mf_ref,
+                    Some(&d2_a1),
+                    &prog,
+                );
+                let d2_l2 = load_or_run(
+                    seed,
+                    "D2_L2_SBOX_4BIT",
+                    "D2_EPS_TRANSDUCER",
+                    &wm_ref["D2_EPS_TRANSDUCER"],
+                    ConfigMode::L2Sbox4Bit,
+                    mf_ref,
+                    Some(&d2_a1),
+                    &prog,
+                );
                 let d2_a4 = load_or_run(
                     seed,
                     "D2_A4_SHUFFLED_DISC",
@@ -343,7 +421,7 @@ fn run_campaign_cmd(num_workers: usize) {
                     &prog,
                 );
 
-                // 7-12: Design 5 (A1 first, then FULL, A2, A3, A4, A5)
+                // 9-16: Design 5 (A1, FULL, A2, A3, L1_GF2, L2_SBOX4, A4, A5)
                 let d5_a1 = load_or_run(
                     seed,
                     "D5_A1_NO_REUSE",
@@ -384,6 +462,26 @@ fn run_campaign_cmd(num_workers: usize) {
                     Some(&d5_a1),
                     &prog,
                 );
+                let d5_l1 = load_or_run(
+                    seed,
+                    "D5_L1_GF2_LINEAR",
+                    "D5_MONOID_QUOT",
+                    &wm_ref["D5_MONOID_QUOT"],
+                    ConfigMode::L1Gf2Linear,
+                    mf_ref,
+                    Some(&d5_a1),
+                    &prog,
+                );
+                let d5_l2 = load_or_run(
+                    seed,
+                    "D5_L2_SBOX_4BIT",
+                    "D5_MONOID_QUOT",
+                    &wm_ref["D5_MONOID_QUOT"],
+                    ConfigMode::L2Sbox4Bit,
+                    mf_ref,
+                    Some(&d5_a1),
+                    &prog,
+                );
                 let d5_a4 = load_or_run(
                     seed,
                     "D5_A4_SHUFFLED_DISC",
@@ -405,7 +503,7 @@ fn run_campaign_cmd(num_workers: usize) {
                     &prog,
                 );
 
-                // 13-15: B1 MC-AIXI-CTW (A1, FULL, A3)
+                // 17-21: B1 MC-AIXI-CTW (A1, FULL, A3, L1_GF2, L2_SBOX4)
                 let b1_a1 = load_or_run(
                     seed,
                     "B1_A1_NO_REUSE",
@@ -436,8 +534,28 @@ fn run_campaign_cmd(num_workers: usize) {
                     Some(&b1_a1),
                     &prog,
                 );
+                let b1_l1 = load_or_run(
+                    seed,
+                    "B1_L1_GF2_LINEAR",
+                    "B1_MC_AIXI_CTW",
+                    &wm_ref["B1_MC_AIXI_CTW"],
+                    ConfigMode::L1Gf2Linear,
+                    mf_ref,
+                    Some(&b1_a1),
+                    &prog,
+                );
+                let b1_l2 = load_or_run(
+                    seed,
+                    "B1_L2_SBOX_4BIT",
+                    "B1_MC_AIXI_CTW",
+                    &wm_ref["B1_MC_AIXI_CTW"],
+                    ConfigMode::L2Sbox4Bit,
+                    mf_ref,
+                    Some(&b1_a1),
+                    &prog,
+                );
 
-                // 16-19: Baselines B0, B2, B3, B4
+                // 22-25: Baselines B0, B2, B3, B4
                 let b0_full = load_or_run(
                     seed,
                     "B0_FULL",
@@ -485,17 +603,23 @@ fn run_campaign_cmd(num_workers: usize) {
                     ("D2_FULL", d2_full),
                     ("D2_A2", d2_a2),
                     ("D2_A3", d2_a3),
+                    ("D2_L1", d2_l1),
+                    ("D2_L2", d2_l2),
                     ("D2_A4", d2_a4),
                     ("D2_A5", d2_a5),
                     ("D5_A1", d5_a1),
                     ("D5_FULL", d5_full),
                     ("D5_A2", d5_a2),
                     ("D5_A3", d5_a3),
+                    ("D5_L1", d5_l1),
+                    ("D5_L2", d5_l2),
                     ("D5_A4", d5_a4),
                     ("D5_A5", d5_a5),
                     ("B1_A1", b1_a1),
                     ("B1_FULL", b1_full),
                     ("B1_A3", b1_a3),
+                    ("B1_L1", b1_l1),
+                    ("B1_L2", b1_l2),
                     ("B0_FULL", b0_full),
                     ("B2_FULL", b2_full),
                     ("B3_FULL", b3_full),
@@ -509,27 +633,55 @@ fn run_campaign_cmd(num_workers: usize) {
 
     let elapsed = start_time.elapsed().as_secs_f64();
     let map = collected.lock().unwrap();
+
     let gather = |key: &str| -> Vec<SeedTelemetry> {
-        (0..12)
-            .map(|s| map[&(s, key.to_owned())].clone())
+        seeds
+            .iter()
+            .map(|&s| map[&(s, key.to_owned())].clone())
             .collect()
     };
 
     let d2_full = gather("D2_FULL");
     let d2_a2 = gather("D2_A2");
     let d2_a3 = gather("D2_A3");
+    let d2_l1 = gather("D2_L1");
+    let d2_l2 = gather("D2_L2");
     let d2_a5 = gather("D2_A5");
+
     let d5_full = gather("D5_FULL");
     let d5_a2 = gather("D5_A2");
     let d5_a3 = gather("D5_A3");
+    let d5_l1 = gather("D5_L1");
+    let d5_l2 = gather("D5_L2");
     let d5_a5 = gather("D5_A5");
-    let b1_full = gather("B1_FULL");
 
-    // Holm-Bonferroni step-down across M = 2 candidates
-    let d2_prelim =
-        build_candidate_stats("D2_EPS_TRANSDUCER", 0.005, &d2_full, &d2_a2, &d2_a3, &d2_a5, &b1_full);
-    let d5_prelim =
-        build_candidate_stats("D5_MONOID_QUOT", 0.005, &d5_full, &d5_a2, &d5_a3, &d5_a5, &b1_full);
+    let b1_full = gather("B1_FULL");
+    let b1_a3 = gather("B1_A3");
+    let b1_l1 = gather("B1_L1");
+    let b1_l2 = gather("B1_L2");
+
+    let d2_prelim = build_candidate_stats(
+        "D2_EPS_TRANSDUCER",
+        0.005,
+        &d2_full,
+        &d2_a2,
+        &d2_a3,
+        &d2_l1,
+        &d2_l2,
+        &d2_a5,
+        &b1_full,
+    );
+    let d5_prelim = build_candidate_stats(
+        "D5_MONOID_QUOT",
+        0.005,
+        &d5_full,
+        &d5_a2,
+        &d5_a3,
+        &d5_l1,
+        &d5_l2,
+        &d5_a5,
+        &b1_full,
+    );
 
     let (d2_alpha, d5_alpha) = if d2_prelim.composite_iut_p <= d5_prelim.composite_iut_p {
         let a2 = if d2_prelim.verdict.overall_survived { 0.01 } else { 0.005 };
@@ -545,6 +697,8 @@ fn run_campaign_cmd(num_workers: usize) {
         &d2_full,
         &d2_a2,
         &d2_a3,
+        &d2_l1,
+        &d2_l2,
         &d2_a5,
         &b1_full,
     );
@@ -554,9 +708,18 @@ fn run_campaign_cmd(num_workers: usize) {
         &d5_full,
         &d5_a2,
         &d5_a3,
+        &d5_l1,
+        &d5_l2,
         &d5_a5,
         &b1_full,
     );
+
+    let b1_sensory_ladder = vec![
+        summarize_rung("A3_IDENTITY_IO", &b1_a3),
+        summarize_rung("L1_GF2_LINEAR", &b1_l1),
+        summarize_rung("L2_SBOX_4BIT", &b1_l2),
+        summarize_rung("FULL_SPN_8BIT", &b1_full),
+    ];
 
     let any_survived = d2_rep.verdict.overall_survived || d5_rep.verdict.overall_survived;
     let sandpile_ok = (d2_rep.verdict.overall_survived
@@ -564,44 +727,59 @@ fn run_campaign_cmd(num_workers: usize) {
         || (d5_rep.verdict.overall_survived
             && d5_rep.raw_t3b_sandpile_reward_ratio_vs_b1_hl >= 1.0);
 
-    let d2_a3_scg: Vec<f64> = d2_a3.iter().map(|t| t.summary_metrics.scg_t2).collect();
-    let d5_a3_scg: Vec<f64> = d5_a3.iter().map(|t| t.summary_metrics.scg_t2).collect();
-    let a3_beats_floor = summarize_paired_shift(&d2_a3_scg).hodges_lehmann_median >= 2.0
-        || summarize_paired_shift(&d5_a3_scg).hodges_lehmann_median >= 2.0;
+    let lower_rung_beats_floor = d2_rep
+        .sensory_ladder
+        .iter()
+        .take(3)
+        .any(|r| r.scg_t2_hl >= 2.0)
+        || d5_rep
+            .sensory_ladder
+            .iter()
+            .take(3)
+            .any(|r| r.scg_t2_hl >= 2.0);
 
     let outcome = if any_survived && sandpile_ok {
         "OUTCOME A — Full Survival (GO to Tier-Medium)"
     } else if any_survived {
         "OUTCOME B — Algebraic Overfitting (CONDITIONAL HOLD on Tier 3b Sandpile)"
-    } else if a3_beats_floor
+    } else if lower_rung_beats_floor
         && (!d2_rep.verdict.kill_3_blindfold_pass || !d5_rep.verdict.kill_3_blindfold_pass)
     {
-        "OUTCOME C — Nonlinear Blindfold Wall (PIVOTAL NEGATIVE FINDING: Irreducible Sensory Prior Bound)"
+        "OUTCOME C — Nonlinear Blindfold Wall (PIVOTAL NEGATIVE FINDING: Sensory Prior-Ladder Phase Transition)"
     } else {
         "OUTCOME D — Universal Falsification (HARD NO-GO: Null Hypothesis H0 Stands Unrefuted)"
     }
     .to_owned();
 
     let final_report = FinalCampaignReport {
-        spec_version: "FIR-003-MICRO-1.0".to_owned(),
-        n_seeds: 12,
+        spec_version: SPEC_VERSION_V2.to_owned(),
+        seed_range: (HOLDOUT_SEED_START, HOLDOUT_SEED_END),
+        n_seeds: seeds.len(),
         total_runs_completed: map.len(),
         wall_clock_seconds: elapsed,
         preregistered_manifest: manifest,
         d2_report: d2_rep,
         d5_report: d5_rep,
+        b1_sensory_ladder,
         go_no_go_outcome: outcome.clone(),
     };
 
     fs::write(
-        format!("{RESULTS_DIR}/AXION_FIR003_FINAL_REPORT.json"),
+        format!("{RESULTS_DIR}/AXION_FIR003_V2_FINAL_REPORT.json"),
         serde_json::to_string_pretty(&final_report).unwrap(),
     )
     .expect("failed writing final JSON report");
 
     let mut md = String::new();
-    let _ = writeln!(md, "## AXION-FIR-003-Micro Preregistered 12-Seed Statistical Verdict\n");
-    let _ = writeln!(md, "- **Total Runs Executed:** {} / 228", map.len());
+    let _ = writeln!(
+        md,
+        "## AXION-FIR-003-Micro v2.0 Preregistered Holdout Verdict (Seeds {HOLDOUT_SEED_START}..={HOLDOUT_SEED_END})\n"
+    );
+    let _ = writeln!(
+        md,
+        "- **Total Runs Executed:** {} / {TOTAL_CAMPAIGN_RUNS}",
+        map.len()
+    );
     let _ = writeln!(md, "- **Wall-Clock Time:** {:.1} seconds", elapsed);
     let _ = writeln!(md, "- **Preregistered Verdict:** **{}**\n", outcome);
     let _ = writeln!(
@@ -638,16 +816,98 @@ fn run_campaign_cmd(num_workers: usize) {
         );
     }
 
-    fs::write(format!("{RESULTS_DIR}/AXION_FIR003_FINAL_REPORT.md"), &md)
+    let _ = writeln!(md, "\n### Sensory Prior-Ladder Breakdown (HL Medians)\n");
+    let _ = writeln!(
+        md,
+        "| Model | Rung | HL SCG (T2) | HL ΔK_net (bits) | HL T1 Rew | HL T2 Rew |"
+    );
+    let _ = writeln!(md, "|---|---|---|---|---|---|");
+    for (name, ladder) in [
+        ("D2_EPS_TRANSDUCER", &final_report.d2_report.sensory_ladder),
+        ("D5_MONOID_QUOT", &final_report.d5_report.sensory_ladder),
+        ("B1_MC_AIXI_CTW", &final_report.b1_sensory_ladder),
+    ] {
+        for rung in ladder {
+            let _ = writeln!(
+                md,
+                "| `{}` | `{}` | {:.2}x | {:.0} | {:.4} | {:.4} |",
+                name, rung.rung_mode, rung.scg_t2_hl, rung.delta_k_net_hl, rung.t1_reward_hl, rung.t2_reward_hl
+            );
+        }
+    }
+
+    fs::write(format!("{RESULTS_DIR}/AXION_FIR003_V2_FINAL_REPORT.md"), &md)
         .expect("failed writing final Markdown report");
     println!("\n{md}");
+}
+
+fn calibrate_cmd(path: &str, cand_id: &str, ladder: bool) {
+    let wasm = fs::read(path).expect("failed to read wasm file");
+    let a1 = execute_full_seed_protocol(
+        CALIBRATION_SEED,
+        cand_id,
+        &wasm,
+        ConfigMode::A1NoReuse,
+        ScheduleLengths::OFFICIAL_1M,
+        None,
+        None,
+    )
+    .expect("Calibration A1 run failed");
+
+    if !ladder {
+        let full = execute_full_seed_protocol(
+            CALIBRATION_SEED,
+            cand_id,
+            &wasm,
+            ConfigMode::Full,
+            ScheduleLengths::OFFICIAL_1M,
+            None,
+            Some(&a1),
+        )
+        .expect("Calibration FULL run failed");
+        println!("{}", serde_json::to_string_pretty(&full).unwrap());
+        return;
+    }
+
+    println!(
+        "=== Seed {CALIBRATION_SEED} Sensory Prior-Ladder Calibration: {cand_id} ==="
+    );
+    for mode in [
+        ConfigMode::A3IdentityIo,
+        ConfigMode::L1Gf2Linear,
+        ConfigMode::L2Sbox4Bit,
+        ConfigMode::Full,
+    ] {
+        let tel = execute_full_seed_protocol(
+            CALIBRATION_SEED,
+            cand_id,
+            &wasm,
+            mode,
+            ScheduleLengths::OFFICIAL_1M,
+            None,
+            Some(&a1),
+        )
+        .unwrap_or_else(|e| panic!("Calibration {} failed: {e}", mode.as_str()));
+        println!(
+            "  {:<18} | scg_t2={:6.2}x | dK={:10.0} | T1={:.4} | T2={:.4} (tau={:6}) | T3b={:.4} | SAL={:.3} | traps={}",
+            mode.as_str(),
+            tel.summary_metrics.scg_t2,
+            tel.summary_metrics.delta_k_net_bits,
+            tel.tier_results["T1"].mean_reward_last_10k,
+            tel.tier_results["T2"].mean_reward_last_10k,
+            tel.tier_results["T2"].tau_95_step,
+            tel.tier_results["T3b"].mean_reward_last_10k,
+            tel.summary_metrics.sal_t4,
+            tel.summary_metrics.timeout_traps,
+        );
+    }
 }
 
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
         eprintln!(
-            "Usage:\n  {} verify-null\n  {} verify-ledger <candidate.wasm>\n  {} calibrate <candidate.wasm> <CAND_ID>\n  {} seal-manifest\n  {} run-campaign [num_workers]",
+            "Usage:\n  {} verify-null\n  {} verify-ledger <candidate.wasm>\n  {} calibrate <candidate.wasm> <CAND_ID> [--ladder]\n  {} seal-manifest\n  {} run-campaign [num_workers]",
             args[0], args[0], args[0], args[0], args[0]
         );
         process::exit(1);
@@ -678,28 +938,8 @@ fn main() {
         "calibrate" => {
             let path = args.get(2).expect("missing <candidate.wasm> path");
             let cand_id = args.get(3).map(String::as_str).unwrap_or("CALIB_CAND");
-            let wasm = fs::read(path).expect("failed to read wasm file");
-            let a1 = execute_full_seed_protocol(
-                CALIBRATION_SEED,
-                cand_id,
-                &wasm,
-                ConfigMode::A1NoReuse,
-                ScheduleLengths::OFFICIAL_1M,
-                None,
-                None,
-            )
-            .expect("Calibration A1 run failed");
-            let full = execute_full_seed_protocol(
-                CALIBRATION_SEED,
-                cand_id,
-                &wasm,
-                ConfigMode::Full,
-                ScheduleLengths::OFFICIAL_1M,
-                None,
-                Some(&a1),
-            )
-            .expect("Calibration FULL run failed");
-            println!("{}", serde_json::to_string_pretty(&full).unwrap());
+            let ladder = args.get(4).map(String::as_str) == Some("--ladder");
+            calibrate_cmd(path, cand_id, ladder);
         }
         "seal-manifest" => seal_manifest_cmd(),
         "run-campaign" => {

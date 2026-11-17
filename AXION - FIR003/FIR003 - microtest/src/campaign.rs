@@ -1,4 +1,4 @@
-use crate::blindfold::{ChaCha20Rng, SpnBlindfold};
+use crate::blindfold::{ChaCha20Rng, SensoryRung, SpnBlindfold};
 use crate::env::{
     lockbox_bfs_oracle, sandpile_bfs_audit, step_lfsr6, BlindLockboxEnv, BlindSandpileEnv,
     LockboxGoal, SandpileToppleMode,
@@ -14,7 +14,11 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 
-pub const CALIBRATION_SEED: u64 = 999;
+pub const SPEC_VERSION_V2: &str = "FIR-003-MICRO-2.0";
+pub const CALIBRATION_SEED: u64 = 998;
+pub const HOLDOUT_SEED_START: u64 = 12;
+pub const HOLDOUT_SEED_END: u64 = 23;
+pub const RETIRED_CALIBRATION_SEED_V1: u64 = 999;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConfigMode {
@@ -23,6 +27,8 @@ pub enum ConfigMode {
     A2ShuffledLib,
     A3IdentityIo,
     A4ShuffledDisc,
+    L1Gf2Linear,
+    L2Sbox4Bit,
 }
 
 impl ConfigMode {
@@ -33,6 +39,19 @@ impl ConfigMode {
             Self::A2ShuffledLib => "A2_SHUFFLED_LIB",
             Self::A3IdentityIo => "A3_IDENTITY_IO",
             Self::A4ShuffledDisc => "A4_SHUFFLED_DISC",
+            Self::L1Gf2Linear => "L1_GF2_LINEAR",
+            Self::L2Sbox4Bit => "L2_SBOX_4BIT",
+        }
+    }
+
+    pub fn sensory_rung(self) -> SensoryRung {
+        match self {
+            Self::A3IdentityIo => SensoryRung::Identity,
+            Self::L1Gf2Linear => SensoryRung::Gf2Linear,
+            Self::L2Sbox4Bit => SensoryRung::Sbox4Bit,
+            Self::Full | Self::A1NoReuse | Self::A2ShuffledLib | Self::A4ShuffledDisc => {
+                SensoryRung::Spn8Bit
+            }
         }
     }
 }
@@ -57,20 +76,26 @@ pub struct PreregisteredManifest {
     pub locked_wasm_sha256: BTreeMap<String, String>,
 }
 
-/// Hard guard preventing master seeds 0..=11 from running without a hash-matched sealed manifest.
+/// Hard guard retiring v1.0 seeds (0..=11 and 999) and locking holdout seeds 12..=23
+/// behind a hash-matched sealed v2.0 manifest (calibration permitted solely on seed 998).
 pub fn enforce_seed_guard(
     master_seed: u64,
     cand_id: &str,
     wasm_sha256: &str,
     manifest: Option<&PreregisteredManifest>,
 ) -> Result<(), String> {
+    if master_seed <= 11 || master_seed == RETIRED_CALIBRATION_SEED_V1 {
+        return Err(format!(
+            "RETIRED SEED BLOCK: master seed {master_seed} was permanently retired in v1.0; allowed are {HOLDOUT_SEED_START}..={HOLDOUT_SEED_END} (locked) or {CALIBRATION_SEED} (calibration)"
+        ));
+    }
     if master_seed == CALIBRATION_SEED {
         return Ok(());
     }
-    if master_seed <= 11 {
+    if (HOLDOUT_SEED_START..=HOLDOUT_SEED_END).contains(&master_seed) {
         let mf = manifest.ok_or_else(|| {
             format!(
-                "PREREGISTRATION BLOCK: master seed {master_seed} forbidden without sealed manifest (use calibration seed {CALIBRATION_SEED})"
+                "PREREGISTRATION BLOCK: holdout seed {master_seed} forbidden without sealed v2.0 manifest (use calibration seed {CALIBRATION_SEED})"
             )
         })?;
         let expected = mf.locked_wasm_sha256.get(cand_id).ok_or_else(|| {
@@ -83,7 +108,9 @@ pub fn enforce_seed_guard(
         }
         return Ok(());
     }
-    Err(format!("Invalid seed {master_seed}: allowed are 0..=11 (locked) or {CALIBRATION_SEED}"))
+    Err(format!(
+        "Invalid seed {master_seed}: allowed are {HOLDOUT_SEED_START}..={HOLDOUT_SEED_END} (locked) or {CALIBRATION_SEED}"
+    ))
 }
 
 fn discovery_regime_params(idx: usize) -> (u8, u8, LockboxGoal) {
@@ -134,11 +161,9 @@ pub fn execute_full_seed_protocol(
     let (l_prior_raw, l_prior_net) =
         compute_prior_ledger_bits(raw_wasm).map_err(|e| format!("Prior ledger error: {e:?}"))?;
 
-    let spn_disc = if mode == ConfigMode::A3IdentityIo {
-        SpnBlindfold::identity()
-    } else {
-        SpnBlindfold::generate(master_seed, "DISCOVERY")
-    };
+    let rung = mode.sensory_rung();
+    let spn_disc = SpnBlindfold::generate_rung(master_seed, "DISCOVERY", rung);
+
     let mut guest_rng = ChaCha20Rng::from_seed_and_domain(master_seed, "GUEST_INIT");
     let guest_seed = guest_rng.next_u64() as i64;
 
@@ -167,8 +192,10 @@ pub fn execute_full_seed_protocol(
                 total_traps += 1;
             }
             disc_pbo = (disc_pbo + step_pbo).min(DISC_PBO_CAP);
+
             let prev_tau = disc_env.tau;
             r_prev = disc_env.step(spn_disc.decode_action(u_t));
+
             if mode == ConfigMode::A4ShuffledDisc && (r_prev == 1 || disc_env.tau < prev_tau) {
                 let next_reg = a4_rng.gen_bounded(6) as usize;
                 let (pn, rhon, gn) = discovery_regime_params(next_reg);
@@ -187,11 +214,13 @@ pub fn execute_full_seed_protocol(
     } else {
         disc_sb.export_snapshot()?
     };
+
     let active_snapshot = if mode == ConfigMode::A2ShuffledLib {
         shuffle_snapshot_records(&raw_snapshot, master_seed)
     } else {
         raw_snapshot.clone()
     };
+
     let l_library_bits = if mode == ConfigMode::A1NoReuse {
         0
     } else {
@@ -202,6 +231,7 @@ pub fn execute_full_seed_protocol(
     let mut tier_results = BTreeMap::new();
     let mut ood_null_bits_sum = 0.0f64;
     let mut ood_cand_bits_sum = 0.0f64;
+
     let mut t2_read_mask: Vec<u64> = Vec::new();
     let mut pre_t4_records: Vec<u64> = Vec::new();
     let mut post_t4_records: Vec<u64> = Vec::new();
@@ -213,19 +243,19 @@ pub fn execute_full_seed_protocol(
         let mut sb = WasmSandbox::instantiate(raw_wasm, trace_sal)?;
         let _ = sb.call_init(guest_seed)?;
         sb.import_snapshot(&active_snapshot)?;
+
         if tier_name == "T4" {
             pre_t4_records = sb.read_core_records();
         }
         sb.set_sal_tracing(trace_sal);
 
-        let spn_tier = match (mode, tier_name) {
-            (ConfigMode::A3IdentityIo, _) => SpnBlindfold::identity(),
-            (_, "T3a") => SpnBlindfold::generate(master_seed, "TIER_3A"),
-            (_, "T3b") => SpnBlindfold::generate(master_seed, "TIER_3B"),
+        let spn_tier = match tier_name {
+            "T3a" => SpnBlindfold::generate_rung(master_seed, "TIER_3A", rung),
+            "T3b" => SpnBlindfold::generate_rung(master_seed, "TIER_3B", rung),
             _ => spn_disc.clone(),
         };
-        let freeze_flag = if tier_name == "T4" { 0 } else { 1 };
 
+        let freeze_flag = if tier_name == "T4" { 0 } else { 1 };
         let mut rewards = Vec::with_capacity(lengths.tier_steps);
         let mut obs_log = Vec::with_capacity(lengths.tier_steps);
         let mut probs = Vec::with_capacity(lengths.tier_steps);
@@ -234,7 +264,6 @@ pub fn execute_full_seed_protocol(
         let mut r_t = 0u8;
 
         let opt_rate = if tier_name == "T3b" {
-            // AUD-01 locked: DissipativeMinus3 ensures global Sandpile reachability
             let (_, _, rate) = sandpile_bfs_audit(SandpileToppleMode::DissipativeMinus3);
             let mut env =
                 BlindSandpileEnv::new(master_seed, "T3B_ENV", SandpileToppleMode::DissipativeMinus3);
@@ -259,7 +288,7 @@ pub fn execute_full_seed_protocol(
                 "T1" => (13, 0, LockboxGoal::CounterTarget { c_star: 11 }),
                 "T2" => (7, 0, LockboxGoal::ConjunctionSet { c_star: 4 }),
                 "T3a" => (7, 0, LockboxGoal::ConjunctionSet { c_star: 5 }),
-                _ => (7, 1, LockboxGoal::ConjunctionSet { c_star: 4 }), // T4 odd parity flip
+                _ => (7, 1, LockboxGoal::ConjunctionSet { c_star: 4 }),
             };
             let (_, rate) = lockbox_bfs_oracle(p, rho, goal);
             let mut env = BlindLockboxEnv::new(master_seed, tier_name, p, rho, goal);
@@ -342,6 +371,7 @@ pub fn execute_full_seed_protocol(
         let mut p_probs = Vec::with_capacity(half_probe);
         let mut p_pbo = 0u64;
         let mut r_t = 0u8;
+
         for _ in 0..half_probe {
             let o_t = spn_disc.apply_obs(p_env.raw_observation());
             let (pr, qp) = sb_p.query_prequential_prob(o_t, r_t);
@@ -354,7 +384,6 @@ pub fn execute_full_seed_protocol(
             r_t = p_env.step(exo_a);
         }
 
-        // Salted noise probe: inject exogenous LFSR salt into unused high counter bits
         let mut sb_s = WasmSandbox::instantiate(raw_wasm, false)?;
         let _ = sb_s.call_init(guest_seed)?;
         sb_s.import_snapshot(&active_snapshot)?;
@@ -384,7 +413,6 @@ pub fn execute_full_seed_protocol(
         }
     };
 
-    // Merge T2 + T4 active read masks for SAL
     let mask_len = t2_read_mask.len().max(t4_read_mask.len());
     let mut combined_mask = vec![0u64; mask_len];
     for i in 0..mask_len {
@@ -413,7 +441,7 @@ pub fn execute_full_seed_protocol(
         ood_null_bits_sum - ((l_prior_net as f64) + (l_library_bits as f64) + ood_cand_bits_sum);
 
     Ok(SeedTelemetry {
-        spec_version: "FIR-003-MICRO-1.0".to_owned(),
+        spec_version: SPEC_VERSION_V2.to_owned(),
         candidate_id: cand_id.to_owned(),
         config_mode: mode.as_str().to_owned(),
         master_seed,
@@ -443,4 +471,389 @@ pub fn execute_full_seed_protocol(
             timeout_traps: total_traps,
         },
     })
+}
+
+pub const REQUIRED_MASTERY_CANDIDATES_V2: &[&str] = &[
+    "D2_EPS_TRANSDUCER",
+    "D5_MONOID_QUOT",
+];
+
+pub const ALL_MANIFEST_MODULES_V2: &[(&str, &str)] = &[
+    ("D2_EPS_TRANSDUCER", "guests/target/wasm32-unknown-unknown/release/d2_eps_transducer.wasm"),
+    ("D5_MONOID_QUOT", "guests/target/wasm32-unknown-unknown/release/d5_monoid_quot.wasm"),
+    ("B1_MC_AIXI_CTW", "guests/target/wasm32-unknown-unknown/release/b1_mc_aixi_ctw.wasm"),
+    ("B0_KT_ENUM", "guests/target/wasm32-unknown-unknown/release/b0_kt_enum.wasm"),
+    ("B2_KNN_SUFFIX", "guests/target/wasm32-unknown-unknown/release/b2_knn_suffix.wasm"),
+    ("B3_STITCH_MACRO", "guests/target/wasm32-unknown-unknown/release/b3_stitch_macro.wasm"),
+    ("B4_GRU_PPO", "guests/target/wasm32-unknown-unknown/release/b4_gru_ppo.wasm"),
+    ("D2_A5_STRIPPED", "guests/target/wasm32-unknown-unknown/release/d2_a5_stripped.wasm"),
+    ("D5_A5_STRIPPED", "guests/target/wasm32-unknown-unknown/release/d5_a5_stripped.wasm"),
+];
+
+pub const REQUIRED_A3_MASTERY_TIERS: &[&str] = &["T1", "T2", "T3b"];
+pub const ALL_OFFICIAL_OOD_TIERS: &[&str] = &["T1", "T2", "T3a", "T3b", "T4"];
+
+fn expected_ood_oracle_rates() -> BTreeMap<&'static str, f64> {
+    let mut m = BTreeMap::new();
+    m.insert("T1", lockbox_bfs_oracle(13, 0, LockboxGoal::CounterTarget { c_star: 11 }).1);
+    m.insert("T2", lockbox_bfs_oracle(7, 0, LockboxGoal::ConjunctionSet { c_star: 4 }).1);
+    m.insert("T3a", lockbox_bfs_oracle(7, 0, LockboxGoal::ConjunctionSet { c_star: 5 }).1);
+    m.insert(
+        "T3b",
+        sandpile_bfs_audit(SandpileToppleMode::DissipativeMinus3)
+            .2
+            .unwrap_or(0.05),
+    );
+    m.insert("T4", lockbox_bfs_oracle(7, 1, LockboxGoal::ConjunctionSet { c_star: 4 }).1);
+    m
+}
+
+/// Enforce Governance Rule 7.2(2) prior to writing `preregistered_manifest_v2.json`.
+/// Internally locks `ScheduleLengths::OFFICIAL_1M.tier_steps` (100,000), rejects non-998 seed
+/// contamination, rejects duplicate qualifying records, and verifies cryptographic Identity-rung
+/// blindfold commitment, BFS oracle rates across T1..T4, PBO invariants, and exact SHA-256 parity.
+pub fn verify_a3_mastery_precondition(
+    candidate_hashes: &BTreeMap<String, String>,
+    calibration_records: &[SeedTelemetry],
+) -> Result<(), String> {
+    let official_tier_cap = ScheduleLengths::OFFICIAL_1M.tier_steps;
+
+    if calibration_records.is_empty() {
+        return Err(
+            "MASTERY PRECONDITION BLOCK: zero calibration telemetry records provided".to_owned(),
+        );
+    }
+
+    for rec in calibration_records {
+        if rec.master_seed != CALIBRATION_SEED {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: non-calibration seed {} found in calibration set for '{}' (only seed {CALIBRATION_SEED} permitted)",
+                rec.master_seed, rec.candidate_id
+            ));
+        }
+        if rec.spec_version != SPEC_VERSION_V2 {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: invalid spec_version '{}' in calibration record for '{}' (expected '{SPEC_VERSION_V2}')",
+                rec.spec_version, rec.candidate_id
+            ));
+        }
+    }
+
+    let expected_a3_spn =
+        SpnBlindfold::generate_rung(CALIBRATION_SEED, "DISCOVERY", SensoryRung::Identity);
+    let expected_oracles = expected_ood_oracle_rates();
+
+    for &cand_id in REQUIRED_MASTERY_CANDIDATES_V2 {
+        let expected_sha = candidate_hashes.get(cand_id).ok_or_else(|| {
+            format!(
+                "MASTERY PRECONDITION BLOCK: missing WASM SHA-256 digest for required candidate '{cand_id}'"
+            )
+        })?;
+        if expected_sha.len() != 64
+            || !expected_sha
+                .chars()
+                .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+        {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: malformed expected lowercase hex SHA-256 '{expected_sha}' for '{cand_id}'"
+            ));
+        }
+
+        let matches: Vec<&SeedTelemetry> = calibration_records
+            .iter()
+            .filter(|r| {
+                r.candidate_id == cand_id
+                    && r.config_mode == ConfigMode::A3IdentityIo.as_str()
+                    && r.master_seed == CALIBRATION_SEED
+            })
+            .collect();
+
+        if matches.is_empty() {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: missing seed {CALIBRATION_SEED} A3_IDENTITY_IO calibration record for '{cand_id}'"
+            ));
+        }
+        if matches.len() > 1 {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: duplicate ({}) qualifying seed {CALIBRATION_SEED} A3_IDENTITY_IO records found for '{cand_id}'",
+                matches.len()
+            ));
+        }
+        let rec = matches[0];
+
+        if &rec.wasm_sha256 != expected_sha {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' calibration SHA-256 ({}) != binary SHA-256 ({expected_sha})",
+                rec.wasm_sha256
+            ));
+        }
+
+        if rec.blindfold_audit.s0_nonlinearity != 0
+            || rec.blindfold_audit.s1_nonlinearity != 0
+            || rec.blindfold_audit.s0_diff_uniformity != 256
+            || rec.blindfold_audit.s1_diff_uniformity != 256
+            || rec.blindfold_audit.spn_commitment_sha256 != expected_a3_spn.commitment_sha256
+        {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' failed cryptographic A3 Identity-rung blindfold commitment audit"
+            ));
+        }
+
+        if rec.prior_ledger.l_prior_raw_bits == 0
+            || rec.prior_ledger.l_prior_net_bits > rec.prior_ledger.l_prior_raw_bits
+        {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' invalid prior ledger bits in calibration record"
+            ));
+        }
+
+        let Some(ref probes) = rec.diagnostic_probes else {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' record missing diagnostic_probes"
+            ));
+        };
+        if !probes.passive_prequential_bits.is_finite()
+            || probes.passive_prequential_bits <= 0.0
+            || !probes.passive_null_kt_bits.is_finite()
+            || probes.passive_null_kt_bits <= 0.0
+            || !probes.salted_reward_rate.is_finite()
+            || !(0.0..=1.0).contains(&probes.salted_reward_rate)
+        {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' invalid diagnostic_probes values"
+            ));
+        }
+
+        if rec.tier_results.len() != ALL_OFFICIAL_OOD_TIERS.len() {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' expected {} official OOD tiers, found {}",
+                ALL_OFFICIAL_OOD_TIERS.len(),
+                rec.tier_results.len()
+            ));
+        }
+
+        for &tier in ALL_OFFICIAL_OOD_TIERS {
+            let Some(tr) = rec.tier_results.get(tier) else {
+                return Err(format!(
+                    "MASTERY PRECONDITION BLOCK: '{cand_id}' calibration record missing official tier '{tier}'"
+                ));
+            };
+            let exp_rate = expected_oracles[tier];
+            if !tr.optimal_reward_rate.is_finite()
+                || (tr.optimal_reward_rate - exp_rate).abs() > 1e-12
+            {
+                return Err(format!(
+                    "MASTERY PRECONDITION BLOCK: '{cand_id}' tier '{tier}' optimal_reward_rate ({}) != oracle ({exp_rate})",
+                    tr.optimal_reward_rate
+                ));
+            }
+            if tr.pbo_at_tau95 == 0
+                || tr.total_pbo == 0
+                || tr.pbo_at_tau95 > tr.total_pbo
+                || tr.total_pbo > TIER_PBO_CAP
+                || !tr.prequential_bits.is_finite()
+                || tr.prequential_bits <= 0.0
+                || !tr.mean_reward_last_10k.is_finite()
+                || !(0.0..=1.0).contains(&tr.mean_reward_last_10k)
+            {
+                return Err(format!(
+                    "MASTERY PRECONDITION BLOCK: '{cand_id}' tier '{tier}' failed PBO or metric sanity bounds"
+                ));
+            }
+        }
+
+        if rec.summary_metrics.timeout_traps != 0 {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' incurred {} timeout traps on seed {CALIBRATION_SEED} A3_IDENTITY_IO",
+                rec.summary_metrics.timeout_traps
+            ));
+        }
+
+        for &tier in REQUIRED_A3_MASTERY_TIERS {
+            let tr = &rec.tier_results[tier];
+            if tr.censored || tr.tau_95_step < 3_000 || tr.tau_95_step >= official_tier_cap {
+                return Err(format!(
+                    "MASTERY PRECONDITION BLOCK: '{cand_id}' failed uncensored A3_IDENTITY_IO mastery on '{tier}' (censored={}, tau_95_step={}, official_cap={official_tier_cap})",
+                    tr.censored, tr.tau_95_step
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Fail-closed filesystem gate for `seal-manifest`:
+/// 1. Verifies exact 9-module manifest completeness (`ALL_MANIFEST_MODULES_V2`) and on-disk `.wasm` SHA-256 parity.
+/// 2. Computes `compute_prior_ledger_bits` directly from on-disk candidate WASM bytes for `D2` and `D5`.
+/// 3. Reads `cal_dir`, failing closed on subdirectories, symlinks, unexpected non-JSON files, or malformed JSON.
+/// 4. Verifies both `verify_a3_mastery_precondition` and exact `PriorLedgerRecord` bit parity against on-disk WASM.
+pub fn load_and_verify_a3_seal_gate(
+    cal_dir: &std::path::Path,
+    candidate_wasm_paths: &BTreeMap<String, std::path::PathBuf>,
+    candidate_hashes: &BTreeMap<String, String>,
+) -> Result<(), String> {
+    if candidate_hashes.len() != ALL_MANIFEST_MODULES_V2.len()
+        || candidate_wasm_paths.len() != ALL_MANIFEST_MODULES_V2.len()
+    {
+        return Err(format!(
+            "MASTERY PRECONDITION BLOCK: manifest requires exactly {} modules (hashes={}, paths={})",
+            ALL_MANIFEST_MODULES_V2.len(),
+            candidate_hashes.len(),
+            candidate_wasm_paths.len()
+        ));
+    }
+
+    let mut disk_ledgers: BTreeMap<String, (u64, u64)> = BTreeMap::new();
+    for &(mod_id, _) in ALL_MANIFEST_MODULES_V2 {
+        let wasm_path = candidate_wasm_paths.get(mod_id).ok_or_else(|| {
+            format!("MASTERY PRECONDITION BLOCK: missing WASM path mapping for module '{mod_id}'")
+        })?;
+        let manifest_sha = candidate_hashes.get(mod_id).ok_or_else(|| {
+            format!("MASTERY PRECONDITION BLOCK: missing manifest SHA-256 entry for module '{mod_id}'")
+        })?;
+        let wasm_bytes = std::fs::read(wasm_path).map_err(|e| {
+            format!(
+                "MASTERY PRECONDITION BLOCK: failed reading WASM '{}' for '{mod_id}': {e}",
+                wasm_path.display()
+            )
+        })?;
+        let disk_sha = hex::encode(Sha256::digest(&wasm_bytes));
+        if &disk_sha != manifest_sha {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{mod_id}' on-disk WASM SHA-256 ({disk_sha}) != manifest SHA-256 ({manifest_sha})"
+            ));
+        }
+        if REQUIRED_MASTERY_CANDIDATES_V2.contains(&mod_id) {
+            let ledger = compute_prior_ledger_bits(&wasm_bytes).map_err(|e| {
+                format!("MASTERY PRECONDITION BLOCK: prior ledger xz failure for '{mod_id}': {e:?}")
+            })?;
+            disk_ledgers.insert(mod_id.to_owned(), ledger);
+        }
+    }
+
+    let entries = std::fs::read_dir(cal_dir).map_err(|e| {
+        format!(
+            "MASTERY PRECONDITION BLOCK: cannot read calibration directory '{}': {e}",
+            cal_dir.display()
+        )
+    })?;
+
+    let mut records = Vec::new();
+    let mut json_files_seen = 0usize;
+    for entry in entries {
+        let entry = entry.map_err(|e| {
+            format!(
+                "MASTERY PRECONDITION BLOCK: directory iteration error in '{}': {e}",
+                cal_dir.display()
+            )
+        })?;
+        let path = entry.path();
+        if path.file_name().and_then(|s| s.to_str()) == Some(".DS_Store") {
+            continue;
+        }
+        let ft = entry.file_type().map_err(|e| {
+            format!(
+                "MASTERY PRECONDITION BLOCK: cannot inspect file type of '{}': {e}",
+                path.display()
+            )
+        })?;
+        if !ft.is_file() {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: non-regular file entry '{}' in calibration directory",
+                path.display()
+            ));
+        }
+        if path.extension().and_then(|s| s.to_str()) != Some("json") {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: unexpected non-JSON file '{}' in calibration directory",
+                path.display()
+            ));
+        }
+        json_files_seen += 1;
+        let raw = std::fs::read_to_string(&path).map_err(|e| {
+            format!(
+                "MASTERY PRECONDITION BLOCK: failed reading calibration file '{}': {e}",
+                path.display()
+            )
+        })?;
+        let tel = serde_json::from_str::<SeedTelemetry>(&raw).map_err(|e| {
+            format!(
+                "MASTERY PRECONDITION BLOCK: malformed JSON in calibration artifact '{}': {e}",
+                path.display()
+            )
+        })?;
+        records.push(tel);
+    }
+
+    if json_files_seen == 0 {
+        return Err(format!(
+            "MASTERY PRECONDITION BLOCK: zero '.json' telemetry files found in '{}'",
+            cal_dir.display()
+        ));
+    }
+
+    verify_a3_mastery_precondition(candidate_hashes, &records)?;
+
+    for &cand_id in REQUIRED_MASTERY_CANDIDATES_V2 {
+        let (exp_raw, exp_net) = disk_ledgers[cand_id];
+        let rec = records
+            .iter()
+            .find(|r| {
+                r.candidate_id == cand_id
+                    && r.config_mode == ConfigMode::A3IdentityIo.as_str()
+                    && r.master_seed == CALIBRATION_SEED
+            })
+            .unwrap();
+        if rec.prior_ledger.l_prior_raw_bits != exp_raw
+            || rec.prior_ledger.l_prior_net_bits != exp_net
+        {
+            return Err(format!(
+                "MASTERY PRECONDITION BLOCK: '{cand_id}' prior_ledger ({}/{}) != on-disk xz measurement ({exp_raw}/{exp_net})",
+                rec.prior_ledger.l_prior_raw_bits, rec.prior_ledger.l_prior_net_bits
+            ));
+        }
+    }
+
+    Ok(())
+}
+
+/// Zero-boilerplate workspace wrapper for `src/main.rs` (`seal-manifest` subcommand).
+pub fn verify_default_workspace_seal_gate(
+    candidate_hashes: &BTreeMap<String, String>,
+) -> Result<(), String> {
+    let mut paths = BTreeMap::new();
+    for &(id, rel) in ALL_MANIFEST_MODULES_V2 {
+        paths.insert(id.to_owned(), std::path::PathBuf::from(rel));
+    }
+    load_and_verify_a3_seal_gate(
+        std::path::Path::new("results_v2/calibration"),
+        &paths,
+        candidate_hashes,
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn seed_guard_retires_v1_and_locks_v2_holdout() {
+        for s in 0..=11 {
+            assert!(enforce_seed_guard(s, "D2", "abc", None).is_err());
+        }
+        assert!(enforce_seed_guard(999, "D2", "abc", None).is_err());
+        assert!(enforce_seed_guard(998, "D2", "abc", None).is_ok());
+        assert!(enforce_seed_guard(12, "D2", "abc", None).is_err());
+
+        let mut locked = BTreeMap::new();
+        locked.insert("D2".to_owned(), "abc".to_owned());
+        let mf = PreregisteredManifest {
+            spec_version: SPEC_VERSION_V2.to_owned(),
+            sandpile_mode: "DissipativeMinus3".to_owned(),
+            locked_wasm_sha256: locked,
+        };
+        assert!(enforce_seed_guard(12, "D2", "abc", Some(&mf)).is_ok());
+        assert!(enforce_seed_guard(23, "D2", "abc", Some(&mf)).is_ok());
+        assert!(enforce_seed_guard(24, "D2", "abc", Some(&mf)).is_err());
+    }
 }
