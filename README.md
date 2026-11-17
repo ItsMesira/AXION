@@ -1,5 +1,6 @@
 This readme will only contain the documents for AXION - FIR003
 For AXION LGS Refer to The folder AXION - LGS.
+View offical Progress bar until functional Self-Learning Artifical intelligent At the bottom of this readme.
 # AXION-Micro (`FIR-003-MVP`)
 
 **Preregistered Falsification Benchmark for Minimal-Prior Causal Abstraction Discovery**
@@ -236,3 +237,88 @@ If you extend this repository (for example, `v2.0-prior-ladder` testing factored
 1. Keep tag `v1.0-falsified` immutable as the permanent record of `FIR-003-MICRO-1.0`.
 2. **Never evaluate new binaries on retired master seeds $0\dots 11$.**
 3. Calibrate mechanical execution and unblindfolded `A3` sanity checks exclusively on throwaway seed **`998`**, seal a new `preregistered_manifest_v2.json`, and execute blind evaluation once on fresh holdout seeds **`12..23`**.
+
+# AXION — Autonomous Abstraction Discovery Tracker (`progress.md`)
+
+> **Mission:** Build and empirically validate a minimal-prior, self-learning discrete discovery engine capable of untangling cryptographically scrambled sensorimotor streams, amortizing its own implementation bit-length in a Prior Ledger, and achieving compositional out-of-distribution control under strict virtual gate-count metering.
+
+---
+
+Progress Bar -> until self learning AI
+
+```text
+AXION CORE READINESS  [███████████░░░░░░░░░]  56%  —  Architecture Audited (v2.1), Guests Pending
+```
+
+| Milestone Tier | Weight | Earned | Status |
+|:---|---:|---:|:---|
+| **1. Anti-Smuggling Protocol & Metered Sandbox** | `20%` | `20%` | `SEALED` |
+| **2. Falsification Loop & Root-Cause Diagnostics (`v1.0`)** | `15%` | `15%` | `COMPLETE` |
+| **3. Sensory Prior-Ladder & Censoring-Safe Harness (`v2.0`)** | `15%` | `14%` | `15/15 GREEN (Uncommitted)` |
+| **4. Audited Self-Learning Guest Architecture (`v2.1` Spec)** | `15%` | `7%` | `DESIGN LOCKED (Code 0%)` |
+| **5. Calibration & Uncensored `A3` Mastery (`Seed 998`)** | `15%` | `0%` | `LOCKED` |
+| **6. Blind Holdout Survival (`Seeds 12..23`, All 6 Gates)** | `20%` | `0%` | `UNPROVEN` |
+| **Total Functional Readiness** | **`100%`** | **`56%`** | **`ACTIVE: PHASE 0 -> PHASE A`** |
+
+*Epistemic Note: In accordance with AXION experimental governance, percentages above `56%` cannot be claimed by code completion alone—the final `35%` unlocks strictly upon executable mastery on seed `998` and statistical survival across all six intersection-union kill gates on blind holdout seeds `12..23`.*
+
+---
+
+## Subsystem Progress Bars
+
+```text
+[1] Cryptographic Environments & Oracles   [████████████████████] 100%  Lockbox-16 + Sandpile-16 (DissipativeMinus3)
+[2] Deterministic WASM PBO & SAL Meter     [████████████████████] 100%  Bytecode gate-counter, rollback, load-masks
+[3] Statistical & Ablation Engine          [███████████████████░]  95%  Pratt Wilcoxon, Walsh CI, A1-A5 + Ladder
+[4] v1.0 Baseline & Post-Mortem Audit      [████████████████████] 100%  228/228 runs archived; 6 code bugs isolated
+[5] v2.1 Blueprint & Bytecode PBO Audit    [████████████████████] 100%  Wire-cov 2-opt, UF quotient, Dirichlet prior
+[6] v2.1 #![no_std] WASM Candidate Code    [░░░░░░░░░░░░░░░░░░░░]   0%  D2_V2, D5_V2, B1_V2, A5_V2 not yet written
+[7] Seed 998 Ladder Calibration            [░░░░░░░░░░░░░░░░░░░░]   0%  Awaiting T1, T2, T3b uncensored A3 mastery
+[8] Holdout Campaign (300 Runs, 12..23)    [░░░░░░░░░░░░░░░░░░░░]   0%  Blocked until preregistered_manifest_v2.json
+```
+
+---
+
+## Capability Breakdown: What Works Today vs. What Remains
+
+### Unlocked & Verified (`56%`)
+* **Zero-Smuggling Physics & Cryptographic Bus (`20% / 20%`):**
+  * `Blind-Lockbox-16` ($\mathbb{Z}_p \times \text{Latch}_{16} \times \text{LFSR}_{63}$) and `Blind-Sandpile-16` (`DissipativeMinus3`, $324$ stable states, exact oracle $\bar{r}^* = 0.194696$, $d^* = 7$).
+  * 4-rung Sensory Prior-Ladder (`Identity`, `GF(2)` affine, `4-bit` S-box, `8-bit` SPN with $\text{NL} \ge 96, \Delta \le 12$ and wire permutation $\pi_{\text{out}}$).
+  * Opcode-instrumented WASM 1.0 virtual gate-count meter (`500,000` PBO/step watchdog, $10^{10}$ tier cap, LZMA1 Prior Ledger against `B_null = 936` bits, host-side `__trace_load` SAL bitmasks).
+* **Empirical Falsification & Exact Bug Isolation (`15% / 15%`):**
+  * `v1.0` 228-run blind campaign executed (`0` traps) and formally archived (`OUTCOME D`).
+  * Isolated all mechanism failures directly to source lines: reflecting $\pm 1$ nibble random walk (`+1.69M` bits penalty), $\pi_{\text{out}}$ cross-byte mixing, $8$-state pigeonhole collapse vs. $16$-state Thue–Morse parity latch, $H \in \{2,3\} < d^*=7$ horizon trap, fixed $\varepsilon = 1/16$ mastery ceiling, and `reward == 1` reset-teleport corruption.
+* **v2.0 Protocol & Audited `v2.1` Mathematical Blueprint (`21% / 30%`):**
+  * Censoring-safe Kill 3 margin, holdout seed guard (`998` calibration / `12..23` locked), and `15/15` harness test suite passing.
+  * Audited `v2.1` design: `232`-PBO/step `scatter_lo`/`scatter_hi` wire-coherence unpermuter, null-action Union-Find sensory quotient (`count >= 2`), strictly normalized sub-unitary `Q24` prequential PMF, counter-free `[u64; CORE_LEN]` SAL records, and $N_{\text{prior}} = 12$ Dirichlet transition priors satisfying `Kill 1a`, `Kill 4`, `T1` ($p: 7 \to 13$), and `T3b` without artificial step timers.
+
+---
+
+### Locked Gates Ahead (`44%` Remaining to Functional Self-Learning AI)
+
+```text
+PHASE 0: Repo Hygiene       [░░░░░░░░░░]  +1%  Commit v2.0 harness delta, tag v1.0-results on f48a6a5
+PHASE A: Guest Rewrites     [░░░░░░░░░░]  +8%  Implement D2_V2, D5_V2, B1_V2, D2_A5_V2, D5_A5_V2 (<100k avg PBO)
+PHASE B: Seed 998 Mastery   [░░░░░░░░░░] +15%  0 traps + uncensored tau_0.95 < 100k on A3 (T1, T2, T3b)
+PHASE C: Manifest Freeze    [░░░░░░░░░░]  +2%  Seal preregistered_manifest_v2.json & tag v2.0-preregistered
+PHASE D: Blind 300-Run Test [░░░░░░░░░░] +18%  Survive Kill Gates 1a, 1b, 2, 3, 4, 5 on seeds 12..23
+```
+
+#### The Six Scientific Survival Gates (Final `18%` Unlock Criteria)
+1. **Kill 1a (Compositional Acceleration):** $\hat{\theta}_{\text{HL}}(\text{SCG}_{T2}) \ge 3.0\times$ and $\hat{\theta}_{\text{HL}}(\text{SCG}_{T2/3}) \ge 2.0\times$.
+2. **Kill 1b (Universal Predictor Margin):** Beat `B1_V2` (`MC-AIXI-CTW`) sample complexity by $\ge 1.5\times$ on `T2`/`T3a`.
+3. **Kill 2 (Net Algorithmic Compression):** Amortize full WASM implementation + snapshot bits ($\hat{\theta}_{\text{HL}}(\Delta K_{\text{net}}) > 0$ bits).
+4. **Kill 3 (Cryptographic Blindfold Resilience):** Retain $\ge 75\%$ of unblindfolded `A3` acceleration under `Spn8Bit` with zero censoring loopholes.
+5. **Kill 4 (Causal Library Necessity):** `A2_SHUFFLED_LIB` (`w ^ mask`) retains $< 60\%$ of `FULL` sample-complexity gain.
+6. **Kill 5 (Surgical Structural Locality):** Achieve T4 rule-flip mastery ($\rho: 0 \to 1$) with Hungarian-aligned $\text{SAL} > 0.50$ (target $\ge 0.75$).
+
+---
+
+## Beyond `FIR-003-Micro` (Long-Horizon AXION Program Scale)
+
+```text
+Tier-Small  (AXION-Micro, 10^6 steps, 10^11 PBOs)   [███████████░░░░░░░░░]  56%  <-- YOU ARE HERE
+Tier-Medium (Dual-Substrate, 5x10^7 steps, 10^14)   [░░░░░░░░░░░░░░░░░░░░]   0%  Register vs. Combinator Gate
+Tier-Large  (Open-Ended Autonomous Abstraction)     [░░░░░░░░░░░░░░░░░░░░]   0%  Unbounded Compositional Synthesis
+```
