@@ -196,18 +196,23 @@ fn t12_master_seed_preregistration_lock_guard() {
 fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
     use axion_micro_harness::blindfold::{SensoryRung, SpnBlindfold};
     use axion_micro_harness::campaign::{
-        load_and_verify_a3_seal_gate, verify_a3_mastery_precondition, ALL_MANIFEST_MODULES_V2,
-        ALL_OFFICIAL_OOD_TIERS, CALIBRATION_SEED, SPEC_VERSION_V2,
+        expected_ood_oracle_rates, load_and_verify_a3_seal_gate, resolve_sandpile_oracle_rate,
+        verify_a3_mastery_precondition, ALL_MANIFEST_MODULES_V2, ALL_OFFICIAL_OOD_TIERS,
+        CALIBRATION_SEED, EXPECTED_CALIBRATION_INVENTORY_V2, SPEC_VERSION_V2,
     };
-    use axion_micro_harness::env::{
-        lockbox_bfs_oracle, sandpile_bfs_audit, LockboxGoal, SandpileToppleMode,
-    };
+    use axion_micro_harness::env::{lockbox_bfs_oracle, LockboxGoal, SandpileToppleMode};
     use axion_micro_harness::metrics::{
         BlindfoldAuditRecord, DiagnosticProbeRecord, PriorLedgerRecord, SeedTelemetry,
         SummaryMetricsRecord, TierResultRecord,
     };
     use axion_micro_harness::pbo_meter::{build_null_reference_wasm, compute_prior_ledger_bits};
     use sha2::{Digest, Sha256};
+
+    assert_eq!(EXPECTED_CALIBRATION_INVENTORY_V2.len(), 2);
+
+    // 1. Oracle fail-closed check: unreachable SpecLiteralMinus2 fails closed (zero fallback)
+    assert!(resolve_sandpile_oracle_rate(SandpileToppleMode::SpecLiteralMinus2).is_err());
+    let oracle_map = expected_ood_oracle_rates().expect("official OOD oracles must resolve");
 
     let tmp = std::env::temp_dir().join(format!("axion_t13_seal_gate_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
@@ -216,7 +221,6 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
     std::fs::create_dir_all(&wasm_dir).expect("create wasm temp dir");
     std::fs::create_dir_all(&cal_dir).expect("create cal temp dir");
 
-    // Build 9 valid MVP WASM binaries (distinct custom section tag per module) and record exact xz ledgers
     let base_null = build_null_reference_wasm();
     let mut hashes: BTreeMap<String, String> = BTreeMap::new();
     let mut wasm_paths: BTreeMap<String, std::path::PathBuf> = BTreeMap::new();
@@ -224,7 +228,6 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
 
     for (idx, &(mod_id, _)) in ALL_MANIFEST_MODULES_V2.iter().enumerate() {
         let mut bytes = base_null.clone();
-        // Append valid WASM custom section (id = 0x00, payload = [1, idx]) so each binary has a unique SHA-256
         bytes.extend_from_slice(&[0x00, 0x03, 0x01, b'm', idx as u8]);
         let sha = hex::encode(Sha256::digest(&bytes));
         let ledger = compute_prior_ledger_bits(&bytes).expect("compute xz prior ledger");
@@ -235,7 +238,6 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
         ledgers.insert(mod_id.to_owned(), ledger);
     }
 
-    // Consume top-level `PreregisteredManifest` & `enforce_seed_guard` imports cleanly (0 warnings)
     let mf = PreregisteredManifest {
         spec_version: SPEC_VERSION_V2.to_owned(),
         sandpile_mode: "DissipativeMinus3".to_owned(),
@@ -250,18 +252,6 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
         SpnBlindfold::generate_rung(CALIBRATION_SEED, "DISCOVERY", SensoryRung::Identity)
             .commitment_sha256;
 
-    let oracle_for = |tier: &str| -> f64 {
-        match tier {
-            "T1" => lockbox_bfs_oracle(13, 0, LockboxGoal::CounterTarget { c_star: 11 }).1,
-            "T2" => lockbox_bfs_oracle(7, 0, LockboxGoal::ConjunctionSet { c_star: 4 }).1,
-            "T3a" => lockbox_bfs_oracle(7, 0, LockboxGoal::ConjunctionSet { c_star: 5 }).1,
-            "T3b" => sandpile_bfs_audit(SandpileToppleMode::DissipativeMinus3)
-                .2
-                .unwrap_or(0.05),
-            _ => lockbox_bfs_oracle(7, 1, LockboxGoal::ConjunctionSet { c_star: 4 }).1,
-        }
-    };
-
     let mk_rec = |cand: &str, seed: u64, mode: &str, traps: u64, t2_tau: usize, t2_cens: bool| {
         let mut tiers = BTreeMap::new();
         for &t in ALL_OFFICIAL_OOD_TIERS {
@@ -275,17 +265,24 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
                     total_pbo: 5_000_000_000,
                     prequential_bits: 800_000.0,
                     mean_reward_last_10k: 0.25,
-                    optimal_reward_rate: oracle_for(t),
+                    optimal_reward_rate: oracle_map[t],
                 },
             );
         }
-        let (l_raw, l_net) = ledgers[cand];
+        let (l_raw, l_net) = ledgers
+            .get(cand)
+            .copied()
+            .unwrap_or((14_728, 13_792));
+        let sha = hashes
+            .get(cand)
+            .cloned()
+            .unwrap_or_else(|| hashes["D2_EPS_TRANSDUCER"].clone());
         SeedTelemetry {
             spec_version: SPEC_VERSION_V2.to_owned(),
             candidate_id: cand.to_owned(),
             config_mode: mode.to_owned(),
             master_seed: seed,
-            wasm_sha256: hashes[cand].clone(),
+            wasm_sha256: sha,
             prior_ledger: PriorLedgerRecord {
                 l_prior_raw_bits: l_raw,
                 l_prior_net_bits: l_net,
@@ -317,6 +314,12 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
         }
     };
 
+    // Sanity check lockbox oracle helper stays aligned
+    assert_eq!(
+        oracle_map["T2"],
+        lockbox_bfs_oracle(7, 0, LockboxGoal::ConjunctionSet { c_star: 4 }).1
+    );
+
     let valid_d2 = mk_rec(
         "D2_EPS_TRANSDUCER",
         CALIBRATION_SEED,
@@ -334,13 +337,14 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
         false,
     );
 
-    // 1. Valid records pass
+    // 2. Valid exact 2-record inventory passes
     assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), valid_d5.clone()]).is_ok());
 
-    // 2. Empty slice rejected
+    // 3. Empty slice rejected
     assert!(verify_a3_mastery_precondition(&hashes, &[]).is_err());
 
-    // 3. Duplicate qualifying records rejected
+    // 4. Duplicate qualifying records rejected (both len == 2 and len == 3)
+    assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), valid_d2.clone()]).is_err());
     assert!(
         verify_a3_mastery_precondition(
             &hashes,
@@ -349,21 +353,150 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
         .is_err()
     );
 
-    // 4. Non-calibration seed contamination rejected
-    let bad_seed = mk_rec(
-        "B1_MC_AIXI_CTW",
+    // 5. Wrong seed rejected
+    let wrong_seed = mk_rec(
+        "D5_MONOID_QUOT",
         999,
         ConfigMode::A3IdentityIo.as_str(),
         0,
-        5_000,
+        6_200,
         false,
     );
+    assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), wrong_seed]).is_err());
+
+    // 6. Wrong spec_version rejected
+    let mut wrong_spec = valid_d2.clone();
+    wrong_spec.spec_version = "FIR-003-MICRO-1.0".to_owned();
+    assert!(verify_a3_mastery_precondition(&hashes, &[wrong_spec, valid_d5.clone()]).is_err());
+
+    // 7. Unexpected candidate IDs rejected (both replacement and extra record)
+    let unexp_cand_b1 = mk_rec(
+        "B1_MC_AIXI_CTW",
+        CALIBRATION_SEED,
+        ConfigMode::A3IdentityIo.as_str(),
+        0,
+        5_500,
+        false,
+    );
+    let unexp_cand_unknown = mk_rec(
+        "ROGUE_CANDIDATE",
+        CALIBRATION_SEED,
+        ConfigMode::A3IdentityIo.as_str(),
+        0,
+        5_500,
+        false,
+    );
+    assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), unexp_cand_b1.clone()]).is_err());
+    assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), unexp_cand_unknown]).is_err());
     assert!(
-        verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), valid_d5.clone(), bad_seed])
+        verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), valid_d5.clone(), unexp_cand_b1])
             .is_err()
     );
 
-    // 5. Official 100,000-step mastery cap enforced internally
+    // 8. Unexpected configuration modes rejected (both replacement and extra record)
+    let unexp_mode_full = mk_rec(
+        "D5_MONOID_QUOT",
+        CALIBRATION_SEED,
+        ConfigMode::Full.as_str(),
+        0,
+        6_200,
+        false,
+    );
+    let unexp_mode_bogus = mk_rec("D5_MONOID_QUOT", CALIBRATION_SEED, "BOGUS_MODE", 0, 6_200, false);
+    assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), unexp_mode_full.clone()]).is_err());
+    assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), unexp_mode_bogus]).is_err());
+    assert!(
+        verify_a3_mastery_precondition(
+            &hashes,
+            &[valid_d2.clone(), valid_d5.clone(), unexp_mode_full]
+        )
+        .is_err()
+    );
+
+    // 9. Missing OOD tier rejected (4 tiers)
+    let mut missing_tier = valid_d2.clone();
+    missing_tier.tier_results.remove("T4");
+    assert!(verify_a3_mastery_precondition(&hashes, &[missing_tier, valid_d5.clone()]).is_err());
+
+    // 10. Extra OOD tier rejected (6 tiers) AND 5-tier key substitution ("T4" -> "T_EXTRA") rejected
+    let mut extra_tier = valid_d2.clone();
+    let sample_tr = extra_tier.tier_results["T2"].clone();
+    extra_tier.tier_results.insert("T_EXTRA".to_owned(), sample_tr.clone());
+    assert!(verify_a3_mastery_precondition(&hashes, &[extra_tier, valid_d5.clone()]).is_err());
+
+    let mut swapped_tier = valid_d2.clone();
+    swapped_tier.tier_results.remove("T4");
+    swapped_tier.tier_results.insert("T_EXTRA".to_owned(), sample_tr);
+    assert_eq!(swapped_tier.tier_results.len(), 5);
+    assert!(verify_a3_mastery_precondition(&hashes, &[swapped_tier, valid_d5.clone()]).is_err());
+
+    // 11. Invalid diagnostic_probes values rejected (None, <= 0, NaN, Inf, salted < 0 or > 1)
+    let mut no_probes = valid_d2.clone();
+    no_probes.diagnostic_probes = None;
+    assert!(verify_a3_mastery_precondition(&hashes, &[no_probes, valid_d5.clone()]).is_err());
+
+    for bad_probe in [
+        DiagnosticProbeRecord {
+            passive_prequential_bits: 0.0,
+            passive_null_kt_bits: 800_000.0,
+            salted_reward_rate: 0.22,
+        },
+        DiagnosticProbeRecord {
+            passive_prequential_bits: f64::NAN,
+            passive_null_kt_bits: 800_000.0,
+            salted_reward_rate: 0.22,
+        },
+        DiagnosticProbeRecord {
+            passive_prequential_bits: 400_000.0,
+            passive_null_kt_bits: -1.0,
+            salted_reward_rate: 0.22,
+        },
+        DiagnosticProbeRecord {
+            passive_prequential_bits: 400_000.0,
+            passive_null_kt_bits: f64::INFINITY,
+            salted_reward_rate: 0.22,
+        },
+        DiagnosticProbeRecord {
+            passive_prequential_bits: 400_000.0,
+            passive_null_kt_bits: 800_000.0,
+            salted_reward_rate: -0.01,
+        },
+        DiagnosticProbeRecord {
+            passive_prequential_bits: 400_000.0,
+            passive_null_kt_bits: 800_000.0,
+            salted_reward_rate: 1.01,
+        },
+    ] {
+        let mut rec_bad_diag = valid_d2.clone();
+        rec_bad_diag.diagnostic_probes = Some(bad_probe);
+        assert!(verify_a3_mastery_precondition(&hashes, &[rec_bad_diag, valid_d5.clone()]).is_err());
+    }
+
+    // 12. Incorrect candidate_hashes key sets rejected (missing key, extra key, 9-key wrong ID)
+    let mut hashes_missing = hashes.clone();
+    hashes_missing.remove("B4_GRU_PPO");
+    assert!(
+        verify_a3_mastery_precondition(&hashes_missing, &[valid_d2.clone(), valid_d5.clone()])
+            .is_err()
+    );
+
+    let mut hashes_extra = hashes.clone();
+    hashes_extra.insert("EXTRA_MOD".to_owned(), hashes["B0_KT_ENUM"].clone());
+    assert!(
+        verify_a3_mastery_precondition(&hashes_extra, &[valid_d2.clone(), valid_d5.clone()])
+            .is_err()
+    );
+
+    let mut hashes_swapped = hashes.clone();
+    let b4_sha = hashes_swapped.remove("B4_GRU_PPO").unwrap();
+    hashes_swapped.insert("ROGUE_MOD".to_owned(), b4_sha);
+    assert_eq!(hashes_swapped.len(), 9);
+    assert!(
+        verify_a3_mastery_precondition(&hashes_swapped, &[valid_d2.clone(), valid_d5.clone()])
+            .is_err()
+    );
+
+    // 13. Official 100,000-step cap, censoring, commitment, oracle mismatch, & traps > 0 rejected
     let over_cap = mk_rec(
         "D2_EPS_TRANSDUCER",
         CALIBRATION_SEED,
@@ -374,7 +507,6 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
     );
     assert!(verify_a3_mastery_precondition(&hashes, &[over_cap, valid_d5.clone()]).is_err());
 
-    // 6. Censored tier rejected
     let censored = mk_rec(
         "D2_EPS_TRANSDUCER",
         CALIBRATION_SEED,
@@ -385,20 +517,14 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
     );
     assert!(verify_a3_mastery_precondition(&hashes, &[censored, valid_d5.clone()]).is_err());
 
-    // 7. Spoofed spn_commitment_sha256 rejected
     let mut bad_commit = valid_d2.clone();
     bad_commit.blindfold_audit.spn_commitment_sha256 = "spoofed_identity_commit".to_owned();
     assert!(verify_a3_mastery_precondition(&hashes, &[bad_commit, valid_d5.clone()]).is_err());
 
-    // 8. Tampered oracle optimal_reward_rate rejected
     let mut bad_oracle = valid_d2.clone();
     bad_oracle.tier_results.get_mut("T2").unwrap().optimal_reward_rate = 0.25;
     assert!(verify_a3_mastery_precondition(&hashes, &[bad_oracle, valid_d5.clone()]).is_err());
 
-    // 9. Missing diagnostic_probes or timeout_traps > 0 rejected
-    let mut no_probes = valid_d2.clone();
-    no_probes.diagnostic_probes = None;
-    assert!(verify_a3_mastery_precondition(&hashes, &[no_probes, valid_d5.clone()]).is_err());
     let trapped = mk_rec(
         "D5_MONOID_QUOT",
         CALIBRATION_SEED,
@@ -409,18 +535,79 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
     );
     assert!(verify_a3_mastery_precondition(&hashes, &[valid_d2.clone(), trapped]).is_err());
 
-    // 10. End-to-end filesystem gate: valid directory passes
+    // 14. Empty calibration directory (and .DS_Store-only directory) rejected
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+    std::fs::write(cal_dir.join(".DS_Store"), b"macos_meta").unwrap();
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+
+    // 15. Populate valid exact 2-file directory -> passes (even with .DS_Store present)
     std::fs::write(cal_dir.join("d2_a3.json"), serde_json::to_string(&valid_d2).unwrap()).unwrap();
     std::fs::write(cal_dir.join("d5_a3.json"), serde_json::to_string(&valid_d5).unwrap()).unwrap();
     assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_ok());
 
-    // 11. Malformed JSON fails closed
-    let corrupt_json = cal_dir.join("corrupt.json");
-    std::fs::write(&corrupt_json, "{malformed_json_payload").unwrap();
-    assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
-    std::fs::remove_file(&corrupt_json).unwrap();
+    // 16. Incorrect wasm_paths key sets rejected (missing, extra, 9-key wrong ID)
+    let mut paths_missing = wasm_paths.clone();
+    paths_missing.remove("B4_GRU_PPO");
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &paths_missing, &hashes).is_err());
 
-    // 12. Spoofed prior_ledger (mismatch vs on-disk xz measurement) fails closed
+    let mut paths_extra = wasm_paths.clone();
+    paths_extra.insert("EXTRA_MOD".to_owned(), wasm_paths["B0_KT_ENUM"].clone());
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &paths_extra, &hashes).is_err());
+
+    let mut paths_swapped = wasm_paths.clone();
+    let b4_p = paths_swapped.remove("B4_GRU_PPO").unwrap();
+    paths_swapped.insert("ROGUE_MOD".to_owned(), b4_p);
+    assert_eq!(paths_swapped.len(), 9);
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &paths_swapped, &hashes).is_err());
+
+    // 17. Unexpected non-JSON file rejected
+    let rogue_txt = cal_dir.join("notes.txt");
+    std::fs::write(&rogue_txt, "unexpected file").unwrap();
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+    std::fs::remove_file(&rogue_txt).unwrap();
+
+    // 18. Subdirectory inside cal_dir (even with .json suffix) rejected
+    let sub_dir = cal_dir.join("nested_dir.json");
+    std::fs::create_dir_all(&sub_dir).unwrap();
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+    std::fs::remove_dir_all(&sub_dir).unwrap();
+
+    // 19. Symlinks rejected (both extra symlink file, symlink replacing d2_a3.json, and symlinked cal_dir)
+    #[cfg(unix)]
+    {
+        let outside_json = tmp.join("outside_d2.json");
+        std::fs::write(&outside_json, serde_json::to_string(&valid_d2).unwrap()).unwrap();
+
+        let extra_sym = cal_dir.join("extra_sym.json");
+        std::os::unix::fs::symlink(&outside_json, &extra_sym).unwrap();
+        assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+        std::fs::remove_file(&extra_sym).unwrap();
+
+        std::fs::remove_file(cal_dir.join("d2_a3.json")).unwrap();
+        std::os::unix::fs::symlink(&outside_json, cal_dir.join("d2_a3.json")).unwrap();
+        assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+        std::fs::remove_file(cal_dir.join("d2_a3.json")).unwrap();
+        std::fs::write(cal_dir.join("d2_a3.json"), serde_json::to_string(&valid_d2).unwrap())
+            .unwrap();
+
+        let sym_cal_dir = tmp.join("sym_cal_dir");
+        std::os::unix::fs::symlink(&cal_dir, &sym_cal_dir).unwrap();
+        assert!(load_and_verify_a3_seal_gate(&sym_cal_dir, &wasm_paths, &hashes).is_err());
+        std::fs::remove_file(&sym_cal_dir).unwrap();
+    }
+
+    // 20. Extra valid-JSON third file in cal_dir rejected
+    std::fs::write(cal_dir.join("extra_d2.json"), serde_json::to_string(&valid_d2).unwrap())
+        .unwrap();
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+    std::fs::remove_file(cal_dir.join("extra_d2.json")).unwrap();
+
+    // 21. Malformed JSON fails closed (even when replacing d2_a3.json so file count == 2)
+    std::fs::write(cal_dir.join("d2_a3.json"), "{malformed_json_payload").unwrap();
+    assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
+    std::fs::write(cal_dir.join("d2_a3.json"), serde_json::to_string(&valid_d2).unwrap()).unwrap();
+
+    // 22. Spoofed prior_ledger (mismatch vs on-disk xz measurement) fails closed
     let mut spoof_ledger = valid_d2.clone();
     spoof_ledger.prior_ledger.l_prior_raw_bits += 8;
     std::fs::write(cal_dir.join("d2_a3.json"), serde_json::to_string(&spoof_ledger).unwrap())
@@ -428,7 +615,7 @@ fn t13_seal_manifest_fail_closed_gate_and_regression_matrix() {
     assert!(load_and_verify_a3_seal_gate(&cal_dir, &wasm_paths, &hashes).is_err());
     std::fs::write(cal_dir.join("d2_a3.json"), serde_json::to_string(&valid_d2).unwrap()).unwrap();
 
-    // 13. Post-calibration mutation of ANY of the 9 on-disk WASM binaries fails closed
+    // 23. Post-calibration mutation of ANY of the 9 on-disk WASM binaries fails closed
     let b1_path = &wasm_paths["B1_MC_AIXI_CTW"];
     let mut b1_mut = std::fs::read(b1_path).unwrap();
     b1_mut.extend_from_slice(&[0x00, 0x01, 0x00]);
@@ -492,7 +679,7 @@ fn t14_joint_q24_q8_exhaustive_all_16_711_680_states() {
 }
 
 #[test]
-fn t15_b1_repaired_q7_chain_is_strictly_proper_and_confirms_v1_bug() {
+fn t15_b1_repaired_q7_chain_q24_positivity_and_subunitary_mass_conservation() {
     use axion_micro_harness::metrics::b1_ctw_chain_q24;
 
     let mut v1_buggy_sum: u64 = 0;
@@ -507,7 +694,7 @@ fn t15_b1_repaired_q7_chain_is_strictly_proper_and_confirms_v1_bug() {
     }
     assert!(
         v1_buggy_sum > 16_777_216,
-        "Expected v1.0 inner .max(1) chain to be super-unitary, got {v1_buggy_sum}"
+        "Expected v1.0 inner .max(1) chain to exceed unit mass, got {v1_buggy_sum}"
     );
 
     for mode in 0..4 {
@@ -531,7 +718,7 @@ fn t15_b1_repaired_q7_chain_is_strictly_proper_and_confirms_v1_bug() {
         }
         assert!(
             repaired_sum <= 16_777_216,
-            "Repaired B1 Q7 chain exceeded 2^24 in mode {mode}: {repaired_sum}"
+            "Repaired B1 Q7 chain violated sub-unitary mass conservation in mode {mode}: {repaired_sum}"
         );
     }
 }

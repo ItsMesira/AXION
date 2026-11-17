@@ -237,7 +237,7 @@ pub fn joint_q24_q8_prob(
     (((a_q24 * pr_q8) >> 8).max(1).min(16_777_216)) as i32
 }
 
-/// Strictly proper 17-bit sequential Q7 -> Q24 chain for B1_V2.
+/// 17-bit sequential Q7 -> Q24 chain for B1_V2 guaranteeing Q24 positivity and sub-unitary mass conservation.
 /// `p_q7_steps[b]` is the predicted Q7 probability in 2..=126 for realized bit `b`
 /// (i.e., `pw1` if bit == 1 else `128 - pw1`).
 #[inline(always)]
