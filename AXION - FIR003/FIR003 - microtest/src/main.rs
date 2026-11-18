@@ -2,7 +2,8 @@
 
 use axion_micro_harness::campaign::{
     execute_full_seed_protocol, ConfigMode, PreregisteredManifest, ScheduleLengths,
-    CALIBRATION_SEED, HOLDOUT_SEED_END, HOLDOUT_SEED_START, SPEC_VERSION_V2,
+    CALIBRATION_SEED, HOLDOUT_SEED_END, HOLDOUT_SEED_START, PERMITTED_CALIBRATION_CANDIDATES_V2,
+    PERMITTED_CALIBRATION_MODES_V2, SPEC_VERSION_V2,
 };
 use axion_micro_harness::metrics::{compute_kill3_blindfold_margin, SeedTelemetry};
 use axion_micro_harness::pbo_meter::{
@@ -16,7 +17,7 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 use std::{env, fs, process, thread};
@@ -119,7 +120,6 @@ fn load_or_run(
 
     let json = serde_json::to_string_pretty(&tel).unwrap();
     fs::write(&out_path, json).expect("failed writing seed telemetry");
-
     let mut cnt = progress.lock().unwrap();
     *cnt += 1;
     println!(
@@ -164,7 +164,6 @@ fn seal_manifest_cmd() {
         let _ = instrument_wasm_pbo(&bytes, true)
             .unwrap_or_else(|e| panic!("MVP check failed for {cand_id}: {e:?}"));
         let digest = hex::encode(Sha256::digest(&bytes));
-        println!("LOCKED {cand_id:<20} => {digest}");
         hashes.insert(cand_id.to_owned(), digest);
     }
 
@@ -173,7 +172,13 @@ fn seal_manifest_cmd() {
         sandpile_mode: "DissipativeMinus3".to_owned(),
         locked_wasm_sha256: hashes,
     };
-    axion_micro_harness::campaign::verify_default_workspace_seal_gate(&manifest.locked_wasm_sha256).expect("v2.1 A3 mastery/seal gate failed (fail-closed)");
+
+    axion_micro_harness::campaign::verify_default_workspace_seal_gate(&manifest.locked_wasm_sha256)
+        .expect("v2.1 A3 mastery/seal gate failed (fail-closed)");
+
+    for (cand_id, digest) in &manifest.locked_wasm_sha256 {
+        println!("LOCKED {cand_id:<20} => {digest}");
+    }
     let serialized = serde_json::to_string_pretty(&manifest).unwrap();
     fs::write(MANIFEST_PATH, &serialized).expect("failed writing preregistered_manifest_v2.json");
     println!("\nSealed v2.0 preregistration manifest written to {MANIFEST_PATH}");
@@ -198,7 +203,6 @@ fn build_candidate_stats(
     let mut g3 = Vec::with_capacity(n);
     let mut g4 = Vec::with_capacity(n);
     let mut g5 = Vec::with_capacity(n);
-
     let mut raw_scg2 = Vec::with_capacity(n);
     let mut raw_scg23 = Vec::with_capacity(n);
     let mut raw_t3b_vs_b1 = Vec::with_capacity(n);
@@ -207,7 +211,6 @@ fn build_candidate_stats(
     for s in 0..n {
         let f = &full[s];
         let b1 = &b1_full[s];
-
         g1a.push(f.summary_metrics.scg_t2.max(1e-6).log2() - 3.0f64.log2());
 
         let n_b1 = ((b1.tier_results["T2"].tau_95_step as f64)
@@ -327,7 +330,6 @@ fn run_campaign_cmd(num_workers: usize) {
             let col = Arc::clone(&collected);
             let mf_ref = &manifest;
             let wm_ref = &wasm_map;
-
             s.spawn(move || loop {
                 let maybe_seed = {
                     let mut guard = q.lock().unwrap();
@@ -726,7 +728,6 @@ fn run_campaign_cmd(num_workers: usize) {
         && d2_rep.raw_t3b_sandpile_reward_ratio_vs_b1_hl >= 1.0)
         || (d5_rep.verdict.overall_survived
             && d5_rep.raw_t3b_sandpile_reward_ratio_vs_b1_hl >= 1.0);
-
     let lower_rung_beats_floor = d2_rep
         .sensory_ladder
         .iter()
@@ -790,6 +791,7 @@ fn run_campaign_cmd(num_workers: usize) {
         md,
         "|---|---|---|---|---|---|---|---|---|---|---|---|"
     );
+
     for r in [&final_report.d2_report, &final_report.d5_report] {
         let v = &r.verdict;
         let _ = writeln!(
@@ -841,11 +843,85 @@ fn run_campaign_cmd(num_workers: usize) {
     println!("\n{md}");
 }
 
+fn validate_canonical_cand_id(cand_id: &str) -> Result<&'static str, String> {
+    GUEST_BINARIES
+        .iter()
+        .find(|&&(canonical, _)| canonical == cand_id)
+        .map(|&(canonical, _)| canonical)
+        .ok_or_else(|| {
+            let valid: Vec<&str> = GUEST_BINARIES.iter().map(|&(id, _)| id).collect();
+            format!(
+                "Invalid candidate ID '{cand_id}': expected one of the 9 canonical GUEST_BINARIES IDs [{}]",
+                valid.join(", ")
+            )
+        })
+}
+
+fn is_seal_gate_calibration_target(cand_id: &str, mode: ConfigMode) -> bool {
+    PERMITTED_CALIBRATION_CANDIDATES_V2.contains(&cand_id)
+        && mode == ConfigMode::A3IdentityIo
+        && PERMITTED_CALIBRATION_MODES_V2.contains(&mode.as_str())
+}
+
+fn persist_seed998_record(
+    results_root: &Path,
+    cand_id: &str,
+    mode: ConfigMode,
+    tel: &SeedTelemetry,
+) -> Result<PathBuf, String> {
+    let canonical_id = validate_canonical_cand_id(cand_id)?;
+    if tel.master_seed != CALIBRATION_SEED {
+        return Err(format!(
+            "Calibration persistence rejected non-calibration seed {} (expected {})",
+            tel.master_seed, CALIBRATION_SEED
+        ));
+    }
+    if tel.candidate_id != canonical_id {
+        return Err(format!(
+            "Calibration persistence candidate_id mismatch: expected '{canonical_id}', got '{}'",
+            tel.candidate_id
+        ));
+    }
+    if tel.config_mode != mode.as_str() {
+        return Err(format!(
+            "Calibration persistence config_mode mismatch: expected '{}', got '{}'",
+            mode.as_str(),
+            tel.config_mode
+        ));
+    }
+
+    let (target_dir, filename) = if is_seal_gate_calibration_target(canonical_id, mode) {
+        (
+            results_root.join("calibration"),
+            format!("seed_{CALIBRATION_SEED}_{canonical_id}_A3_IDENTITY_IO.json"),
+        )
+    } else {
+        (
+            results_root.join("ladder"),
+            format!("seed_{CALIBRATION_SEED}_{canonical_id}_{}.json", mode.as_str()),
+        )
+    };
+
+    fs::create_dir_all(&target_dir)
+        .map_err(|e| format!("Failed creating directory '{}': {e}", target_dir.display()))?;
+    let out_path = target_dir.join(filename);
+    let serialized = serde_json::to_string_pretty(tel)
+        .map_err(|e| format!("Failed serializing calibration telemetry: {e}"))?;
+    fs::write(&out_path, serialized)
+        .map_err(|e| format!("Failed writing calibration file '{}': {e}", out_path.display()))?;
+    Ok(out_path)
+}
+
 fn calibrate_cmd(path: &str, cand_id: &str, ladder: bool) {
+    let canonical_id = validate_canonical_cand_id(cand_id).unwrap_or_else(|e| {
+        eprintln!("{e}");
+        process::exit(1);
+    });
     let wasm = fs::read(path).expect("failed to read wasm file");
+    let results_root = Path::new(RESULTS_DIR);
     let a1 = execute_full_seed_protocol(
         CALIBRATION_SEED,
-        cand_id,
+        canonical_id,
         &wasm,
         ConfigMode::A1NoReuse,
         ScheduleLengths::OFFICIAL_1M,
@@ -853,11 +929,13 @@ fn calibrate_cmd(path: &str, cand_id: &str, ladder: bool) {
         None,
     )
     .expect("Calibration A1 run failed");
+    let _ = persist_seed998_record(results_root, canonical_id, ConfigMode::A1NoReuse, &a1)
+        .unwrap_or_else(|e| panic!("Failed persisting A1_NO_REUSE telemetry: {e}"));
 
     if !ladder {
         let full = execute_full_seed_protocol(
             CALIBRATION_SEED,
-            cand_id,
+            canonical_id,
             &wasm,
             ConfigMode::Full,
             ScheduleLengths::OFFICIAL_1M,
@@ -865,12 +943,15 @@ fn calibrate_cmd(path: &str, cand_id: &str, ladder: bool) {
             Some(&a1),
         )
         .expect("Calibration FULL run failed");
+        let out_path = persist_seed998_record(results_root, canonical_id, ConfigMode::Full, &full)
+            .unwrap_or_else(|e| panic!("Failed persisting FULL telemetry: {e}"));
         println!("{}", serde_json::to_string_pretty(&full).unwrap());
+        eprintln!("Saved diagnostic telemetry -> {}", out_path.display());
         return;
     }
 
     println!(
-        "=== Seed {CALIBRATION_SEED} Sensory Prior-Ladder Calibration: {cand_id} ==="
+        "=== Seed {CALIBRATION_SEED} Sensory Prior-Ladder Calibration: {canonical_id} ==="
     );
     for mode in [
         ConfigMode::A3IdentityIo,
@@ -880,7 +961,7 @@ fn calibrate_cmd(path: &str, cand_id: &str, ladder: bool) {
     ] {
         let tel = execute_full_seed_protocol(
             CALIBRATION_SEED,
-            cand_id,
+            canonical_id,
             &wasm,
             mode,
             ScheduleLengths::OFFICIAL_1M,
@@ -888,8 +969,11 @@ fn calibrate_cmd(path: &str, cand_id: &str, ladder: bool) {
             Some(&a1),
         )
         .unwrap_or_else(|e| panic!("Calibration {} failed: {e}", mode.as_str()));
+        let out_path = persist_seed998_record(results_root, canonical_id, mode, &tel)
+            .unwrap_or_else(|e| panic!("Failed persisting {} telemetry: {e}", mode.as_str()));
+
         println!(
-            "  {:<18} | scg_t2={:6.2}x | dK={:10.0} | T1={:.4} | T2={:.4} (tau={:6}) | T3b={:.4} | SAL={:.3} | traps={}",
+            "  {:<18} | scg_t2={:6.2}x | dK={:10.0} | T1={:.4} | T2={:.4} (tau={:6}) | T3b={:.4} | SAL={:.3} | traps={} | -> {}",
             mode.as_str(),
             tel.summary_metrics.scg_t2,
             tel.summary_metrics.delta_k_net_bits,
@@ -899,6 +983,7 @@ fn calibrate_cmd(path: &str, cand_id: &str, ladder: bool) {
             tel.tier_results["T3b"].mean_reward_last_10k,
             tel.summary_metrics.sal_t4,
             tel.summary_metrics.timeout_traps,
+            out_path.display(),
         );
     }
 }
@@ -936,9 +1021,24 @@ fn main() {
             );
         }
         "calibrate" => {
-            let path = args.get(2).expect("missing <candidate.wasm> path");
-            let cand_id = args.get(3).map(String::as_str).unwrap_or("CALIB_CAND");
-            let ladder = args.get(4).map(String::as_str) == Some("--ladder");
+            let Some(path) = args.get(2).map(String::as_str) else {
+                eprintln!("missing <candidate.wasm> path");
+                process::exit(1);
+            };
+            let Some(cand_id) = args.get(3).map(String::as_str) else {
+                eprintln!("missing canonical <CAND_ID> argument");
+                process::exit(1);
+            };
+            let ladder = match args.get(4).map(String::as_str) {
+                None => false,
+                Some("--ladder") if args.len() == 5 => true,
+                Some(flag) => {
+                    eprintln!(
+                        "unexpected calibrate argument '{flag}' (only single optional '--ladder' is permitted)"
+                    );
+                    process::exit(1);
+                }
+            };
             calibrate_cmd(path, cand_id, ladder);
         }
         "seal-manifest" => seal_manifest_cmd(),
@@ -953,5 +1053,351 @@ fn main() {
             eprintln!("Unknown subcommand '{other}'");
             process::exit(1);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axion_micro_harness::blindfold::SpnBlindfold;
+    use axion_micro_harness::campaign::load_and_verify_a3_seal_gate;
+    use axion_micro_harness::env::{
+        lockbox_bfs_oracle, sandpile_bfs_audit, LockboxGoal, SandpileToppleMode,
+    };
+    use axion_micro_harness::harness::TIER_PBO_CAP;
+    use axion_micro_harness::metrics::{
+        BlindfoldAuditRecord, DiagnosticProbeRecord, PriorLedgerRecord, SummaryMetricsRecord,
+        TierResultRecord,
+    };
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    static TMP_SEQ: AtomicUsize = AtomicUsize::new(0);
+
+    struct TempCliWorkspace {
+        root: PathBuf,
+        wasm_paths: BTreeMap<String, PathBuf>,
+        wasm_hashes: BTreeMap<String, String>,
+        raw_bits: u64,
+        net_bits: u64,
+    }
+
+    impl TempCliWorkspace {
+        fn new(tag: &str) -> Self {
+            let seq = TMP_SEQ.fetch_add(1, Ordering::Relaxed);
+            let root = env::temp_dir().join(format!(
+                "axion_main_cli_test_{}_{}_{}",
+                process::id(),
+                tag,
+                seq
+            ));
+            let _ = fs::remove_dir_all(&root);
+            let wasm_dir = root.join("wasm");
+            fs::create_dir_all(&wasm_dir).expect("create temp wasm dir");
+
+            let stub_wasm = build_null_reference_wasm();
+            let (raw_bits, net_bits) =
+                compute_prior_ledger_bits(&stub_wasm).expect("prior ledger on stub");
+            let digest = hex::encode(Sha256::digest(&stub_wasm));
+
+            let mut wasm_paths = BTreeMap::new();
+            let mut wasm_hashes = BTreeMap::new();
+            for &(cand_id, filename) in GUEST_BINARIES {
+                let p = wasm_dir.join(filename);
+                fs::write(&p, &stub_wasm).expect("write stub wasm");
+                wasm_paths.insert(cand_id.to_owned(), p);
+                wasm_hashes.insert(cand_id.to_owned(), digest.clone());
+            }
+
+            Self {
+                root,
+                wasm_paths,
+                wasm_hashes,
+                raw_bits,
+                net_bits,
+            }
+        }
+
+        fn results_root(&self) -> PathBuf {
+            self.root.join("results_v2")
+        }
+
+        fn official_ood_rates() -> [(&'static str, f64); 5] {
+            let (_, r_t1) = lockbox_bfs_oracle(13, 0, LockboxGoal::CounterTarget { c_star: 11 });
+            let (_, r_t2) = lockbox_bfs_oracle(7, 0, LockboxGoal::ConjunctionSet { c_star: 4 });
+            let (_, r_t3a) = lockbox_bfs_oracle(7, 0, LockboxGoal::ConjunctionSet { c_star: 5 });
+            let (_, _, r_t3b_opt) = sandpile_bfs_audit(SandpileToppleMode::DissipativeMinus3);
+            let r_t3b = r_t3b_opt.expect("DissipativeMinus3 sandpile oracle must exist");
+            let (_, r_t4) = lockbox_bfs_oracle(7, 1, LockboxGoal::ConjunctionSet { c_star: 4 });
+            [
+                ("T1", r_t1),
+                ("T2", r_t2),
+                ("T3a", r_t3a),
+                ("T3b", r_t3b),
+                ("T4", r_t4),
+            ]
+        }
+
+        fn make_telemetry(
+            &self,
+            cand_id: &str,
+            mode: ConfigMode,
+            tau_t2: usize,
+            t2_censored: bool,
+        ) -> SeedTelemetry {
+            let spn =
+                SpnBlindfold::generate_rung(CALIBRATION_SEED, "DISCOVERY", mode.sensory_rung());
+            let mut tier_results = BTreeMap::new();
+            for (tier, opt_rate) in Self::official_ood_rates() {
+                let (tau, cens) = if tier == "T2" {
+                    (tau_t2, t2_censored)
+                } else {
+                    (4_500usize, false)
+                };
+                tier_results.insert(
+                    tier.to_owned(),
+                    TierResultRecord {
+                        tau_95_step: tau,
+                        censored: cens,
+                        pbo_at_tau95: 25_000_000,
+                        total_pbo: TIER_PBO_CAP / 200,
+                        prequential_bits: 720_000.0,
+                        mean_reward_last_10k: opt_rate * 0.98,
+                        optimal_reward_rate: opt_rate,
+                    },
+                );
+            }
+
+            SeedTelemetry {
+                spec_version: SPEC_VERSION_V2.to_owned(),
+                candidate_id: cand_id.to_owned(),
+                config_mode: mode.as_str().to_owned(),
+                master_seed: CALIBRATION_SEED,
+                wasm_sha256: self.wasm_hashes[cand_id].clone(),
+                prior_ledger: PriorLedgerRecord {
+                    l_prior_raw_bits: self.raw_bits,
+                    l_prior_net_bits: self.net_bits,
+                    l_library_bits: 256,
+                },
+                blindfold_audit: BlindfoldAuditRecord {
+                    s0_nonlinearity: spn.s0_nl,
+                    s1_nonlinearity: spn.s1_nl,
+                    s0_diff_uniformity: spn.s0_du,
+                    s1_diff_uniformity: spn.s1_du,
+                    spn_commitment_sha256: spn.commitment_sha256,
+                },
+                tier_results,
+                diagnostic_probes: Some(DiagnosticProbeRecord {
+                    passive_prequential_bits: 410_000.0,
+                    passive_null_kt_bits: 805_000.0,
+                    salted_reward_rate: 0.22,
+                }),
+                summary_metrics: SummaryMetricsRecord {
+                    scg_t2: 4.0,
+                    scg_t23_geom: 3.8,
+                    caf_marg_t23: 3.5,
+                    caf_amort_k10: 2.4,
+                    k_breakeven: None,
+                    delta_k_net_bits: 250_000.0,
+                    sal_t4: 0.85,
+                    timeout_traps: 0,
+                },
+            }
+        }
+    }
+
+    impl Drop for TempCliWorkspace {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.root);
+        }
+    }
+
+    #[test]
+    fn cli_validates_all_nine_canonical_ids_and_rejects_invalid_ids() {
+        assert_eq!(GUEST_BINARIES.len(), 9);
+        for &(cand_id, _) in GUEST_BINARIES {
+            assert_eq!(validate_canonical_cand_id(cand_id).unwrap(), cand_id);
+        }
+        for bad in [
+            "",
+            "CALIB_CAND",
+            "D2",
+            "D5",
+            "B1",
+            "d2_eps_transducer",
+            "D2_EPS_TRANSDUCER ",
+            "UNKNOWN_CAND",
+        ] {
+            assert!(
+                validate_canonical_cand_id(bad).is_err(),
+                "Expected non-canonical ID '{bad}' to be rejected"
+            );
+        }
+    }
+
+    #[test]
+    fn cli_routes_only_d2_and_d5_a3_to_calibration_and_all_others_to_sibling_ladder() {
+        let ws = TempCliWorkspace::new("routing");
+        let res_root = ws.results_root();
+        let ladder_modes = [
+            ConfigMode::A1NoReuse,
+            ConfigMode::A3IdentityIo,
+            ConfigMode::L1Gf2Linear,
+            ConfigMode::L2Sbox4Bit,
+            ConfigMode::Full,
+        ];
+
+        for &(cand_id, _) in GUEST_BINARIES {
+            for mode in ladder_modes {
+                let tel = ws.make_telemetry(cand_id, mode, 5_000, false);
+                let out = persist_seed998_record(&res_root, cand_id, mode, &tel)
+                    .expect("valid seed-998 persistence");
+                if (cand_id == "D2_EPS_TRANSDUCER" || cand_id == "D5_MONOID_QUOT")
+                    && mode == ConfigMode::A3IdentityIo
+                {
+                    assert_eq!(
+                        out,
+                        res_root
+                            .join("calibration")
+                            .join(format!("seed_998_{cand_id}_A3_IDENTITY_IO.json"))
+                    );
+                } else {
+                    assert_eq!(
+                        out,
+                        res_root
+                            .join("ladder")
+                            .join(format!("seed_998_{cand_id}_{}.json", mode.as_str()))
+                    );
+                }
+            }
+        }
+
+        let cal_dir = res_root.join("calibration");
+        let lad_dir = res_root.join("ladder");
+        let cal_files: Vec<String> = fs::read_dir(&cal_dir)
+            .unwrap()
+            .map(|e| e.unwrap().file_name().into_string().unwrap())
+            .collect();
+        assert_eq!(cal_files.len(), 2);
+        assert!(cal_files.contains(&"seed_998_D2_EPS_TRANSDUCER_A3_IDENTITY_IO.json".to_owned()));
+        assert!(cal_files.contains(&"seed_998_D5_MONOID_QUOT_A3_IDENTITY_IO.json".to_owned()));
+
+        let lad_count = fs::read_dir(&lad_dir).unwrap().count();
+        assert_eq!(lad_count, 9 * 5 - 2); // 43 non-seal-gate diagnostic records in sibling ladder/
+
+        load_and_verify_a3_seal_gate(&cal_dir, &ws.wasm_paths, &ws.wasm_hashes)
+            .expect("exact 2-record calibration inventory must pass seal gate cleanly");
+    }
+
+    #[test]
+    fn cli_deterministic_overwrite_replaces_in_place_without_duplicate_records() {
+        let ws = TempCliWorkspace::new("overwrite");
+        let res_root = ws.results_root();
+        let cal_dir = res_root.join("calibration");
+
+        let d2_cens =
+            ws.make_telemetry("D2_EPS_TRANSDUCER", ConfigMode::A3IdentityIo, 100_000, true);
+        let d5_ok = ws.make_telemetry("D5_MONOID_QUOT", ConfigMode::A3IdentityIo, 6_000, false);
+        let p1 = persist_seed998_record(
+            &res_root,
+            "D2_EPS_TRANSDUCER",
+            ConfigMode::A3IdentityIo,
+            &d2_cens,
+        )
+        .unwrap();
+        let _ = persist_seed998_record(
+            &res_root,
+            "D5_MONOID_QUOT",
+            ConfigMode::A3IdentityIo,
+            &d5_ok,
+        )
+        .unwrap();
+
+        assert!(load_and_verify_a3_seal_gate(&cal_dir, &ws.wasm_paths, &ws.wasm_hashes).is_err());
+
+        let d2_ok =
+            ws.make_telemetry("D2_EPS_TRANSDUCER", ConfigMode::A3IdentityIo, 4_200, false);
+        let p2 = persist_seed998_record(
+            &res_root,
+            "D2_EPS_TRANSDUCER",
+            ConfigMode::A3IdentityIo,
+            &d2_ok,
+        )
+        .unwrap();
+        assert_eq!(p1, p2);
+        assert_eq!(fs::read_dir(&cal_dir).unwrap().count(), 2);
+
+        let reloaded: SeedTelemetry =
+            serde_json::from_str(&fs::read_to_string(&p2).unwrap()).unwrap();
+        assert_eq!(reloaded.tier_results["T2"].tau_95_step, 4_200);
+        assert!(!reloaded.tier_results["T2"].censored);
+
+        load_and_verify_a3_seal_gate(&cal_dir, &ws.wasm_paths, &ws.wasm_hashes)
+            .expect("overwritten uncensored D2 record must pass seal gate");
+    }
+
+    #[test]
+    fn cli_persistence_rejects_invalid_id_seed_or_metadata_mismatch() {
+        let ws = TempCliWorkspace::new("mismatch");
+        let res_root = ws.results_root();
+        let mut tel =
+            ws.make_telemetry("D2_EPS_TRANSDUCER", ConfigMode::A3IdentityIo, 5_000, false);
+
+        assert!(
+            persist_seed998_record(&res_root, "INVALID_ID", ConfigMode::A3IdentityIo, &tel)
+                .is_err()
+        );
+        assert!(
+            persist_seed998_record(&res_root, "D5_MONOID_QUOT", ConfigMode::A3IdentityIo, &tel)
+                .is_err()
+        );
+        assert!(
+            persist_seed998_record(&res_root, "D2_EPS_TRANSDUCER", ConfigMode::Full, &tel).is_err()
+        );
+
+        tel.master_seed = 12;
+        assert!(
+            persist_seed998_record(&res_root, "D2_EPS_TRANSDUCER", ConfigMode::A3IdentityIo, &tel)
+                .is_err()
+        );
+        assert!(
+            !res_root.exists(),
+            "Rejected calls must not create directories or files"
+        );
+    }
+
+    #[test]
+    fn cli_seal_gate_fails_closed_on_missing_or_extra_calibration_records() {
+        let ws = TempCliWorkspace::new("inventory_bounds");
+        let res_root = ws.results_root();
+        let cal_dir = res_root.join("calibration");
+
+        let d2_ok = ws.make_telemetry("D2_EPS_TRANSDUCER", ConfigMode::A3IdentityIo, 5_000, false);
+        persist_seed998_record(
+            &res_root,
+            "D2_EPS_TRANSDUCER",
+            ConfigMode::A3IdentityIo,
+            &d2_ok,
+        )
+        .unwrap();
+        assert!(
+            load_and_verify_a3_seal_gate(&cal_dir, &ws.wasm_paths, &ws.wasm_hashes).is_err(),
+            "Single-record calibration directory must fail closed"
+        );
+
+        let d5_ok = ws.make_telemetry("D5_MONOID_QUOT", ConfigMode::A3IdentityIo, 5_500, false);
+        persist_seed998_record(&res_root, "D5_MONOID_QUOT", ConfigMode::A3IdentityIo, &d5_ok)
+            .unwrap();
+        assert!(load_and_verify_a3_seal_gate(&cal_dir, &ws.wasm_paths, &ws.wasm_hashes).is_ok());
+
+        let b1_extra = ws.make_telemetry("B1_MC_AIXI_CTW", ConfigMode::A3IdentityIo, 5_000, false);
+        fs::write(
+            cal_dir.join("seed_998_B1_MC_AIXI_CTW_A3_IDENTITY_IO.json"),
+            serde_json::to_string_pretty(&b1_extra).unwrap(),
+        )
+        .unwrap();
+        assert!(
+            load_and_verify_a3_seal_gate(&cal_dir, &ws.wasm_paths, &ws.wasm_hashes).is_err(),
+            "Extra calibration record must fail closed"
+        );
     }
 }
