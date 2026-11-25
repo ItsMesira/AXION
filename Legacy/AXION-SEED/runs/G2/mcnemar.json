@@ -1,0 +1,9 @@
+{
+  "baseline_rate": 0.3333,
+  "learned_rate": 0.85,
+  "diff": 0.5167,
+  "mcnemar_p": 0.0,
+  "discordant_learned_only": 31,
+  "discordant_base_only": 0,
+  "gui_score": 1.0
+}

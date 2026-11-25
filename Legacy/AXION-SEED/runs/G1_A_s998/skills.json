@@ -1,0 +1,471 @@
+[
+  {
+    "artifact": {
+      "program": [
+        "inc"
+      ]
+    },
+    "cost_ms": 37.913,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_ff70a3601d39",
+    "signature": [
+      0.00391,
+      0.2526,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "skill_id": "sk_ff70a3601d39",
+    "source_task_id": "dsl_L1_s699612",
+    "task": "dsl",
+    "uses": 7
+  },
+  {
+    "artifact": {
+      "program": [
+        "halve"
+      ]
+    },
+    "cost_ms": 36.615,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_9243b9d1bd87",
+    "signature": [
+      -0.33496,
+      0.1255,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "skill_id": "sk_9243b9d1bd87",
+    "source_task_id": "dsl_L1_s699625",
+    "task": "dsl",
+    "uses": 4
+  },
+  {
+    "artifact": {
+      "program": [
+        "double"
+      ]
+    },
+    "cost_ms": 38.777,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_ffcccabf1695",
+    "signature": [
+      0.6333,
+      0.4983,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_ffcccabf1695",
+    "source_task_id": "dsl_L1_s699651",
+    "task": "dsl",
+    "uses": 6
+  },
+  {
+    "artifact": {
+      "program": [
+        "swap"
+      ]
+    },
+    "cost_ms": 38.067,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_687b09c9b7c2",
+    "signature": [
+      113.18115,
+      61.89859,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_687b09c9b7c2",
+    "source_task_id": "dsl_L1_s699664",
+    "task": "dsl",
+    "uses": 8
+  },
+  {
+    "artifact": {
+      "program": [
+        "xor3"
+      ]
+    },
+    "cost_ms": 36.598,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_e93524eb231c",
+    "signature": [
+      0.00391,
+      0.25196,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "skill_id": "sk_e93524eb231c",
+    "source_task_id": "dsl_L1_s699755",
+    "task": "dsl",
+    "uses": 5
+  },
+  {
+    "artifact": {
+      "program": [
+        "inc",
+        "swap"
+      ]
+    },
+    "cost_ms": 38.963,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_216ee9304e7c",
+    "signature": [
+      182.53809,
+      64.00155,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_216ee9304e7c",
+    "source_task_id": "dsl_L2_s699859",
+    "task": "dsl",
+    "uses": 1
+  },
+  {
+    "artifact": {
+      "program": [
+        "inc",
+        "dec"
+      ]
+    },
+    "cost_ms": 37.813,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_bcb7fd41529f",
+    "signature": [
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "skill_id": "sk_bcb7fd41529f",
+    "source_task_id": "dsl_L2_s699872",
+    "task": "dsl",
+    "uses": 3
+  },
+  {
+    "artifact": {
+      "program": [
+        "swap",
+        "halve"
+      ]
+    },
+    "cost_ms": 36.239,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_811337ee81c1",
+    "signature": [
+      71.12744,
+      31.62573,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_811337ee81c1",
+    "source_task_id": "dsl_L2_s699885",
+    "task": "dsl",
+    "uses": 2
+  },
+  {
+    "artifact": {
+      "program": [
+        "dec",
+        "swap"
+      ]
+    },
+    "cost_ms": 36.413,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_8ed74f09eedd",
+    "signature": [
+      101.09961,
+      61.56582,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_8ed74f09eedd",
+    "source_task_id": "dsl_L2_s699924",
+    "task": "dsl",
+    "uses": 2
+  },
+  {
+    "artifact": {
+      "program": [
+        "inc",
+        "inc"
+      ]
+    },
+    "cost_ms": 36.117,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_346baafc2039",
+    "signature": [
+      0.00781,
+      0.26479,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "skill_id": "sk_346baafc2039",
+    "source_task_id": "dsl_L2_s699950",
+    "task": "dsl",
+    "uses": 1
+  },
+  {
+    "artifact": {
+      "program": [
+        "swap",
+        "double"
+      ]
+    },
+    "cost_ms": 35.934,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_0831096f3253",
+    "signature": [
+      116.52148,
+      81.04885,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_0831096f3253",
+    "source_task_id": "dsl_L2_s699963",
+    "task": "dsl",
+    "uses": 3
+  },
+  {
+    "artifact": {
+      "program": [
+        "dec",
+        "dec"
+      ]
+    },
+    "cost_ms": 36.185,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_fe71f56a41c6",
+    "signature": [
+      -0.00781,
+      0.24476,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "skill_id": "sk_fe71f56a41c6",
+    "source_task_id": "dsl_L2_s699976",
+    "task": "dsl",
+    "uses": 2
+  },
+  {
+    "artifact": {
+      "program": [
+        "double",
+        "inc"
+      ]
+    },
+    "cost_ms": 36.581,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_f0c664d9f089",
+    "signature": [
+      0.6377,
+      0.5,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_f0c664d9f089",
+    "source_task_id": "dsl_L2_s700015",
+    "task": "dsl",
+    "uses": 1
+  },
+  {
+    "artifact": {
+      "program": [
+        "halve",
+        "swap"
+      ]
+    },
+    "cost_ms": 36.647,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_97b43238b5ea",
+    "signature": [
+      51.46777,
+      30.98972,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_97b43238b5ea",
+    "source_task_id": "dsl_L2_s700132",
+    "task": "dsl",
+    "uses": 1
+  },
+  {
+    "artifact": {
+      "program": [
+        "dec"
+      ]
+    },
+    "cost_ms": 35.873,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_5a6c3443b68b",
+    "signature": [
+      -0.00391,
+      0.24768,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "skill_id": "sk_5a6c3443b68b",
+    "source_task_id": "dsl_L1_s700249",
+    "task": "dsl",
+    "uses": 5
+  },
+  {
+    "artifact": {
+      "program": [
+        "double",
+        "swap"
+      ]
+    },
+    "cost_ms": 35.912,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_968418ed8c3d",
+    "signature": [
+      168.42188,
+      84.92651,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_968418ed8c3d",
+    "source_task_id": "dsl_L2_s700509",
+    "task": "dsl",
+    "uses": 1
+  },
+  {
+    "artifact": {
+      "program": [
+        "dec",
+        "halve"
+      ]
+    },
+    "cost_ms": 35.406,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_ac018fc224b5",
+    "signature": [
+      -0.33838,
+      0.12349,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "skill_id": "sk_ac018fc224b5",
+    "source_task_id": "dsl_L2_s700535",
+    "task": "dsl",
+    "uses": 1
+  },
+  {
+    "artifact": {
+      "program": [
+        "swap",
+        "xor3"
+      ]
+    },
+    "cost_ms": 36.361,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_0c9833550fbd",
+    "signature": [
+      113.31738,
+      63.23756,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_0c9833550fbd",
+    "source_task_id": "dsl_L2_s700665",
+    "task": "dsl",
+    "uses": 1
+  },
+  {
+    "artifact": {
+      "program": [
+        "swap",
+        "inc"
+      ]
+    },
+    "cost_ms": 36.18,
+    "cost_tokens": 64,
+    "replay_cmd": "python -m seed.solve --replay-skill sk_9d2561ffc79b",
+    "signature": [
+      127.75293,
+      62.9789,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "skill_id": "sk_9d2561ffc79b",
+    "source_task_id": "dsl_L2_s700704",
+    "task": "dsl",
+    "uses": 1
+  }
+]

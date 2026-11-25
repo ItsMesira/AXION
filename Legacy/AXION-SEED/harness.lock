@@ -1,0 +1,11 @@
+{
+  "files": {
+    "harness/__init__.py": "becc81ef92e09313603c6036d30ffd7f81c5dc58307a06a72367bbad69827791",
+    "harness/__main__.py": "c2e80bdf889e019be1f6dba8ad0bd5ffa68a6adcf82bcf3e18fda60b4a4c5093",
+    "harness/catalog.py": "c66a9f02406823d86de0af4bb4c13eeda41fadd37723d08805ce68ee32d9a670",
+    "harness/eval_seeds.json": "ad9544adb71309cd7fa42efde26db6d9f932e847efcf745b6eac4f36c679abdc",
+    "harness/external_tests/test_b4_external.py": "4fe7965bd0c8ef1f9f1ae3ae1d5b1b68c46db30fb6bf51dc27e453957b694f3a",
+    "harness/verify/verifier.py": "8cc2ce74efa0b8fd832d77ded90ddd13cac79f83afd020fa1feae9a5dca66e77"
+  },
+  "lock_sha256": "f99621f095efb031078dd0bbb771fd905d6c3ba039d1ac00ec30532edf1c6a7e"
+}

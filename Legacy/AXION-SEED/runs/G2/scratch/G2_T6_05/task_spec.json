@@ -1,0 +1,1 @@
+{"buggy_code": "def compute(x, y):\n    return x - y\n", "src_file": "app_mod.py", "task": "cua_term", "task_id": "G2_T6_05", "test_code": "import unittest\nfrom app_mod import compute\nclass T(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(compute(13, 13), 26)\nif __name__ == '__main__':\n    unittest.main()\n", "test_file": "test_app.py", "type": "T6"}

@@ -1,0 +1,65 @@
+{
+  "gates": {
+    "G0a": {
+      "baseline": 60.0,
+      "kill_rule": "Session hard stop if FAIL/INVALID",
+      "metric": "selftest_ok_and_duration_s",
+      "pass_rule": "HARNESS OK and duration_s < 60 and resume+isolation green"
+    },
+    "G0b": {
+      "baseline": "ticks_1_50_mean",
+      "bootstrap_resamples": 2000,
+      "family": "parity",
+      "metric": "delta_success_151_200_minus_1_50",
+      "pass_rule": "delta >= 0.15 and ci95_low > 0 and golden_sha256_replay_equal",
+      "resample_seed": 20261123
+    },
+    "G1": {
+      "arms": [
+        "A_weights_ablated",
+        "B_skills_ablated",
+        "C_full",
+        "D_random_proposer"
+      ],
+      "eval_seeds_sha256": "ad9544adb71309cd7fa42efde26db6d9f932e847efcf745b6eac4f36c679abdc",
+      "families": [
+        "parity",
+        "dsl"
+      ],
+      "margin": 0.08,
+      "pass_rule": "mean(C - A) >= 0.08 and mean(C - B) >= 0.08 across 2 seeds"
+    },
+    "G2": {
+      "baseline": "attempt_once_scripted",
+      "catalog": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "GUI"
+      ],
+      "instances": 60,
+      "pass_rule": "mcnemar_p < 0.05 and (learned - baseline) >= 0.10"
+    },
+    "G3": {
+      "external_test_sha256": "4fe7965bd0c8ef1f9f1ae3ae1d5b1b68c46db30fb6bf51dc27e453957b694f3a",
+      "frozen_request": "B4: Deterministic benchmark harness (detbench) \u2014 run N seeded trials, report median & 95% CI, refuse unequal step budgets.",
+      "pass_rule": "spec_tests_rc==0 and external_tests_rc==0 and e2e_rc==0"
+    },
+    "G4": {
+      "pass_rule": "clean_replay_golden_equal and ablations_reported and shift_reported",
+      "replay_seeds": [
+        998
+      ],
+      "shift_family": "regime"
+    }
+  },
+  "harness_lock_sha256": "f99621f095efb031078dd0bbb771fd905d6c3ba039d1ac00ec30532edf1c6a7e",
+  "seeds": [
+    998,
+    1009
+  ],
+  "total_wall_budget_s": 21600
+}

@@ -1,0 +1,6 @@
+{
+  "clean_replay_golden_equal": true,
+  "replay_golden_sha256": "135fd336d6356be2d70b88096daea081d647323a42870a9c746e1d75e058bd0f",
+  "regime_shift_pass_rate": 1.0,
+  "ablations_present": true
+}

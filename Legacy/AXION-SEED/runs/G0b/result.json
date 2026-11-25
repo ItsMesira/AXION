@@ -1,0 +1,26 @@
+{
+  "artifacts": [
+    "runs/G0b/result.json",
+    "runs/G0b/ticks_core.jsonl",
+    "runs/G0b/golden.sha256",
+    "runs/G0b/curve.svg"
+  ],
+  "baseline": 0.76,
+  "evidence_class": "VERIFIED",
+  "gate": "G0b",
+  "metric": "delta_success_151_200_minus_1_50",
+  "pass_rule": "delta >= 0.15 and ci95_low > 0 and golden_sha256_replay_equal",
+  "prereg_sha256": "85e54a71710daad3090efc53152d9bb8b668898e062f3d3c8965f1626c55681b",
+  "rss_peak_mb": 24.36,
+  "value": {
+    "ci95": [
+      0.08,
+      0.34
+    ],
+    "delta": 0.2,
+    "golden_sha256": "135fd336d6356be2d70b88096daea081d647323a42870a9c746e1d75e058bd0f",
+    "replay_equal": true
+  },
+  "verdict": "PASS",
+  "wall_s": 62.264
+}

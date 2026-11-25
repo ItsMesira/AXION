@@ -1,0 +1,85 @@
+{
+  "run_id": "axion-seed-001",
+  "modules": {
+    "harness": {
+      "purpose": "Frozen task generation, disappearing-verifier attempt isolation, parent-only scoring, split sha256-chained ledger, and <60s selftest.",
+      "inputs": ["seed", "family", "level", "policy_cmd"],
+      "outputs": ["task_spec.json", "traces/<task>.json", "ticks_core.jsonl", "telemetry.jsonl", "harness.lock"],
+      "budget_s": 60,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.core": {
+      "purpose": "Pure-CPU seeded RNG, byte tokenizer, from-scratch neural MLP/context-gate learners, optimizer, and fp32 checkpoint serializer.",
+      "inputs": ["examples", "seed", "lr"],
+      "outputs": ["predictions", "ckpt.bin", "ckpt_sha256"],
+      "budget_s": 480,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.ledger": {
+      "purpose": "Compute and description-length proxy ledger (gzipped skill bytes + delta val-loss bits, proxy not algorithmic information).",
+      "inputs": ["ticks_core.jsonl", "telemetry.jsonl", "skills.json"],
+      "outputs": ["ledger_summary.json"],
+      "budget_s": 30,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.propose": {
+      "purpose": "UCB1 family bandit and EMA-20 difficulty band controller over frozen catalog levels L0-L5.",
+      "inputs": ["catalog_families", "recent_scores"],
+      "outputs": ["(family, level)", "band_state"],
+      "budget_s": 10,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.solve": {
+      "purpose": "Child-process solver running offline inside sandbox-exec (deny network*) against scratch task_spec.json.",
+      "inputs": ["task_spec.json", "ckpt.bin", "skills.json"],
+      "outputs": ["traces/<task>.json"],
+      "budget_s": 600,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.skills": {
+      "purpose": "Verified solution library storing (spec_sig, program_or_warmstart, tests, cost) with deterministic replay.",
+      "inputs": ["verified_trace", "query_spec"],
+      "outputs": ["skills.json", "retrieved_skills"],
+      "budget_s": 30,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.consolidate": {
+      "purpose": "Skill deduplication, marginal-value eviction, and periodic model refits on verified buffer + seeded synthetic curriculum.",
+      "inputs": ["distillation_buffer", "skills.json", "model_ckpt"],
+      "outputs": ["updated_ckpt.bin", "compacted_skills.json"],
+      "budget_s": 300,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.cua": {
+      "purpose": "Metered terminal scratch adapter and 320x240 offscreen framebuffer + widget-map GUI surface with sandbox escape blocking.",
+      "inputs": ["cua_action", "scratch_root"],
+      "outputs": ["observation", "cua_metrics"],
+      "budget_s": 600,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.build": {
+      "purpose": "Deterministic project builder pipeline + authored templates for B4 (detbench) with model JSON task ordering.",
+      "inputs": ["frozen_request", "external_test_path"],
+      "outputs": ["runs/G3/project_b4", "runs/G3/build_report.json"],
+      "budget_s": 300,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    },
+    "seed.run": {
+      "purpose": "Single CLI entrypoint enforcing prereg hashes, stopwatch budgets, gate verdicts, STATE.md updates, and REPORT.md.",
+      "inputs": ["--gate", "--run-id", "--seed", "--budget-s", "--ablate"],
+      "outputs": ["runs/<id>/result.json", "STATE.md", "REPORT.md"],
+      "budget_s": 21600,
+      "determinism_seed": 998,
+      "evidence_class": "UNVERIFIED"
+    }
+  }
+}

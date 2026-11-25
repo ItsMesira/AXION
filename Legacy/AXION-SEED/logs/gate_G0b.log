@@ -1,0 +1,1 @@
+[G0b] cmd='seed.run --gate G0b' delta=0.2000 ci_lo=0.0800 replay_eq=True golden=135fd336d6356be2d70b88096daea081d647323a42870a9c746e1d75e058bd0f

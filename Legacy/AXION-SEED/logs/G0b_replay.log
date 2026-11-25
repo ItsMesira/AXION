@@ -1,0 +1,2 @@
+[G0b_replay] cmd=probe_isolation ISOLATION_OK=absent NET_OFFLINE_PROBE=denied ISOLATION=advisory-ledger
+[G0b_replay] cmd=probe_isolation ISOLATION_OK=absent NET_OFFLINE_PROBE=denied ISOLATION=advisory-ledger

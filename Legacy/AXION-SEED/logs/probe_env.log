@@ -1,0 +1,6 @@
+[axion-seed-001] cmd='python -m seed.run.probe_env' cpu_only=True metal_used=False free_gib=668.19
+[axion-seed-001] cmd=probe_isolation ISOLATION_OK=absent NET_OFFLINE_PROBE=denied ISOLATION=advisory-ledger
+[axion-seed-001] cmd='python -m seed.run.probe_env' cpu_only=True metal_used=False free_gib=668.18
+[axion-seed-001] cmd=probe_isolation ISOLATION_OK=absent NET_OFFLINE_PROBE=denied ISOLATION=advisory-ledger
+[axion-seed-001] cmd='python -m seed.run.probe_env' cpu_only=True metal_used=False free_gib=668.13
+[axion-seed-001] cmd=probe_isolation ISOLATION_OK=absent NET_OFFLINE_PROBE=denied ISOLATION=advisory-ledger

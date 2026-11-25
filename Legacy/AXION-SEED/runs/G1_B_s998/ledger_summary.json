@@ -1,0 +1,12 @@
+{
+  "delta_val_loss_bits": 1.0499,
+  "description_length_note": "proxy, not algorithmic information",
+  "description_length_proxy_bits": 174.95,
+  "mean_score": 0.84375,
+  "prequential_bits": 63.46,
+  "rss_peak_mb": 23.28,
+  "skill_gzip_bits": 176.0,
+  "ticks": 96,
+  "total_tokens": 189376,
+  "total_wall_s": 8.061
+}

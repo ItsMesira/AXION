@@ -1,0 +1,20 @@
+[G3] cmd=spec_tests rc=0
+test_budget_guard (test_spec_detbench.SpecDetbenchTests.test_budget_guard) ... ok
+test_ci_determinism (test_spec_detbench.SpecDetbenchTests.test_ci_determinism) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+
+[G3] cmd=external_tests rc=0 sha256=4fe7965bd0c8ef1f9f1ae3ae1d5b1b68c46db30fb6bf51dc27e453957b694f3a
+test_cli_mismatch_exit_code (external_tests.test_b4_external.ExternalDetbenchTests.test_cli_mismatch_exit_code) ... ok
+test_deterministic_median_and_ci_replay (external_tests.test_b4_external.ExternalDetbenchTests.test_deterministic_median_and_ci_replay) ... ok
+test_refuses_mismatched_step_budgets (external_tests.test_b4_external.ExternalDetbenchTests.test_refuses_mismatched_step_budgets) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.119s
+
+OK
+
+[G3] cmd=demo_compare rc=0 stdout={"ci95_high": 2.5, "ci95_low": 2.5, "diff_median": 2.5, "step_budget": 100}

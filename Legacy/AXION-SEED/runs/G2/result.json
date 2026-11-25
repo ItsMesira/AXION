@@ -1,0 +1,25 @@
+{
+  "artifacts": [
+    "runs/G2/result.json",
+    "runs/G2/mcnemar.json",
+    "runs/G2/telemetry.jsonl"
+  ],
+  "baseline": "attempt_once_scripted",
+  "evidence_class": "VERIFIED",
+  "gate": "G2",
+  "metric": "G2",
+  "pass_rule": "mcnemar_p < 0.05 and (learned - baseline) >= 0.10",
+  "prereg_sha256": "85e54a71710daad3090efc53152d9bb8b668898e062f3d3c8965f1626c55681b",
+  "rss_peak_mb": 21.52,
+  "value": {
+    "baseline_rate": 0.3333,
+    "diff": 0.5167,
+    "discordant_base_only": 0,
+    "discordant_learned_only": 31,
+    "gui_score": 1.0,
+    "learned_rate": 0.85,
+    "mcnemar_p": 0.0
+  },
+  "verdict": "PASS",
+  "wall_s": 12.844
+}

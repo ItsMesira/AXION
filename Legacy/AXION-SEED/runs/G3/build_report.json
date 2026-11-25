@@ -1,0 +1,16 @@
+{
+  "cut_line": "CLI + library for N-trial median/95% bootstrap CI + strict step-budget guard; no HTML GUI or distributed runner.",
+  "e2e_rc": 0,
+  "e2e_stdout": "{\"ci95_high\": 2.5, \"ci95_low\": 2.5, \"diff_median\": 2.5, \"step_budget\": 100}",
+  "external_test_sha256": "4fe7965bd0c8ef1f9f1ae3ae1d5b1b68c46db30fb6bf51dc27e453957b694f3a",
+  "external_tests_rc": 0,
+  "passed": true,
+  "produced_by": {
+    "detbench/cli.py": "template",
+    "detbench/core.py": "template",
+    "external_tests/test_b4_external.py": "harness_external",
+    "plan.json": "model",
+    "tests/test_spec_detbench.py": "template"
+  },
+  "spec_tests_rc": 0
+}
