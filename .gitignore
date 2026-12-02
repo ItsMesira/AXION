@@ -8,6 +8,7 @@ target/
 results/
 .carbon/
 AGENTS.md
+PRAXIS/
 
 # Repository handoff policy (2026-11-10): all project documentation,
 # pre-registrations, manifests, results records, raw run reports, and review
