@@ -1,1 +1,0 @@
-{"attempt_index": 0, "contract": "Read task_spec.json in cwd; write JSON output to trace_path.", "isolation": "advisory-ledger", "trace_path": "/Users/blue/Projects/AXION/AXION-SEED/runs/G1_B_s998/traces/dsl_L3_s700743.json"}

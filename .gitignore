@@ -2,15 +2,32 @@
 .DS_Store
 __pycache__/
 *.pyc
-.freebuff/
 # Rust build output (cargo target dirs are not source)
 target/
 results/
-.carbon/
-# Agent instruction files: keep locally, never commit
+
+# ---------------------------------------------------------------------------
+# AI agent files and agent-run artifacts: kept locally, never committed
+# ---------------------------------------------------------------------------
 AGENTS.md
 **/AGENTS.md
+CLAUDE.md
+**/CLAUDE.md
+GEMINI.md
+**/GEMINI.md
+**/copilot-instructions.md
+.cursorrules
+.cursor/
+.claude/
+.codex/
+.aider*
+.continue/
+.windsurf/
+.carbon/
+.freebuff/
+# generated prototype/engine work and agent experiment bundles
 PRAXIS/
+Legacy/AXION-SEED/
 
 # Repository handoff policy (2026-11-10): all project documentation,
 # pre-registrations, manifests, results records, raw run reports, and review

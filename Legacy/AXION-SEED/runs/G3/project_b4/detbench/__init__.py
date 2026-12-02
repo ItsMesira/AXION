@@ -1,1 +1,0 @@
-PRODUCED_BY = "template"

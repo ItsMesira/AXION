@@ -1,7 +1,0 @@
-item_10
-item_13
-item_41
-item_63
-item_67
-item_81
-item_85
