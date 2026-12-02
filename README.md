@@ -1,6 +1,6 @@
 # AXION
 
-**Codename Phoenix** — a research workspace building a self-learning AI engine that runs on a laptop.
+**AXION : Codename Phoenix** — a research workspace building a self-learning AI engine that runs on a laptop.
 
 AXION is not another model download and not another transformer. The bet is
 different: for domains with a verifiable outcome (code), learning should be
@@ -67,7 +67,6 @@ python -m praxis.cli release-check
 |---|---|
 | `PRAXIS/` | the active engine, Studio TUI, experiments, tests, release artifacts |
 | `Legacy/` | archived earlier research lines (FIR-003 microtest, LGS, AXION-SEED) |
-| `.carbon/` | local agent handoff notes (git-ignored) |
 | `README.md` | this file |
 
 ## Research notes
@@ -94,7 +93,7 @@ python -m praxis.cli release-check
 - [ ] natural-language breadth beyond the 32 parsed patterns
 - [ ] public dashboard and reproducible demo artifacts
 - [ ] packaging, docs polish, contribution guide
-- [ ] AXION Phoenix 1.0
+- [ ] AXION Praxis 1.0
 
 ---
 
@@ -112,5 +111,5 @@ scale + transfer
 NL breadth
 dashboard
 docs + packaging
-Phoenix 1.0
+Axion : Praxis 1.0
 ```

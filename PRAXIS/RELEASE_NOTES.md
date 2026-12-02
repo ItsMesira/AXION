@@ -1,0 +1,84 @@
+# PRAXIS 1.1.0 — release notes
+
+**Self-learning coding engine, no transformer, runs on a laptop.**
+
+PRAXIS writes typed programs from examples, verifies them by execution, and
+learns from its own practice: it mines reusable abstractions, remembers solved
+problems in a hyperdimensional episodic memory, trains its own search heuristic,
+generates its own practice tasks, and ships verified Python files. V1.0 added
+natural-language input, code repair, persistent learning and a dashboard.
+
+## New in 1.1.0 — PRAXIS Studio
+
+"python -m praxis.cli tui" opens **PRAXIS Studio**, a terminal UI with:
+
+- **TRAIN** — configure the loop, hit start, and watch live telemetry: round
+  counter, practice solve rate, held-out evaluation, library and memory growth,
+  a sparkline, a progress bar, a round table and a log. Pause, stop, save,
+  resume, evaluate.
+- **USE** — ask in English, solve curated real tasks, repair a buggy file
+  against its pytest suite, or run a quick benchmark — with highlighted Python
+  and pytest results.
+- **LIBRARY** — browse (and load) the learned Python vocabulary.
+- **HELP** — keys and metric definitions.
+
+Screenshots: docs/figures/tui_train.png, tui_use.png, tui_library.png,
+tui_help.png; details in docs/TUI.md.
+
+## Highlights
+
+- **Natural language → code**: `praxis ask "sum of squares"` → solver → real
+  `.py` file → pytest passes.
+- **Code repair**: `praxis fix --file buggy.py --tests test_buggy.py` →
+  localized fix, rerun pytest passes.
+- **Compounding learning**: 0.611 → 0.935 on a fixed held-out split over 3
+  seeds, including depth-3/4 programs never practised.
+- **Persistence**: save/resume full learner state; background daemon mode.
+- **Live view**: self-contained HTML dashboard of learning progress.
+
+## Evidence (3 seeds, fixed split, 36 held-out tasks/seed)
+
+| arm | initial | final | unlock |
+|---|---|---|---|
+| full | 0.611 | **0.935** | 38/42 |
+| no dreams | 0.611 | 0.861 | 33/42 |
+| no library | 0.611 | 0.648 | 5/42 |
+| frozen | 0.611 | 0.611 | 0/42 |
+| transformer foil (same traces) | — | 0.185 | — |
+
+Details, plots and threats to validity: `docs/FINDINGS_V1.md`,
+`docs/RESULTS_V1.md`.
+
+## Install
+
+```bash
+cd PRAXIS
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m praxis.cli release-check
+```
+
+## Quick start
+
+```bash
+python -m praxis.cli info
+python -m praxis.cli ask "sum of squares"
+python -m praxis.cli fix --file buggy.py --tests test_buggy.py
+python -m praxis.cli demo
+python -m praxis.cli build
+python -m praxis.cli learn --rounds 140 --state runs/my_state --max-depth 2
+python -m praxis.cli dashboard --dir runs/my_state --out dashboard.html
+```
+
+## Known limitations
+
+Domain-specific small typed functions; synthetic task distribution; no
+natural-language understanding beyond 32 parsed patterns; search is
+budget-bounded; transformer foil is small and same-data only. See
+`docs/FINDINGS_V1.md` for the full threat list.
+
+## Credits
+
+Built as a research prototype in the AXION workspace. Core engines: typed
+λ-DSL + observational-equivalence synthesis, MDL abstraction library,
+hyperdimensional episodic memory, MLX neural prior, autotelic curriculum.

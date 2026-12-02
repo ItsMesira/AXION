@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PRAXIS</title>
+<style>
+ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0; background: #0f1115; color: #e8e8ea; }
+ .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+ h1 { font-size: 26px; letter-spacing: .3px; margin: 0 0 4px; }
+ h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.2px;
+       color: #9aa0ad; margin: 34px 0 10px; }
+ .sub { color: #9aa0ad; font-size: 13px; }
+ .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+           gap: 12px; margin-top: 22px; }
+ .card { background: #181b22; border: 1px solid #252a34; border-radius: 10px; padding: 14px 16px; }
+ .card .v { font-size: 24px; font-weight: 600; margin-top: 2px; }
+ .card .l { font-size: 11px; color: #9aa0ad; text-transform: uppercase; letter-spacing: .8px; }
+ .panel { background: #181b22; border: 1px solid #252a34; border-radius: 10px; padding: 16px; }
+ svg { width: 100%; height: auto; background: #14171d; border-radius: 8px; }
+ table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+ th { text-align: left; color: #9aa0ad; font-weight: 500; border-bottom: 1px solid #252a34; padding: 6px; }
+ td { border-bottom: 1px solid #1d222b; padding: 6px; vertical-align: top; }
+ code { font-family: "SF Mono", ui-monospace, monospace; font-size: 12px; color: #9ad1ff; }
+ .muted { color: #9aa0ad; }
+ .ok { color: #5fd38d; } .bad { color: #ff7b72; }
+</style></head><body><div class="wrap">
+<h1>PRAXIS <span class="sub">· self-learning coding engine</span></h1>
+<div class="sub">6 training families · 12 rounds · 11s wall ·
+ 8/12 practice solved · state: state_demo</div>
+<div class="cards">
+ <div class="card"><div class="l">held-out solve rate</div><div class="v">75.0%</div></div>
+ <div class="card"><div class="l">initially-failed now solved</div><div class="v">0/3</div></div>
+ <div class="card"><div class="l">learned abstractions</div><div class="v">6</div></div>
+ <div class="card"><div class="l">episodic memories</div><div class="v">26</div></div>
+ <div class="card"><div class="l">solved traces</div><div class="v">26</div></div>
+</div>
+<h2>solve rate over self-practice</h2>
+<div class="panel"><svg viewBox='0 0 640 180' role='img'><line x1='28' x2='612' y1='152.0' y2='152.0' stroke='#e7e7e7'/><text x='6' y='156.0' font-size='10' fill='#777'>0.0</text><line x1='28' x2='612' y1='121.0' y2='121.0' stroke='#e7e7e7'/><text x='6' y='125.0' font-size='10' fill='#777'>0.2</text><line x1='28' x2='612' y1='90.0' y2='90.0' stroke='#e7e7e7'/><text x='6' y='94.0' font-size='10' fill='#777'>0.5</text><line x1='28' x2='612' y1='59.0' y2='59.0' stroke='#e7e7e7'/><text x='6' y='63.0' font-size='10' fill='#777'>0.8</text><line x1='28' x2='612' y1='28.0' y2='28.0' stroke='#e7e7e7'/><text x='6' y='32.0' font-size='10' fill='#777'>1.0</text><path d='M28.0,59.0 L612.0,59.0' fill='none' stroke='#5fd38d' stroke-width='2.2'/><circle cx='28.0' cy='59.0' r='3.5' fill='#5fd38d'/><circle cx='612.0' cy='59.0' r='3.5' fill='#5fd38d'/></svg></div>
+<h2>unlock rate on initially-unsolved tasks</h2>
+<div class="panel"><svg viewBox='0 0 640 180' role='img'><line x1='28' x2='612' y1='152.0' y2='152.0' stroke='#e7e7e7'/><text x='6' y='156.0' font-size='10' fill='#777'>0.0</text><line x1='28' x2='612' y1='121.0' y2='121.0' stroke='#e7e7e7'/><text x='6' y='125.0' font-size='10' fill='#777'>0.2</text><line x1='28' x2='612' y1='90.0' y2='90.0' stroke='#e7e7e7'/><text x='6' y='94.0' font-size='10' fill='#777'>0.5</text><line x1='28' x2='612' y1='59.0' y2='59.0' stroke='#e7e7e7'/><text x='6' y='63.0' font-size='10' fill='#777'>0.8</text><line x1='28' x2='612' y1='28.0' y2='28.0' stroke='#e7e7e7'/><text x='6' y='32.0' font-size='10' fill='#777'>1.0</text><path d='M28.0,152.0 L612.0,152.0' fill='none' stroke='#9ad1ff' stroke-width='2.2'/><circle cx='28.0' cy='152.0' r='3.5' fill='#9ad1ff'/><circle cx='612.0' cy='152.0' r='3.5' fill='#9ad1ff'/></svg></div>
+<h2>learned Python vocabulary</h2>
+<div class="panel"><table><tr><th>name</th><th>type</th><th>uses</th><th>definition</th></tr>
+<tr><td><code>abs_e7102143</code></td><td>(List[Str] -> Int)</td><td>2</td><td><code>def abs_e7102143(xs): return len(xs)</code></td></tr><tr><td><code>abs_24f72bad</code></td><td>(List[Str] -> List[Int])</td><td>2</td><td><code>def abs_24f72bad(xs): return list(map(lambda a: len(a), xs))</code></td></tr><tr><td><code>abs_2bd2ec39</code></td><td>(Int -> Int)</td><td>2</td><td><code>def abs_2bd2ec39(xs): return (xs + 1)</code></td></tr><tr><td><code>abs_c4867442</code></td><td>(List[Int] -> Int)</td><td>2</td><td><code>def abs_c4867442(xs): return max(xs)</code></td></tr><tr><td><code>abs_778621de</code></td><td>(List[Int] -> Int)</td><td>2</td><td><code>def abs_778621de(xs): return min(xs)</code></td></tr><tr><td><code>abs_528e6bf2</code></td><td>(List[Int] -> Int)</td><td>2</td><td><code>def abs_528e6bf2(xs): return sum(xs)</code></td></tr></table></div>
+<h2>recent practice rounds</h2>
+<div class="panel"><table><tr><th>#</th><th>family</th><th>depth</th><th>solved</th><th>method</th><th>time</th></tr>
+<tr><td>0</td><td>slist</td><td>1</td><td>yes</td><td>memory</td><td>0.00s</td></tr><tr><td>1</td><td>iagg</td><td>1</td><td>yes</td><td>chain</td><td>0.00s</td></tr><tr><td>2</td><td>ipred</td><td>1</td><td>no</td><td>fail</td><td>0.82s</td></tr><tr><td>3</td><td>ipred</td><td>1</td><td>no</td><td>memory</td><td>0.00s</td></tr><tr><td>4</td><td>str</td><td>1</td><td>yes</td><td>chain</td><td>0.00s</td></tr><tr><td>5</td><td>iagg</td><td>1</td><td>yes</td><td>chain</td><td>0.00s</td></tr><tr><td>6</td><td>iint</td><td>1</td><td>yes</td><td>chain</td><td>0.00s</td></tr><tr><td>7</td><td>slist</td><td>1</td><td>yes</td><td>chain</td><td>0.00s</td></tr><tr><td>8</td><td>dream</td><td>4</td><td>yes</td><td>chain</td><td>0.00s</td></tr><tr><td>9</td><td>ipred</td><td>1</td><td>no</td><td>fail</td><td>0.82s</td></tr><tr><td>10</td><td>iint</td><td>1</td><td>no</td><td>fail</td><td>0.80s</td></tr><tr><td>11</td><td>str</td><td>1</td><td>yes</td><td>chain</td><td>0.00s</td></tr></table></div>
+</div></body></html>

@@ -1,0 +1,10 @@
+# local environment
+.venv/
+__pycache__/
+*.pyc
+
+# generated experiment output / artifacts
+runs/
+solutions/
+*.npz
+*.safetensors
