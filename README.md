@@ -4,3 +4,6 @@ We are back.
 Project AXION wants to present : 
 AXION : Codename Phoenix
 A self learning AI, Offical name releasing soon.
+
+PROGRESS :
+Prototype in progress [======> 35% to completion]
