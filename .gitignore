@@ -7,7 +7,9 @@ __pycache__/
 target/
 results/
 .carbon/
+# Agent instruction files: keep locally, never commit
 AGENTS.md
+**/AGENTS.md
 PRAXIS/
 
 # Repository handoff policy (2026-11-10): all project documentation,
