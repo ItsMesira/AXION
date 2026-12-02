@@ -413,8 +413,10 @@ def cmd_release_check(args) -> int:
     if ver != __version__:
         problems.append(f"VERSION {ver} != __version__ {__version__}")
     for rel in ("README.md", "DESIGN.md", "CHANGELOG.md", "RELEASE_NOTES.md",
-                "docs/FINDINGS_V2.md", "docs/RESULTS_V2.md", "docs/REPO.md",
-                "reproduce.sh"):
+                "CONTRIBUTING.md", "pyproject.toml", "docs/FINDINGS_V2.md",
+                "docs/RESULTS_V2.md", "docs/REPO.md", "docs/NL.md",
+                "docs/RELEASE.md", "docs/RESULTS_TRANSFER.md",
+                "docs/dashboard.html", "reproduce.sh"):
         if not (root / rel).exists():
             problems.append(f"missing {rel}")
     print(f"PRAXIS {__version__}")

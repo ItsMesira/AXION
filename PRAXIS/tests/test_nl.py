@@ -53,7 +53,7 @@ def _reference(task: nl.NLTask):
 # ---------------------------------------------------------------- vocabulary
 def test_supported_phrases_shape():
     assert isinstance(PHRASES, list)
-    assert len(PHRASES) >= 16
+    assert len(PHRASES) >= 64, "the advertised vocabulary must stay broad"
     assert all(isinstance(phrase, str) and phrase.strip() for phrase in PHRASES)
     assert len(set(PHRASES)) == len(PHRASES), "supported phrases must be unique"
 

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "praxis-engine"
+version = "2.0.0"
+description = "A self-learning coding engine with no transformer and no pretrained weights"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.30"]
+tui = ["textual>=8.2"]
+viz = ["matplotlib>=3.8"]
+test = ["pytest>=8.0"]
+all = ["mlx>=0.30", "textual>=8.2", "matplotlib>=3.8", "pytest>=8.0"]
+
+[project.scripts]
+praxis = "praxis.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["praxis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

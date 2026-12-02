@@ -35,7 +35,7 @@ testing the engine. Built with Textual; no browser, server or extra process.
 
 ### USE
 
-- **ask** — English description (32 supported patterns) to examples to program
+- **ask** — English description (85 supported phrases) to examples to program
   to a real .py file to a pytest verdict. Example chips for one-click tests.
 - **real** — the 19 curated real tasks from praxis/tasks_real.py.
 - **repair** — point at a buggy file and its pytest file; PRAXIS localizes the

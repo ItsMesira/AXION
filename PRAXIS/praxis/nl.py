@@ -235,7 +235,9 @@ _STR_STMT = {
 _MAP_EXPR = {
     "square": "v * v",
     "double": "2 * v",
+    "triple": "3 * v",
     "inc": "v + 1",
+    "dec": "v - 1",
     "neg": "-v",
     "abs": "abs(v)",
     "slen": "len(v)",
@@ -662,8 +664,9 @@ def _base_table() -> list[tuple[re.Pattern[str], Callable[[re.Match], _Plan]]]:
         rules.append((re.compile(pattern), builder))
 
     # ---- List[Int] element maps
-    for verb, op in (("double", "map:double"), ("square", "map:square"),
-                     ("negate", "map:neg")):
+    for verb, op in (("double", "map:double"), ("triple", "map:triple"),
+                     ("square", "map:square"), ("negate", "map:neg"),
+                     ("decrement", "map:dec")):
         add(rf"^{verb} (?:(?:every|each|all)(?: of)? )?(?:the )?{_NOUN_ILIST}$",
             lambda m, op=op: _Plan("ilist", (op,)))
         add(rf"^{verb} (?:every|each|all)$",
@@ -795,9 +798,25 @@ def _base_table() -> list[tuple[re.Pattern[str], Callable[[re.Match], _Plan]]]:
         lambda m: _Plan("int", ("neg",)))
     add(r"^square(?: (?:the )?(?:number|integer|it))?$",
         lambda m: _Plan("int", ("square",)))
-    for pred in ("even", "positive", "negative", "zero"):
+    for pred in ("even", "odd", "positive", "negative", "zero"):
         add(rf"^is (?:the )?(?:number|integer|it) {pred}$",
             lambda m, pred=pred: _Plan("int", (), "pred", pred))
+
+    # ---- Int combinations (the reference renderer already had triple/dec)
+    add(r"^(?:triple|thrice)(?: (?:the )?(?:number|integer|it))?$",
+        lambda m: _Plan("int", ("triple",)))
+    add(r"^(?:decrement|subtract one|minus one)"
+        r"(?: (?:the )?(?:number|integer|it))?$",
+        lambda m: _Plan("int", ("dec",)))
+
+    # ---- List[Int]: removing elements, and taking elements from the end
+    for removed, kept in (("negative", "positive"), ("positive", "negative"),
+                          ("even", "odd"), ("odd", "even")):
+        add(rf"^(?:remove|drop|delete|filter out) (?:the )?{removed}"
+            rf"(?: {_NOUN_ILIST})?$",
+            lambda m, kept=kept: _Plan("ilist", ("filter:" + kept,)))
+    add(rf"^(?:take |keep )?(?:the )?last (?P<k>\d+)(?: {_NOUN_ELEM})?$",
+        lambda m: _Plan("ilist", ("rev", f"take:{_k(m)}")))
     return rules
 
 
@@ -1205,6 +1224,59 @@ _SUPPORTED_PHRASES: tuple[str, ...] = (
     "clamp at zero",
     "count the trues",
     "are all true",
+    "sum of the negative numbers",
+    "total of the numbers",
+    "add up the numbers",
+    "count the odd numbers",
+    "are all numbers positive",
+    "are any numbers positive",
+    "is every number negative",
+    "sort the numbers",
+    "reverse the list",
+    "double the numbers",
+    "increment every element",
+    "negate every number",
+    "square every element",
+    "absolute value of every number",
+    "keep the even numbers",
+    "keep only the positive numbers",
+    "uppercase the text",
+    "make the text uppercase",
+    "lowercase the text",
+    "reverse the string",
+    "length of the string",
+    "is the text empty",
+    "is it empty",
+    "reverse every word",
+    "sort the words",
+    "reverse the word list",
+    "shortest word length",
+    "double the number",
+    "increment the number",
+    "negate the number",
+    "square the number",
+    "absolute value of the number",
+    "is the number even",
+    "is the number positive",
+    "is the number negative",
+    "is it zero",
+    "smallest number",
+    "minimum number",
+    "maximum number",
+    "are all false",
+    "count the false values",
+    "triple every element",
+    "decrement every element",
+    "triple the number",
+    "decrement the number",
+    "is the number odd",
+    "remove the negatives",
+    "drop the negative numbers",
+    "remove the odd numbers",
+    "last 3 numbers",
+    "last 2 elements",
+    "take the last 1",
+    "keep the last 2",
     "is any true",
 )
 

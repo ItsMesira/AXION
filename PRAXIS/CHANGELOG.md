@@ -2,6 +2,44 @@
 
 All notable changes to PRAXIS. Version format: MAJOR.MINOR.PATCH.
 
+## [2.0.0] — 2026-12-02 — "Phoenix"
+
+The consolidation release: five-seed evidence with confidence intervals, a
+published transfer study (negative), a broadened natural-language front end, a
+self-contained evidence dashboard, packaging and a reproducible demo artifact.
+
+### Added
+- **praxis/stats.py** — percentile bootstrap CIs, Wilson intervals and paired
+  bootstrap arm comparisons (pure Python, tested in tests/test_stats.py).
+- **Five-seed evidence** for the headline matrix: full 0.933 (95% CI
+  [0.917, 0.956]), 65/70 initially-failed tasks unlocked; no_library 0.644;
+  frozen 0.611. Paired full-frozen difference +0.322 [+0.306, +0.344].
+  Regenerated docs/RESULTS_V1.md with CIs, paired tests, per-seed table.
+- **Transfer study** (experiments/exp_transfer.py, experiments/report_transfer.py):
+  train on ilist/iagg/ipred, evaluate on str/slist, 3 conditions x 5 seeds.
+  Result: no measurable transfer (all conditions 0.688); reported as a negative
+  result in docs/FINDINGS_V3.md and docs/RESULTS_TRANSFER.md.
+- **Natural-language breadth**: 32 -> 85 verified English phrases and 55
+  grammar patterns, including triple/decrement maps, int triple/decrement,
+  odd predicate, "last k", and removal phrasings; docs/NL.md documents the
+  grammar, adding a phrase, and the advertised-only-if-solvable rule.
+- **Evidence dashboard** (experiments/build_site.py): self-contained
+  docs/dashboard.html with embedded figures, CI tables, transfer results and a
+  fresh repository-repair benchmark card.
+- **Reproducible demo artifact** (scripts/demo_artifact.py): natural language,
+  code repair, repository repair and a short learning run, each executed and
+  checked; writes runs/demo_artifact/{manifest.json,DEMO.md}.
+- **Packaging**: pyproject.toml with a "praxis" console script, optional
+  mlx/tui/viz/test extras, CONTRIBUTING.md and docs/RELEASE.md with the
+  release checklist.
+- **docs/FINDINGS_V3.md**: new evidence document with protocol, CIs, transfer
+  null result, threats to validity and reproduction commands.
+
+### Changed
+- Version 2.0.0 ("Phoenix"); README evidence, roadmap and progress bar updated.
+- reproduce.sh now reproduces the 5-seed matrix, the transfer study and the
+  dashboard.
+
 ## [1.2.0] — 2026-12-02 — "Atlas"
 
 ### Added

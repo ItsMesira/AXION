@@ -94,7 +94,7 @@ def solve(xs):
 wrote solutions/nl-sum_of_map_square.py   pytest: PASS
 ```
 
-32 English patterns are supported (`python -m praxis.cli ask --help` shows help;
+85 English phrases are supported (`python -m praxis.cli ask --help` shows help;
 the parser lists them on an unknown phrase).
 
 ## 5. Code repair — `praxis fix --file buggy.py --tests test_buggy.py`

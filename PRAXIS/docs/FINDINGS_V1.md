@@ -58,7 +58,7 @@ comparison, not a compute-normalised claim.
 
 ## New in V1.0 (all measured end-to-end)
 
-* **Natural language → code**: 32 supported English patterns; `praxis ask`
+* **Natural language → code**: 85 supported English phrases; `praxis ask`
   parses, generates examples, synthesizes, writes a real `.py` file, pytest-verifies.
 * **Code repair**: `praxis fix` localizes the failing function from pytest +
   assert examples, synthesizes a replacement, rewrites the file, reruns tests.

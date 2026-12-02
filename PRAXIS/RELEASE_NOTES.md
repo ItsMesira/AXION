@@ -1,4 +1,4 @@
-# PRAXIS 1.2.0 — release notes
+# PRAXIS 2.0.0 — release notes
 
 **Self-learning coding engine, no transformer, runs on a laptop.**
 
@@ -8,7 +8,34 @@ problems in a hyperdimensional episodic memory, trains its own search heuristic,
 generates its own practice tasks, and ships verified Python files. V1.0 added
 natural-language input, code repair, persistent learning and a dashboard.
 
+## New in 2.0.0 — "Phoenix"
+
+The consolidation release. Everything below is measured on this machine and
+reproducible from committed code.
+
+- **Five-seed headline evidence with confidence intervals**: full system
+  0.933 [0.917, 0.956] held-out solve rate, 65/70 initially-failed tasks
+  unlocked; frozen control 0.611 (paired difference +0.322 [+0.306, +0.344],
+  p < 0.001). Removing the learned library drops it to 0.644.
+- **Depth generalisation**: trained only on depth <= 2, the full system reaches
+  0.98 at depth 3 and 0.84 at depth 4 (frozen: 0.67 / 0.33).
+- **Transfer study, reported negative**: training on three families gives
+  exactly the learning-free score (0.688) on two disjoint families, while
+  held-in performance reaches 0.93. No cross-family transfer at this scale;
+  docs/FINDINGS_V3.md states what is and is not supported.
+- **Natural language breadth**: 85 verified English phrases / 55 grammar
+  patterns, up from 32, with a documented grammar and add-a-phrase recipe.
+- **Evidence dashboard**: docs/dashboard.html is a single offline HTML file
+  with the tables, CIs, figures and a live repository-repair benchmark.
+- **Reproducible demo artifact**: one command runs natural language -> code,
+  code repair, repository repair and a short learning loop, and writes a
+  manifest with pass/fail for each step.
+- **Packaging**: `pip install -e ".[all]"` installs the `praxis` console
+  script; CONTRIBUTING.md and docs/RELEASE.md define the workflow and gates.
+
 ## New in 1.2.0 — repository repair
+
+
 
 "python -m praxis.cli repo PATH" repairs a whole repository, not one file:
 

@@ -60,6 +60,10 @@ class LoopConfig:
     eval_time_budget: float = 4.0
     eval_max_candidates: int = 1_200_000
     eval_max_depth: int = 4
+    # Families used for held-out evaluation.  Empty means the
+    # training families; set it to disjoint families for a
+    # transfer study (train on A, evaluate on unseen B).
+    eval_families: tuple[str, ...] = ()
     rounds: int = 120
     seed: int = 0
     use_library: bool = True
@@ -232,7 +236,7 @@ class PraxisLearner:
         # Fixed across training seeds: every seed is evaluated on exactly the
         # same held-out tasks, so multi-seed means are comparable.
         eval_seed_base = 900_000_000
-        for fam in self.cfg.families:
+        for fam in (self.cfg.eval_families or self.cfg.families):
             for dep in range(1, self.cfg.eval_max_depth + 1):
                 ts = []
                 for i in range(n_per_bucket):

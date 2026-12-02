@@ -1,4 +1,4 @@
-# PRAXIS 1.2.0
+# PRAXIS 2.0.0 — "Phoenix"
 
 **A self-learning coding engine that runs on a laptop — no transformer, no pretraining, no cloud.**
 
@@ -6,9 +6,12 @@ PRAXIS writes small typed programs from input/output examples, executes them to
 check correctness, and *learns from its own practice*: it mines reusable
 abstractions, generates its own practice tasks, remembers solved problems in a
 hyperdimensional episodic memory, trains its own search heuristic, and ships
-verified Python files. V1.0 adds natural-language input, code repair,
-persistent learning and a dashboard; V1.2 adds repository-level repair
-across a whole multi-module codebase.
+verified Python files. V1.0 added natural-language input, code repair,
+persistent learning and a dashboard; V1.2 added repository-level repair; V2.0
+consolidates the evidence (five seeds, confidence intervals, a published
+transfer study), expands the natural-language front end to 85 verified
+phrases, and adds a self-contained evidence dashboard and reproducible demo
+artifact.
 
 > This is not a foundation model and does not pretend to be one. It is a
 > different bet: for domains with a verifiable outcome (code), learning should
@@ -49,6 +52,8 @@ wrote 19/19 real Python programs that pass their pytests
 
 ```
 $ python -m praxis.cli repo experiments/fixtures/mini_ledger
+python -m experiments.build_site --out docs/dashboard.html
+python scripts/demo_artifact.py --out runs/demo_artifact
 [repo] .../experiments/fixtures/mini_ledger
 [pytest] baseline: 10 failed, 4 passed (14 test(s), returncode=1)
 [localize] tests/test_core.py: 3 failing test(s), calls=['double_all', ...]
@@ -70,7 +75,8 @@ A terminal cockpit with four tabs — **TRAIN** (configure the loop and watch
 live telemetry: rounds, practice solve rate, held-out eval, library and memory
 growth, sparkline, round table, log), **USE** (ask in English, solve curated
 tasks, repair buggy files, benchmark — with highlighted Python and pytest
-verdicts), **LIBRARY** (the learned Python vocabulary), and **HELP**.
+verdicts — 85 verified English phrases), **LIBRARY** (the learned
+Python vocabulary), and **HELP**.
 
 ![TRAIN](docs/figures/tui_train.png)
 
@@ -101,6 +107,8 @@ cd PRAXIS
 python3.12 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
+# or, for an editable install and the "praxis" console script:
+#   pip install -e ".[all]"
 
 python -m praxis.cli info
 python -m praxis.cli tui
@@ -121,35 +129,54 @@ python -m praxis.cli release-check
 ```bash
 cd PRAXIS && . .venv/bin/activate
 
-# fixed-split, 3 seeds: full / no_dream / no_library / frozen
-for s in 0 1 2; do
-  python -m experiments.run_matrix --out runs/exp_v3_seed$s \
-      --arms full no_dream no_library frozen --rounds 140 --seeds $s \
-      --time-budget 0.8 --eval-n 3
-done
+# headline matrix: 5 seeds for full/frozen/no_library, 3 seeds for no_dream
+python -m experiments.run_matrix --out runs/exp_v3 \
+    --arms full frozen no_library --rounds 140 --seeds 0 1 2 3 4 \
+    --time-budget 0.8 --eval-n 3
+python -m experiments.run_matrix --out runs/exp_v3 \
+    --arms no_dream --rounds 140 --seeds 0 1 2 \
+    --time-budget 0.8 --eval-n 3
+# transfer study: 3 conditions x 5 seeds
+python -m experiments.exp_transfer --out runs/exp_transfer \
+    --seeds 0 1 2 3 4 --rounds 100 --time-budget 0.8 --eval-n 2 \
+    --eval-budget 1.2
 # transformer foil on the same self-generated traces
 python -m experiments.exp_baseline --rounds 90 --seed 0 --max-depth 3
-# plots + tables
+# tables with confidence intervals, transfer report, dashboard
 python -m experiments.report --results runs/exp_v3 \
     --baseline runs/exp_baseline/result.json \
     --out-dir docs/figures_v1 --report docs/RESULTS_V1.md
+python -m experiments.report_transfer --results runs/exp_transfer \
+    --out-dir docs/figures_transfer --report docs/RESULTS_TRANSFER.md
+python -m experiments.build_site --out docs/dashboard.html
 ```
 
-## Evidence (3 seeds, fixed held-out split of 36 tasks)
+## Evidence (5 seeds, fixed held-out split)
 
-| arm | initial | final | initially-failed now solved |
+| arm | final held-out solve rate | 95% CI | initially-unsolved now solved |
 |---|---|---|---|
-| **full** | 0.611 | **0.935** | **38/42 (90%)** |
-| no dreams | 0.611 | 0.861 | 33/42 |
-| no library | 0.611 | 0.648 | 5/42 |
-| frozen | 0.611 | 0.611 | 0/42 |
+| **full** | **0.933** | **[0.917, 0.956]** | **65/70 (93%)** |
+| no dreams (3 seeds) | 0.861 | [0.750, 0.944] | 33/42 (79%) |
+| no library | 0.644 | [0.628, 0.661] | 7/70 (10%) |
+| frozen (no learning) | 0.611 | [0.611, 0.611] | 0/70 (0%) |
 
-Depth-3/4 programs were never practised; the full system reaches 0.96/0.85 on
-them. A from-scratch transformer trained on the same traces scores 0.185 at
-depth ≤ 3 vs PRAXIS 0.963 (same-data comparison, not compute-normalised).
+Trained only on depth <= 2, the full system reaches **0.98 at depth 3** and
+**0.84 at depth 4** (frozen: 0.67 / 0.33). The paired full-frozen difference is
+**+0.322 [+0.306, +0.344]**, p < 0.001. A from-scratch transformer trained on
+the same self-generated traces scores 0.185 at depth <= 3 versus PRAXIS 0.963
+(same-data comparison, not compute-normalised).
 
-Tables, plots, protocol and threats: [docs/FINDINGS_V1.md](docs/FINDINGS_V1.md),
-[docs/RESULTS_V1.md](docs/RESULTS_V1.md). Earlier development evidence:
+**Transfer study (negative result).** Train on `ilist, iagg, ipred`, evaluate
+on `str, slist`: every condition and seed scores exactly 0.688 — the
+learning-free rate — while held-in performance reaches 0.93. Cross-family
+transfer is **not** supported at this scale, and the report says so. See
+[docs/FINDINGS_V3.md](docs/FINDINGS_V3.md).
+
+Protocol, per-seed tables, threats to validity and the raw reports:
+[docs/RESULTS_V1.md](docs/RESULTS_V1.md),
+[docs/RESULTS_TRANSFER.md](docs/RESULTS_TRANSFER.md),
+[docs/dashboard.html](docs/dashboard.html) (self-contained HTML). Earlier
+evidence: [docs/FINDINGS_V1.md](docs/FINDINGS_V1.md),
 [docs/FINDINGS_V2.md](docs/FINDINGS_V2.md).
 
 ## Layout
@@ -160,6 +187,7 @@ praxis/
   tasks.py tasks_real.py                                # task distributions
   library.py memory.py dreams.py neural_prior.py        # learning machinery
   loop.py                                               # wake/sleep loop
+  stats.py                                              # bootstrap CIs + paired tests
   codegen.py                                            # render/write/pytest oracle
   nl.py                                                 # natural-language front end
   repair.py                                             # buggy-code repair
@@ -168,31 +196,34 @@ praxis/
   tui/                                                   # PRAXIS Studio terminal UI
   baselines.py                                          # transformer foil
   cli.py                                                # command line
-experiments/   matrix runner, baseline, plots/report
+experiments/   matrix runner, transfer study, reports, dashboard builder
                fixtures/mini_ledger/   multi-module repair benchmark
-scripts/       release packaging
+scripts/       release packaging + reproducible demo artifact
 tests/         pytest suite
-docs/          research, findings, results, figures
+docs/          design, findings, results, NL/REPO/TUI/RELEASE guides
+pyproject.toml + CONTRIBUTING.md   packaging and contribution guide
 ```
 
 ## Limitations
 
 Domain-specific small typed functions; synthetic compositional distribution;
-repository repair is unary-function only and needs literal == assertions and
-at least 4 examples; the repair benchmark repo is synthetic (see
-docs/REPO.md);
-natural language limited to 32 parsed patterns; search is budget-bounded;
-depth-4 is 85% on this split, not solved in general; the transformer foil is
-small and same-data. See [docs/FINDINGS_V1.md](docs/FINDINGS_V1.md).
+the learned library does not transfer to disjoint families (measured null, see
+FINDINGS_V3); repository repair is unary-function only and needs literal `==`
+assertions and at least 4 examples; the repair benchmark repo is synthetic
+(see docs/REPO.md); natural language is limited to the 85 verified phrases in
+the grammar; search is budget-bounded; depth-4 is 0.84 on this split, not
+solved in general; the transformer foil is small and same-data; five seeds is a
+small sample, so the confidence intervals are wide.
 
 ## License / status
 
-Research prototype, not a product. Version 1.2.0, released 2026-12-02.
+Research prototype, not a product. Version 2.0.0 ("Phoenix"), released 2026-12-02.
 
 ---
 
 ## Project progress
 
-`[██████████░░░░░░░░░░]` **5 / 10 · 50%** — research, prototype, v1.0.0 evidence,
-v1.1.0 Studio, v1.2.0 repository repair done. Next: scale + transfer, NL
-breadth, dashboard, packaging, Phoenix 1.0.
+`[████████████████████]` **10 / 10 · 100%** — all planned milestones shipped:
+research, prototype, v1.0.0 evidence, Studio TUI, repository repair, five-seed
+scale-up + transfer study, NL breadth, evidence dashboard, packaging/docs, and
+Phoenix 1.0 (this release).

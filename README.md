@@ -33,23 +33,33 @@ execution, and improves through its own practice:
   whole suite;
 - **PRAXIS Studio** — a terminal UI for training, asking, repairing and
   inspecting the learned vocabulary.
+- **evidence dashboard** — one self-contained HTML page with confidence-interval
+  tables, figures and a live repository-repair benchmark;
+- **85 verified English phrases** (55 grammar patterns) with a documented,
+  test-enforced grammar;
 
-### Measured (3 seeds, fixed held-out split)
+### Measured (5 seeds, fixed held-out split)
 
-| arm | initial | final | initially-failed now solved |
+| arm | final held-out solve rate | 95% CI | initially-unsolved now solved |
 |---|---|---|---|
-| full | 0.611 | **0.935** | 38/42 (90%) |
-| no library | 0.611 | 0.648 | 5/42 |
-| frozen | 0.611 | 0.611 | 0/42 |
+| full | **0.933** | **[0.917, 0.956]** | **65/70 (93%)** |
+| no library | 0.644 | [0.628, 0.661] | 7/70 (10%) |
+| frozen | 0.611 | [0.611, 0.611] | 0/70 (0%) |
 
-Trained only on depth-≤2 compositions; evaluated on depth 3–4 programs it never
-practised: **0.67 → 0.96** and **0.33 → 0.85**. Details:
-PRAXIS/docs/FINDINGS_V1.md (local working tree).
+Trained only on depth <= 2, the full system reaches **0.98 at depth 3** and
+**0.84 at depth 4** (frozen: 0.67 / 0.33). Paired full-frozen difference:
+**+0.322 [+0.306, +0.344]**, p < 0.001. A from-scratch transformer foil on the
+same traces scores 0.185 at depth <= 3 vs PRAXIS 0.963 (same-data comparison,
+not compute-normalised).
 
-Repository repair (v1.2): on a three-module, 14-test benchmark package with
-10 injected bugs, PRAXIS repaired **10/10 functions** and went from 4/14 to
-**14/14 tests passing in 4.5 s** — no transformer, no pretrained weights,
-every fix verified by pytest. Details: PRAXIS/docs/REPO.md (local working tree).
+**Transfer study (negative):** train on three coding families, evaluate on two
+disjoint ones — every condition and seed scores exactly 0.688, the learning-free
+rate, while held-in performance reaches 0.93. Cross-family transfer is **not**
+supported at this scale. Details and threats to validity:
+PRAXIS/docs/FINDINGS_V3.md (local working tree).
+
+Repository-level repair (v1.2): 10/10 injected bugs across 3 modules, 4/14 ->
+14/14 tests passing in 4.5 s, every fix verified by pytest.
 
 ## Quick start
 
@@ -66,6 +76,8 @@ python -m praxis.cli demo         # self-learning loop, visible improvement
 python -m praxis.cli ask "sum of squares"
 python -m praxis.cli fix --file buggy.py --tests test_buggy.py
 python -m praxis.cli repo experiments/fixtures/mini_ledger
+python -m experiments.build_site --out docs/dashboard.html
+python scripts/demo_artifact.py --out runs/demo_artifact
 python -m praxis.cli build        # learn, then write + pytest-verify real .py
 python -m praxis.cli release-check
 ~~~
@@ -98,17 +110,17 @@ python -m praxis.cli release-check
 - [x] v1.0.0 release with 3-seed evidence and packaging
 - [x] v1.1.0 PRAXIS Studio terminal UI
 - [x] v1.2.0 repository-level repair and a multi-module repair benchmark
-- [ ] multi-seed scale-up, transfer study, confidence intervals
-- [ ] natural-language breadth beyond the 32 parsed patterns
-- [ ] public dashboard and reproducible demo artifacts
-- [ ] packaging, docs polish, contribution guide
-- [ ] AXION Praxis 1.0
+- [x] v2.0.0 five-seed evidence with confidence intervals and a transfer study
+- [x] natural-language breadth: 85 verified phrases / 55 grammar patterns
+- [x] public evidence dashboard and reproducible demo artifact
+- [x] packaging, docs polish, contribution guide and release process
+- [x] AXION Praxis 2.0 "Phoenix" release
 
 ---
 
 ### Project progress
 
-`[██████████░░░░░░░░░░]` **5 / 10 · 50%**
+`[████████████████████]` **10 / 10 · 100%**
 
 ```
 research        [done]
@@ -116,9 +128,9 @@ prototype       [done]
 v1.0 release    [done]
 Studio TUI      [done]
 repo tasks      [done]
-scale + transfer [next]
-NL breadth
-dashboard
-docs + packaging
-Axion : Praxis 1.0
+scale + transfer [done]
+NL breadth      [done]
+dashboard       [done]
+docs + packaging [done]
+Axion : Praxis 2.0 [done]
 ```

@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = [
     "praxis", "experiments", "tests", "scripts", "docs",
     "README.md", "DESIGN.md", "CHANGELOG.md", "RELEASE_NOTES.md",
-    "VERSION", "requirements.txt", "reproduce.sh",
+    "CONTRIBUTING.md", "pyproject.toml", "VERSION", "requirements.txt",
+    "reproduce.sh",
 ]
 SKIP_DIRS = {"__pycache__", ".venv", "runs", "solutions", "dist", ".pytest_cache"}
 SKIP_SUFFIXES = {".pyc", ".npz", ".safetensors"}

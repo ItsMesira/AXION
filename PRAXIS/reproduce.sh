@@ -1,24 +1,39 @@
 #!/usr/bin/env bash
 # Reproduce every measured PRAXIS result on this machine.
+# Total runtime is roughly 1.5 hours on an Apple M5 (mostly the matrices).
 set -euo pipefail
 cd "$(dirname "$0")"
 . .venv/bin/activate
 
 python -m pytest tests/ -q
-# v2 headline matrix: dreams, library, memory, prior
-python -m experiments.run_matrix --out runs/exp_v2 \
-  --arms full no_dream no_library frozen --rounds 140 --seeds 0 1
+
+# headline matrix: 5 seeds for full/frozen/no_library; no_dream was added later
+python -m experiments.run_matrix --out runs/exp_v3 \
+  --arms full frozen no_library --rounds 140 --seeds 0 1 2 3 4 \
+  --time-budget 0.8 --eval-n 3
+python -m experiments.run_matrix --out runs/exp_v3 \
+  --arms no_dream --rounds 140 --seeds 0 1 2 \
+  --time-budget 0.8 --eval-n 3
+
+# transfer study: train on ilist/iagg/ipred, evaluate on str/slist
+python -m experiments.exp_transfer --out runs/exp_transfer \
+  --seeds 0 1 2 3 4 --rounds 100 --time-budget 0.8 --eval-n 2 \
+  --eval-budget 1.2
+
 # transformer foil on the same self-generated traces
-python -m experiments.exp_baseline --rounds 70 --seed 0
-# auto-generated tables and plots
-python -m experiments.report --results runs/exp_v2 \
+python -m experiments.exp_baseline --rounds 90 --seed 0 --max-depth 3
+
+# tables, confidence intervals, figures, public dashboard
+python -m experiments.report --results runs/exp_v3 \
   --baseline runs/exp_baseline/result.json \
-  --out-dir docs/figures_v2 --report docs/RESULTS_V2.md
-# prototype: learn, then write real Python files and run their pytests
-python -m praxis.cli build --rounds 100 --out solutions
-# demo the v1.0 surfaces
-python -m praxis.cli ask "sum of squares" --out solutions
-python -m praxis.cli dashboard --dir runs/exp_v3/full_seed0 --out dashboard.html
-# release gate (docs/version + full test suite)
+  --out-dir docs/figures_v1 --report docs/RESULTS_V1.md
+python -m experiments.report_transfer --results runs/exp_transfer \
+  --out-dir docs/figures_transfer --report docs/RESULTS_TRANSFER.md
+python -m experiments.build_site --out docs/dashboard.html
+
+# end-to-end demo artifact (NL -> code, repair, repo repair, learning)
+python scripts/demo_artifact.py --out runs/demo_artifact --rounds 30
+
+# release gate (version + docs + full test suite)
 python -m praxis.cli release-check
-echo "done: see docs/RESULTS_V1.md and docs/FINDINGS_V1.md"
+echo "done: docs/RESULTS_V1.md, docs/RESULTS_TRANSFER.md, docs/FINDINGS_V3.md"

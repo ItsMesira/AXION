@@ -23,8 +23,11 @@ def test_changelog_has_release():
 
 def test_required_docs_exist():
     for name in ("README.md", "DESIGN.md", "CHANGELOG.md", "RELEASE_NOTES.md",
-                 "docs/TUI.md", "docs/FINDINGS_V1.md", "docs/RESULTS_V1.md",
-                 "docs/FINDINGS_V2.md", "docs/RESULTS_V2.md", "docs/REPO.md"):
+                 "CONTRIBUTING.md", "pyproject.toml", "docs/TUI.md",
+                 "docs/FINDINGS_V1.md", "docs/RESULTS_V1.md",
+                 "docs/FINDINGS_V2.md", "docs/RESULTS_V2.md", "docs/REPO.md",
+                 "docs/NL.md", "docs/RELEASE.md", "docs/RESULTS_TRANSFER.md",
+                 "docs/dashboard.html"):
         assert (ROOT / name).exists(), name
 
 
