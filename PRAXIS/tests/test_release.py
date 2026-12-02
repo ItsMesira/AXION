@@ -24,7 +24,7 @@ def test_changelog_has_release():
 def test_required_docs_exist():
     for name in ("README.md", "DESIGN.md", "CHANGELOG.md", "RELEASE_NOTES.md",
                  "docs/TUI.md", "docs/FINDINGS_V1.md", "docs/RESULTS_V1.md",
-                 "docs/FINDINGS_V2.md", "docs/RESULTS_V2.md"):
+                 "docs/FINDINGS_V2.md", "docs/RESULTS_V2.md", "docs/REPO.md"):
         assert (ROOT / name).exists(), name
 
 
@@ -32,14 +32,14 @@ def test_readme_mentions_core_commands():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     for cmd in ("praxis.cli demo", "praxis.cli build", "praxis.cli learn",
                 "praxis.cli ask", "praxis.cli fix", "praxis.cli dashboard",
-                "praxis.cli tui"):
+                "praxis.cli tui", "praxis.cli repo"):
         assert cmd in text, cmd
 
 
 def test_cli_surface_parses():
     parser_commands = {"info", "solve", "learn", "demo", "synth-bench",
                        "build", "codegen", "resume", "daemon", "dashboard",
-                       "ask", "fix", "release-check"}
+                       "ask", "fix", "repo", "release-check"}
     # main() builds the parser internally; probe by running --help capture
     import argparse
     ap = argparse.ArgumentParser()

@@ -1,0 +1,29 @@
+{
+  "failing": 10,
+  "passing": 4,
+  "tests": 14,
+  "buggy_functions": [
+    "score",
+    "is_negative",
+    "double_all",
+    "shout",
+    "quiet",
+    "spin",
+    "penalty",
+    "half",
+    "sorted_desc",
+    "is_zero"
+  ],
+  "correct_functions": [
+    "most_common",
+    "total",
+    "initials",
+    "fee"
+  ],
+  "modules": [
+    "mini_ledger/core.py",
+    "mini_ledger/format.py",
+    "mini_ledger/rules.py"
+  ],
+  "verified": true
+}

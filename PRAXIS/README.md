@@ -1,4 +1,4 @@
-# PRAXIS 1.1.0
+# PRAXIS 1.2.0
 
 **A self-learning coding engine that runs on a laptop — no transformer, no pretraining, no cloud.**
 
@@ -7,7 +7,8 @@ check correctness, and *learns from its own practice*: it mines reusable
 abstractions, generates its own practice tasks, remembers solved problems in a
 hyperdimensional episodic memory, trains its own search heuristic, and ships
 verified Python files. V1.0 adds natural-language input, code repair,
-persistent learning and a dashboard.
+persistent learning and a dashboard; V1.2 adds repository-level repair
+across a whole multi-module codebase.
 
 > This is not a foundation model and does not pretend to be one. It is a
 > different bet: for domains with a verifiable outcome (code), learning should
@@ -43,6 +44,20 @@ $ python -m praxis.cli build
 held-out eval: 0.611 -> 0.935 (unlocked 38/42, library 21)
 ...
 wrote 19/19 real Python programs that pass their pytests
+```
+
+
+```
+$ python -m praxis.cli repo experiments/fixtures/mini_ledger
+[repo] .../experiments/fixtures/mini_ledger
+[pytest] baseline: 10 failed, 4 passed (14 test(s), returncode=1)
+[localize] tests/test_core.py: 3 failing test(s), calls=['double_all', ...]
+[round 1] repaired mini_ledger/core.py::double_all (3 -> 2 failing ...)
+...
+[round 10] repaired mini_ledger/rules.py::sorted_desc (1 -> 0 failing ...)
+[pytest] after round 10: 0 failed, 14 passed
+[result] all tests pass; repaired=True applied=False fixes=10
+tests 14 -> 14 passing=14 fixes=10 rounds=10 elapsed=4.54s
 ```
 
 ## PRAXIS Studio (TUI)
@@ -93,6 +108,7 @@ python -m praxis.cli demo
 python -m praxis.cli ask "sum of squares"
 python -m praxis.cli build
 python -m praxis.cli fix --file buggy.py --tests test_buggy.py
+python -m praxis.cli repo experiments/fixtures/mini_ledger
 python -m praxis.cli learn --rounds 140 --max-depth 2 --state runs/my_state
 python -m praxis.cli resume --state runs/my_state --rounds 60
 python -m praxis.cli daemon --state runs/my_state --minutes 10
@@ -147,11 +163,13 @@ praxis/
   codegen.py                                            # render/write/pytest oracle
   nl.py                                                 # natural-language front end
   repair.py                                             # buggy-code repair
+  repo.py                                               # whole-repository repair
   state.py dashboard.py                                 # persistence + live view
   tui/                                                   # PRAXIS Studio terminal UI
   baselines.py                                          # transformer foil
   cli.py                                                # command line
 experiments/   matrix runner, baseline, plots/report
+               fixtures/mini_ledger/   multi-module repair benchmark
 scripts/       release packaging
 tests/         pytest suite
 docs/          research, findings, results, figures
@@ -160,18 +178,21 @@ docs/          research, findings, results, figures
 ## Limitations
 
 Domain-specific small typed functions; synthetic compositional distribution;
+repository repair is unary-function only and needs literal == assertions and
+at least 4 examples; the repair benchmark repo is synthetic (see
+docs/REPO.md);
 natural language limited to 32 parsed patterns; search is budget-bounded;
 depth-4 is 85% on this split, not solved in general; the transformer foil is
 small and same-data. See [docs/FINDINGS_V1.md](docs/FINDINGS_V1.md).
 
 ## License / status
 
-Research prototype, not a product. Version 1.1.0, released 2026-12-02.
+Research prototype, not a product. Version 1.2.0, released 2026-12-02.
 
 ---
 
 ## Project progress
 
-`[████████░░░░░░░░░░░░]` **4 / 10 · 40%** — research, prototype, v1.0.0 evidence,
-v1.1.0 Studio done. Next: real-repository tasks, scale + transfer, NL breadth,
-dashboard, packaging, Phoenix 1.0.
+`[██████████░░░░░░░░░░]` **5 / 10 · 50%** — research, prototype, v1.0.0 evidence,
+v1.1.0 Studio, v1.2.0 repository repair done. Next: scale + transfer, NL
+breadth, dashboard, packaging, Phoenix 1.0.

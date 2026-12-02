@@ -2,6 +2,30 @@
 
 All notable changes to PRAXIS. Version format: MAJOR.MINOR.PATCH.
 
+## [1.2.0] — 2026-12-02 — "Atlas"
+
+### Added
+- **Repository-level repair** (`praxis repo PATH`): runs a repository's own
+  pytest suite, groups failures by test file, localizes each failing test to
+  the implementation module/function across packages, extracts literal
+  assertion examples, synthesizes replacement bodies, and reruns the whole
+  suite after every fix.
+  - `--scan` (read-only failure report), `--apply` (write fixed modules
+    back), `--json`, `--out DIR`, `--max-rounds`, `--max-cost`,
+    `--budget`.
+  - Repairs happen in a copy of the repository; `--apply` writes back only
+    modules whose fixes reduced the failure count.
+- **mini_ledger benchmark fixture** (`experiments/fixtures/mini_ledger/`): a
+  three-module, 14-test package with 10 injected bugs; repaired 10/10 to
+  14/14 passing in 4.5 s.
+- **tests/test_repo.py**: 10 tests covering scan/report, copy-on-write,
+  `--apply`, multi-module localization, green and no-test repos, `out_dir`
+  and the end-to-end fixture run.
+- **docs/REPO.md**: pipeline, measured results, safety model and limits.
+
+### Changed
+- Version 1.2.0; README evidence and roadmap updated.
+
 ## [1.1.0] — 2026-12-02 — "Studio"
 
 ### Added

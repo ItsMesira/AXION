@@ -1,4 +1,4 @@
-# PRAXIS 1.1.0 — release notes
+# PRAXIS 1.2.0 — release notes
 
 **Self-learning coding engine, no transformer, runs on a laptop.**
 
@@ -7,6 +7,24 @@ learns from its own practice: it mines reusable abstractions, remembers solved
 problems in a hyperdimensional episodic memory, trains its own search heuristic,
 generates its own practice tasks, and ships verified Python files. V1.0 added
 natural-language input, code repair, persistent learning and a dashboard.
+
+## New in 1.2.0 — repository repair
+
+"python -m praxis.cli repo PATH" repairs a whole repository, not one file:
+
+- runs the repository's own pytest suite and groups failures by test file;
+- localizes each failing test to the module and function that implements it
+  (imports first, then every module scored by the failing function names);
+- reads the literal `assert f(x) == y` examples from the failing test file;
+- synthesizes a replacement body, splices it into the function, reruns the test
+  file, and keeps the edit only if the failure count strictly went down;
+- reruns the full suite after every fix and repeats until green. `--scan`
+  reports failures read-only, `--apply` writes verified fixes back, `--json`
+  emits the full report.
+
+Measured on the three-module mini_ledger fixture (14 tests, 10 injected bugs):
+10/10 functions repaired, 4/14 -> 14/14 tests passing, 4.5 s, no transformer
+and no pretrained weights. Details and limits: docs/REPO.md.
 
 ## New in 1.1.0 — PRAXIS Studio
 

@@ -7,6 +7,7 @@ Commands
   learn                     run the self-learning loop and report
   demo                      short end-to-end demonstration
   synth-bench               measure solver speed on a task sample
+  repo                      repair (or scan) a repository's failing tests
 """
 from __future__ import annotations
 import argparse
@@ -362,6 +363,34 @@ def cmd_fix(args) -> int:
     return 0 if res.repaired else 1
 
 
+def cmd_repo(args) -> int:
+    """Repair (or scan) the pytest suite of a whole repository."""
+    from .repo import fix_repo, scan_repo
+    if args.scan:
+        scan = scan_repo(args.path)
+        print(scan.log)
+        for nodeid in scan.failed_ids:
+            print(f"  FAILED {nodeid}")
+        return 0 if scan.ok else 1
+    res = fix_repo(args.path, apply=args.apply, max_rounds=args.max_rounds,
+                   max_cost=args.max_cost, budget=args.budget,
+                   out_dir=args.out or None)
+    if args.json:
+        print(json.dumps(res.to_dict(), indent=2))
+    else:
+        print(res.log)
+        print(f"repo={res.root} tests {res.tests_before} -> {res.tests_after} "
+              f"passing={res.passed_after} fixes={len(res.fixes)} "
+              f"rounds={res.rounds} elapsed={res.elapsed:.2f}s")
+        for fix in res.fixes:
+            print(f"  {fix.module_file}::{fix.function}  {fix.program}")
+        if res.applied:
+            print(f"applied to {res.root}")
+        else:
+            print(f"repaired copy: {res.repo_copy}")
+    return 0 if res.ok else 1
+
+
 def cmd_tui(args) -> int:
     """Launch PRAXIS Studio (terminal UI)."""
     from .tui import PraxisApp
@@ -384,7 +413,8 @@ def cmd_release_check(args) -> int:
     if ver != __version__:
         problems.append(f"VERSION {ver} != __version__ {__version__}")
     for rel in ("README.md", "DESIGN.md", "CHANGELOG.md", "RELEASE_NOTES.md",
-                "docs/FINDINGS_V2.md", "docs/RESULTS_V2.md", "reproduce.sh"):
+                "docs/FINDINGS_V2.md", "docs/RESULTS_V2.md", "docs/REPO.md",
+                "reproduce.sh"):
         if not (root / rel).exists():
             problems.append(f"missing {rel}")
     print(f"PRAXIS {__version__}")
@@ -507,6 +537,17 @@ def main(argv=None) -> int:
     p.add_argument("--budget", type=float, default=5.0)
     p.add_argument("--out", default="")
     p.set_defaults(fn=cmd_fix)
+
+    p = sub.add_parser("repo")
+    p.add_argument("path", help="repository directory to repair")
+    p.add_argument("--apply", action="store_true")
+    p.add_argument("--scan", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--max-rounds", type=int, default=24)
+    p.add_argument("--max-cost", type=int, default=7)
+    p.add_argument("--budget", type=float, default=3.0)
+    p.add_argument("--out", default="")
+    p.set_defaults(fn=cmd_repo)
 
     p = sub.add_parser("tui")
     p.add_argument("--state", default="")

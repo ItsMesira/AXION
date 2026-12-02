@@ -28,6 +28,9 @@ execution, and improves through its own practice:
   including self-generated ones;
 - **real Python output** — solutions are written as .py files and verified with
   pytest in a subprocess;
+- **repository-level repair** — runs a repo's own pytest suite, localizes
+  failing tests to modules/functions, synthesizes fixes and re-checks the
+  whole suite;
 - **PRAXIS Studio** — a terminal UI for training, asking, repairing and
   inspecting the learned vocabulary.
 
@@ -43,6 +46,11 @@ Trained only on depth-≤2 compositions; evaluated on depth 3–4 programs it ne
 practised: **0.67 → 0.96** and **0.33 → 0.85**. Details:
 PRAXIS/docs/FINDINGS_V1.md (local working tree).
 
+Repository repair (v1.2): on a three-module, 14-test benchmark package with
+10 injected bugs, PRAXIS repaired **10/10 functions** and went from 4/14 to
+**14/14 tests passing in 4.5 s** — no transformer, no pretrained weights,
+every fix verified by pytest. Details: PRAXIS/docs/REPO.md (local working tree).
+
 ## Quick start
 
 The engine source currently lives in the local `PRAXIS/` working tree
@@ -57,6 +65,7 @@ python -m praxis.cli tui          # Studio: train, ask, repair, library
 python -m praxis.cli demo         # self-learning loop, visible improvement
 python -m praxis.cli ask "sum of squares"
 python -m praxis.cli fix --file buggy.py --tests test_buggy.py
+python -m praxis.cli repo experiments/fixtures/mini_ledger
 python -m praxis.cli build        # learn, then write + pytest-verify real .py
 python -m praxis.cli release-check
 ~~~
@@ -88,7 +97,7 @@ python -m praxis.cli release-check
 - [x] engine prototype: synthesis, library, memory, prior, curriculum
 - [x] v1.0.0 release with 3-seed evidence and packaging
 - [x] v1.1.0 PRAXIS Studio terminal UI
-- [ ] real-repository editing tasks and a code-repair benchmark
+- [x] v1.2.0 repository-level repair and a multi-module repair benchmark
 - [ ] multi-seed scale-up, transfer study, confidence intervals
 - [ ] natural-language breadth beyond the 32 parsed patterns
 - [ ] public dashboard and reproducible demo artifacts
@@ -99,15 +108,15 @@ python -m praxis.cli release-check
 
 ### Project progress
 
-`[████████░░░░░░░░░░░░]` **4 / 10 · 40%**
+`[██████████░░░░░░░░░░]` **5 / 10 · 50%**
 
 ```
 research        [done]
 prototype       [done]
 v1.0 release    [done]
 Studio TUI      [done]
-repo tasks      [next]
-scale + transfer
+repo tasks      [done]
+scale + transfer [next]
 NL breadth
 dashboard
 docs + packaging
