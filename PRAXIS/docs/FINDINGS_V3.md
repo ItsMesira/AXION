@@ -78,7 +78,11 @@ programs reachable rather than merely making known depths faster. This is the
 phenomenon the project is about: learning compresses behaviour and thereby
 extends the reachable frontier.
 
-## Transfer study (negative result)
+## Transfer study — retracted after audit
+
+**Status: the 2.0.0 transfer result is invalid as a transfer measurement.**
+This section is kept as a cautionary record. The audit that invalidated it is
+below; a redesigned, headroom-calibrated study is the next experiment.
 
 Question: if the loop learns on `ilist, iagg, ipred`, does it transfer to
 `str, slist` — two families it never practises?
@@ -86,41 +90,60 @@ Question: if the loop learns on `ilist, iagg, ipred`, does it transfer to
 Conditions, 5 seeds each, identical fixed evaluation tasks on the unseen
 families, depths 1-4:
 
-| condition | unseen-family rate | 95% CI | initially-unsolved now solved | held-in rate (training families) |
+| condition | unseen-family rate (2.0.0) | 95% CI | initially-unsolved now solved | held-in rate (training families) |
 |---|---|---|---|---|
 | mixed (trained on all five) | 0.688 | [0.688, 0.688] | 0/25 | 0.730 |
 | transfer (trained on three) | 0.688 | [0.688, 0.688] | 0/25 | 0.933 |
 | frozen (no learning) | 0.688 | [0.688, 0.688] | 0/25 | 0.583 |
 
-Paired differences: transfer - frozen = **+0.000** (95% CI [0.000, 0.000],
-p = 1.0); mixed - transfer = **+0.000** (same).
+Paired differences: transfer - frozen = +0.000 (95% CI [0.000, 0.000],
+p = 1.0); mixed - transfer = +0.000 (same).
 
-**There is no measurable transfer to the disjoint families at this scale.**
-The loop learns its training families strongly (held-in 0.93 for the transfer
-condition, versus 0.58 frozen), but not one of the 25 initially-failed unseen
-tasks becomes solvable through that learning, and training on the unseen
-families themselves (`mixed`) does not improve the fixed unseen evaluation
-either.
+### Post-hoc audit (2026-12-03) — why the null is uninformative
 
-Interpretation, stated carefully:
+Two independent defects were found:
 
-- Learned abstractions are typed and monomorphic over the training families
-  (`List[Int]` → Int etc.), and the episodic memory and prior are trained on
-  those traces. Compositional reuse into `List[Str]`/Str chains is exactly
-  what the architecture would need, and it did not happen here.
-- The unseen evaluation set has a hard residual: 5/16 tasks were unsolved by
-  *every* condition and seed, including the condition trained on those
-  families. So part of the null is a floor/ceiling structure of the benchmark,
-  not a proof that no transfer is possible.
-- The rates are exactly equal because evaluation is deterministic with a fixed
-  budget, so the paired bootstrap interval is necessarily degenerate. Do not
-  read "0.000 [0.000, 0.000]" as an effect size; read it as "the same 11/16
-  tasks were solved in every condition".
+1. **Identity was not searchable.** The cost-driven enumerator never produces
+   a bare variable, so a function whose correct implementation is the identity
+   (cost 0) could not be returned by *any* learner. Four of the sixteen unseen
+   evaluation tasks were reference chains that collapse to identity on the
+   sampled inputs (`lower` on lowercase samples, `lower;lower`,
+   `upper;lower`, `srev;lower;srev`). Every condition therefore failed
+   exactly those four tasks for reasons unrelated to transfer. Fixed in 2.0.1
+   (`praxis/search.py` now returns and verifies the identity program; see
+   `tests/test_search.py`).
+2. **No headroom.** After the identity fix, the same evaluation set is solved
+   **15/16** by the learning-free solver. The one remaining failure is
+   unsolved even with 2,000,000 candidates, 10 s and max cost 10
+   (`experiments/check_transfer_headroom.py`), i.e. outside the solver's
+   reach at any budget tried. So the evaluation set either (almost) always
+   passes or always fails; there is no room in which a learning effect could
+   appear.
 
-This is reported as a negative result: the claim "the loop transfers to
-unpractised coding families" is **not** supported at 100 rounds, this budget
-and this family split. The narrower claim — learning is family-local and
-depth-general within the trained families — is supported.
+Consequence: the 0.688 null is **not evidence about transfer**. It is an
+artefact of a degenerate, saturated evaluation set. The claim "the loop
+transfers to unpractised coding families" is **untested**.
+
+The narrower, still-supported claim: within the trained families the loop
+learns strongly (held-in 0.93 vs 0.58 frozen), and depth generalisation is
+real (0.84 at depth 4, trained on depth <= 2).
+
+### What a valid transfer benchmark needs
+
+- **Non-degenerate tasks**: exclude tasks whose reference collapses to the
+  identity on the sampled inputs (or grade them separately).
+- **Headroom**: the unseen set must contain tasks the learning-free solver
+  fails at the evaluation budget but that are solvable with more search effort
+  or a better-compressed program — otherwise no feature can move the number.
+- **Calibration**: generate the unseen pool at depths where reference
+  programs need more operations than the cost limit, then select tasks whose
+  oracle cost sits in a measurable band. This is prototyped by
+  `experiments/check_transfer_headroom.py`.
+- **An intervention that could transfer**: monomorphic learnt macros cannot
+  apply to a different element type by construction. The next architecture
+  experiment is a **type-schematic library** (abstractions over operation
+  shape, instantiated across element types) plus shape-keyed memory/prior,
+  tested on the calibrated pool against frozen and mixed controls.
 
 ## Threats to validity
 
@@ -167,6 +190,6 @@ python -m experiments.build_site --out docs/dashboard.html
 - The method, task distribution and held-out split are unchanged, so the
   earlier result replicates: 0.933 versus 0.935 before.
 - Depth-4 performance moved from 0.85 to 0.84 (within noise for 3→5 seeds).
-- New: a pre-registered-in-spirit transfer study with a clean null result.
+- New: a transfer study whose null was invalidated by the post-hoc audit above; it is kept to document the failure mode.
 - New: every claim is expressible as a command in this repository and
   re-derived from raw JSON by committed code.

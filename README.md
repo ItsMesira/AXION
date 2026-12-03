@@ -52,10 +52,12 @@ Trained only on depth <= 2, the full system reaches **0.98 at depth 3** and
 same traces scores 0.185 at depth <= 3 vs PRAXIS 0.963 (same-data comparison,
 not compute-normalised).
 
-**Transfer study (negative):** train on three coding families, evaluate on two
-disjoint ones — every condition and seed scores exactly 0.688, the learning-free
-rate, while held-in performance reaches 0.93. Cross-family transfer is **not**
-supported at this scale. Details and threats to validity:
+**Transfer study — retracted after audit:** the 2.0.0 claim that learning does
+not transfer across families was an artefact. Four of the sixteen unseen
+evaluation tasks were identity-degenerate (identity was not searchable by any
+arm; fixed in 2.0.1) and the remaining ones were already solved by the
+learning-free solver, so the benchmark had no headroom. The null is
+uninformative; a calibrated transfer benchmark is the next experiment. Details:
 PRAXIS/docs/FINDINGS_V3.md (local working tree).
 
 Repository-level repair (v1.2): 10/10 injected bugs across 3 modules, 4/14 ->

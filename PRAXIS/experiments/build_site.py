@@ -230,6 +230,11 @@ footer {{ color:var(--dim); font-size:12.5px; border-top:1px solid var(--line);
   <p class="sub">Train on <code>ilist, iagg, ipred</code>; evaluate on
   <code>str, slist</code> — never practised. <code>mixed</code> trains on all
   five families (reference); <code>frozen</code> disables learning.</p>
+  <p class="sub"><b>Retracted after audit (2.0.1):</b> four of the sixteen
+  unseen tasks were identity-degenerate (identity was unsearchable; fixed in
+  2.0.1) and the rest were already solved by the frozen solver, so this
+  benchmark had no headroom. The null result is not evidence about transfer —
+  see <code>docs/FINDINGS_V3.md</code>.</p>
   {_table(["condition", "unseen-family rate", "95% CI", "held-in rate", "seeds"], transfer_rows)}
   <h3>Paired comparisons</h3>
   {_table(["comparison", "difference", "95% CI", "bootstrap p"], transfer_cmp)}

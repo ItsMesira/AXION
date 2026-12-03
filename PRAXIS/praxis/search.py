@@ -119,6 +119,24 @@ def synthesize(
     prior = prior or NullPrior()
     extra_prims = tuple(extra_prims)
 
+    # Identity is a valid cost-0 program whenever the function is typed
+    # X -> X, but cost-driven enumeration never produces a bare variable.
+    # Degenerate tasks (e.g. a reference chain that collapses to identity on
+    # the sampled inputs) were therefore unsolvable for *every* learner.  Handle
+    # that case explicitly and verify it against the examples / holdout.
+    if problem.input_type == problem.output_type and problem.examples:
+        identity = Lam((problem.input_type,), Var(0))
+        visible_ok = verify_program(identity, problem.examples)
+        holdout_ok = (not problem.holdout
+                      or verify_program(identity, problem.holdout))
+        if visible_ok and (holdout_ok or not verify_holdout):
+            st = stats or SearchStats()
+            st.candidates += 1
+            return SolveResult(
+                program=identity, cost=0, nodes=1,
+                elapsed=time.perf_counter() - t0,
+                candidates=st.candidates, method="identity")
+
     useful = allowed_types(problem.input_type, problem.output_type)
     spec_map = {s.name: s for s in applicable_prims(useful)}
     # Learned abstractions are registered in PRIMS and may already be present;

@@ -1,4 +1,4 @@
-# PRAXIS 2.0.0 — release notes
+# PRAXIS 2.0.1 — release notes
 
 **Self-learning coding engine, no transformer, runs on a laptop.**
 
@@ -8,7 +8,24 @@ problems in a hyperdimensional episodic memory, trains its own search heuristic,
 generates its own practice tasks, and ships verified Python files. V1.0 added
 natural-language input, code repair, persistent learning and a dashboard.
 
+## New in 2.0.1 — correction release
+
+- **Identity programs are now searchable.** A correct implementation that is
+  the identity function (typed X -> X) is returned as a verified cost-0
+  program instead of being missed by cost-driven enumeration.
+- **The 2.0.0 transfer result is retracted.** The post-hoc audit showed the
+  unseen evaluation set was saturated: identity-degenerate tasks failed for
+  every arm, and after the identity fix the learning-free solver already
+  solves 15/16 tasks. There is no headroom in which a transfer effect could
+  appear, so the null is uninformative. FINDINGS_V3, RESULTS_TRANSFER, the
+  README and the dashboard now say so.
+- New reproducible audit tool: `experiments/check_transfer_headroom.py`.
+- The five-seed main evidence is unaffected (0 identity-degenerate tasks in
+  its evaluation split); the headline numbers do not change.
+
 ## New in 2.0.0 — "Phoenix"
+
+
 
 The consolidation release. Everything below is measured on this machine and
 reproducible from committed code.

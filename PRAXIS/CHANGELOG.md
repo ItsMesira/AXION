@@ -2,6 +2,27 @@
 
 All notable changes to PRAXIS. Version format: MAJOR.MINOR.PATCH.
 
+## [2.0.1] — 2026-12-03 — "Phoenix" patch
+
+### Fixed
+- **Identity functions are now synthesizable.** Cost-driven enumeration never
+  produced a bare variable, so any task whose reference collapses to the
+  identity on the sampled inputs was unsolvable for every learner.
+  `search.synthesize` now returns a verified cost-0 identity program when the
+  function is typed X -> X and the examples (and holdout) are consistent with
+  identity. Tests: `tests/test_search.py`.
+
+### Changed
+- **The 2.0.0 transfer result is retracted.** A post-hoc audit found that four
+  of the sixteen unseen evaluation tasks were identity-degenerate and that the
+  learning-free solver already solves 15/16 after the identity fix, so the
+  benchmark had no headroom. The null result is uninformative about transfer;
+  docs/FINDINGS_V3.md and docs/RESULTS_TRANSFER.md now say so, and an
+  `experiments/check_transfer_headroom.py` audit tool is committed.
+- Main five-seed evidence is unaffected: none of its 36 evaluation tasks are
+  identity-degenerate (the affected families were `str`/`slist` in the
+  transfer study).
+
 ## [2.0.0] — 2026-12-02 — "Phoenix"
 
 The consolidation release: five-seed evidence with confidence intervals, a

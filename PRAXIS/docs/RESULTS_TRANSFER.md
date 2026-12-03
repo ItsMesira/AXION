@@ -6,6 +6,8 @@ Study: train the self-learning loop on coding families `ilist, iagg, ipred`, the
 
 Conditions: mixed, transfer, frozen; seeds: 5, 5, 5.
 
+**Caveat (2.0.1): this benchmark was found to be saturated.** After the 2.0.0 release, a post-hoc audit found that four of the sixteen unseen tasks were identity-degenerate and that identity was not searchable by any arm (fixed in 2.0.1); after that fix the learning-free solver already solves 15/16 tasks. The null result below is therefore not evidence about transfer. See docs/FINDINGS_V3.md and experiments/check_transfer_headroom.py.
+
 ## Final results
 
 | condition | unseen-family rate | 95% CI | initially-unsolved now solved | held-in rate (training families) |

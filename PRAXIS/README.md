@@ -1,4 +1,4 @@
-# PRAXIS 2.0.0 — "Phoenix"
+# PRAXIS 2.0.1 — "Phoenix"
 
 **A self-learning coding engine that runs on a laptop — no transformer, no pretraining, no cloud.**
 
@@ -166,10 +166,14 @@ Trained only on depth <= 2, the full system reaches **0.98 at depth 3** and
 the same self-generated traces scores 0.185 at depth <= 3 versus PRAXIS 0.963
 (same-data comparison, not compute-normalised).
 
-**Transfer study (negative result).** Train on `ilist, iagg, ipred`, evaluate
-on `str, slist`: every condition and seed scores exactly 0.688 — the
-learning-free rate — while held-in performance reaches 0.93. Cross-family
-transfer is **not** supported at this scale, and the report says so. See
+**Transfer study — retracted after audit (not evidence against transfer).**
+The 2.0.0 study trained on `ilist, iagg, ipred` and evaluated on
+`str, slist`; every condition scored 0.688. A post-hoc audit found why: four
+of the sixteen unseen tasks were reference chains that collapse to the identity
+function on the sampled inputs, which no arm could return (identity handling
+was added in 2.0.1), and the rest were already solved by the learning-free
+solver. The evaluation set had **no headroom**, so the null says nothing about
+transfer; a calibrated transfer benchmark is the next experiment. See
 [docs/FINDINGS_V3.md](docs/FINDINGS_V3.md).
 
 Protocol, per-seed tables, threats to validity and the raw reports:
@@ -217,7 +221,7 @@ small sample, so the confidence intervals are wide.
 
 ## License / status
 
-Research prototype, not a product. Version 2.0.0 ("Phoenix"), released 2026-12-02.
+Research prototype, not a product. Version 2.0.1 ("Phoenix"), released 2026-12-03.
 
 ---
 
