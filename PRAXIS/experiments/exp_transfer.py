@@ -6,10 +6,15 @@ conditions and seeds (fixed eval seeds), so the numbers are paired.
 
 Conditions
 ----------
-transfer : full learner, trained on TRAIN only, evaluated zero-shot on TEST
-mixed    : full learner, trained on TRAIN+TEST, evaluated on TEST (reference)
-frozen   : no learning at all (library/memory/prior/curriculum off), evaluated
-           on TEST; same tasks and same initial state as the other conditions
+transfer   : full learner, trained on TRAIN only, evaluated zero-shot on TEST
+mixed      : full learner, trained on TRAIN+TEST, evaluated on TEST (reference)
+chain_only : no learning at all, but the generic chain-composition search is
+             enabled; isolates "having the learner's search procedure" from
+             learned content
+frozen     : no learning, chain search also disabled (learning-free baseline)
+
+With --pool PATH the evaluation set is a calibrated headroom pool from
+experiments.calibrate_transfer instead of a generated eval grid.
 
 After training each learner is also evaluated on the TRAIN families
 ("held-in"), so the transfer condition can report both what it learned and
@@ -43,6 +48,8 @@ def _config(condition: str, args) -> tuple[str, tuple[str, ...]]:
         return "full", train + test
     if condition == "frozen":
         return "frozen", train
+    if condition == "chain_only":
+        return "chain_only", train
     raise SystemExit(f"unknown condition {condition!r}")
 
 
@@ -50,7 +57,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="runs/exp_transfer")
     ap.add_argument("--conditions", nargs="+",
-                    default=["transfer", "mixed", "frozen"])
+                    default=["transfer", "chain_only", "mixed", "frozen"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     ap.add_argument("--rounds", type=int, default=120)
     ap.add_argument("--time-budget", type=float, default=0.8)
@@ -59,11 +66,26 @@ def main(argv=None) -> int:
                     help="seconds per held-out task at evaluation")
     ap.add_argument("--train-families", nargs="+", default=list(TRAIN))
     ap.add_argument("--test-families", nargs="+", default=list(TEST))
+    ap.add_argument("--pool", default="",
+                    help="calibrated eval-pool JSON from calibrate_transfer")
+    ap.add_argument("--eval-every", type=int, default=0,
+                    help="override the eval period (0 keeps the config default)")
+    ap.add_argument("--deterministic-eval", action="store_true",
+                    help="budget evaluation by candidate cap, not wall clock")
     args = ap.parse_args(argv)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     test_families = tuple(args.test_families)
+    pool_triples = ()
+    if args.pool:
+        pool_doc = json.loads(Path(args.pool).read_text(encoding="utf-8"))
+        pool_triples = tuple(
+            (e["family"], int(e["depth"]), int(e["seed"]))
+            for e in pool_doc["pool"])
+        if not pool_triples:
+            raise SystemExit(f"empty eval pool in {args.pool}")
+        test_families = tuple(sorted({e["family"] for e in pool_doc["pool"]}))
     index = []
     for condition in args.conditions:
         arm, train_families = _config(condition, args)
@@ -71,8 +93,16 @@ def main(argv=None) -> int:
             cfg = base_config(arm, seed=seed, rounds=args.rounds,
                               time_budget=args.time_budget,
                               eval_n=args.eval_n, families=train_families)
-            cfg.eval_families = test_families
+            if pool_triples:
+                cfg.eval_pool = pool_triples
+                cfg.eval_families = ()
+            else:
+                cfg.eval_families = test_families
             cfg.eval_time_budget = args.eval_budget
+            if args.deterministic_eval:
+                cfg.eval_deterministic = True
+            if args.eval_every:
+                cfg.eval_every = args.eval_every
             d = run_dir(str(out), condition, seed)
             print(f"=== {condition}: arm={arm} seed={seed} "
                   f"train={train_families} test={test_families} ===", flush=True)
@@ -84,6 +114,8 @@ def main(argv=None) -> int:
             summary_snapshot = json.loads(json.dumps(summary))
             heldin = None
             if tuple(train_families) != test_families:
+                if pool_triples:
+                    cfg.eval_pool = ()
                 cfg.eval_families = tuple(train_families)
                 learner.eval_sets = learner._build_eval_sets()
                 heldin = learner.evaluate("heldin_final")
@@ -93,6 +125,8 @@ def main(argv=None) -> int:
                 "arm": arm,
                 "train_families": list(train_families),
                 "test_families": list(test_families),
+                "eval_pool": args.pool or "generated-grid",
+                "eval_pool_size": len(pool_triples),
                 "heldin_final": heldin,
             }
             (d / "summary.json").write_text(

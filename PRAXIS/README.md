@@ -1,4 +1,4 @@
-# PRAXIS 2.0.1 — "Phoenix"
+# PRAXIS 2.1.0 — "Navigator"
 
 **A self-learning coding engine that runs on a laptop — no transformer, no pretraining, no cloud.**
 
@@ -11,7 +11,9 @@ persistent learning and a dashboard; V1.2 added repository-level repair; V2.0
 consolidates the evidence (five seeds, confidence intervals, a published
 transfer study), expands the natural-language front end to 85 verified
 phrases, and adds a self-contained evidence dashboard and reproducible demo
-artifact.
+artifact. V2.1 adds a calibrated transfer audit, a real-code repair benchmark
+and deterministic evaluation tooling; both headline results are negative and
+are reported as such.
 
 > This is not a foundation model and does not pretend to be one. It is a
 > different bet: for domains with a verifiable outcome (code), learning should
@@ -183,6 +185,21 @@ Protocol, per-seed tables, threats to validity and the raw reports:
 evidence: [docs/FINDINGS_V1.md](docs/FINDINGS_V1.md),
 [docs/FINDINGS_V2.md](docs/FINDINGS_V2.md).
 
+**Calibrated transfer audit (v2.1).** A headroom-calibrated pool of 21
+unseen-family tasks was built from reference programs (praxis/reference.py)
+and run with four paired arms x five seeds. Transfer solved 2/21 tasks in one
+seed (0.019 [0.000, 0.057]); frozen and chain_only solved 0/21. An
+attainability check found that even a learner trained on the unseen families
+solves 0/25 of the candidate tasks at the evaluation budget, so the pool is
+beyond every arm and cross-family transfer remains **unmeasured**, not
+refuted. See [docs/FINDINGS_V4.md](docs/FINDINGS_V4.md) and
+[docs/RESULTS_TRANSFER_POOL.md](docs/RESULTS_TRANSFER_POOL.md).
+
+**Real-code repair (v2.1).** On six testable standard-library functions with
+identity stubs, repair restored **0/6** from literal examples; the synthetic
+mini_ledger fixture remains 10/10. This is the expressiveness limit, measured
+instead of hidden: [docs/REAL_REPAIR.md](docs/REAL_REPAIR.md).
+
 ## Layout
 
 ```
@@ -221,13 +238,13 @@ small sample, so the confidence intervals are wide.
 
 ## License / status
 
-Research prototype, not a product. Version 2.0.1 ("Phoenix"), released 2026-12-03.
+Research prototype, not a product. Version 2.1.0 ("Navigator"), released 2026-12-03.
 
 ---
 
 ## Project progress
 
-`[████████████████████]` **10 / 10 · 100%** — PRAXIS 2.0.1 "Phoenix" shipped
+`[████████████████████]` **10 / 10 · 100%** — PRAXIS 2.1.0 "Navigator" shipped
 
 | milestone | version | status |
 |---|---|---|
@@ -242,11 +259,14 @@ Research prototype, not a product. Version 2.0.1 ("Phoenix"), released 2026-12-0
 | packaging, docs polish, contribution guide, release process | v2.0.0 | ✅ done |
 | AXION Praxis 2.0 "Phoenix" | v2.0.0 | ✅ done (2.0.1 correction) |
 
+v2.1.0 adds the calibrated transfer audit, real-code repair benchmark and
+deterministic evaluation tooling on top of the same milestone set.
+
 ## Next research phase
 
-`[░░░░░░░░░░░░░░░░░░░░]` **0 / 4 · 0%**
+`[███████████████░░░░░]` **3 / 4 · 75%**
 
-- [ ] calibrated transfer benchmark — verified headroom, no identity-degenerate tasks
-- [ ] type-schematic abstractions — the cross-family transfer intervention
-- [ ] real-repository repair benchmark on OSS-style bugs
-- [ ] evaluation rigor — node budgets, pre-registration, larger held-out splits
+- [x] calibrated transfer benchmark — built and run; no attainable headroom yet, transfer still unmeasured
+- [ ] type-schematic abstractions — deferred: element vocabularies are disjoint and the pool has no attainable headroom
+- [x] real-repository repair benchmark — mutation harness on real stdlib functions (0/6); synthetic control 10/10
+- [x] evaluation rigor — explicit eval pools, deterministic candidate budgets, chain_only ablation, pre-registration

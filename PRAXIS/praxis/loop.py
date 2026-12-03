@@ -64,6 +64,19 @@ class LoopConfig:
     # training families; set it to disjoint families for a
     # transfer study (train on A, evaluate on unseen B).
     eval_families: tuple[str, ...] = ()
+    # Explicit held-out task pool as ((family, depth, seed), ...).  When set it
+    # replaces the generated eval grid, which is how calibrated headroom pools
+    # are injected into a transfer/ablation study.
+    eval_pool: tuple = ()
+    # When true, the evaluation budget is the candidate cap
+    # (eval_max_candidates) rather than a wall-clock limit; the wall-clock
+    # value is kept only as a safety valve.  Candidate counts do not depend on
+    # machine load, so this makes evaluation reproducible across machines.
+    eval_deterministic: bool = False
+    # Chain-composition search over unary builtins/macros.  Disabled for the
+    # frozen/learning-free arm so "enabling the learner" and "learned content"
+    # can be measured separately.
+    use_chain_search: bool = True
     rounds: int = 120
     seed: int = 0
     use_library: bool = True
@@ -232,6 +245,17 @@ class PraxisLearner:
     def _build_eval_sets(self, n_per_bucket: Optional[int] = None) -> list[dict]:
         n_per_bucket = n_per_bucket or self.cfg.eval_n
         """Fixed held-out eval buckets, disjoint seeds from training."""
+        if self.cfg.eval_pool:
+            groups: dict[tuple[str, int], list] = {}
+            for family, depth, seed in self.cfg.eval_pool:
+                task = self._make(str(family), int(depth), int(seed))
+                if task is not None:
+                    groups.setdefault((str(family), int(depth)),
+                                      []).append(task)
+            return [
+                {"family": fam, "depth": dep, "tasks": tasks}
+                for (fam, dep), tasks in groups.items()
+            ]
         out = []
         # Fixed across training seeds: every seed is evaluated on exactly the
         # same held-out tasks, so multi-seed means are comparable.
@@ -262,7 +286,7 @@ class PraxisLearner:
         # 2) compose learned abstractions into a pipeline (the payoff of
         # abstraction learning); full search remains the fallback.
         extra = self.library.specs() if self.library is not None else ()
-        if extra:
+        if self.cfg.use_chain_search:
             # Stage vocabulary = learned macros first, then unary builtins.
             # Learned macros are the compressed language and are tried first.
             stages = list(extra)
@@ -374,8 +398,10 @@ class PraxisLearner:
                             prog, method = hit.program, "memory"
                             break
                 if prog is None:
+                    eval_budget = (60.0 if self.cfg.eval_deterministic
+                                   else self.cfg.eval_time_budget)
                     prog, method, _el, _c, _cost = self.solve(
-                        task, budget=self.cfg.eval_time_budget,
+                        task, budget=eval_budget,
                         max_candidates=self.cfg.eval_max_candidates)
                     method = method if prog is not None else "fail"
                 ok = prog is not None and verify_program(prog, task.holdout)

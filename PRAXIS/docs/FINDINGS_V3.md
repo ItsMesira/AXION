@@ -145,6 +145,10 @@ real (0.84 at depth 4, trained on depth <= 2).
   shape, instantiated across element types) plus shape-keyed memory/prior,
   tested on the calibrated pool against frozen and mixed controls.
 
+The calibrated follow-up is in [FINDINGS_V4.md](FINDINGS_V4.md): a headroom
+pool was built and run, but it turned out to have no attainable headroom either,
+so transfer is still unmeasured.
+
 ## Threats to validity
 
 - Five seeds is small; confidence intervals are correspondingly wide. The

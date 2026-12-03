@@ -416,6 +416,8 @@ def cmd_release_check(args) -> int:
                 "CONTRIBUTING.md", "pyproject.toml", "docs/FINDINGS_V2.md",
                 "docs/RESULTS_V2.md", "docs/REPO.md", "docs/NL.md",
                 "docs/RELEASE.md", "docs/RESULTS_TRANSFER.md",
+                "docs/FINDINGS_V4.md", "docs/RESULTS_TRANSFER_POOL.md",
+                "docs/REAL_REPAIR.md", "docs/PREREG_v2.1.md",
                 "docs/dashboard.html", "reproduce.sh"):
         if not (root / rel).exists():
             problems.append(f"missing {rel}")

@@ -1,4 +1,4 @@
-# PRAXIS 2.0.1 — release notes
+# PRAXIS 2.1.0 — release notes
 
 **Self-learning coding engine, no transformer, runs on a laptop.**
 
@@ -8,7 +8,36 @@ problems in a hyperdimensional episodic memory, trains its own search heuristic,
 generates its own practice tasks, and ships verified Python files. V1.0 added
 natural-language input, code repair, persistent learning and a dashboard.
 
+## New in 2.1.0 — calibrated transfer audit and real-code repair
+
+Two questions, two honest negatives, plus the tooling to keep asking them.
+
+- **A calibrated transfer benchmark.** Tasks are now selected by rebuildable
+  reference cost (praxis/reference.py) and audited for headroom
+  (experiments/check_transfer_headroom.py). The 21-task pool across str, slist
+  and iint has reference costs 1-12 and no identity-degenerate tasks.
+- **The pooled study.** Four paired arms x five seeds: frozen (no learning, no
+  chain search), chain_only, transfer (trained on ilist/iagg/ipred only) and
+  mixed. Transfer solved 2/21 tasks in one seed (0.019 [0.000, 0.057]);
+  frozen and chain_only solved 0. That is a suggestive signal, not evidence.
+- **Why it is still unmeasured.** An attainability check trained a mixed
+  learner on all families: it solves 0/25 of the frozen-failure candidates at
+  the evaluation budget. The candidate pool is beyond every arm, so
+  cross-family transfer cannot be measured on it yet.
+- **Real-code repair benchmark.** Real standard-library functions with identity
+  stubs: 0/6 testable functions repaired from literal examples. The synthetic
+  mini_ledger fixture remains 10/10. This quantifies the DSL expressiveness gap
+  instead of hiding it.
+- **Evaluation rigor.** Explicit eval pools, deterministic candidate-capped
+  evaluation, the chain_only ablation, and a pre-registered follow-up protocol
+  (docs/PREREG_v2.1.md).
+
+The five-seed headline evidence (0.933 [0.917, 0.956] full, 0.611 frozen) is
+unchanged.
+
 ## New in 2.0.1 — correction release
+
+
 
 - **Identity programs are now searchable.** A correct implementation that is
   the identity function (typed X -> X) is returned as a verified cost-0

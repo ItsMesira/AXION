@@ -2,6 +2,45 @@
 
 All notable changes to PRAXIS. Version format: MAJOR.MINOR.PATCH.
 
+## [2.1.0] — 2026-12-03 — "Navigator"
+
+The calibration release: build a transfer evaluation with verified headroom,
+run it honestly, and measure real-code repair. Both headline results are
+negative and are reported as such.
+
+### Added
+- praxis/reference.py: rebuild a generated task's reference program from its
+  chain, so reference cost is computable without search.
+- experiments/calibrate_transfer.py: build a headroom-calibrated eval pool
+  (non-degenerate tasks that fail the learning-free budget but have a reference
+  cost within reach). Generates a 21-task pool across str/slist/iint.
+- experiments/check_transfer_headroom.py: audit an eval set for headroom
+  (baseline fails, larger budget succeeds) instead of assuming it.
+- experiments/select_attainable_pool.py: select tasks that an in-distribution
+  learner actually solves but the frozen baseline does not.
+- experiments/exp_transfer.py --pool / --eval-every / --deterministic-eval.
+- experiments/report_pool.py: calibrated-pool report with bootstrap CIs and
+  paired comparisons.
+- experiments/repo_mutation_bench.py: mutation-repair benchmark on real
+  standard-library functions, with honest exclusion of non-discriminating
+  targets.
+- docs/FINDINGS_V4.md, docs/RESULTS_TRANSFER_POOL.md, docs/REAL_REPAIR.md,
+  docs/PREREG_v2.1.md.
+
+### Changed
+- LoopConfig.eval_pool: explicit held-out task triples replace the generated
+  eval grid for calibration studies.
+- LoopConfig.eval_deterministic: candidate-capped evaluation budget (60 s
+  wall-clock safety valve).
+- LoopConfig.use_chain_search plus the chain_only arm: separates the learner's
+  generic search procedure from learned content.
+- Transfer remains unmeasured: on the calibrated pool transfer solved 2/21
+  tasks in one of five seeds, frozen and chain_only solved 0; an attainability
+  check showed even a family-trained learner solves 0/25 of the candidates, so
+  the pool has no attainable headroom.
+- Real-code repair: 0/6 testable standard-library functions repaired (the
+  synthetic mini_ledger fixture remains 10/10).
+
 ## [2.0.1] — 2026-12-03 — "Phoenix" patch
 
 ### Fixed

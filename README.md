@@ -63,6 +63,17 @@ PRAXIS/docs/FINDINGS_V3.md (local working tree).
 Repository-level repair (v1.2): 10/10 injected bugs across 3 modules, 4/14 ->
 14/14 tests passing in 4.5 s, every fix verified by pytest.
 
+**Calibrated transfer audit (v2.1).** A 21-task headroom pool across unseen
+families, four paired arms x five seeds: transfer solved 2/21 tasks in one seed
+(0.019 [0.000, 0.057]), frozen and chain_only 0/21. An attainability check
+showed even a learner trained on the unseen families solves 0/25 candidate
+tasks at the evaluation budget, so the pool is beyond every arm and transfer
+remains unmeasured. Details: PRAXIS/docs/FINDINGS_V4.md (local working tree).
+
+**Real-code repair (v2.1).** 0/6 testable standard-library functions repaired
+from literal examples (synthetic mini_ledger fixture: 10/10). The measured
+expressiveness gap is in PRAXIS/docs/REAL_REPAIR.md (local working tree).
+
 ## Quick start
 
 The engine source currently lives in the local `PRAXIS/` working tree
@@ -107,7 +118,7 @@ python -m praxis.cli release-check
 
 ### Project progress
 
-`[████████████████████]` **10 / 10 · 100%** — PRAXIS 2.0.1 "Phoenix" shipped
+`[████████████████████]` **10 / 10 · 100%** — PRAXIS 2.1.0 "Navigator" shipped
 
 | milestone | version | status |
 |---|---|---|
@@ -122,11 +133,14 @@ python -m praxis.cli release-check
 | packaging, docs polish, contribution guide, release process | v2.0.0 | ✅ done |
 | AXION Praxis 2.0 "Phoenix" | v2.0.0 | ✅ done (2.0.1 correction) |
 
+v2.1.0 adds the calibrated transfer audit, real-code repair benchmark and
+deterministic evaluation tooling on top of the same milestone set.
+
 ### Next research phase
 
-`[░░░░░░░░░░░░░░░░░░░░]` **0 / 4 · 0%**
+`[███████████████░░░░░]` **3 / 4 · 75%**
 
-- [ ] calibrated transfer benchmark — verified headroom, no identity-degenerate tasks
-- [ ] type-schematic abstractions — the cross-family transfer intervention
-- [ ] real-repository repair benchmark on OSS-style bugs
-- [ ] evaluation rigor — node budgets, pre-registration, larger held-out splits
+- [x] calibrated transfer benchmark — built and run; no attainable headroom yet, transfer still unmeasured
+- [ ] type-schematic abstractions — deferred: element vocabularies are disjoint and the pool has no attainable headroom
+- [x] real-repository repair benchmark — mutation harness on real stdlib functions (0/6); synthetic control 10/10
+- [x] evaluation rigor — explicit eval pools, deterministic candidate budgets, chain_only ablation, pre-registration

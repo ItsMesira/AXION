@@ -12,7 +12,12 @@ ARMS = {
     "no_dream": dict(use_library=True, use_memory=True, use_prior=True, use_curriculum=True,
                      dream_prob=0.0),
     "frozen": dict(use_library=False, use_memory=False, use_prior=False, use_curriculum=False,
-                   dream_prob=0.0),
+                   dream_prob=0.0, use_chain_search=False),
+    # Learning disabled, but generic chain-composition search enabled: isolates
+    # the effect of "having the learner's search procedure" from learned content.
+    "chain_only": dict(use_library=False, use_memory=False, use_prior=False,
+                       use_curriculum=False, dream_prob=0.0,
+                       use_chain_search=True),
     "no_library": dict(use_library=False, use_memory=True, use_prior=True, use_curriculum=True,
                        dream_prob=0.0),
     "no_memory": dict(use_library=True, use_memory=False, use_prior=True, use_curriculum=True,
