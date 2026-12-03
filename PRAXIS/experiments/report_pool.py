@@ -135,11 +135,12 @@ def main(argv=None) -> int:
         "transfer arm (and the same for mixed). Four of five seeds solve 0/21.",
         "The bootstrap interval [0.000, 0.057] includes zero and the paired",
         "p-value is degenerate (four zero differences), so this is a",
-        "suggestive signal at best, not evidence of transfer. An attainability",
-        "check (experiments.select_attainable_pool) trained a mixed learner on",
-        "all families and it solved 0/25 of the frozen-failure candidates at",
-        "the evaluation budget, i.e. this candidate pool has essentially no",
-        "attainable headroom. See docs/FINDINGS_V4.md.",
+        "suggestive signal at best, not evidence of transfer. The attainability",
+        "check was corrected on 2026-12-03: the mixed learner had been trained",
+        "on five of six families (iint omitted). With all families it solves",
+        "2/25 of the frozen-failure candidates at the evaluation budget —",
+        "exactly the two iint depth-5 tasks transfer solved in seed 4. A",
+        "two-task pool cannot measure transfer. See docs/FINDINGS_V4.md.",
         "",
     ]
 

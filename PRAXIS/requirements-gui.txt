@@ -1,0 +1,2 @@
+# Desktop app dependencies (installed into PRAXIS/.venv)
+customtkinter>=6.0

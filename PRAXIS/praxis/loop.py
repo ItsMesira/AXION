@@ -22,13 +22,13 @@ from typing import Any, Optional
 
 from . import prims, tasks as tasklib
 from .dreams import build_dream
-from .interp import EvalError
+from .interp import EvalError, LamVal
 from .search import (
     NullPrior, Problem, SearchStats, SolveResult, synthesize, synthesize_chain,
     verify_program,
 )
-from .term import Lam, node_count
-from .types import BOOL, INT, LIST_BOOL, LIST_INT, LIST_STR, STR, is_data
+from .term import App, Const, Lam, PrimRef, Var, node_count
+from .types import BOOL, INT, LIST_BOOL, LIST_INT, LIST_STR, STR, arrow, is_data
 
 try:  # optional layers; the loop degrades gracefully if a module is absent
     from .library import Library, Trace
@@ -281,24 +281,71 @@ class PraxisLearner:
         # 1) episodic recall
         if self.memory is not None:
             for hit in self.memory.query(problem, k=4):
-                if verify_program(hit.program, problem.examples):
+                if verify_program(hit.program, problem.examples) and (
+                        not problem.holdout
+                        or verify_program(hit.program, problem.holdout)):
                     return hit.program, "memory", time.perf_counter() - t0, 0, 0
         # 2) compose learned abstractions into a pipeline (the payoff of
         # abstraction learning); full search remains the fallback.
         extra = self.library.specs() if self.library is not None else ()
         if self.cfg.use_chain_search:
-            # Stage vocabulary = learned macros first, then unary builtins.
-            # Learned macros are the compressed language and are tried first.
+            # Stage vocabulary = learned macros first, then unary builtins,
+            # then map/filter over the closed unary function pool.  The last
+            # group is what lets a chain use a composed lambda such as
+            # "map(x - 1)" even when the miner never minted it as a macro.
             stages = list(extra)
             stages += [s for s in prims.PRIMS.values()
                        if s.kind == "builtin" and s.arity == 1
                        and is_data(s.ret) and is_data(s.args[0])]
+            stage_builders = {}
+            # Constant maps are a common missing stage: the miner may learn
+            # map(+1) but not map(-1), after which a four-stage chain cannot be
+            # assembled.  Ten deterministic add/mul maps complete the chain
+            # vocabulary; the terms stay inline (no new global primitives).
+            for k in (-1, 0, 1, 2, 3):
+                for op in ("add", "mul"):
+                    name = f"stage_{op}_{k}"
+                    lam = Lam((INT,), App(PrimRef(op), (Var(0), Const(k))))
+                    lam_val = LamVal(lam.params, lam.body, ())
+                    def _map_fn(call, xs, _f=lam_val):
+                        return [call(_f, (x,)) for x in xs]
+                    stages.append(prims.PrimSpec(
+                        name, arrow(LIST_INT, LIST_INT), 1, _map_fn, "map"))
+                    stage_builders[name] = (
+                        lambda inner, _l=lam: App(PrimRef("map_Int_Int"),
+                                                  (_l, inner)))
+            # Predicate stages, but only for predicates the library did not
+            # already mint as macros (avoids paying for redundant stages in
+            # runs that learned them).
+            lib_bodies = (" ".join(str(e.body) for e in self.library.entries)
+                          if self.library is not None else "")
+            wanted = [
+                ("pos", App(PrimRef("lt"), (Const(0), Var(0))),
+                 ("filter_Int", "lt 0, v0")),
+                ("even", App(PrimRef("eq_int"),
+                             (App(PrimRef("mod"), (Var(0), Const(2))), Const(0))),
+                 ("filter_Int", "mod v0, 2")),
+            ]
+            for label, body, markers in wanted:
+                if all(m in lib_bodies for m in markers):
+                    continue
+                name = f"stage_filter_{label}"
+                lam = Lam((INT,), body)
+                lam_val = LamVal(lam.params, lam.body, ())
+                def _filter_fn(call, xs, _f=lam_val):
+                    return [x for x in xs if call(_f, (x,))]
+                stages.append(prims.PrimSpec(
+                    name, arrow(LIST_INT, LIST_INT), 1, _filter_fn, "filter"))
+                stage_builders[name] = (
+                    lambda inner, _l=lam: App(PrimRef("filter_Int"),
+                                              (_l, inner)))
             chain = synthesize_chain(
                 problem, stages,
                 max_stages=self._max_cost(),
                 time_budget=min(1.2, budget),
                 max_states_per_layer=80_000,
                 verify_holdout=True,
+                stage_builders=stage_builders,
             )
             if chain is not None:
                 return (chain.program, "chain",
@@ -315,6 +362,41 @@ class PraxisLearner:
             stats=st,
             verify_holdout=True,
         )
+        if res is None and self.prior is not None and not isinstance(self.prior, NullPrior):
+            # The learned prior reorders the enumeration.  A bad ordering can
+            # push a low-cost solution past the candidate cap, so retry in the
+            # neutral order before declaring failure.  This keeps learned
+            # guidance an accelerator rather than a hard dependency.
+            st_neutral = SearchStats()
+            res = synthesize(
+                problem,
+                max_cost=self._max_cost(),
+                time_budget=budget,
+                max_candidates=max_candidates,
+                prior=None,
+                extra_prims=extra,
+                stats=st_neutral,
+                verify_holdout=True,
+            )
+            if res is not None:
+                st = st_neutral
+        if res is None and extra:
+            # Last resort: search the base language without learned macros.
+            # A bad abstraction can shadow the correct program; this keeps the
+            # learner no worse than an untrained searcher at the same budget.
+            st_base = SearchStats()
+            res = synthesize(
+                problem,
+                max_cost=self._max_cost(),
+                time_budget=budget,
+                max_candidates=max_candidates,
+                prior=None,
+                extra_prims=(),
+                stats=st_base,
+                verify_holdout=True,
+            )
+            if res is not None:
+                st = st_base
         if res is None:
             return None, "fail", time.perf_counter() - t0, st.candidates, 0
         return res.program, "search", time.perf_counter() - t0, st.candidates, res.cost
@@ -394,7 +476,9 @@ class PraxisLearner:
                 method = "fail"
                 if self.memory is not None:
                     for hit in self.memory.query(problem, k=2):
-                        if verify_program(hit.program, problem.examples):
+                        if verify_program(hit.program, problem.examples) and (
+                                not problem.holdout
+                                or verify_program(hit.program, problem.holdout)):
                             prog, method = hit.program, "memory"
                             break
                 if prog is None:
@@ -445,12 +529,14 @@ class PraxisLearner:
     # ---------------------------------------------------------------- run
     def run(self, rounds: Optional[int] = None, eval_every: Optional[int] = None,
             stop_at: Optional[float] = None, initial_eval: bool = True,
-            final_eval: bool = True) -> dict:
+            final_eval: bool = True, should_stop=None) -> dict:
         n = rounds or self.cfg.rounds
         ee = eval_every if eval_every is not None else self.cfg.eval_every
         if initial_eval:
             self.evaluate("initial")
         for rnd in range(n):
+            if should_stop is not None and should_stop():
+                break
             if stop_at is not None and time.perf_counter() - self.t0 > stop_at:
                 break
             task = self.propose_task()

@@ -26,12 +26,26 @@ import time
 from pathlib import Path
 
 from praxis import tasks as tasklib
-from praxis.loop import PraxisLearner
+from praxis.loop import PraxisLearner, TRAIN_FAMILIES
 from praxis.reference import reference_cost
 from praxis.search import verify_program
 from experiments.common import base_config
 
-TRAIN = ("ilist", "iagg", "ipred", "str", "slist")
+
+def _mixed_families(entries) -> tuple[str, ...]:
+    """Families the 'mixed' in-distribution ceiling arm must train on.
+
+    It must see every family the task generator can produce.  A hand-written
+    subset that omitted 'iint' misclassified iint tasks as unattainable and
+    produced a spurious 0/25 attainability result (fixed 2026-12-03).
+    """
+    # Canonical order (TRAIN_FAMILIES) first: family order drives the training
+    # RNG, so preserving it keeps runs comparable with the rest of the suite.
+    ordered = list(TRAIN_FAMILIES)
+    for entry in entries:
+        if entry["family"] not in ordered:
+            ordered.append(entry["family"])
+    return tuple(ordered)
 
 
 def _candidate_entries(calibration: Path):
@@ -59,7 +73,7 @@ def main(argv=None) -> int:
     print(f"candidate tasks (frozen-baseline failures): {len(entries)}")
     cfg = base_config("full", seed=args.seed, rounds=args.rounds,
                       time_budget=args.time_budget, eval_n=2,
-                      families=TRAIN)
+                      families=_mixed_families(entries))
     learner = PraxisLearner(cfg)
     _ = learner.evaluate("selection_initial")  # builds eval sets, warms state
     t0 = time.perf_counter()
@@ -74,6 +88,13 @@ def main(argv=None) -> int:
         seed = int(entry["seed"])
         task = tasklib.make_task(family, depth, seed)
         if task is None:
+            continue
+        outs = [y for _, y in task.examples]
+        if len({str(v) for v in outs}) == 1:
+            # A constant function fits every visible example: the task is
+            # under-determined from its training pairs, so it cannot measure
+            # transfer (and a cost-0 constant claims the behaviour signature).
+            print(f"skip constant-collapse: {family} d{depth} {task.chain}")
             continue
         program, method, elapsed, candidates, cost = learner.solve(
             task, budget=args.eval_budget, max_candidates=args.eval_candidates)

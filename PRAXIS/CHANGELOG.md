@@ -2,6 +2,28 @@
 
 All notable changes to PRAXIS. Version format: MAJOR.MINOR.PATCH.
 
+## Unreleased
+
+- **Correction (2026-12-03).** `experiments/select_attainable_pool.py`
+  trained its in-distribution reference learner on five of six families,
+  omitting `iint`. The published attainability result (0/25) is therefore
+  wrong; with all six families it is 2/25 (both `iint` depth 5, prior-guided
+  search), exactly the two tasks the transfer arm solved in seed 4. The
+  transfer conclusion is unchanged: a two-task effect is not evidence of
+  transfer. See docs/FINDINGS_V4.md §3.
+- **Experimental (off by default).** `praxis/strprims.py`: seven opt-in string
+  primitives (`split_ws`, `join_sp`, `capwords`, `strip`, `starts_with`,
+  `ends_with`, `replace`) with a scoped `string_prims_enabled()` context
+  manager and 8 tests. Import has no side effects, so the 2.1.0 search space is
+  unchanged.
+- `praxis/repair.py`: optional trailing parameters with defaults are accepted
+  when every test call passes one positional argument, so functions such as
+  `capwords(s, sep=None)` can be repaired.
+- `experiments.repo_mutation_bench --with-strprims`: explicit opt-in run with
+  the string primitives. Measured **1/7** (`string.capwords`) vs 0/7 default;
+  the remaining six are blocked by the four-symbol literal pool. See
+  docs/DSL_EXTENSION.md.
+
 ## [2.1.0] — 2026-12-03 — "Navigator"
 
 The calibration release: build a transfer evaluation with verified headroom,
@@ -37,7 +59,7 @@ negative and are reported as such.
 - Transfer remains unmeasured: on the calibrated pool transfer solved 2/21
   tasks in one of five seeds, frozen and chain_only solved 0; an attainability
   check showed even a family-trained learner solves 0/25 of the candidates, so
-  the pool has no attainable headroom.
+  the pool has no attainable headroom (corrected 2026-12-03 — see Unreleased).
 - Real-code repair: 0/6 testable standard-library functions repaired (the
   synthetic mini_ledger fixture remains 10/10).
 

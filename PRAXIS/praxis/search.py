@@ -259,6 +259,12 @@ def synthesize(
                             elapsed=time.perf_counter() - t0,
                             candidates=total_candidates,
                         )
+                    # Holdout rejected this representative.  Release its
+                    # visible-behaviour slot so a later term with the same
+                    # visible behaviour can be tried; otherwise a learned macro
+                    # that fits the visible examples but not the holdout
+                    # shadows the correct program for the whole search.
+                    tables.get(spec.ret, {}).pop(e.sig, None)
                 if max_candidates is not None and total_candidates >= max_candidates:
                     st.deadline_hit = True
                     st.candidates = total_candidates
@@ -329,6 +335,7 @@ def synthesize_chain(
     time_budget: float = 1.0,
     max_states_per_layer: int = 30_000,
     verify_holdout: bool = True,
+    stage_builders: Optional[dict] = None,
 ) -> Optional[SolveResult]:
     """Compose *learned* primitives into a pipeline.
 
@@ -387,7 +394,8 @@ def synthesize_chain(
                 key = (spec.ret, sig)
                 if key in seen:
                     continue
-                new_term = App(PrimRef(spec.name), (term,))
+                builder = stage_builders.get(spec.name) if stage_builders else None
+                new_term = builder(term) if builder else App(PrimRef(spec.name), (term,))
                 if spec.ret == problem.output_type and sig == expected:
                     program = Lam((problem.input_type,), new_term)
                     if not verify_holdout or verify_program(program, problem.holdout):
@@ -399,6 +407,10 @@ def synthesize_chain(
                             candidates=candidates,
                             method="chain",
                         )
+                    # Rejected on the holdout: do not mark this behaviour as
+                    # seen, so another stage sequence with the same visible
+                    # behaviour can still be tried.
+                    continue
                 seen.add(key)
                 nxt[key] = (new_term, new_values)
                 if len(nxt) >= max_states_per_layer:

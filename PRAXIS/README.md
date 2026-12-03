@@ -115,6 +115,7 @@ pip install -r requirements.txt
 python -m praxis.cli info
 python -m praxis.cli tui
 python -m praxis.cli demo
+python scripts/self_learn_demo.py   # fresh vs practised learner on held-out tasks
 python -m praxis.cli ask "sum of squares"
 python -m praxis.cli build
 python -m praxis.cli fix --file buggy.py --tests test_buggy.py
@@ -188,11 +189,13 @@ evidence: [docs/FINDINGS_V1.md](docs/FINDINGS_V1.md),
 **Calibrated transfer audit (v2.1).** A headroom-calibrated pool of 21
 unseen-family tasks was built from reference programs (praxis/reference.py)
 and run with four paired arms x five seeds. Transfer solved 2/21 tasks in one
-seed (0.019 [0.000, 0.057]); frozen and chain_only solved 0/21. An
-attainability check found that even a learner trained on the unseen families
-solves 0/25 of the candidate tasks at the evaluation budget, so the pool is
-beyond every arm and cross-family transfer remains **unmeasured**, not
-refuted. See [docs/FINDINGS_V4.md](docs/FINDINGS_V4.md) and
+seed (0.019 [0.000, 0.057]); frozen and chain_only solved 0/21. The
+attainability check was corrected on 2026-12-03: the mixed learner had been
+trained on five of six families (iint omitted). With all families it finds
+**2/25** attainable candidates — exactly the two tasks transfer solved in that
+seed — so a two-task effect does not measure cross-family transfer, which
+remains **unmeasured**, not refuted. See
+[docs/FINDINGS_V4.md](docs/FINDINGS_V4.md) and
 [docs/RESULTS_TRANSFER_POOL.md](docs/RESULTS_TRANSFER_POOL.md).
 
 **Real-code repair (v2.1).** On six testable standard-library functions with
@@ -266,7 +269,7 @@ deterministic evaluation tooling on top of the same milestone set.
 
 `[███████████████░░░░░]` **3 / 4 · 75%**
 
-- [x] calibrated transfer benchmark — built and run; no attainable headroom yet, transfer still unmeasured
-- [ ] type-schematic abstractions — deferred: element vocabularies are disjoint and the pool has no attainable headroom
+- [x] calibrated transfer benchmark — built and run; 2 attainable tasks, too small a base, transfer still unmeasured
+- [ ] type-schematic abstractions — deferred: element vocabularies are disjoint and the pool has only 2 attainable tasks
 - [x] real-repository repair benchmark — mutation harness on real stdlib functions (0/6); synthetic control 10/10
 - [x] evaluation rigor — explicit eval pools, deterministic candidate budgets, chain_only ablation, pre-registration

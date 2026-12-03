@@ -57,23 +57,32 @@ zero, and the paired bootstrap p-value is degenerate. This is a suggestive
 signal at best and must not be reported as evidence of transfer. Per family:
 iint 2/40 task-evaluations (5%), slist 0/65.
 
-## 3. Attainability check: the pool is beyond every arm
+## 3. Attainability check: the pool is mostly beyond every arm
 
-A pool whose tasks no learner solves cannot measure transfer. An independent
-selection run (experiments/select_attainable_pool.py) trained a mixed learner
-(trained on all families, selection seed 0) and evaluated all 25
-frozen-baseline-failure candidates individually at the evaluation budget:
+A pool whose tasks no learner solves cannot measure transfer. A selection run
+(experiments/select_attainable_pool.py) trained a mixed learner (selection
+seed 0) and evaluated all 25 frozen-baseline-failure candidates at the
+evaluation budget.
 
-**attainable pool: 0/25 tasks.**
+**Attainable pool: 2/25 tasks (corrected 2026-12-03; originally published as
+0/25).** The original number came from a mixed learner trained on five of the
+six families: the selection tool's hand-written family tuple omitted `iint`,
+the only family with attainable candidates. With all six families (canonical
+order) the check finds two `iint` depth-5 tasks (reference cost 4), solved by
+prior-guided search at 95,913 and 65,520 candidates. They are exactly the two
+`iint` depth-5 tasks solved by the transfer and mixed arms in seed 4, so that
+2/21 result is coherent rather than noise — but it is still two tasks in one
+seed.
 
-So even in-distribution training does not unlock these candidates at the
-evaluation budget. The binding constraint is search/expressiveness under the
-budget, not a missing transfer measurement. Conclusion: **cross-family
-transfer remains unmeasured**; the reference-cost headroom criterion
-overestimates attainability, and the next study must select tasks that some
-in-distribution learner actually solves at evaluation settings (attainable
-pool), preferably across several mixed seeds, and with deterministic
-candidate budgets.
+The corrected check is training-run sensitive (reordering the family list
+reproduces 0/25), so single-seed attainability is not a stable pool
+definition. The binding constraint is search/expressiveness under the budget,
+not a missing transfer measurement. Conclusion: **cross-family transfer
+remains unmeasured**; a two-task effect is not evidence of transfer, and the
+reference-cost headroom criterion overestimates attainability. The next study
+must select tasks that some in-distribution learner actually solves at
+evaluation settings (attainable pool), across several mixed seeds and with
+deterministic candidate budgets.
 
 The protocol for that study is pre-registered in docs/PREREG_v2.1.md.
 
@@ -116,7 +125,8 @@ hiding it.
   machine load.
 - The pool is 21 tasks, the study 5 seeds; the only solves are 2 tasks in 1
   seed.
-- The attainability check used one selection seed of the mixed arm.
+- The attainability check used one selection seed of the mixed arm and
+  originally omitted `iint` (corrected 2026-12-03: 2/25, not 0/25).
 - One machine, one implementation; main five-seed evidence unchanged.
 - The real-code benchmark targets a fixed manifest and six testable
   functions; it is a capability probe, not a representative sample of code.
@@ -124,8 +134,9 @@ hiding it.
 ## 7. What changed
 
 - v2.0.0 transfer null: retracted (invalid evaluation, see FINDINGS_V3).
-- v2.1: calibrated pool built and run; still no measurable transfer because
-  the pool has no attainable headroom; real-code repair measured at 0/6.
+- v2.1: calibrated pool built and run; no measurable transfer because the
+  pool has only two attainable tasks (both solved by transfer in seed 4);
+  real-code repair measured at 0/6.
 - Tooling: reference reconstruction, calibration, headroom audit, pool report,
   attainable-pool selection, mutation benchmark, deterministic eval, chain
   ablation, pre-registration.

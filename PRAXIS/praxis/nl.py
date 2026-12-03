@@ -42,6 +42,7 @@ __all__ = [
     "NLTask",
     "parse",
     "supported_phrases",
+    "suggest_phrases",
     "solve_text",
     "to_task",
     "DEFAULT_MAX_COST",
@@ -1284,6 +1285,32 @@ _SUPPORTED_PHRASES: tuple[str, ...] = (
 def supported_phrases() -> list[str]:
     """Example English phrases that the parser accepts and the engine solves."""
     return list(_SUPPORTED_PHRASES)
+
+
+def _norm_phrase(text: str) -> str:
+    return " ".join(str(text).lower().strip(" ?.!,\t\n").split())
+
+
+def suggest_phrases(text: str, k: int = 3) -> list[str]:
+    """Closest supported phrasings when the grammar does not match.
+
+    The grammar is exact, so a natural variant ("reverse a list" instead of
+    "reverse the list") otherwise dead-ends.  This is a suggestion only; the
+    caller must not run it automatically.
+    """
+    from difflib import SequenceMatcher
+
+    phrases = supported_phrases()
+    lookup = {_norm_phrase(p): p for p in phrases}
+    query = _norm_phrase(text)
+    scored = sorted(
+        ((SequenceMatcher(None, query, key).ratio(), key)
+         for key in lookup),
+        reverse=True,
+    )
+    # Below 0.55 the "match" is noise (an unrelated request); return nothing
+    # so the UI can show a few canonical examples instead.
+    return [lookup[key] for ratio, key in scored[:k] if ratio >= 0.65]
 
 
 def parse(text: str) -> Optional[NLTask]:

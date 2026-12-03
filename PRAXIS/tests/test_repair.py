@@ -316,3 +316,27 @@ def test_extract_examples_skips_non_literals_and_duplicates():
 
 def test_extract_examples_handles_unparseable_tests():
     assert extract_examples("def broken(:\n    pass\n", "double") == []
+
+
+# --------------------------------- optional trailing parameter
+def test_repair_file_allows_optional_trailing_parameter(tmp_path):
+    module = _write(tmp_path / "shouty.py", (
+        "def shout(s, level=1):\n"
+        "    return s\n"
+    ))
+    cases = [("ab", "AB"), ("x", "X"), ("hello", "HELLO"),
+             ("a b", "A B"), ("", ""), ("z", "Z")]
+    test_lines = ["from shouty import shout", "", "",
+                  "def test_shout():"]
+    test_lines += [f"    assert shout({x!r}) == {y!r}" for x, y in cases]
+    tests = _write(tmp_path / "test_shouty.py", "\n".join(test_lines) + "\n")
+
+    result = repair_file(module, tests)
+
+    assert result.repaired is True
+    assert result.function == "shout"
+    assert result.failures_after == 0
+    repaired = module.read_text(encoding="utf-8")
+    assert "def shout(s, level=1):" in repaired
+    check = _pytest_in(tmp_path, tests.name)
+    assert check.returncode == 0, check.stdout + check.stderr

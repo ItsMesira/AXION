@@ -177,9 +177,17 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="docs/REAL_REPAIR.md")
     ap.add_argument("--json-out", default="runs/real_repair.json")
+    ap.add_argument("--with-strprims", action="store_true",
+                    help="register the experimental string primitives "
+                         "(praxis/strprims.py) for this run; off by default")
     args = ap.parse_args(argv)
     started = time.perf_counter()
-    results = [run_target(m, f) for m, f in MANIFEST]
+    if args.with_strprims:
+        from praxis.strprims import string_prims_enabled
+        with string_prims_enabled():
+            results = [run_target(m, f) for m, f in MANIFEST]
+    else:
+        results = [run_target(m, f) for m, f in MANIFEST]
     ok = sum(1 for r in results if r.get("ok"))
     total = len(results)
     testable = sum(1 for r in results if r.get("input_kind"))
@@ -188,6 +196,7 @@ def main(argv=None) -> int:
         "repaired": ok,
         "rate": ok / total if total else 0.0,
         "manifest": [f"{m}.{f}" for m, f in MANIFEST],
+        "with_strprims": bool(args.with_strprims),
         "wall": round(time.perf_counter() - started, 1),
         "results": results,
     }

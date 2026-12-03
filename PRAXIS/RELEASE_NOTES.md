@@ -20,10 +20,11 @@ Two questions, two honest negatives, plus the tooling to keep asking them.
   chain search), chain_only, transfer (trained on ilist/iagg/ipred only) and
   mixed. Transfer solved 2/21 tasks in one seed (0.019 [0.000, 0.057]);
   frozen and chain_only solved 0. That is a suggestive signal, not evidence.
-- **Why it is still unmeasured.** An attainability check trained a mixed
-  learner on all families: it solves 0/25 of the frozen-failure candidates at
-  the evaluation budget. The candidate pool is beyond every arm, so
-  cross-family transfer cannot be measured on it yet.
+- **Why it is still unmeasured.** The attainability check was corrected on
+  2026-12-03: the mixed learner had been trained on five of six families
+  (`iint` omitted). With all families it solves 2/25 of the frozen-failure
+  candidates — exactly the two tasks transfer solved in seed 4. A two-task
+  base cannot measure cross-family transfer.
 - **Real-code repair benchmark.** Real standard-library functions with identity
   stubs: 0/6 testable functions repaired from literal examples. The synthetic
   mini_ledger fixture remains 10/10. This quantifies the DSL expressiveness gap

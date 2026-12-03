@@ -320,16 +320,24 @@ def _top_level_functions(tree: ast.Module) -> dict[str, ast.AST]:
 
 
 def _unary_parameter(node: ast.AST) -> str:
-    """Name of the single positional parameter of node, or raise."""
+    """Name of the single required positional parameter of node, or raise.
+
+    Optional trailing parameters are allowed when every repaired call passes
+    one argument (the example extractor only builds one-argument calls); the
+    synthesized body then uses the first parameter only.  This lets a function
+    such as 'def capwords(s, sep=None)' be repaired from one-argument tests.
+    """
     args = node.args
     if args.vararg is not None or args.kwarg is not None or args.kwonlyargs:
         raise _Unsupported("uses *args/**kwargs/keyword-only parameters")
     positional = list(args.posonlyargs) + list(args.args)
-    if len(positional) != 1:
-        raise _Unsupported(
-            f"takes {len(positional)} positional parameters; PRAXIS repairs "
-            "unary functions")
-    return positional[0].arg
+    if len(positional) == 1:
+        return positional[0].arg
+    if positional and len(args.defaults) >= len(positional) - 1:
+        return positional[0].arg
+    raise _Unsupported(
+        f"takes {len(positional)} positional parameters; PRAXIS repairs "
+        "unary functions (optional trailing parameters must have defaults)")
 
 
 def _valid_module_name(name: str) -> bool:

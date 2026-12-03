@@ -148,6 +148,16 @@ _p("sum_int", arrow(LIST_INT, INT), 1, _sum, "sum({0})")
 _p("max_int", arrow(LIST_INT, INT), 1, _maxl, "max({0})")
 _p("min_int", arrow(LIST_INT, INT), 1, _minl, "min({0})")
 
+# Partial applications of take/drop as unary stages.  The chain composer only
+# accepts unary primitives and "take 2" / "drop 1" are common pipeline stages;
+# full synthesis can already build them from take/drop + a constant at the same
+# cost, so this adds no new programs, only chain vocabulary.
+for _k in (1, 2, 3):
+    _p(f"take{_k}_LInt", arrow(LIST_INT, LIST_INT), 1,
+       (lambda k: lambda c, xs: list(xs)[:k])(_k), f"list({{0}})[:{_k}]")
+    _p(f"drop{_k}_LInt", arrow(LIST_INT, LIST_INT), 1,
+       (lambda k: lambda c, xs: list(xs)[k:])(_k), f"list({{0}})[{_k}:]")
+
 # ---------------------------------------------------------------- string ops
 def _upper(c, s): return s.upper()
 def _lower(c, s): return s.lower()

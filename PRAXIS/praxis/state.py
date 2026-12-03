@@ -96,9 +96,16 @@ def load_state(learner, state_dir: str | Path):
         learner.memory = EpisodicMemory()
         learner.memory.load(d / "memory.npz")
     if (d / "prior.npz").exists() and learner._neural_prior is not None:
-        learner._neural_prior.load(d / "prior.npz")
-        learner.prior = learner._neural_prior
-        learner._prior_fit = True
+        try:
+            learner._neural_prior.load(d / "prior.npz")
+        except (ValueError, KeyError):
+            # The checkpoint was written with a different builtin vocabulary
+            # (e.g. after primitives were added).  Keep the library, memory and
+            # traces, and continue with the neutral prior instead of failing.
+            learner._neural_prior = None
+        else:
+            learner.prior = learner._neural_prior
+            learner._prior_fit = True
     if (d / "traces.json").exists():
         rows = json.loads((d / "traces.json").read_text(encoding="utf-8"))
         learner.traces = [

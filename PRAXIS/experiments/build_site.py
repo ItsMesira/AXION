@@ -237,10 +237,12 @@ footer {{ color:var(--dim); font-size:12.5px; border-top:1px solid var(--line);
   see <code>docs/FINDINGS_V3.md</code>.</p>
   <p class="sub"><b>Calibrated follow-up (2.1.0):</b> a 21-task headroom pool
   was built from reference costs and run with frozen / chain_only / transfer /
-  mixed arms. Transfer solved 2/21 in one seed, frozen and chain_only 0; an
-  attainability check showed even a family-trained learner solves 0/25 of the
-  candidates, so the pool remains beyond the system. Transfer is still
-  unmeasured — <code>docs/FINDINGS_V4.md</code>.</p>
+  mixed arms. Transfer solved 2/21 in one seed, frozen and chain_only 0. The
+  attainability check was corrected on 2026-12-03 (the mixed learner had
+  omitted <code>iint</code>); with all families it finds 2/25 attainable
+  candidates, exactly the two tasks transfer solved in that seed. A two-task
+  effect is too small to measure transfer —
+  <code>docs/FINDINGS_V4.md</code>.</p>
   {_table(["condition", "unseen-family rate", "95% CI", "held-in rate", "seeds"], transfer_rows)}
   <h3>Paired comparisons</h3>
   {_table(["comparison", "difference", "95% CI", "bootstrap p"], transfer_cmp)}
