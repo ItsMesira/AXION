@@ -227,7 +227,26 @@ Research prototype, not a product. Version 2.0.1 ("Phoenix"), released 2026-12-0
 
 ## Project progress
 
-`[████████████████████]` **10 / 10 · 100%** — all planned milestones shipped:
-research, prototype, v1.0.0 evidence, Studio TUI, repository repair, five-seed
-scale-up + transfer study, NL breadth, evidence dashboard, packaging/docs, and
-Phoenix 1.0 (this release).
+`[████████████████████]` **10 / 10 · 100%** — PRAXIS 2.0.1 "Phoenix" shipped
+
+| milestone | version | status |
+|---|---|---|
+| research: transformer bottlenecks, candidate architectures | — | ✅ done |
+| engine prototype: synthesis, library, memory, prior, curriculum | — | ✅ done |
+| first release + 3-seed evidence and packaging | v1.0.0 | ✅ done |
+| PRAXIS Studio terminal UI | v1.1.0 | ✅ done |
+| repository-level repair + multi-module repair benchmark | v1.2.0 | ✅ done |
+| five-seed evidence with confidence intervals + transfer study | v2.0.0 | ✅ done (transfer retracted in 2.0.1) |
+| natural-language breadth: 85 verified phrases / 55 patterns | v2.0.0 | ✅ done |
+| public evidence dashboard + reproducible demo artifact | v2.0.0 | ✅ done |
+| packaging, docs polish, contribution guide, release process | v2.0.0 | ✅ done |
+| AXION Praxis 2.0 "Phoenix" | v2.0.0 | ✅ done (2.0.1 correction) |
+
+## Next research phase
+
+`[░░░░░░░░░░░░░░░░░░░░]` **0 / 4 · 0%**
+
+- [ ] calibrated transfer benchmark — verified headroom, no identity-degenerate tasks
+- [ ] type-schematic abstractions — the cross-family transfer intervention
+- [ ] real-repository repair benchmark on OSS-style bugs
+- [ ] evaluation rigor — node budgets, pre-registration, larger held-out splits
