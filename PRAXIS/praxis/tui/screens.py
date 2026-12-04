@@ -489,8 +489,19 @@ class UsePane(Horizontal):
     def _do_ask(self, text: str) -> None:
         from ..nl import parse, solve_text, to_task
         from ..codegen import program_to_source, write_and_verify
+        try:
+            from ..paraphrase import LanguageMemory
+            memory = LanguageMemory("runs/language_memory.json")
+        except ValueError:
+            memory = None
         self._ui(self._log, f"[#9ad1ff]ask[/] {text!r}")
-        nl = parse(text)
+        if memory is not None:
+            nl, rewritten = memory.resolve(text)
+        else:
+            nl, rewritten = parse(text), None
+        if rewritten is not None:
+            self._ui(self._log,
+                     f"[#8b94a7]learned paraphrase -> {rewritten!r}[/]")
         if nl is None:
             from ..nl import supported_phrases
             self._ui(self._log, "[#ffd479]not supported (or not solvable yet). "
@@ -499,15 +510,27 @@ class UsePane(Horizontal):
                 self._ui(self._log, f"  [#8b94a7]· {phrase}[/]")
             self._ui(self._status, "[#ffd479]unsupported phrase[/]")
             return
-        task = to_task(nl)
-        learner = self.app.learner
         program = None
         elapsed = 0.0
         method = "search"
-        if learner is not None:
-            program, method, elapsed, _c, _cost = learner.solve(task, budget=4.0)
+        learned = memory.program_for(text) if memory is not None else None
+        if learned is not None:
+            program, nl = learned
+            task = to_task(nl)
+            method = "learned"
+            self._ui(self._log,
+                     f"[#8b94a7]learned program: {nl.pattern}[/]")
+        else:
+            task = to_task(nl)
+            learner = self.app.learner
+            if learner is not None:
+                program, method, elapsed, _c, _cost = learner.solve(
+                    task, budget=4.0)
         if program is None:
-            program, _nl2, elapsed = solve_text(text, budget=4.0)
+            if memory is not None:
+                program, _nl2, elapsed = memory.solve_text(text, budget=4.0)
+            else:
+                program, _nl2, elapsed = solve_text(text, budget=4.0)
         if program is None:
             self._ui(self._log, f"[#ff7b72]no program found in {elapsed:.2f}s[/]")
             self._ui(self._status, "[#ff7b72]no program found[/]")

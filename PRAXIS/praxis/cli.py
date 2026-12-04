@@ -7,11 +7,14 @@ Commands
   learn                     run the self-learning loop and report
   demo                      short end-to-end demonstration
   synth-bench               measure solver speed on a task sample
+  ask                       ask in English and write pytest-verified Python
+  teach                     learn a paraphrase of a supported phrase
   repo                      repair (or scan) a repository's failing tests
 """
 from __future__ import annotations
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -306,26 +309,53 @@ def cmd_dashboard(args) -> int:
     return 0
 
 
+def _open_memory(path: str):
+    """Open the learned-paraphrase memory, degrading to built-in only."""
+    from .paraphrase import LanguageMemory
+    if not path:
+        return LanguageMemory()
+    try:
+        return LanguageMemory(path)
+    except ValueError as exc:
+        print(f"warning: {exc}; continuing without learned paraphrases",
+              file=sys.stderr)
+        return LanguageMemory()
+
+
 def cmd_ask(args) -> int:
     """Natural language -> task -> synthesized Python -> pytest."""
     from .codegen import program_to_source, write_and_verify
-    from .nl import parse, solve_text, to_task
-    nl = parse(args.text)
-    if nl is None:
-        print(f"PRAXIS does not understand yet: {args.text!r}")
-        from .nl import supported_phrases
+    from .nl import supported_phrases, to_task
+
+    text = (" ".join(args.text) if isinstance(args.text, (list, tuple))
+            else str(args.text))
+    memory = _open_memory(getattr(args, "memory", ""))
+    task_nl, rewritten = memory.resolve(text)
+    if task_nl is None:
+        print(f"PRAXIS does not understand yet: {text!r}")
         print("supported examples:")
         for phrase in supported_phrases()[:20]:
             print(f"  - {phrase}")
+        print("hint: teach a paraphrase with: "
+              "praxis teach '<phrase>' --as '<supported phrase>'")
         return 1
-    task = to_task(nl)
-    print(f"task: {nl.name}  ({nl.input_type} -> {nl.output_type})")
-    print(f"pattern: {nl.pattern}")
-    for x, y in nl.examples[:4]:
+    if rewritten is not None:
+        print(f"learned paraphrase: {text!r} -> {rewritten!r}")
+    task = to_task(task_nl)
+    print(f"task: {task_nl.name}  ({task_nl.input_type} -> {task_nl.output_type})")
+    print(f"pattern: {task_nl.pattern}")
+    for x, y in task_nl.examples[:4]:
         print(f"  {x!r} -> {y!r}")
     program = None
     method = "search"
-    if getattr(args, "state", ""):
+    elapsed = 0.0
+    learned = memory.program_for(text)
+    if learned is not None:
+        program, task_nl = learned
+        task = to_task(task_nl)
+        method = "learned"
+        print(f"learned program: {task_nl.pattern}")
+    elif getattr(args, "state", ""):
         from .state import load_state
         learner = PraxisLearner(_learner_config(args))
         load_state(learner, args.state)
@@ -333,20 +363,72 @@ def cmd_ask(args) -> int:
             task, budget=args.budget)
         print(f"library: {len(learner.library.entries)} abstractions, method={method}")
     else:
-        program, nl2, elapsed = solve_text(args.text, max_cost=args.max_cost,
-                                           budget=args.budget)
+        program, task_nl, elapsed = memory.solve_text(
+            text, max_cost=args.max_cost, budget=args.budget)
         method = "search"
-        nl = nl2 or nl
+        task = to_task(task_nl) if task_nl is not None else task
     if program is None:
         print(f"no program found within {elapsed:.2f}s")
         return 1
     print(f"solved in {elapsed:.2f}s ({method})")
-    print(program_to_source(program, docstring=f"PRAXIS: {nl.description}"))
+    print(program_to_source(program, docstring=f"PRAXIS: {task_nl.description}"))
     info = write_and_verify(program, task, args.out)
     print(f"wrote {info.get('path')}   pytest: {'PASS' if info['passed'] else 'FAIL'}")
     if not info["passed"]:
         print(info.get("stdout", "")[-800:])
     return 0 if info["passed"] else 1
+
+
+def cmd_teach(args) -> int:
+    """Teach a paraphrase by naming a supported phrase or by example."""
+    import ast
+
+    from .paraphrase import LanguageMemory, TeachError
+
+    text = (" ".join(args.text) if isinstance(args.text, (list, tuple))
+            else str(args.text))
+    try:
+        memory = LanguageMemory(args.memory)
+    except ValueError as exc:
+        print(f"cannot open language memory: {exc}")
+        return 1
+    try:
+        if getattr(args, "example", None):
+            pairs = []
+            for raw_input, raw_output in args.example:
+                try:
+                    pairs.append((ast.literal_eval(raw_input),
+                                  ast.literal_eval(raw_output)))
+                except (ValueError, SyntaxError) as exc:
+                    print(f"not learned: bad example {raw_input!r} -> "
+                          f"{raw_output!r}: {exc}")
+                    return 1
+            result = memory.teach_examples(
+                text, pairs,
+                max_cost=getattr(args, "max_cost", 8),
+                budget=getattr(args, "budget", 5.0),
+            )
+        else:
+            result = memory.teach(text, args.canonical)
+    except (TeachError, OSError) as exc:
+        print(f"not learned: {exc}")
+        return 1
+    if result.program_rule is not None:
+        print(f"learned program: {result.program_rule.pattern}  "
+              f"({len(result.program_rule.examples)} examples)")
+    elif result.alias is not None:
+        print(f"learned by example: {text!r} -> {result.alias.canonical!r}")
+    for sub in result.learned:
+        print(f"learned: {' '.join(sub.src)} -> {' '.join(sub.dst)}")
+    if result.program_rule is not None:
+        print(f"verified: {text!r}  ({result.task.pattern})")
+    else:
+        print(f"verified: {text!r} -> {result.rewritten!r}  ({result.task.pattern})")
+    if memory.path is not None:
+        print(f"memory: {memory.path}  "
+              f"({len(memory)} substitutions, {len(memory.aliases())} aliases, "
+              f"{len(memory.programs())} programs)")
+    return 0
 
 
 def cmd_fix(args) -> int:
@@ -531,8 +613,23 @@ def main(argv=None) -> int:
     p.add_argument("--time-budget", type=float, default=0.8)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--families", nargs="*", default=None)
+    p.add_argument("--memory", default="runs/language_memory.json",
+                   help="learned paraphrase memory ('' disables)")
     p.add_argument("--out", default="solutions")
     p.set_defaults(fn=cmd_ask)
+
+    p = sub.add_parser("teach", help="teach a paraphrase of a supported phrase")
+    p.add_argument("text", nargs="+", help="new phrasing to learn")
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--as", dest="canonical",
+                        help="supported phrase with the same meaning")
+    source.add_argument("--example", nargs=2, action="append",
+                        metavar=("INPUT", "OUTPUT"),
+                        help="input/output Python literal; repeat for more")
+    p.add_argument("--memory", default="runs/language_memory.json")
+    p.add_argument("--max-cost", type=int, default=8)
+    p.add_argument("--budget", type=float, default=5.0)
+    p.set_defaults(fn=cmd_teach)
 
     p = sub.add_parser("fix")
     p.add_argument("--file", required=True)

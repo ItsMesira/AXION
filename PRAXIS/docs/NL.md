@@ -56,13 +56,90 @@ variants too as long as the engine solves them.
 4. Add the phrase to `_SUPPORTED_PHRASES` and run `pytest tests/test_nl.py`;
    the test suite parses every advertised phrase and requires a real program.
 
+## Learning paraphrases and programs (local language memory)
+
+The grammar is fixed, but the front end can learn vocabulary and new
+behaviour from demonstrations.  The memory is a separate, opt-in layer
+(`praxis.paraphrase.LanguageMemory`); `praxis.nl.parse` never reads it, so
+code that wants the pure grammar keeps deterministic behaviour.
+
+Teach a phrasing by pairing it with one the grammar already supports:
+
+```bash
+python -m praxis.cli teach "flip the list" --as "reverse the list"
+python -m praxis.cli ask "flip the numbers"
+```
+
+The demonstration form needs no canonical phrase; examples select the plan:
+
+```bash
+python -m praxis.cli teach "flip the list" \
+  --example "[1, 2, 3, 4]" "[4, 3, 2, 1]" \
+  --example "[2, 1, 3]" "[3, 1, 2]" \
+  --example "[]" "[]"
+```
+
+Every supported plan of the inferred input type is executed against the
+examples.  If exactly one plan fits, the exact phrase is stored as an alias to
+that plan's canonical phrase, and safe substitutions are derived when the
+alignment allows, so the meaning generalizes to new slots.
+
+If no plan fits and at least six examples are given, the open-ended path runs:
+the synthesizer searches for a new program, two examples (four for larger
+sets) are held out to check generalization, and the phrase is bound to the
+resulting term.  For example:
+
+```bash
+python -m praxis.cli teach "add two to every number" \
+  --example "[1, 2, 3]" "[3, 4, 5]" \
+  --example "[0]" "[2]" \
+  --example "[-1, 1]" "[1, 3]" \
+  --example "[5, 5]" "[7, 7]" \
+  --example "[2]" "[4]" \
+  --example "[10]" "[12]"
+```
+
+The term is stored with its types and replayed exactly; `praxis ask` then
+writes and pytest-verifies it.  Ambiguous examples (several plans fit) and
+behaviours the synthesizer cannot produce are rejected rather than guessed.
+
+In the `--as` form, the correction is normalised and aligned token by token.
+Only *unknown*
+source words become rewrite rules (`flip -> reverse`); words the grammar
+already knows cannot be redefined, and articles may be swapped freely
+(`a`/`the`).  The induced rewrite must parse, and the rewritten task must be
+solved by `praxis.search` on its visible and holdout examples, before the
+rule is stored.  Rules live in `runs/language_memory.json` (git-ignored) and
+are consulted only when the built-in grammar fails.
+
+One correction generalises across slots and input types: after
+`flip the list -> reverse the list`, both `flip the numbers` (List[Int]) and
+`flip the text` (Str) parse and solve.  Re-teaching the same pair increments
+the rule's count and keeps up to three examples.  The `ask` command and the
+TUI/Studio ask screens consult this memory when it exists.
+
+Reproduce the generalisation measurement with
+`python scripts/paraphrase_demo.py`: the built-in grammar solves 0/8 held-out
+phrasings, and three corrections taught purely by demonstration take it to 8/8.
+
+A learned rule is context-free, so it can overgeneralise.  Verification
+proves that the rewritten task is solvable, not that it matches an unstated
+intent.  Corrections that add or drop non-filler words, or that reorder the
+sentence, are rejected on purpose.
+
 ## Limits
 
 - The grammar is finite and hand-written; unknown phrasings are rejected
-  rather than guessed.
+  rather than guessed (unless the local paraphrase memory was taught them).
 - Typical cost ≤ 7 means phrases must compose a handful of builtin primitives;
-  e.g. "sum of the even numbers" needs a filter inside an aggregate and is
-  currently outside the default budget, so it is not advertised.
+  e.g. "sum of squares of even numbers" parses but is not solved at the
+  default budget, so it is not advertised.
+- The 85-phrase catalogue is static; learned paraphrases are not added to
+  `supported_phrases()`, so the advertised vocabulary stays auditable.
+- A demonstration can synthesize a new program when no known plan fits
+  (at least six examples; part of them held out).  Such phrases are replayed
+  exactly and do not yet generalize to new slots, unlike alias rules.
+  Ambiguous example sets are rejected rather than guessed.
 - Examples are generated from the reference implementation; the synthesizer
   never sees the reference source, only the examples.
 - Output types are Int, Bool, Str and List[Int]/List[Str]/List[Bool]; floats,

@@ -32,7 +32,10 @@ execution, and improves through its own practice:
 - **repository-level repair** — runs a repo's own pytest suite, localizes
   failing tests, synthesizes fixes and re-checks the whole suite;
 - **natural language** — 85 verified English phrasings (55 grammar patterns),
-  with "did you mean" suggestions for close variants.
+  with "did you mean" suggestions, plus a local memory that learns verified
+  vocabulary from corrections or input/output examples and, when no known
+  plan fits, synthesizes a new program from the demonstrations
+  (`praxis teach`).
 
 ### Latest measured state
 
@@ -55,7 +58,7 @@ budgeted, so an individual run can still land at 35/36; the next fix is
 candidate-capped training. The released 0.933 is the frozen five-seed evidence
 and remains the number to cite for v2.1.0.
 
-Current suite: **115 tests passing**; `release-check` green.
+Current suite: **145 tests passing**; `release-check` green.
 
 **Transfer study — retracted after audit (2.0.0), still unmeasured (2.1).**
 The 2.0.0 null was an artefact: identity-degenerate tasks and no headroom. The
@@ -184,3 +187,8 @@ evaluation tooling, the desktop Studio and the progress site.
   `string.capwords` recovered with the experimental string vocabulary
 - [x] evaluation rigor — explicit eval pools, deterministic candidate budgets,
   chain_only ablation, pre-registration
+
+
+For anyone that wants to to see /Legacy Comes back to life,
+It WILL come back. But we will be retiring /Legacy on 1 Jan 2026.
+We will improve it and it will come backs as a new model.

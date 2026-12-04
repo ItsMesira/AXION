@@ -53,7 +53,14 @@ class AskWorker(threading.Thread):
                 parse, suggest_phrases, supported_phrases, to_task,
             )
 
-            parsed = parse(self.text)
+            try:
+                from praxis.paraphrase import LanguageMemory
+                memory = LanguageMemory("runs/language_memory.json")
+            except ValueError:
+                memory = None
+            parsed, rewritten = (memory.resolve(self.text)
+                                 if memory is not None
+                                 else (parse(self.text), None))
             if parsed is None:
                 suggestions = suggest_phrases(self.text, 4)
                 self.result = {
@@ -65,8 +72,14 @@ class AskWorker(threading.Thread):
                 }
                 return
             task = to_task(parsed)
-            program, method, elapsed, cands, cost = self.learner.solve(
-                task, budget=8.0, max_candidates=1_000_000)
+            learned = memory.program_for(self.text) if memory is not None else None
+            if learned is not None:
+                program, parsed = learned
+                task = to_task(parsed)
+                method, elapsed = "learned", 0.0
+            else:
+                program, method, elapsed, cands, cost = self.learner.solve(
+                    task, budget=8.0, max_candidates=1_000_000)
             if program is None:
                 self.result = {"ok": False, "kind": "unsolved", "task": parsed}
                 return
@@ -82,6 +95,7 @@ class AskWorker(threading.Thread):
                 "source": source,
                 "path": info.get("path", ""),
                 "stdout": info.get("stdout", "")[-600:],
+                "rewritten": rewritten,
             }
         except Exception as exc:
             self.result = {

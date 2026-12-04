@@ -77,8 +77,8 @@ A terminal cockpit with four tabs — **TRAIN** (configure the loop and watch
 live telemetry: rounds, practice solve rate, held-out eval, library and memory
 growth, sparkline, round table, log), **USE** (ask in English, solve curated
 tasks, repair buggy files, benchmark — with highlighted Python and pytest
-verdicts — 85 verified English phrases), **LIBRARY** (the learned
-Python vocabulary), and **HELP**.
+verdicts — 85 verified English phrases plus locally taught paraphrases),
+**LIBRARY** (the learned Python vocabulary), and **HELP**.
 
 ![TRAIN](docs/figures/tui_train.png)
 
@@ -234,8 +234,10 @@ Domain-specific small typed functions; synthetic compositional distribution;
 the learned library does not transfer to disjoint families (measured null, see
 FINDINGS_V3); repository repair is unary-function only and needs literal `==`
 assertions and at least 4 examples; the repair benchmark repo is synthetic
-(see docs/REPO.md); natural language is limited to the 85 verified phrases in
-the grammar; search is budget-bounded; depth-4 is 0.84 on this split, not
+(see docs/REPO.md); natural language is limited to the 85 built-in phrases
+plus locally taught paraphrases and demonstration-synthesized programs
+(there is no general parser); search is
+budget-bounded; depth-4 is 0.84 on this split, not
 solved in general; the transformer foil is small and same-data; five seeds is a
 small sample, so the confidence intervals are wide.
 

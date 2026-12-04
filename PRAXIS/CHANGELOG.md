@@ -4,6 +4,18 @@ All notable changes to PRAXIS. Version format: MAJOR.MINOR.PATCH.
 
 ## Unreleased
 
+- **Language memory (experimental).** `praxis/paraphrase.py`: teach the
+  parser a new phrasing by pairing it with a supported one
+  (`praxis teach "flip the list" --as "reverse the list"`) or by giving
+  input/output examples (`--example "[1,2,3,4]" "[4,3,2,1]"`). Example mode
+  executes every supported plan against the demonstrations; if exactly one
+  plan fits, the phrase becomes an alias to it, with safe substitutions
+  derived where possible. If no plan fits and at least six examples are
+  given, the synthesizer builds a new program, holds out part of the examples
+  to check generalization, and binds the phrase to the term. Every rule is
+  re-verified by execution and stored in the git-ignored
+  `runs/language_memory.json`. The built-in grammar and the static
+  85-phrase catalogue are unchanged.
 - **Correction (2026-12-03).** `experiments/select_attainable_pool.py`
   trained its in-distribution reference learner on five of six families,
   omitting `iint`. The published attainability result (0/25) is therefore
