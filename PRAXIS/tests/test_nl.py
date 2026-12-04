@@ -14,6 +14,7 @@ from __future__ import annotations
 import pytest
 
 from praxis import nl, tasks
+from praxis.interp import run_program
 from praxis.loop import LoopConfig, PraxisLearner
 from praxis.search import verify_program
 from praxis.term import Lam
@@ -226,3 +227,50 @@ def test_to_task_works_with_learner_solve(parsed):
     assert elapsed >= 0.0
     assert cost >= 1
     assert verify_program(program, task.holdout)
+
+
+def test_singular_number_phrases_are_int_domain():
+    # The normaliser folds "numbers" into "number"; without an explicit
+    # singular reading these phrases were typed as lists and raised on ints.
+    cases = {
+        "double the number": (5, 10),
+        "increment the number": (5, 6),
+        "negate the number": (5, -5),
+        "square the number": (5, 25),
+        "absolute value of the number": (-5, 5),
+        "triple the number": (5, 15),
+        "decrement the number": (5, 4),
+    }
+    for phrase, (value, expected) in cases.items():
+        program, task, _ = nl.solve_text(phrase)
+        assert task is not None, phrase
+        assert task.input_type is INT, phrase
+        assert run_program(program, value) == expected, phrase
+
+
+def test_plural_number_phrases_stay_list_domain():
+    expected = {
+        "double the numbers": [2, 4],
+        "increment the numbers": [2, 3],
+        "square the numbers": [1, 4],
+    }
+    for phrase, want in expected.items():
+        program, task, _ = nl.solve_text(phrase)
+        assert task is not None, phrase
+        assert task.input_type is LIST_INT, phrase
+        assert run_program(program, [1, 2]) == want, phrase
+
+
+def test_take_last_keeps_input_order():
+    # The old reference reversed and took the first N, returning the last N
+    # backwards; the four advertised take-last phrases share this plan.
+    cases = {
+        "last 3 numbers": ([1, 2, 3], [1, 2, 3]),
+        "last 2 elements": ([1, 2, 3], [2, 3]),
+        "take the last 1": ([1, 2, 3], [3]),
+        "keep the last 2": ([1, 2, 3], [2, 3]),
+    }
+    for phrase, (value, expected) in cases.items():
+        program, task, _ = nl.solve_text(phrase)
+        assert task is not None, phrase
+        assert run_program(program, value) == expected, phrase

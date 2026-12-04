@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "src": "flip",
+      "dst": "reverse",
+      "train": [
+        "reverse the text"
+      ],
+      "notes": "v1 split; held-out slots: list, order-of list, order-of text"
+    },
+    {
+      "src": "tally",
+      "dst": "sum",
+      "train": [
+        "sum of the positive numbers"
+      ],
+      "notes": "v1 split; held-out slots: plain, squares, positives"
+    },
+    {
+      "src": "retain",
+      "dst": "keep",
+      "train": [
+        "keep the positives"
+      ],
+      "notes": "v1 split; held-out slots: evens, first N, only-positive"
+    },
+    {
+      "src": "increase",
+      "dst": "increment",
+      "train": [
+        "increment the number"
+      ],
+      "notes": "v1 split; held-out slots: element, integer list, singular integer"
+    },
+    {
+      "src": "capitalise",
+      "dst": "uppercase",
+      "train": [
+        "uppercase every word"
+      ],
+      "notes": "v1 split; held-out slots: text, string, word"
+    },
+    {
+      "src": "arrange",
+      "dst": "sort",
+      "train": [
+        "sort the numbers"
+      ],
+      "notes": "v1 split; held-out slots: words, list, descending order"
+    }
+  ]
+}

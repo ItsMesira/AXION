@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "category": "arithmetic",
+  "prompts": [
+    {
+      "id": "arithmetic-001",
+      "text": "sum of the numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          6
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "the plan's canonical arithmetic prompt"
+    },
+    {
+      "id": "arithmetic-002",
+      "text": "total of the numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            4,
+            5
+          ],
+          9
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised synonym for sum"
+    },
+    {
+      "id": "arithmetic-003",
+      "text": "add up the numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          3
+        ],
+        [
+          [
+            4,
+            5
+          ],
+          9
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrasal synonym; the second probe separates sum from identity"
+    },
+    {
+      "id": "arithmetic-004",
+      "text": "the largest number",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            9,
+            3
+          ],
+          9
+        ],
+        [
+          [
+            -5,
+            -2
+          ],
+          -2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "max aggregate, including all-negative input"
+    },
+    {
+      "id": "arithmetic-005",
+      "text": "the smallest number",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            4,
+            1,
+            9
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "min aggregate"
+    },
+    {
+      "id": "arithmetic-006",
+      "text": "sum of the odd numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            5
+          ],
+          9
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "filter then sum; odd filter is not in the advertised catalog"
+    },
+    {
+      "id": "arithmetic-007",
+      "text": "how many numbers are even",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "question-shaped count; the natural way a user asks the same task"
+    },
+    {
+      "id": "arithmetic-008",
+      "text": "double the number",
+      "runner": "ask",
+      "probes": [
+        [
+          5,
+          10
+        ],
+        [
+          -3,
+          -6
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "int-domain prompt, not a list"
+    },
+    {
+      "id": "arithmetic-009",
+      "text": "is the number even",
+      "runner": "ask",
+      "probes": [
+        [
+          4,
+          true
+        ],
+        [
+          7,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "int-to-bool predicate"
+    },
+    {
+      "id": "arithmetic-010",
+      "text": "sum of the squares",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          14
+        ],
+        [
+          [
+            2
+          ],
+          4
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "definite article variant of 'sum of squares'"
+    }
+  ]
+}

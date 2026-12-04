@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "src": "flip",
+      "dst": "reverse",
+      "train": [
+        "reverse the list"
+      ],
+      "notes": "held-out slots: text, word list, per-word, string"
+    },
+    {
+      "src": "tally",
+      "dst": "sum",
+      "train": [
+        "sum of the numbers"
+      ],
+      "notes": "held-out slots: filtered sums, squares, word lengths"
+    },
+    {
+      "src": "retain",
+      "dst": "keep",
+      "train": [
+        "keep the even numbers"
+      ],
+      "notes": "held-out slots: positives, take-last, only-even, positive numbers"
+    },
+    {
+      "src": "increase",
+      "dst": "increment",
+      "train": [
+        "increment every element"
+      ],
+      "notes": "held-out slots: int and list"
+    },
+    {
+      "src": "capitalise",
+      "dst": "uppercase",
+      "train": [
+        "uppercase the text"
+      ],
+      "notes": "held-out slots: per-word and bare string"
+    },
+    {
+      "src": "arrange",
+      "dst": "sort",
+      "train": [
+        "sort the words"
+      ],
+      "notes": "held-out slots: list and two-stage"
+    }
+  ]
+}

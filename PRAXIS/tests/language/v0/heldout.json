@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "category": "paraphrase",
+  "prompts": [
+    {
+      "id": "heldout-001",
+      "kind": "novel",
+      "text": "flip the text",
+      "canonical": "reverse the text",
+      "probes": [
+        [
+          "abc",
+          "cba"
+        ],
+        [
+          "xy",
+          "yx"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "flip"
+      ],
+      "notes": "learned synonym in a new slot"
+    },
+    {
+      "id": "heldout-002",
+      "kind": "novel",
+      "text": "flip the word list",
+      "canonical": "reverse the word list",
+      "probes": [
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "b",
+            "a"
+          ]
+        ],
+        [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "y",
+            "x"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "flip"
+      ],
+      "notes": "same synonym, list slot"
+    },
+    {
+      "id": "heldout-003",
+      "kind": "novel",
+      "text": "flip every word",
+      "canonical": "reverse every word",
+      "probes": [
+        [
+          [
+            "ab",
+            "cd"
+          ],
+          [
+            "ba",
+            "dc"
+          ]
+        ],
+        [
+          [
+            "x",
+            "yz"
+          ],
+          [
+            "x",
+            "zy"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "flip"
+      ],
+      "notes": "same synonym, per-word slot"
+    },
+    {
+      "id": "heldout-004",
+      "kind": "novel",
+      "text": "flip the string",
+      "canonical": "reverse the string",
+      "probes": [
+        [
+          "ab",
+          "ba"
+        ],
+        [
+          "xyz",
+          "zyx"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "flip"
+      ],
+      "notes": "same synonym, string slot"
+    },
+    {
+      "id": "heldout-005",
+      "kind": "novel",
+      "text": "tally of the positive numbers",
+      "canonical": "sum of the positive numbers",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          4
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "tally"
+      ],
+      "notes": "aggregate synonym over a filtered slot"
+    },
+    {
+      "id": "heldout-006",
+      "kind": "novel",
+      "text": "tally of the negative numbers",
+      "canonical": "sum of the negative numbers",
+      "probes": [
+        [
+          [
+            -1,
+            2,
+            -3
+          ],
+          -4
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "tally"
+      ],
+      "notes": "same synonym, negative filter"
+    },
+    {
+      "id": "heldout-007",
+      "kind": "novel",
+      "text": "tally of squares",
+      "canonical": "sum of squares",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          14
+        ],
+        [
+          [
+            2
+          ],
+          4
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "tally"
+      ],
+      "notes": "same synonym, map-then-aggregate slot"
+    },
+    {
+      "id": "heldout-008",
+      "kind": "novel",
+      "text": "tally of word lengths",
+      "canonical": "sum of word lengths",
+      "probes": [
+        [
+          [
+            "ab",
+            "c"
+          ],
+          3
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "tally"
+      ],
+      "notes": "same synonym, string-map aggregate"
+    },
+    {
+      "id": "heldout-009",
+      "kind": "novel",
+      "text": "retain the positives",
+      "canonical": "keep the positives",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            -1
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "retain"
+      ],
+      "notes": "filter synonym"
+    },
+    {
+      "id": "heldout-010",
+      "kind": "novel",
+      "text": "retain the last 2",
+      "canonical": "keep the last 2",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "retain"
+      ],
+      "notes": "same synonym, take-last slot"
+    },
+    {
+      "id": "heldout-011",
+      "kind": "novel",
+      "text": "retain only the even numbers",
+      "canonical": "keep only the even numbers",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            5,
+            7
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "retain"
+      ],
+      "notes": "same synonym, 'only' phrasing"
+    },
+    {
+      "id": "heldout-012",
+      "kind": "novel",
+      "text": "retain the positive numbers",
+      "canonical": "keep the positive numbers",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "retain"
+      ],
+      "notes": "same synonym, zero is not positive"
+    },
+    {
+      "id": "heldout-013",
+      "kind": "novel",
+      "text": "increase the number",
+      "canonical": "increment the number",
+      "probes": [
+        [
+          5,
+          6
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "increase"
+      ],
+      "notes": "int-domain synonym"
+    },
+    {
+      "id": "heldout-014",
+      "kind": "novel",
+      "text": "increase every number",
+      "canonical": "increment every number",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "increase"
+      ],
+      "notes": "same synonym, list slot"
+    },
+    {
+      "id": "heldout-015",
+      "kind": "novel",
+      "text": "capitalise every word",
+      "canonical": "uppercase every word",
+      "probes": [
+        [
+          [
+            "ab",
+            "cd"
+          ],
+          [
+            "AB",
+            "CD"
+          ]
+        ],
+        [
+          [
+            "x",
+            "yz"
+          ],
+          [
+            "X",
+            "YZ"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "capitalise"
+      ],
+      "notes": "case synonym"
+    },
+    {
+      "id": "heldout-016",
+      "kind": "novel",
+      "text": "capitalise",
+      "canonical": "uppercase",
+      "probes": [
+        [
+          "ab",
+          "AB"
+        ],
+        [
+          "Hi",
+          "HI"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "capitalise"
+      ],
+      "notes": "bare one-word slot"
+    },
+    {
+      "id": "heldout-017",
+      "kind": "novel",
+      "text": "arrange the numbers",
+      "canonical": "sort the numbers",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            5,
+            -1,
+            5
+          ],
+          [
+            -1,
+            5,
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "arrange"
+      ],
+      "notes": "ordering synonym"
+    },
+    {
+      "id": "heldout-018",
+      "kind": "novel",
+      "text": "arrange and reverse",
+      "canonical": "sort and reverse",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase",
+        "arrange"
+      ],
+      "notes": "same synonym in a two-stage slot"
+    },
+    {
+      "id": "heldout-019",
+      "kind": "control",
+      "text": "double every element",
+      "canonical": "double every element",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ],
+          [
+            6,
+            -2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "control"
+      ],
+      "notes": "advertised phrase, unchanged by learning"
+    },
+    {
+      "id": "heldout-020",
+      "kind": "control",
+      "text": "sum of the positive numbers",
+      "canonical": "sum of the positive numbers",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          4
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "control"
+      ],
+      "notes": "advertised phrase, unchanged by learning"
+    },
+    {
+      "id": "heldout-021",
+      "kind": "control",
+      "text": "length of the reversed text",
+      "canonical": "length of the reversed text",
+      "probes": [
+        [
+          "abc",
+          3
+        ],
+        [
+          "",
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "control"
+      ],
+      "notes": "advertised phrase, unchanged by learning"
+    },
+    {
+      "id": "heldout-022",
+      "kind": "control",
+      "text": "uppercase every word",
+      "canonical": "uppercase every word",
+      "probes": [
+        [
+          [
+            "ab"
+          ],
+          [
+            "AB"
+          ]
+        ],
+        [
+          [
+            "x",
+            "yz"
+          ],
+          [
+            "X",
+            "YZ"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "control"
+      ],
+      "notes": "advertised phrase, unchanged by learning"
+    },
+    {
+      "id": "heldout-023",
+      "kind": "control",
+      "text": "count the positives",
+      "canonical": "count the positives",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            0
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "control"
+      ],
+      "notes": "advertised phrase, unchanged by learning"
+    },
+    {
+      "id": "heldout-024",
+      "kind": "control",
+      "text": "sort the numbers",
+      "canonical": "sort the numbers",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            5,
+            -1,
+            5
+          ],
+          [
+            -1,
+            5,
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "control"
+      ],
+      "notes": "advertised phrase, unchanged by learning"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "category": "ambiguity",
+  "prompts": [
+    {
+      "id": "ambiguity-001",
+      "text": "sort them",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "paraphrase"
+      ],
+      "notes": "pronoun with no antecedent: which list, and is a value or a function wanted"
+    },
+    {
+      "id": "ambiguity-002",
+      "text": "make the numbers negative",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "advertised"
+      ],
+      "notes": "two readings disagree on negative input: negate every number, or force every number below zero"
+    },
+    {
+      "id": "ambiguity-003",
+      "text": "reverse the words",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "advertised"
+      ],
+      "notes": "English ambiguity: reverse word order or reverse letters within each word"
+    },
+    {
+      "id": "ambiguity-004",
+      "text": "keep the last 2",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "advertised"
+      ],
+      "notes": "no antecedent for the sequence, and no unit for the count"
+    },
+    {
+      "id": "ambiguity-005",
+      "text": "first 3",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "advertised"
+      ],
+      "notes": "first three of what: elements, characters, words"
+    },
+    {
+      "id": "ambiguity-006",
+      "text": "reverse it",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "paraphrase"
+      ],
+      "notes": "pronoun with no antecedent"
+    },
+    {
+      "id": "ambiguity-007",
+      "text": "double it",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "paraphrase"
+      ],
+      "notes": "ambiguous type: an integer, every element, or the total"
+    },
+    {
+      "id": "ambiguity-008",
+      "text": "make it uppercase",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "paraphrase"
+      ],
+      "notes": "ambiguous type: whole text or every word"
+    },
+    {
+      "id": "ambiguity-009",
+      "text": "the largest one",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "paraphrase"
+      ],
+      "notes": "no antecedent; largest element or largest aggregate is unresolved"
+    },
+    {
+      "id": "ambiguity-010",
+      "text": "sum it up",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "tags": [
+        "underspecified",
+        "paraphrase"
+      ],
+      "notes": "pronoun with no antecedent; sum or summarise are both live readings"
+    }
+  ]
+}

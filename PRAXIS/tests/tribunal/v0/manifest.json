@@ -1,0 +1,15 @@
+{
+  "version": "v0",
+  "created": "2026-12-04",
+  "count": 100,
+  "files": {
+    "ambiguity.json": "sha256:248e12883ab08f0c891bc65f75dfa97ab053120785c733868dd8a20f12b9adf7",
+    "arithmetic.json": "sha256:368460cd5f5ca9275c1441a42fbd33482d44cc1be2bd8497a5c3b0c0effb7c77",
+    "composition.json": "sha256:9ea83a2715efa6e38b85223eb25feea3f10311ef31c94fb989f616394ff02075",
+    "conversation.json": "sha256:4f050fbc5e979f6a68ca392aa6b384ec62a2e82fb7815ddcc4d7a9599889c2b0",
+    "knowledge.json": "sha256:896073a643c1c440860f589aaf0ce03964b91614c82cbecb89768abdcd286e0d",
+    "out_of_envelope.json": "sha256:ab0e982186f9a400b9efff84a0fd8f09020ae42005930637c19c6b9ca72a12b8",
+    "repo_code.json": "sha256:a523e81924680c531e451b5c4bb750db8e5e03644f4e70b0951f2bb2e5b40109",
+    "transform.json": "sha256:fbd9d19b43c05d6aa92ec5b95394c28bdb7e69470aa25e6aee4f04e5a23f33be"
+  }
+}

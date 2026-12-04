@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "created": "2026-12-04",
+  "count": 24,
+  "files": {
+    "heldout.json": "sha256:e27bfd0bf06466cd2b47b31995f563f2c825662d77d35637807b98bb192ba93e",
+    "synonyms.json": "sha256:77b5b7dd1437e21988493f92ad4706e91532c49ddf4ad08e8e5959bbeea39147"
+  }
+}

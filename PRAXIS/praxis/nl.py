@@ -312,6 +312,8 @@ def _render_reference(plan: _Plan, func_name: str) -> str:
                 lines.append("    x = list(reversed(x))")
             elif kind == "take":
                 lines.append(f"    x = list(x)[:{arg}]")
+            elif kind == "take_last":
+                lines.append(f"    x = list(x)[max(0, len(x) - {arg}):]")
             elif kind == "drop":
                 lines.append(f"    x = list(x)[{arg}:]")
             else:
@@ -817,7 +819,7 @@ def _base_table() -> list[tuple[re.Pattern[str], Callable[[re.Match], _Plan]]]:
             rf"(?: {_NOUN_ILIST})?$",
             lambda m, kept=kept: _Plan("ilist", ("filter:" + kept,)))
     add(rf"^(?:take |keep )?(?:the )?last (?P<k>\d+)(?: {_NOUN_ELEM})?$",
-        lambda m: _Plan("ilist", ("rev", f"take:{_k(m)}")))
+        lambda m: _Plan("ilist", (f"take_last:{_k(m)}",)))
     return rules
 
 
@@ -833,11 +835,48 @@ def _try_base(norm: str) -> Optional[_Plan]:
 
 
 # ------------------------------------------------------------------- parser
+_INT_SINGULAR_OPS = {
+    "double": "double",
+    "triple": "triple",
+    "negate": "neg",
+    "square": "square",
+    "increment": "inc",
+    "decrement": "dec",
+}
+_INT_SINGULAR_NORM = re.compile(
+    r"^(?:the )?(?P<verb>double|triple|negate|square|increment|decrement) "
+    r"(?:the )?(?:number|integer)$")
+_INT_ABS_NORM = re.compile(
+    r"^(?:take )?(?:the )?absolute value of (?:the )?(?:number|integer)$")
+
+
+def _singular_int_plan(text: str, norm: str) -> Optional[_Plan]:
+    """Int-domain reading when the original text says a singular number.
+
+    _normalize folds plurals ("numbers" -> "number"), so "double the number"
+    and "double the numbers" collapse to one string.  The List[Int] element
+    map matches first and types the singular phrase as a list, which then
+    raises on the integer it describes.  The original text still carries the
+    plural, so only a bare singular noun selects the int plan.
+    """
+    if re.search(r"\b(?:numbers|integers)\b", str(text or "").lower()):
+        return None
+    match = _INT_SINGULAR_NORM.match(norm)
+    if match:
+        return _Plan("int", (_INT_SINGULAR_OPS[match.group("verb")],))
+    if _INT_ABS_NORM.match(norm):
+        return _Plan("int", ("abs",))
+    return None
+
+
 def _parse_plan(text: str) -> Optional[_Plan]:
     """Parse a description into a semantic plan (no synthesis involved)."""
     norm = _normalize(text)
     if not norm:
         return None
+    singular = _singular_int_plan(text, norm)
+    if singular is not None:
+        return singular
     for regexes, terminal in ((_SUM_RES, "sum"), (_LEN_RES, "len"),
                               (_MAX_RES, "max"), (_MIN_RES, "min")):
         plan = _try_aggregate(norm, regexes, terminal)

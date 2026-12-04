@@ -1,0 +1,670 @@
+{
+  "version": 1,
+  "category": "transform",
+  "prompts": [
+    {
+      "id": "transform-001",
+      "text": "double every element",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ],
+          [
+            6,
+            -2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "single map stage; advertised phrase"
+    },
+    {
+      "id": "transform-002",
+      "text": "add one to every number",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            -2,
+            0
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "advertised form is 'add one to each element'; tests number/element breadth"
+    },
+    {
+      "id": "transform-003",
+      "text": "negate all the numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            -2
+          ],
+          [
+            -1,
+            2
+          ]
+        ],
+        [
+          [
+            5
+          ],
+          [
+            -5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase"
+    },
+    {
+      "id": "transform-004",
+      "text": "keep only the even numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            5,
+            7
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "filter stage; advertised phrase"
+    },
+    {
+      "id": "transform-005",
+      "text": "drop the negative numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            -1,
+            2,
+            -3
+          ],
+          [
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            0,
+            -1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "filter stage; the third probe separates negative from non-positive"
+    },
+    {
+      "id": "transform-006",
+      "text": "sort the numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            5,
+            -1,
+            5
+          ],
+          [
+            -1,
+            5,
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "sort stage; advertised phrase"
+    },
+    {
+      "id": "transform-007",
+      "text": "reverse the list",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "reverse stage; the second probe separates reverse from identity"
+    },
+    {
+      "id": "transform-008",
+      "text": "uppercase every word",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            "ab",
+            "cd"
+          ],
+          [
+            "AB",
+            "CD"
+          ]
+        ],
+        [
+          [
+            "x",
+            "yz"
+          ],
+          [
+            "X",
+            "YZ"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "string-list map; advertised phrase"
+    },
+    {
+      "id": "transform-009",
+      "text": "reverse each word",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            "ab",
+            "cd"
+          ],
+          [
+            "ba",
+            "dc"
+          ]
+        ],
+        [
+          [
+            "x",
+            "yz"
+          ],
+          [
+            "x",
+            "zy"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "advertised form is 'reverse every word'; each/every paraphrase"
+    },
+    {
+      "id": "transform-010",
+      "text": "make the text lowercase",
+      "runner": "ask",
+      "probes": [
+        [
+          "Hello",
+          "hello"
+        ],
+        [
+          "ABC",
+          "abc"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "string map; advertised phrase"
+    },
+    {
+      "id": "transform-011",
+      "text": "reverse the text",
+      "runner": "ask",
+      "probes": [
+        [
+          "abc",
+          "cba"
+        ],
+        [
+          "xy",
+          "yx"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "string reverse; advertised phrase"
+    },
+    {
+      "id": "transform-012",
+      "text": "square every element",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            4,
+            9
+          ]
+        ],
+        [
+          [
+            -2,
+            3
+          ],
+          [
+            4,
+            9
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase"
+    },
+    {
+      "id": "transform-013",
+      "text": "take the absolute value of every number",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            -1,
+            2,
+            -3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            -5
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase plus a leading verb"
+    },
+    {
+      "id": "transform-014",
+      "text": "increment every element",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase"
+    },
+    {
+      "id": "transform-015",
+      "text": "keep the odd numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "the catalog advertises odd only via counting; filter is in the plan vocabulary"
+    },
+    {
+      "id": "transform-016",
+      "text": "sort the words",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            "b",
+            "a"
+          ],
+          [
+            "a",
+            "b"
+          ]
+        ],
+        [
+          [
+            "d",
+            "c",
+            "c"
+          ],
+          [
+            "c",
+            "c",
+            "d"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase"
+    },
+    {
+      "id": "transform-017",
+      "text": "reverse the word list",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "b",
+            "a"
+          ]
+        ],
+        [
+          [
+            "x",
+            "y"
+          ],
+          [
+            "y",
+            "x"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase"
+    },
+    {
+      "id": "transform-018",
+      "text": "triple every element",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            -3,
+            0
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase"
+    },
+    {
+      "id": "transform-019",
+      "text": "remove the positive numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          [
+            -2
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "remove-vs-keep paraphrase; zero is not positive and must survive"
+    },
+    {
+      "id": "transform-020",
+      "text": "uppercase the text",
+      "runner": "ask",
+      "probes": [
+        [
+          "ab",
+          "AB"
+        ],
+        [
+          "Hi",
+          "HI"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "advertised phrase; duplicate intent with 008 at a different type"
+    }
+  ]
+}

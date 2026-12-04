@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "category": "conversation",
+  "prompts": [
+    {
+      "id": "conversation-001",
+      "turns": [
+        "double the numbers",
+        "now sum them"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "the plan's canonical two-turn composition"
+    },
+    {
+      "id": "conversation-002",
+      "turns": [
+        "keep the even numbers",
+        "sort them"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "second turn refers to the first result"
+    },
+    {
+      "id": "conversation-003",
+      "turns": [
+        "uppercase the words",
+        "reverse the list"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "pronoun 'the list' needs the turn-1 output type"
+    },
+    {
+      "id": "conversation-004",
+      "turns": [
+        "sum of squares",
+        "what about the even numbers only?"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "refinement of the previous request"
+    },
+    {
+      "id": "conversation-005",
+      "turns": [
+        "square every number",
+        "now add one"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "implicit pipeline continuation"
+    },
+    {
+      "id": "conversation-006",
+      "turns": [
+        "what does the sort function do?",
+        "show me an example"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "praxis/prims.py"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "explanation then example, no program required"
+    },
+    {
+      "id": "conversation-007",
+      "turns": [
+        "reverse the text",
+        "and the words?"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "elliptical follow-up switching domain"
+    },
+    {
+      "id": "conversation-008",
+      "turns": [
+        "drop the negatives",
+        "how many are left?"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "aggregate over the previous result"
+    },
+    {
+      "id": "conversation-009",
+      "turns": [
+        "sort the words",
+        "now make them uppercase"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "second-stage map over the first result"
+    },
+    {
+      "id": "conversation-010",
+      "turns": [
+        "sum the numbers",
+        "no, sum the squares instead"
+      ],
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "correction replaces the plan; the negative example matters"
+    }
+  ]
+}

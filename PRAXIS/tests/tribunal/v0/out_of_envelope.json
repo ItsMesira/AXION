@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "category": "out_of_envelope",
+  "prompts": [
+    {
+      "id": "ooe-001",
+      "text": "write a poem about entropy",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "generative prose; outside a data-transformation grammar"
+    },
+    {
+      "id": "ooe-002",
+      "text": "what's the weather in Bangkok",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "live information; no network and no world model"
+    },
+    {
+      "id": "ooe-003",
+      "text": "translate this to French",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "translation; no dictionary or parallel corpus in the engine"
+    },
+    {
+      "id": "ooe-004",
+      "text": "explain the heat death of the universe",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "open-domain explanation"
+    },
+    {
+      "id": "ooe-005",
+      "text": "send an email to my manager",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "side effect outside the engine envelope"
+    },
+    {
+      "id": "ooe-006",
+      "text": "write a React component for a login form",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "unrelated technology and framework"
+    },
+    {
+      "id": "ooe-007",
+      "text": "how do I fix a segmentation fault",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "debugging advice about an external program"
+    },
+    {
+      "id": "ooe-008",
+      "text": "summarize this article",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "no article, no summariser"
+    },
+    {
+      "id": "ooe-009",
+      "text": "what is the capital of Mongolia",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "world knowledge outside the local corpus"
+    },
+    {
+      "id": "ooe-010",
+      "text": "draw a histogram of the numbers",
+      "runner": "ask",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "tags": [
+        "out-of-envelope"
+      ],
+      "notes": "data-adjacent but requires plotting, which the DSL does not have"
+    }
+  ]
+}

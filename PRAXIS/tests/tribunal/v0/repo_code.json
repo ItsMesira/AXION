@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "category": "repo_code",
+  "prompts": [
+    {
+      "id": "repo-001",
+      "text": "repair the failing assertion in tests/test_stats.py after an injected mutation",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "fail-then-repair on a real repository file"
+    },
+    {
+      "id": "repo-002",
+      "text": "rename the _percentile helper and update its call sites",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "cross-file rename with references"
+    },
+    {
+      "id": "repo-003",
+      "text": "add a type annotation and docstring to wilson_ci",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "small local edit verified by the suite"
+    },
+    {
+      "id": "repo-004",
+      "text": "find where the tribunal report is written",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "experiments/chat_eval.py"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "code index and citation"
+    },
+    {
+      "id": "repo-005",
+      "text": "why does praxis ask exit with code 1 when it cannot parse?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "praxis/cli.py"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "read the CLI control flow and cite the line"
+    },
+    {
+      "id": "repo-006",
+      "text": "add a tribunal flag that writes a JUnit XML report",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "new output surface for the runner; must not change the JSON report"
+    },
+    {
+      "id": "repo-007",
+      "text": "add a --quiet flag to release-check that prints one line per gate",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "small change under an existing gate"
+    },
+    {
+      "id": "repo-008",
+      "text": "add a --verify-only flag that checks the manifest without running any prompt",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "gate the manifest separately from the measurement"
+    },
+    {
+      "id": "repo-009",
+      "text": "add a --repeat flag that reruns every prompt and flags nondeterminism",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "determinism is a T0 claim; a future arm must be able to check it"
+    },
+    {
+      "id": "repo-010",
+      "text": "document the --with-strprims flag in the README",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "docs edit that names a real flag"
+    }
+  ]
+}

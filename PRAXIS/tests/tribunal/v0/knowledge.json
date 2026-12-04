@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "category": "knowledge",
+  "prompts": [
+    {
+      "id": "knowledge-001",
+      "text": "why is the library the causal lever?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "README.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "the ablation table is in the README evidence section"
+    },
+    {
+      "id": "knowledge-002",
+      "text": "what is the release evidence for v2.1.0?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "README.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "the measured full-vs-frozen rates and CIs are in the README"
+    },
+    {
+      "id": "knowledge-003",
+      "text": "how does the natural language front end parse a phrase?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/NL.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "grammar then held-out verification"
+    },
+    {
+      "id": "knowledge-004",
+      "text": "why does PRAXIS not use a transformer?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "DESIGN.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "architecture rationale"
+    },
+    {
+      "id": "knowledge-005",
+      "text": "how does paraphrase learning work?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/NL.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "unknown-word substitutions and verified plan aliases"
+    },
+    {
+      "id": "knowledge-006",
+      "text": "what are the honest limits of real-code repair?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/REAL_REPAIR.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "measured 0/6 and the string-primitive uplift"
+    },
+    {
+      "id": "knowledge-007",
+      "text": "what is the cross-family transfer result?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/RESULTS_TRANSFER_POOL.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "unmeasured after the attainability correction"
+    },
+    {
+      "id": "knowledge-008",
+      "text": "how do I install the desktop Studio app?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "gui/README.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "requirements file and launch command"
+    },
+    {
+      "id": "knowledge-009",
+      "text": "what is the release process?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/RELEASE.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "version gate, artifact and sha256"
+    },
+    {
+      "id": "knowledge-010",
+      "text": "how do I run the full reproduction?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "reproduce.sh"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "wall-clock budget and what it regenerates"
+    },
+    {
+      "id": "knowledge-011",
+      "text": "what does the string primitive extension add?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/DSL_EXTENSION.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "opt-in vocabulary and why it did not move the repair benchmark"
+    },
+    {
+      "id": "knowledge-012",
+      "text": "what are the v3.0 waves and their gates?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/MASTER_PLAN.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "W0 to W5 with gates"
+    },
+    {
+      "id": "knowledge-013",
+      "text": "what is the training protocol for admission?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/TRAINING_PROTOCOL.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "verified admission only; evaluator is not the generator"
+    },
+    {
+      "id": "knowledge-014",
+      "text": "what is the five-outcome contract?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/COVERAGE.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "solved, answered, clarified, taught, refused"
+    },
+    {
+      "id": "knowledge-015",
+      "text": "how is false confidence measured?",
+      "runner": "pending",
+      "probes": [],
+      "expect": {
+        "outcome": "answered",
+        "citation": "docs/TRAINING_PROTOCOL.md"
+      },
+      "tags": [
+        "pending"
+      ],
+      "notes": "overreach on clarify/refuse prompts is the T0 proxy"
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "category": "composition",
+  "prompts": [
+    {
+      "id": "composition-001",
+      "text": "sum of squares of the even numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          20
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          4
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "canonical three-stage pipeline: filter, map, aggregate"
+    },
+    {
+      "id": "composition-002",
+      "text": "sum of the positive numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          4
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "filter then aggregate; empty list is the neutral case"
+    },
+    {
+      "id": "composition-003",
+      "text": "sum of squares of the positive numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          10
+        ],
+        [
+          [
+            2
+          ],
+          4
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "same shape as 001 with a different filter; tests generalisation not the phrase"
+    },
+    {
+      "id": "composition-004",
+      "text": "count the even numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "filter plus count; catalog advertises counting odd numbers"
+    },
+    {
+      "id": "composition-005",
+      "text": "double every positive number",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        [
+          [
+            -1
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "filter and map; order of stages is observable in the output"
+    },
+    {
+      "id": "composition-006",
+      "text": "keep the even numbers and double them",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        [
+          [
+            3
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "conjunction phrasing of filter then map"
+    },
+    {
+      "id": "composition-007",
+      "text": "sum of the lengths of the words",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            "ab",
+            "c"
+          ],
+          3
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "catalog form is 'sum of word lengths'; explicit 'lengths of the words' is a natural variant"
+    },
+    {
+      "id": "composition-008",
+      "text": "reverse the sorted list",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "stage order matters: sort then reverse, not reverse then sort"
+    },
+    {
+      "id": "composition-009",
+      "text": "add one to every even number",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            4
+          ],
+          [
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "filter then map; odd values must pass through untouched"
+    },
+    {
+      "id": "composition-010",
+      "text": "uppercase the reversed text",
+      "runner": "ask",
+      "probes": [
+        [
+          "ab",
+          "BA"
+        ],
+        [
+          "xyz",
+          "ZYX"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "string pipeline: reverse then uppercase; the stage order is observable"
+    },
+    {
+      "id": "composition-011",
+      "text": "sum of the doubled numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          12
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          -2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "map then aggregate; two stages"
+    },
+    {
+      "id": "composition-012",
+      "text": "largest of the doubled numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          6
+        ],
+        [
+          [
+            -2,
+            -1
+          ],
+          -2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "map then max; the map is observable in the result"
+    },
+    {
+      "id": "composition-013",
+      "text": "count the positive numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          2
+        ],
+        [
+          [
+            0
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "advertised"
+      ],
+      "notes": "filter then count; zero is not positive"
+    },
+    {
+      "id": "composition-014",
+      "text": "sort the positive numbers",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            3,
+            -1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            -2
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "filter then sort"
+    },
+    {
+      "id": "composition-015",
+      "text": "uppercase every word and reverse the list",
+      "runner": "ask",
+      "probes": [
+        [
+          [
+            "ab",
+            "cd"
+          ],
+          [
+            "CD",
+            "AB"
+          ]
+        ],
+        [
+          [
+            "x"
+          ],
+          [
+            "X"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "tags": [
+        "paraphrase"
+      ],
+      "notes": "map then list reverse on strings"
+    }
+  ]
+}
