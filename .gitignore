@@ -7,32 +7,39 @@ target/
 results/
 
 # ---------------------------------------------------------------------------
-# AI agent files and agent-run artifacts: kept locally, never committed
+# AI agent instruction files and agent-run artifacts: local only, never
+# committed. Patterns use **/ so they hold at any depth.
 # ---------------------------------------------------------------------------
-AGENTS.md
 **/AGENTS.md
-CLAUDE.md
+**/AGENTS.local.md
+**/AGENT.md
 **/CLAUDE.md
-GEMINI.md
+**/CLAUDE.local.md
 **/GEMINI.md
 **/copilot-instructions.md
-.cursorrules
-.cursor/
-.claude/
-.codex/
-.aider*
-.continue/
-.windsurf/
-.carbon/
-.freebuff/
+**/.cursorrules
+**/.cursor/
+**/.claude/
+**/.codex/
+**/.agents/
+**/.aider*
+**/.continue/
+**/.windsurf/
+**/.carbon/
+**/.freebuff/
 # generated prototype/engine work and agent experiment bundles
 Legacy/AXION-SEED/
 design.md
 FinaleReadme.md
 design/
 site/
+docs/
+
 
 
 # Repository handoff policy (2026-11-10): all project documentation,
 # pre-registrations, manifests, results records, raw run reports, and review
 # packets are tracked in-repo. There is no blanket markdown ignore.
+
+#GUI, NOT RELEASED YET.
+gui/
