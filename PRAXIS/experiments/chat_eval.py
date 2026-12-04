@@ -63,19 +63,23 @@ class AskArm:
 
     def __init__(self, max_cost: int = DEFAULT_MAX_COST,
                  budget: float = DEFAULT_BUDGET,
-                 cap: float = DEFAULT_CAP) -> None:
+                 cap: float = DEFAULT_CAP,
+                 max_candidates: int | None = None) -> None:
         self.max_cost = max_cost
         self.budget = budget
         self.cap = cap
+        self.max_candidates = max_candidates
 
     @property
     def budget_info(self) -> dict:
         return {"max_cost": self.max_cost, "solve_budget_s": self.budget,
-                "per_prompt_cap_s": self.cap}
+                "per_prompt_cap_s": self.cap,
+                "max_candidates": self.max_candidates}
 
     def _solve(self, text: str):
         """One solve; subclasses may consult learned language first."""
-        return nl.solve_text(text, max_cost=self.max_cost, budget=self.budget)
+        return nl.solve_text(text, max_cost=self.max_cost, budget=self.budget,
+                             max_candidates=self.max_candidates)
 
     def answer(self, prompt: Prompt) -> Observation:
         started = time.perf_counter()
@@ -137,14 +141,17 @@ class LanguageArm(AskArm):
     def __init__(self, memory_path: str | Path, *,
                  max_cost: int = DEFAULT_MAX_COST,
                  budget: float = DEFAULT_BUDGET,
-                 cap: float = DEFAULT_CAP) -> None:
-        super().__init__(max_cost=max_cost, budget=budget, cap=cap)
+                 cap: float = DEFAULT_CAP,
+                 max_candidates: int | None = None) -> None:
+        super().__init__(max_cost=max_cost, budget=budget, cap=cap,
+                         max_candidates=max_candidates)
         self.memory_path = Path(memory_path)
         self.memory = LanguageMemory(self.memory_path)
 
     def _solve(self, text: str):
-        return self.memory.solve_text(text, max_cost=self.max_cost,
-                                      budget=self.budget)
+        return self.memory.solve_text(
+            text, max_cost=self.max_cost, budget=self.budget,
+            max_candidates=self.max_candidates)
 
 
 def _trim(categories: tuple[Category, ...], limit: int) -> tuple[Category, ...]:
@@ -215,6 +222,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-cost", type=int, default=DEFAULT_MAX_COST)
     parser.add_argument("--budget", type=float, default=DEFAULT_BUDGET,
                         help="per-prompt synthesis budget in seconds")
+    parser.add_argument("--max-candidates", type=int, default=0,
+                        help="bound the search by candidate count (0 = none)")
+    parser.add_argument("--time-cap", type=float, default=DEFAULT_CAP,
+                        help="per-prompt wall-clock cap in seconds")
     parser.add_argument("--summary", default="",
                         help="markdown file embedded under 'What this baseline says'")
     parser.add_argument("--json", action="store_true",
@@ -248,12 +259,15 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         try:
             arm = LanguageArm(args.memory, max_cost=args.max_cost,
-                              budget=args.budget)
+                              budget=args.budget, cap=args.time_cap,
+                              max_candidates=args.max_candidates or None)
         except ValueError as exc:
             print(f"cannot open language memory: {exc}", file=sys.stderr)
             return 2
     else:
-        arm = AskArm(max_cost=args.max_cost, budget=args.budget)
+        arm = AskArm(max_cost=args.max_cost, budget=args.budget,
+                     cap=args.time_cap,
+                     max_candidates=args.max_candidates or None)
     try:
         report = run(
             args.tribunal, arm, categories=tuple(args.category),

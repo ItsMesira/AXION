@@ -1,4 +1,4 @@
-"""Background threads for the desktop app (training, ask)."""
+"""Background threads for the desktop app (training, chat)."""
 import threading
 import traceback
 
@@ -37,71 +37,44 @@ class TrainWorker(threading.Thread):
             self.running = False
 
 
-class AskWorker(threading.Thread):
-    def __init__(self, learner, text):
+class ChatWorker(threading.Thread):
+    """Run one ChatSession turn off the UI thread."""
+
+    def __init__(self, session, text):
         super().__init__(daemon=True)
-        self.learner = learner
+        self.session = session
         self.text = text
         self.running = True
         self.result = None
 
     def run(self):
         try:
-            from praxis import nl as nlmod
-            from praxis.codegen import program_to_source, write_and_verify
-            from praxis.nl import (
-                parse, suggest_phrases, supported_phrases, to_task,
-            )
-
-            try:
-                from praxis.paraphrase import LanguageMemory
-                memory = LanguageMemory("runs/language_memory.json")
-            except ValueError:
-                memory = None
-            parsed, rewritten = (memory.resolve(self.text)
-                                 if memory is not None
-                                 else (parse(self.text), None))
-            if parsed is None:
-                suggestions = suggest_phrases(self.text, 4)
-                self.result = {
-                    "ok": False,
-                    "kind": "unsupported",
-                    "phrases": suggestions or supported_phrases()[:4],
-                    "suggested": bool(suggestions),
-                    "count": len(supported_phrases()),
-                }
-                return
-            task = to_task(parsed)
-            learned = memory.program_for(self.text) if memory is not None else None
-            if learned is not None:
-                program, parsed = learned
-                task = to_task(parsed)
-                method, elapsed = "learned", 0.0
-            else:
-                program, method, elapsed, cands, cost = self.learner.solve(
-                    task, budget=8.0, max_candidates=1_000_000)
-            if program is None:
-                self.result = {"ok": False, "kind": "unsolved", "task": parsed}
-                return
-            info = write_and_verify(program, task, "solutions")
-            source = program_to_source(
-                program, docstring=f"PRAXIS: {parsed.description}")
+            response = self.session.respond(self.text)
+            source = ""
+            if response.program is not None and len(response.pipeline) == 1:
+                from praxis.codegen import program_to_source
+                try:
+                    doc = (response.task.description
+                           if response.task is not None else self.text)
+                    source = program_to_source(
+                        response.program, docstring=f"PRAXIS: {doc}")
+                except Exception:
+                    source = ""
             self.result = {
-                "ok": bool(info.get("passed")),
-                "kind": "solved",
-                "task": parsed,
-                "method": method,
-                "elapsed": elapsed,
+                "ok": response.kind == "solved",
+                "kind": response.kind,
+                "text": response.text,
                 "source": source,
-                "path": info.get("path", ""),
-                "stdout": info.get("stdout", "")[-600:],
-                "rewritten": rewritten,
+                "pipeline": [step.label for step in response.pipeline],
+                "task": response.task.name if response.task is not None else "",
+                "confidence": response.confidence,
             }
-        except Exception as exc:
+        except Exception as exc:  # surface in the UI, never crash the app
             self.result = {
-                "ok": False,
-                "kind": "error",
-                "message": f"{type(exc).__name__}: {exc}",
+                "ok": False, "kind": "error",
+                "text": f"Something failed: {type(exc).__name__}: {exc}",
+                "source": "", "pipeline": [], "task": "", "confidence": 0.0,
             }
         finally:
             self.running = False
+

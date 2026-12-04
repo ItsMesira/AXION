@@ -392,7 +392,10 @@ def _tribunal_brief(report: dict) -> dict:
 
 
 def run(heldout_dir: str | Path, tribunal_dir: str | Path, out_dir: str | Path,
-        *, command: str = "", timestamp: str | None = None) -> dict:
+        *, command: str = "", timestamp: str | None = None,
+        max_candidates: int | None = None,
+        arm_budget: float = SOLVE_BUDGET,
+        time_cap: float = 5.0) -> dict:
     root = Path(heldout_dir)
     manifest = verify_manifest(root)  # refuse drift before learning
     pairs = load_synonyms(root / "synonyms.json")
@@ -404,8 +407,11 @@ def run(heldout_dir: str | Path, tribunal_dir: str | Path, out_dir: str | Path,
     admitted = [a for a in attempts if a.status == "admitted"]
     rejected = [a for a in attempts if a.status == "rejected"]
 
-    frozen_arm = chat_eval.AskArm()
-    language_arm = chat_eval.LanguageArm(out / "memory.json")
+    frozen_arm = chat_eval.AskArm(
+        budget=arm_budget, cap=time_cap, max_candidates=max_candidates)
+    language_arm = chat_eval.LanguageArm(
+        out / "memory.json", budget=arm_budget, cap=time_cap,
+        max_candidates=max_candidates)
 
     frozen_rows = evaluate((category,), frozen_arm)
     language_rows = evaluate((category,), language_arm)
@@ -440,6 +446,9 @@ def run(heldout_dir: str | Path, tribunal_dir: str | Path, out_dir: str | Path,
         "python": platform.python_version(),
         "platform": platform.platform(),
         "budget": {"max_cost": MAX_COST, "solve_budget_s": SOLVE_BUDGET},
+        "evaluation": {"solve_budget_s": arm_budget,
+                       "per_prompt_cap_s": time_cap,
+                       "max_candidates": max_candidates},
         "inputs": {
             "heldout_dir": str(root),
             "heldout_manifest": manifest,
@@ -529,6 +538,12 @@ def render_markdown(report: dict, summary: str | None = None) -> str:
         "## Self-play",
         "",
     ]
+    evaluation = report.get("evaluation")
+    if evaluation:
+        lines.insert(-4, (
+            f"- Evaluation: solve budget {evaluation.get('solve_budget_s')} s, "
+            f"per-prompt cap {evaluation.get('per_prompt_cap_s')} s, "
+            f"max_candidates {evaluation.get('max_candidates')}"))
     rows = [[a["src"], a["dst"], a["canonical"], a["variant"], a["status"],
              a["reason"] or "-"] for a in sp["admissions"]]
     lines += _table(["src", "dst", "canonical", "variant", "status", "reason"],
@@ -624,6 +639,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--heldout-dir", default=DEFAULT_HELDOUT_DIR)
     parser.add_argument("--tribunal", default=DEFAULT_TRIBUNAL)
     parser.add_argument("--out", default=DEFAULT_OUT)
+    parser.add_argument("--max-candidates", type=int, default=0,
+                        help="bound the evaluation search by candidate count")
+    parser.add_argument("--arm-budget", type=float, default=SOLVE_BUDGET,
+                        help="evaluation solve budget in seconds")
+    parser.add_argument("--time-cap", type=float, default=5.0,
+                        help="evaluation per-prompt wall-clock cap")
     parser.add_argument("--summary", default="")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--freeze", action="store_true")
@@ -651,7 +672,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         report = run(args.heldout_dir, args.tribunal, args.out,
                      command="python -m experiments.language_selfplay "
-                             + " ".join(argv))
+                             + " ".join(argv),
+                     max_candidates=args.max_candidates or None,
+                     arm_budget=args.arm_budget, time_cap=args.time_cap)
     except ManifestDrift as exc:
         print(f"refusing to run: {exc}", file=sys.stderr)
         return 2

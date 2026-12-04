@@ -23,8 +23,15 @@ Optional: `python -m gui.main train` opens a page directly;
 - **Train** — start/stop self-practice (120/240/400 rounds). Live round counter,
   solve-rate sparkline, library/memory growth, log. State is saved to
   `runs/gui_state` and reloaded next launch.
-- **Chat** — a real natural-language request: parse → typed task → synthesize →
-  write `.py` → pytest. The answer shows the program and the test result.
+- **Chat** — multi-turn, context-aware, and in natural prose: parse → typed
+  task → synthesize → verify → execute on a sample → say what happened.
+  Follow-ups ("now sum them", "sort them", "only the positives") compose a
+  typed pipeline; answers state the result, the sample chain, the
+  verification and one next step. "why" narrates the trace; "help", greetings
+  and refusals are capability-shaped. Learned paraphrases resolve through
+  `runs/language_memory.json` when present (falling back to the v1-capped
+  memory) and the answer says so; the "New" button resets the conversation.
+  Sessions are saved under `runs/chat/sessions/`.
 - **Library** — every abstraction the engine invented, with type, body and uses.
 
 Training runs in a background thread; the UI stays responsive. Chat is disabled

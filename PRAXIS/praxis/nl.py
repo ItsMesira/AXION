@@ -1209,7 +1209,8 @@ def _build_nltask(text: str, plan: _Plan) -> Optional[NLTask]:
     )
 
 
-def _solve_nltask(nl: NLTask, max_cost: int, budget: float) -> Optional[Lam]:
+def _solve_nltask(nl: NLTask, max_cost: int, budget: float,
+                  max_candidates: Optional[int] = None) -> Optional[Lam]:
     """Run the PRAXIS synthesizer on an NLTask; return the verified program."""
     problem = Problem(
         name=nl.name,
@@ -1221,7 +1222,8 @@ def _solve_nltask(nl: NLTask, max_cost: int, budget: float) -> Optional[Lam]:
         depth=0,
         meta={"pattern": nl.pattern, "text": nl.text},
     )
-    result = synthesize(problem, max_cost=max_cost, time_budget=budget)
+    result = synthesize(problem, max_cost=max_cost, time_budget=budget,
+                        max_candidates=max_candidates)
     if result is None:
         return None
     if not verify_program(result.program, nl.holdout):
@@ -1373,14 +1375,17 @@ def parse(text: str) -> Optional[NLTask]:
 
 
 def solve_text(text: str, max_cost: int = DEFAULT_MAX_COST,
-               budget: float = DEFAULT_BUDGET
+               budget: float = DEFAULT_BUDGET,
+               max_candidates: Optional[int] = None
                ) -> tuple[Optional[Lam], Optional[NLTask], float]:
     """Parse an English description and synthesize a program for it.
 
     Returns (program, nl_task, elapsed_seconds).  On unsupported or unsolvable
     text the program is None; the NLTask is still returned when the grammar
     understood the text (so a caller can show the examples), and None when it
-    did not.  The elapsed time is always measured.
+    did not.  The elapsed time is always measured.  max_candidates, when
+    given, bounds the search by candidate count instead of wall-clock time;
+    that is what makes an evaluation reproducible on a loaded machine.
     """
     started = time.perf_counter()
     plan = _parse_plan(text)
@@ -1389,7 +1394,7 @@ def solve_text(text: str, max_cost: int = DEFAULT_MAX_COST,
     nl = _build_nltask(text, plan)
     if nl is None:
         return None, None, time.perf_counter() - started
-    program = _solve_nltask(nl, max_cost, budget)
+    program = _solve_nltask(nl, max_cost, budget, max_candidates)
     return program, nl, time.perf_counter() - started
 
 

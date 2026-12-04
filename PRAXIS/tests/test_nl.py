@@ -261,6 +261,14 @@ def test_plural_number_phrases_stay_list_domain():
         assert run_program(program, [1, 2]) == want, phrase
 
 
+def test_solve_text_accepts_a_candidate_cap():
+    program, task, _ = nl.solve_text("double every element",
+                                     max_candidates=500_000)
+    assert program is not None
+    assert task is not None
+    assert run_program(program, [1, 2]) == [2, 4]
+
+
 def test_take_last_keeps_input_order():
     # The old reference reversed and took the first N, returning the last N
     # backwards; the four advertised take-last phrases share this plan.

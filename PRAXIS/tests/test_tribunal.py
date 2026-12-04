@@ -374,7 +374,7 @@ def test_ask_arm_maps_observations_without_the_solver(monkeypatch):
                              probes=(([1, 2], 3), ([], 0)))
     monkeypatch.setattr(
         chat_eval.nl, "solve_text",
-        lambda text, max_cost=7, budget=3.0: (
+        lambda text, max_cost=7, budget=3.0, max_candidates=None: (
             object(), SimpleNamespace(pattern="sum_of_numbers"), 0.01))
     monkeypatch.setattr(chat_eval, "run_program",
                         lambda program, value: sum(value))
@@ -396,12 +396,12 @@ def test_ask_arm_reports_unparsed_unsolvable_and_time_cap(monkeypatch):
     prompt = SimpleNamespace(text="sort them", prompt_text="x", probes=())
 
     monkeypatch.setattr(chat_eval.nl, "solve_text",
-                        lambda text, max_cost=7, budget=3.0: (None, None, 0.01))
+                        lambda text, max_cost=7, budget=3.0, max_candidates=None: (None, None, 0.01))
     assert arm.answer(prompt).diagnosis == "unparsed"
 
     monkeypatch.setattr(
         chat_eval.nl, "solve_text",
-        lambda text, max_cost=7, budget=3.0: (
+        lambda text, max_cost=7, budget=3.0, max_candidates=None: (
             None, SimpleNamespace(pattern="sort"), 0.01))
     observation = arm.answer(prompt)
     assert observation.status == "no_program"
@@ -409,10 +409,45 @@ def test_ask_arm_reports_unparsed_unsolvable_and_time_cap(monkeypatch):
     assert observation.pattern == "sort"
 
     monkeypatch.setattr(chat_eval.nl, "solve_text",
-                        lambda text, max_cost=7, budget=3.0: (None, None, 2.0))
+                        lambda text, max_cost=7, budget=3.0, max_candidates=None: (None, None, 2.0))
     observation = arm.answer(prompt)
     assert observation.status == "error"
     assert observation.diagnosis == "time_cap"
+
+
+def test_ask_arm_forwards_the_candidate_cap(monkeypatch):
+    captured = {}
+
+    def fake_solve(text, max_cost=7, budget=3.0, max_candidates=None):
+        captured["max_candidates"] = max_candidates
+        return object(), SimpleNamespace(pattern="x"), 0.01
+
+    monkeypatch.setattr(chat_eval.nl, "solve_text", fake_solve)
+    monkeypatch.setattr(chat_eval, "run_program", lambda program, value: value)
+    arm = chat_eval.AskArm(max_candidates=123)
+    prompt = SimpleNamespace(text="double every element", prompt_text="x",
+                             probes=((1, 1),))
+    observation = arm.answer(prompt)
+    assert captured["max_candidates"] == 123
+    assert observation.status == "solved"
+    assert arm.budget_info["max_candidates"] == 123
+
+
+def test_language_arm_forwards_the_candidate_cap(tmp_path, monkeypatch):
+    captured = {}
+
+    def fake_solve(self, text, max_cost=7, budget=3.0, max_candidates=None):
+        captured["max_candidates"] = max_candidates
+        return object(), SimpleNamespace(pattern="x"), 0.0
+
+    monkeypatch.setattr(chat_eval.LanguageMemory, "solve_text", fake_solve)
+    monkeypatch.setattr(chat_eval, "run_program", lambda program, value: value)
+    arm = chat_eval.LanguageArm(tmp_path / "memory.json", max_candidates=456)
+    prompt = SimpleNamespace(text="flip the text", prompt_text="x",
+                             probes=(("a", "a"),))
+    observation = arm.answer(prompt)
+    assert captured["max_candidates"] == 456
+    assert observation.status == "solved"
 
 
 # -------------------------------------------------------------------- report

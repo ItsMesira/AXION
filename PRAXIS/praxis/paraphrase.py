@@ -1062,17 +1062,25 @@ class LanguageMemory:
         text: str,
         max_cost: int = DEFAULT_MAX_COST,
         budget: float = DEFAULT_BUDGET,
+        max_candidates: Optional[int] = None,
     ) -> tuple[Optional[Any], Optional[NLTask], float]:
-        """Like praxis.nl.solve_text, with learned paraphrases as a fallback."""
+        """Like praxis.nl.solve_text, with learned paraphrases as a fallback.
+
+        max_candidates is forwarded to every nl.solve_text call so a bounded
+        evaluation stays deterministic.
+        """
         started = time.perf_counter()
         original = str(text or "").strip()
-        program, task, _ = nl.solve_text(original, max_cost=max_cost, budget=budget)
+        program, task, _ = nl.solve_text(
+            original, max_cost=max_cost, budget=budget,
+            max_candidates=max_candidates)
         if program is not None and task is not None:
             return program, task, time.perf_counter() - started
         alias = self._lookup_alias(original)
         if alias is not None:
             program, alias_task, _ = nl.solve_text(
-                alias.canonical, max_cost=max_cost, budget=budget
+                alias.canonical, max_cost=max_cost, budget=budget,
+                max_candidates=max_candidates
             )
             if program is not None and alias_task is not None:
                 return (
@@ -1091,7 +1099,8 @@ class LanguageMemory:
             if nl._parse_plan(candidate) is None:
                 continue
             program, candidate_task, _ = nl.solve_text(
-                candidate, max_cost=max_cost, budget=budget
+                candidate, max_cost=max_cost, budget=budget,
+                max_candidates=max_candidates
             )
             if program is None or candidate_task is None:
                 continue

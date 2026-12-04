@@ -17,6 +17,7 @@ import tkinter as tk
 
 import customtkinter as ctk
 
+from praxis.chat import ChatSession
 from praxis.loop import LoopConfig, PraxisLearner
 from praxis.state import load_state
 
@@ -24,7 +25,7 @@ from . import theme as t
 from .widgets import (
     Bubble, Card, LiveDot, NavButton, PillButton, Rail, Sparkline, StatTile,
 )
-from .workers import AskWorker, TrainWorker
+from .workers import ChatWorker, TrainWorker
 
 
 def _cfg() -> LoopConfig:
@@ -48,6 +49,8 @@ class PraxisApp(ctk.CTk):
         self._load_state()
         self.worker = None
         self.ask_worker = None
+        self.chat_session = None
+        self.chat_memory = self._find_chat_memory()
         self._rounds_start = 0
         self._hist = []
 
@@ -61,6 +64,14 @@ class PraxisApp(ctk.CTk):
         self.after(350, lambda: self.rail.set(self._mastery(), animate=True))
 
     # ---------------------------------------------------------------- state
+    def _find_chat_memory(self):
+        for path in ("runs/language_memory.json",
+                     "runs/language/v1-capped/memory.json",
+                     "runs/language/v1-selfplay/memory.json"):
+            if Path(path).is_file():
+                return path
+        return None
+
     def _load_state(self):
         for path in ("runs/gui_state", "runs/self_learn_state"):
             if Path(path).exists():
@@ -412,11 +423,12 @@ class PraxisApp(ctk.CTk):
 
         ctk.CTkLabel(wrap, text="Ask PRAXIS", font=t.f(28), text_color=t.INK,
                      anchor="w").grid(row=0, sticky="w")
-        ctk.CTkLabel(wrap, text='Try: "sum of squares", "count evens", '
-                     '"reverse the list". It parses the phrase into a task, '
-                     'synthesizes a program, and runs its pytest.',
+        ctk.CTkLabel(wrap, text='Multi-turn. Ask for a transformation, then '
+                     'follow up: "now sum them", "sort them", "why". It parses '
+                     'the phrase, synthesizes a program, executes it on a '
+                     'sample, and shows the trace.',
                      font=t.f(14), text_color=t.ASH, anchor="w",
-                     wraplength=720, justify="left").grid(row=1, sticky="w",
+                     wraplength=760, justify="left").grid(row=1, sticky="w",
                                                           pady=(4, 14))
         self.chat_scroll = ctk.CTkScrollableFrame(
             wrap, fg_color=t.CANVAS, corner_radius=0,
@@ -435,6 +447,12 @@ class PraxisApp(ctk.CTk):
         self.chat_entry.grid(row=0, column=0, sticky="ew", padx=(0, 8))
         self.chat_entry.bind("<Return>", lambda e: self.send_chat())
         PillButton(row, text="Send", command=self.send_chat).grid(row=0, column=1)
+        PillButton(row, text="New", command=self.new_chat).grid(
+            row=0, column=2, padx=(8, 0))
+        self._add_bubble(
+            "Ask for a transformation, then follow up. Try: double the numbers "
+            "→ now sum them; uppercase the words → reverse the list; why.",
+            "assistant")
         return page
 
     def _add_bubble(self, text, role, mono=False):
@@ -452,6 +470,20 @@ class PraxisApp(ctk.CTk):
         except Exception:
             pass
 
+    def new_chat(self):
+        if self.chat_session is not None:
+            try:
+                self.chat_session.save()
+            except Exception:
+                pass
+        self.chat_session = None
+        for child in list(self.chat_scroll.winfo_children()):
+            child.destroy()
+        self._add_bubble(
+            "New chat. Ask for a transformation, then follow up.",
+            "assistant")
+        self._scroll_chat()
+
     def send_chat(self):
         text = self.chat_entry.get().strip()
         if not text:
@@ -461,8 +493,25 @@ class PraxisApp(ctk.CTk):
             return
         self.chat_entry.delete(0, "end")
         self._add_bubble(text, "user")
+        if self.chat_session is None:
+            try:
+                self.chat_session = ChatSession.create(
+                    "runs/chat", memory_path=self.chat_memory,
+                    max_candidates=500_000, budget=8.0)
+            except Exception:
+                try:
+                    self.chat_session = ChatSession.create(
+                        "runs/chat", memory_path=None,
+                        max_candidates=500_000, budget=8.0)
+                    self._add_bubble(
+                        "Language memory could not be loaded; continuing "
+                        "without it.", "assistant")
+                except Exception as exc:
+                    self._add_bubble(
+                        f"Could not start the chat: {exc}", "assistant")
+                    return
         thinking = self._add_bubble("Thinking…", "assistant")
-        self.ask_worker = AskWorker(self.learner, text)
+        self.ask_worker = ChatWorker(self.chat_session, text)
         self.ask_worker.start()
         self.after(200, lambda: self._poll_ask(thinking))
 
@@ -473,28 +522,12 @@ class PraxisApp(ctk.CTk):
         if w.running:
             self.after(200, lambda: self._poll_ask(bubble))
             return
-        r = w.result or {"ok": False, "kind": "error", "message": "no result"}
-        if r["kind"] == "unsupported":
-            intro = ("Closest matches:" if r.get("suggested")
-                     else "Try one of these:")
-            body = ("I don't parse that exact phrasing yet — the grammar has "
-                    "%d verified asks. %s\n" % (r.get("count", 0), intro) +
-                    "\n".join("· " + p for p in r.get("phrases", [])))
-        elif r["kind"] == "unsolved":
-            body = "No program found within the search budget."
-        elif r["kind"] == "error":
-            body = "Something failed: " + r.get("message", "")
-        else:
-            status = "pytest PASS" if r["ok"] else "pytest FAIL"
-            body = ("%s · solved in %.2fs (%s) · %s"
-                    % (r["task"].name, r["elapsed"], r["method"], status))
-            if r.get("path"):
-                body += " · saved " + Path(str(r["path"])).name
-            bubble.set_text(body)
+        r = w.result or {"ok": False, "kind": "error",
+                         "text": "no result", "source": "",
+                         "pipeline": []}
+        bubble.set_text(r.get("text") or "no result")
+        if r.get("source"):
             self._add_bubble(r["source"], "assistant", mono=True)
-            self._scroll_chat()
-            return
-        bubble.set_text(body)
         self._scroll_chat()
 
     # ---------------------------------------------------------------- library

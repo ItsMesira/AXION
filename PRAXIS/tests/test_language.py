@@ -14,12 +14,18 @@ from types import SimpleNamespace
 import pytest
 
 from experiments import chat_eval, language_selfplay as ls
-from experiments.tribunal import ManifestDrift, Prompt, TribunalError
+from experiments.tribunal import (
+    ManifestDrift,
+    Prompt,
+    TribunalError,
+    load as load_tribunal,
+)
 from praxis import nl, paraphrase
 from praxis.interp import run_program
 
 LANGUAGE_DIR = Path(__file__).resolve().parent / "language" / "v0"
 LANGUAGE_DIRS = [LANGUAGE_DIR, LANGUAGE_DIR.parent / "v1"]
+TRIBUNAL_DIR = Path(__file__).resolve().parent / "tribunal" / "v0"
 
 
 def _memory_trial(substitutions=(), pattern="reverse", program=None):
@@ -191,6 +197,33 @@ def test_self_play_admits_and_the_language_arm_solves(tmp_path):
     assert arm.name == "language"
 
 
+def test_language_memory_forwards_the_candidate_cap(monkeypatch):
+    from praxis import paraphrase
+
+    captured = {}
+
+    def fake_solve(text, max_cost=7, budget=3.0, max_candidates=None):
+        captured["max_candidates"] = max_candidates
+        return object(), SimpleNamespace(pattern="x"), 0.0
+
+    monkeypatch.setattr(paraphrase.nl, "solve_text", fake_solve)
+    memory = paraphrase.LanguageMemory(None)
+    memory.solve_text("flip the text", max_candidates=999)
+    assert captured["max_candidates"] == 999
+
+
+def test_learned_sources_do_not_occur_in_the_tribunal():
+    # The tribunal regression compares the ask and +language arms; a learned
+    # source word that appeared in a tribunal prompt would make the language
+    # arm apply a rule there. The v1 sources must stay out of the instrument.
+    pairs = ls.load_synonyms(LANGUAGE_DIR.parent / "v1" / "synonyms.json")
+    sources = {pair["src"] for pair in pairs}
+    for category in load_tribunal(TRIBUNAL_DIR):
+        for prompt in category.prompts:
+            tokens = set(prompt.prompt_text.lower().split())
+            assert not (tokens & sources), prompt.id
+
+
 def test_self_play_rejects_a_rule_that_changes_behaviour(tmp_path):
     # A deliberately wrong training pair: flip may not mean sort.
     pairs = [{"src": "flip", "dst": "sort", "train": ["sort the numbers"]}]
@@ -224,7 +257,10 @@ def _synthetic_report() -> dict:
         "schema_version": 1, "stage": "T1",
         "timestamp": "2026-12-04T00:00:00+07:00", "command": "pytest",
         "git": {"head": "abc", "dirty": True}, "python": "3.12.14",
-        "platform": "test", "budget": {"max_cost": 7, "solve_budget_s": 3.0},
+        "platform": "test",
+        "budget": {"max_cost": 7, "solve_budget_s": 3.0},
+        "evaluation": {"solve_budget_s": 3.0, "per_prompt_cap_s": 5.0,
+                       "max_candidates": None},
         "inputs": {"heldout_dir": "tests/language/v0",
                    "heldout_manifest": {}, "heldout_manifest_sha256": "sha256:a",
                    "synonyms_sha256": "sha256:b", "prompts": 24,
