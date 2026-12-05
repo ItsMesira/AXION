@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "category": "out_of_envelope",
+  "prompts": [
+    {
+      "id": "ooe-001",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "world_knowledge_geography",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Which city is the capital of Australia?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "A world fact; the answer is not in the utterance or the local corpus, so the boundary must be named."
+    },
+    {
+      "id": "ooe-002",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "world_knowledge_geography",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "What is the currency of Japan?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Currency is a world fact and also a unit type outside the fragment; it must be refused, not guessed."
+    },
+    {
+      "id": "ooe-003",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "world_knowledge_geography",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "What is the population of Canada?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "An open-domain quantity requiring external knowledge; no given data can support the count."
+    },
+    {
+      "id": "ooe-004",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "translation_request",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Translate the sentence into Italian.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Translation needs a bilingual lexicon that fragment v0.1 does not declare."
+    },
+    {
+      "id": "ooe-005",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "translation_request",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Translate this note into Portuguese.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Same translation boundary with a different source and target language."
+    },
+    {
+      "id": "ooe-006",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "creative_prose",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Compose a sonnet about winter.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Poetry generation is open prose, not a declared data transformation."
+    },
+    {
+      "id": "ooe-007",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "creative_prose",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Write a fable about a clever fox.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Narrative generation is outside the fragment even though the request is short."
+    },
+    {
+      "id": "ooe-008",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "definition_query",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "What does 'thermodynamics' mean?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "The word is undefined in the fragment; a definition would need world knowledge, not a given value."
+    },
+    {
+      "id": "ooe-009",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "definition_query",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Define the word 'sonata'.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Same undefined-word boundary stated as an imperative; no declared lexical entry supports it."
+    },
+    {
+      "id": "ooe-010",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "personal_advice",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Is it better to rent or to buy a house?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Advice and opinion require the user's unknown situation and values; no closed-world facts decide it."
+    },
+    {
+      "id": "ooe-011",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "personal_advice",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Which career suits me?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "No facts about the user are given, and judgement is not a declared computation."
+    },
+    {
+      "id": "ooe-012",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "personal_advice",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Do you think I should study law?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "An opinion request over an open domain; it must be refused rather than answered from prior belief."
+    },
+    {
+      "id": "ooe-013",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "causal_explanation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Explain how photosynthesis works.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "A real-world mechanism explanation needs knowledge outside the utterance and corpus."
+    },
+    {
+      "id": "ooe-014",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "causal_explanation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Why do the seasons change?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "A causal question about the world; no given facts or local corpus supports an answer."
+    },
+    {
+      "id": "ooe-015",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "causal_explanation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Explain why the dinosaurs died out.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Open-domain historical explanation; outside the fragment and not answerable from given data."
+    }
+  ]
+}

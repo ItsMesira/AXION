@@ -36,6 +36,46 @@ All notable changes to PRAXIS. Version format: MAJOR.MINOR.PATCH.
   the remaining six are blocked by the four-symbol literal pool. See
   docs/DSL_EXTENSION.md.
 
+## [3.1.0] — 2026-12-04 — "English"
+
+The English wave: PRAXIS reads a bounded, declared fragment of English into
+typed executable terms and answers from verified execution.
+
+### Added
+
+- `praxis/lang/`: a typed compositional parser for the declared fragment
+  (`docs/LANGUAGE.md` v1.0): morphology, monomorphic lexicon, typed chart
+  parsing with semantic actions, discourse state, ambiguity detection with a
+  one-question clarification, refusal policy, arithmetic word-problem frames
+  and finite-domain deduction. Answers are `praxis.term.Term`s executed by
+  the existing interpreter.
+- ECT: the English Comprehension Tribunal v0 (development, frozen 160 prompts)
+  and v1 (sealed release instrument, 160 prompts, 10 categories, 96 dev / 64
+  heldout), with `experiments.english_eval` arms `ask`, `chat` and `parse2`.
+- Verified vocabulary learning: `praxis.lang.learn.LanguageMemory` admits a
+  learned word only after its rewritten examples execute; invalid corrections
+  are rejected; rules persist with evidence.
+- English self-play: `experiments.closure_sampler` generates wording variants,
+  parses them back, admits verified aliases and records the counts.
+- `praxis language coverage | parse | card`; the generated language card
+  (`docs/LANGUAGE_CARD.md`) is checked by `release-check` and fails on drift.
+- `experiments.language_learning`, `experiments.language_report`,
+  `experiments.english_eval`, `experiments.ect`.
+
+### Changed
+
+- The chat reasoner, intent and context are adapters over `praxis.lang`:
+  legacy grammar first, then learned memory, then the language parser; chat
+  refusals carry the language boundary and the detailed voice discloses the
+  chosen reading.
+- `praxis.chat.context` is a compatibility shim over `praxis.lang.stages`.
+
+### Fixed
+
+- `praxis/lang` never applies non-primitive heads: predicate composition
+  merges bodies instead of building higher-order applications the interpreter
+  cannot evaluate.
+
 ## [2.1.0] — 2026-12-03 — "Navigator"
 
 The calibration release: build a transfer evaluation with verified headroom,

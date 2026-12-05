@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "category": "ambiguity",
+  "prompts": [
+    {
+      "id": "ambiguity-001",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "negation_scope",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Keep any number that is not odd or zero.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Scope of 'not' over 'odd or zero': (not odd) or zero keeps zero, while not (odd or zero) drops it."
+    },
+    {
+      "id": "ambiguity-002",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "negation_scope",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Keep the words that are not lowercase or palindromes.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Same scope ambiguity over strings: a lowercase palindrome survives one reading and not the other."
+    },
+    {
+      "id": "ambiguity-003",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "negation_scope",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Remove the numbers that are not negative or zero.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "The two not-scopes differ on zero: one removes it, the other leaves it."
+    },
+    {
+      "id": "ambiguity-004",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "conjunction_order",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Sort the numbers and reverse them.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Coordinated imperatives leave the order open: sort-then-reverse is descending, reverse-then-sort is ascending."
+    },
+    {
+      "id": "ambiguity-005",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "conjunction_order",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Double the numbers and add three.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "The same two actions in the two orders give 2x+3 and 2x+6, so the result differs."
+    },
+    {
+      "id": "ambiguity-006",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "conjunction_order",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Negate the numbers and add one.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Negate-then-add gives 1-x; add-then-negate gives -x-1, so the order is not fixed by the text."
+    },
+    {
+      "id": "ambiguity-007",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "map_vs_filter",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Make every number positive.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Absolutise each number (map) or keep only the positive numbers (filter); the two differ on a negative element."
+    },
+    {
+      "id": "ambiguity-008",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "map_vs_filter",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Make every value positive.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Same map-versus-filter reading over the same value type with a different noun."
+    },
+    {
+      "id": "ambiguity-009",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "map_vs_filter",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Make every item positive.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Absolutise every item (map) or keep only the positive items (filter); the reading changes both the length and the elements."
+    },
+    {
+      "id": "ambiguity-010",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "missing_referent",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Double it.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "No salient value has been bound, so 'it' has no referent; the request must ask which value."
+    },
+    {
+      "id": "ambiguity-011",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "missing_referent",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Uppercase them.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "No salient list is bound, so 'them' has no referent; the request must ask which words."
+    },
+    {
+      "id": "ambiguity-012",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "missing_referent",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Negate it.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "No salient value is bound, so 'it' has no referent; negating an unknown value is not executable."
+    },
+    {
+      "id": "ambiguity-013",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "explicit_alternative",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Sort the values ascending or descending.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Two declared sorts are offered explicitly; the request does not pick one, so one question is required."
+    },
+    {
+      "id": "ambiguity-014",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "explicit_alternative",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Reverse the words or uppercase them.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Two declared string operations are offered; reversing order and uppercasing letters give different results."
+    },
+    {
+      "id": "ambiguity-015",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "explicit_alternative",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Double the numbers or square them.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Two declared integer maps are offered; they disagree on every element except zero and one."
+    }
+  ]
+}

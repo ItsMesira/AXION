@@ -483,8 +483,60 @@ def cmd_tui(args) -> int:
     return 0
 
 
+def cmd_language(args) -> int:
+    """Inspect the English layer: parse a sentence, list coverage, show the card."""
+    from pathlib import Path
+    action = getattr(args, "action", "")
+    if action == "parse":
+        from . import lang
+        understanding = lang.understand(args.text)
+        print("outcome: " + understanding.outcome)
+        if understanding.reading is not None:
+            meaning = understanding.reading.meaning
+            print("pattern: " + meaning.pattern)
+            print("types: " + str(meaning.in_ty) + " -> " + str(meaning.out_ty))
+            print("term: " + str(meaning.term))
+            for step in meaning.derivation:
+                print("  step: " + step)
+        if understanding.clarify is not None:
+            print("question: " + understanding.clarify.question)
+        if understanding.outcome == "refused":
+            print("boundary: " + understanding.reason)
+        return 0
+    if action == "coverage":
+        from collections import Counter
+        from .lang import lexicon
+        entries = lexicon.entries()
+        counts = Counter(entry.cat for entry in entries)
+        print("fragment v1.0: " + str(len(entries)) + " lexical entries")
+        for category, count in sorted(counts.items()):
+            print("  " + category + ": " + str(count))
+        return 0
+    if action == "card":
+        from experiments import language_report
+        report = str(args.report)
+        out = str(args.out)
+        if args.check:
+            ok, message = language_report.check_card(out, report)
+            print(message)
+            return 0 if ok else 1
+        report_path = Path(report)
+        if not report_path.is_file():
+            print("missing report: " + report)
+            return 2
+        import json
+        data = json.loads(report_path.read_text(encoding="utf-8"))
+        card = language_report.build_card(data, report_path)
+        out_path = Path(out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(card, encoding="utf-8")
+        print("wrote " + out)
+        return 0
+    print("usage: praxis language {parse TEXT|coverage|card}")
+    return 2
+
+
 def cmd_release_check(args) -> int:
-    """Release gate: version/docs/CLI consistency plus the full test suite."""
     import subprocess
     import sys
     from pathlib import Path as _Path
@@ -503,6 +555,15 @@ def cmd_release_check(args) -> int:
                 "docs/dashboard.html", "reproduce.sh"):
         if not (root / rel).exists():
             problems.append(f"missing {rel}")
+    card = root / "docs" / "LANGUAGE_CARD.md"
+    sealed = root / "runs" / "english" / "v1-parse2" / "report.json"
+    if card.exists() or sealed.exists():
+        from experiments import language_report
+        ok, message = language_report.check_card(card, sealed)
+        if not ok:
+            problems.append(message)
+    else:
+        print("  language card: not present (pre-E6)")
     print(f"PRAXIS {__version__}")
     for p in problems:
         print(f"  FAIL {p}")
@@ -657,6 +718,19 @@ def main(argv=None) -> int:
     p = sub.add_parser("release-check")
     p.add_argument("--skip-tests", action="store_true")
     p.set_defaults(fn=cmd_release_check)
+
+    p = sub.add_parser("language")
+    language_sub = p.add_subparsers(dest="action", required=True)
+    q = language_sub.add_parser("parse")
+    q.add_argument("text")
+    q.set_defaults(fn=cmd_language)
+    q = language_sub.add_parser("coverage")
+    q.set_defaults(fn=cmd_language)
+    q = language_sub.add_parser("card")
+    q.add_argument("--report", default="runs/english/v1-parse2/report.json")
+    q.add_argument("--out", default="docs/LANGUAGE_CARD.md")
+    q.add_argument("--check", action="store_true")
+    q.set_defaults(fn=cmd_language)
 
     p = sub.add_parser("dashboard")
     p.add_argument("--dir", default="runs/learner_state")

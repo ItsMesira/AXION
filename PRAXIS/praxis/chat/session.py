@@ -18,6 +18,13 @@ from . import compose, context as ctx, intent as intent_mod
 from .reasoner import Reasoner
 from .store import atomic_write, read_json
 from .types import Intent, PipelineStep, Response, TraceStep, Turn
+
+_ANAPHORIC = ("them", " it", "those", "these", "the rest", "the result")
+
+
+def _is_anaphoric(text: str) -> bool:
+    normalized = " " + str(text or "").lower() + " "
+    return any(marker in normalized for marker in _ANAPHORIC)
 from .voice import Voice, VoicePlan, action_for, next_steps, stage_clause
 
 SCHEMA_VERSION = 1
@@ -131,7 +138,7 @@ class ChatSession:
         elif intent.name == "teach":
             response = self._teach(intent)
         elif intent.name == "refuse":
-            response = self._refuse(intent)
+            response = self._refuse(intent, str(intent.slots.get("reason", "")))
         elif intent.name == "correct":
             response = self._solve_fresh(
                 str(intent.slots.get("text", "")), intent)
@@ -153,8 +160,23 @@ class ChatSession:
 
     # ------------------------------------------------------------- branches
     def _solve_fresh(self, text: str, intent: Intent) -> Response:
+        if _is_anaphoric(text):
+            stage = ctx.parse_stage(text) if self._pipeline else None
+            fits = (stage is not None and self._pipeline is not None
+                    and ctx.canonical(stage[0], self._pipeline[-1].output_type,
+                                      stage[1]) is not None)
+            if not fits:
+                return self._clarify("", [], intent)
         program, task, elapsed, method = self.reasoner.solve_text(text)
         if program is None:
+            understanding = getattr(self.reasoner, "last_understanding", None)
+            if understanding is not None:
+                if understanding.outcome == "refused":
+                    return self._refuse(intent, understanding.reason)
+                if (understanding.outcome == "clarified"
+                        and understanding.clarify is not None):
+                    return self._clarify(understanding.clarify.question, [],
+                                         intent)
             if task is not None:
                 return self._clarify("", [], intent, understood=task.pattern)
             suggestions = nl.suggest_phrases(text, 4) or nl.supported_phrases()[:4]
@@ -269,8 +291,8 @@ class ChatSession:
         plan = VoicePlan(kind="teach", style=self.voice.style)
         return self._response(self.voice.render(plan), "clarified", intent)
 
-    def _refuse(self, intent: Intent) -> Response:
-        plan = VoicePlan(kind="refused", style=self.voice.style)
+    def _refuse(self, intent: Intent, detail: str = "") -> Response:
+        plan = VoicePlan(kind="refused", detail=detail, style=self.voice.style)
         return self._response(self.voice.render(plan), "refused", intent)
 
     def _generic_error(self, detail: str, intent: Intent) -> Response:

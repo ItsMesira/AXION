@@ -128,7 +128,28 @@ def _offer(steps) -> str:
 
 
 def action_for(pattern: str) -> str:
-    return _ACTIONS.get(pattern, "ran the transformation")
+    if pattern in _ACTIONS:
+        return _ACTIONS[pattern]
+    low = (pattern or "").lower()
+    if low.startswith("map:"):
+        return "mapped every element"
+    if low.startswith(("keep:", "remove:", "filter")):
+        return "filtered the list"
+    if low.startswith("sort") or "descending" in low:
+        return "sorted the list"
+    if low.startswith(("sum", "add", "total", "aggregate")):
+        return "added the numbers up"
+    if low.startswith("count"):
+        return "counted the elements"
+    if low.startswith("reverse"):
+        return "reversed the list"
+    if "|> " in pattern:
+        return "ran the steps in order"
+    if low.startswith("if"):
+        return "applied the rule to each element"
+    if low.startswith("ordinal") or "largest" in low or "smallest" in low:
+        return "found the requested value"
+    return "ran the transformation"
 
 
 def stage_clause(label: str) -> str:
@@ -243,10 +264,13 @@ class Voice:
 
     # ------------------------------------------------------------- refuse
     def _refused(self, plan: VoicePlan) -> str:
-        return ("I can't help with that one — it is outside what I do. I work "
-                "on small data transformations: mapping, filtering, sorting, "
-                "counting, aggregating, and changing the case or order of text. "
-                "If you tell me the transformation you want, I'll try it.")
+        intro = "I can't help with that one — it is outside what I do"
+        if plan.detail:
+            intro += " (" + plan.detail + ")"
+        return (intro + ". I work on small data transformations: mapping, "
+                "filtering, sorting, counting, aggregating, and changing the "
+                "case or order of text. If you tell me the transformation you "
+                "want, I'll try it.")
 
     # ------------------------------------------------------------ explain
     def _explained(self, plan: VoicePlan) -> str:

@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "category": "ambiguity",
+  "prompts": [
+    {
+      "id": "ambiguity-001",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "sort_direction",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Sort the numbers.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Direction is unspecified: ascending and descending sort differ in behaviour on any unsorted list."
+    },
+    {
+      "id": "ambiguity-002",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "sort_direction",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Sort the words.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Same direction ambiguity over a list of strings."
+    },
+    {
+      "id": "ambiguity-003",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "sort_direction",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Sort the items.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Direction ambiguity, and the element type is also not fixed by an antecedent."
+    },
+    {
+      "id": "ambiguity-004",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "make_property",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Make the numbers negative.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Two readings differ on negative input: negate every number, or give every number negative magnitude."
+    },
+    {
+      "id": "ambiguity-005",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "make_property",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Make the numbers even.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "An odd number can be raised or lowered by one to become even; the two behave differently."
+    },
+    {
+      "id": "ambiguity-006",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "make_property",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Make the numbers odd.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Same parity-fixing ambiguity in the other direction: add one or subtract one."
+    },
+    {
+      "id": "ambiguity-007",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "reverse_scope",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Reverse the words.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Two readings: reverse the order of the words, or reverse the letters inside each word."
+    },
+    {
+      "id": "ambiguity-008",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "reverse_scope",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Reverse the strings.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Same list-versus-character scope ambiguity over a list of strings."
+    },
+    {
+      "id": "ambiguity-009",
+      "category": "ambiguity",
+      "split": "dev",
+      "family": "reverse_scope",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Reverse the names.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Reverse the order of the names, or reverse the characters of each name."
+    },
+    {
+      "id": "ambiguity-010",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "last_one_referent",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Take the last one.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "No salient list, and the result shape is unclear: the last element or a one-element list."
+    },
+    {
+      "id": "ambiguity-011",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "last_one_referent",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Take the first one.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Same missing referent and element-versus-list result shape at the front of the sequence."
+    },
+    {
+      "id": "ambiguity-012",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "last_one_referent",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Take the middle one.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Which element is the middle one, and whether the sequence is ordered first, is unspecified."
+    },
+    {
+      "id": "ambiguity-013",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "every_other",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Keep every other number.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Counting from the first element or from the second selects a different half of the list."
+    },
+    {
+      "id": "ambiguity-014",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "every_other",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Keep every other word.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "Same alternating-selection ambiguity over a list of words."
+    },
+    {
+      "id": "ambiguity-015",
+      "category": "ambiguity",
+      "split": "heldout",
+      "family": "every_other",
+      "tags": [
+        "ambiguous"
+      ],
+      "text": "Keep every other item.",
+      "probes": [],
+      "expect": {
+        "outcome": "clarified"
+      },
+      "notes": "The step is fixed at two but the starting element, and the element type, are unspecified."
+    }
+  ]
+}

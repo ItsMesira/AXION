@@ -1,0 +1,589 @@
+{
+  "version": 1,
+  "category": "quantity",
+  "prompts": [
+    {
+      "id": "quantity-001",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_divisible",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many of the numbers are divisible by three?",
+      "probes": [
+        [
+          [
+            4,
+            9,
+            12,
+            7
+          ],
+          2
+        ],
+        [
+          [
+            3,
+            6,
+            10
+          ],
+          2
+        ],
+        [
+          [
+            5,
+            7,
+            8
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Count filtered by a divisibility predicate; includes a zero-match probe."
+    },
+    {
+      "id": "quantity-002",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_divisible",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many of the integers are multiples of five?",
+      "probes": [
+        [
+          [
+            10,
+            14,
+            25,
+            30
+          ],
+          3
+        ],
+        [
+          [
+            5
+          ],
+          1
+        ],
+        [
+          [
+            7,
+            8
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same count template phrased as \"multiples of\", a different surface form."
+    },
+    {
+      "id": "quantity-003",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_bounded",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the values are greater than seven?",
+      "probes": [
+        [
+          [
+            3,
+            8,
+            9,
+            12
+          ],
+          3
+        ],
+        [
+          [
+            7,
+            6
+          ],
+          0
+        ],
+        [
+          [
+            10
+          ],
+          1
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Count over a strict comparison bound; the bound itself is excluded."
+    },
+    {
+      "id": "quantity-004",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_bounded",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the numbers are at most four?",
+      "probes": [
+        [
+          [
+            2,
+            4,
+            5,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            6,
+            7
+          ],
+          0
+        ],
+        [
+          [
+            -1,
+            0,
+            4
+          ],
+          3
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Count over an inclusive upper bound; negative and zero items count."
+    },
+    {
+      "id": "quantity-005",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_not_string",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the strings are not empty?",
+      "probes": [
+        [
+          [
+            "ab",
+            "",
+            "cd"
+          ],
+          2
+        ],
+        [
+          [
+            "",
+            ""
+          ],
+          0
+        ],
+        [
+          [
+            "x"
+          ],
+          1
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Negated string predicate inside a count; empty strings are the false case."
+    },
+    {
+      "id": "quantity-006",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_not_string",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the names are not palindromes?",
+      "probes": [
+        [
+          [
+            "eve",
+            "bob",
+            "cat",
+            "lamp"
+          ],
+          2
+        ],
+        [
+          [
+            "aha",
+            "xyx"
+          ],
+          0
+        ],
+        [
+          [
+            "fig",
+            "plum"
+          ],
+          2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Negated palindrome count over names; complements the palindrome filter."
+    },
+    {
+      "id": "quantity-007",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_bare_noun",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many numbers are nonzero?",
+      "probes": [
+        [
+          [
+            0,
+            5,
+            7
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          0
+        ],
+        [
+          [
+            -3,
+            0,
+            4
+          ],
+          2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "How-many with a bare plural noun instead of \"of the\"; zero is the only excluded value."
+    },
+    {
+      "id": "quantity-008",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_bare_noun",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many words are empty?",
+      "probes": [
+        [
+          [
+            "",
+            "a",
+            ""
+          ],
+          2
+        ],
+        [
+          [
+            "ab"
+          ],
+          0
+        ],
+        [
+          [
+            ""
+          ],
+          1
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Bare-noun count over a string predicate; empty strings only."
+    },
+    {
+      "id": "quantity-009",
+      "category": "quantity",
+      "split": "dev",
+      "family": "quant_negated_at_least",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are at least three of the items not even?",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            5,
+            2
+          ],
+          true
+        ],
+        [
+          [
+            2,
+            4,
+            6,
+            1
+          ],
+          false
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Lower-bound quantifier applied to a negated predicate; probes sit at, below and above three."
+    },
+    {
+      "id": "quantity-010",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "quant_none_divisible",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Is none of the values divisible by four?",
+      "probes": [
+        [
+          [
+            6,
+            10,
+            3
+          ],
+          true
+        ],
+        [
+          [
+            8,
+            3
+          ],
+          false
+        ],
+        [
+          [
+            4
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Universal-negation quantifier over a divisibility predicate; one witness flips it."
+    },
+    {
+      "id": "quantity-011",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "quant_none_divisible",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Is none of the integers a multiple of nine?",
+      "probes": [
+        [
+          [
+            4,
+            7,
+            25
+          ],
+          true
+        ],
+        [
+          [
+            18,
+            4
+          ],
+          false
+        ],
+        [
+          [
+            9
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "None-quantifier with an indefinite predicate phrase (\"a multiple of nine\")."
+    },
+    {
+      "id": "quantity-012",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "quant_exactly_longer",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are exactly two of the words longer than four letters?",
+      "probes": [
+        [
+          [
+            "watermelon",
+            "apricot",
+            "fig",
+            "pear"
+          ],
+          true
+        ],
+        [
+          [
+            "plum",
+            "grape",
+            "okra"
+          ],
+          false
+        ],
+        [
+          [
+            "peach",
+            "melon",
+            "berry"
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Exact-count quantifier over a string-length predicate; probes test at, below and above two."
+    },
+    {
+      "id": "quantity-013",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "quant_exactly_longer",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are exactly three of the names longer than two letters?",
+      "probes": [
+        [
+          [
+            "amy",
+            "bob",
+            "cy",
+            "dee"
+          ],
+          true
+        ],
+        [
+          [
+            "al",
+            "bo",
+            "cy"
+          ],
+          false
+        ],
+        [
+          [
+            "ann",
+            "bob",
+            "cat",
+            "dog"
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same exact-count shape with a different bound and a different noun."
+    },
+    {
+      "id": "quantity-014",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "quant_any_bounded",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Is any of the numbers at most two?",
+      "probes": [
+        [
+          [
+            3,
+            4,
+            5
+          ],
+          false
+        ],
+        [
+          [
+            3,
+            1,
+            5
+          ],
+          true
+        ],
+        [
+          [
+            2,
+            9
+          ],
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Existential quantifier over an inclusive upper bound; one true probe is the boundary value."
+    },
+    {
+      "id": "quantity-015",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "quant_all_divisible",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Are all of the numbers divisible by two?",
+      "probes": [
+        [
+          [
+            2,
+            4,
+            8
+          ],
+          true
+        ],
+        [
+          [
+            3,
+            6
+          ],
+          false
+        ],
+        [
+          [
+            6,
+            10
+          ],
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Universal quantifier over divisibility by two; one odd witness falsifies it."
+    }
+  ]
+}

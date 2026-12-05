@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "category": "conditional",
+  "prompts": [
+    {
+      "id": "conditional-001",
+      "category": "conditional",
+      "split": "dev",
+      "family": "parity_map",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is odd, square it; otherwise halve it.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            1,
+            9,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            6
+          ],
+          [
+            25,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            -3,
+            -4
+          ],
+          [
+            9,
+            -2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Two-branch map over parity; even branch uses floor halving."
+    },
+    {
+      "id": "conditional-002",
+      "category": "conditional",
+      "split": "dev",
+      "family": "parity_map",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is even, add one; otherwise multiply it by three.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            9
+          ]
+        ],
+        [
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            15
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same branch shape with the predicate flipped and different branch maps."
+    },
+    {
+      "id": "conditional-003",
+      "category": "conditional",
+      "split": "dev",
+      "family": "replace_conditional",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is negative, replace it with zero; otherwise leave it alone.",
+      "probes": [
+        [
+          [
+            -2,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Replace-or-identity conditional; zero is not negative, so it is left alone."
+    },
+    {
+      "id": "conditional-004",
+      "category": "conditional",
+      "split": "dev",
+      "family": "replace_conditional",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is zero, replace it with one; otherwise leave it alone.",
+      "probes": [
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Replace-or-identity conditional keyed on equality with zero."
+    },
+    {
+      "id": "conditional-005",
+      "category": "conditional",
+      "split": "dev",
+      "family": "string_case_conditional",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a word is a palindrome, uppercase it; otherwise lowercase it.",
+      "probes": [
+        [
+          [
+            "abba",
+            "Cat"
+          ],
+          [
+            "ABBA",
+            "cat"
+          ]
+        ],
+        [
+          [
+            "fig",
+            "yy"
+          ],
+          [
+            "fig",
+            "YY"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Conditional over a string predicate with case maps in both branches."
+    },
+    {
+      "id": "conditional-006",
+      "category": "conditional",
+      "split": "dev",
+      "family": "string_case_conditional",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a word is longer than three letters, uppercase it; otherwise lowercase it.",
+      "probes": [
+        [
+          [
+            "pear",
+            "fig"
+          ],
+          [
+            "PEAR",
+            "fig"
+          ]
+        ],
+        [
+          [
+            "Fig",
+            "Plum"
+          ],
+          [
+            "fig",
+            "PLUM"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Conditional keyed on string length, with case maps in both branches."
+    },
+    {
+      "id": "conditional-007",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "sign_map",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is negative, make it positive; otherwise negate it.",
+      "probes": [
+        [
+          [
+            -3,
+            4
+          ],
+          [
+            3,
+            -4
+          ]
+        ],
+        [
+          [
+            -5
+          ],
+          [
+            5
+          ]
+        ],
+        [
+          [
+            2,
+            7
+          ],
+          [
+            -2,
+            -7
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Sign-branch map: negatives become their magnitude, others are negated."
+    },
+    {
+      "id": "conditional-008",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "sign_map",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is positive, negate it; otherwise make it positive.",
+      "probes": [
+        [
+          [
+            3,
+            -4
+          ],
+          [
+            -3,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            -9
+          ],
+          [
+            -2,
+            9
+          ]
+        ],
+        [
+          [
+            5
+          ],
+          [
+            -5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "The same two sign maps with the branches swapped."
+    },
+    {
+      "id": "conditional-009",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "threshold_shift",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is greater than ten, subtract ten from it; otherwise add ten to it.",
+      "probes": [
+        [
+          [
+            3,
+            15
+          ],
+          [
+            13,
+            5
+          ]
+        ],
+        [
+          [
+            11,
+            9
+          ],
+          [
+            1,
+            19
+          ]
+        ],
+        [
+          [
+            10
+          ],
+          [
+            20
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Threshold conditional where the boundary value takes the otherwise branch."
+    },
+    {
+      "id": "conditional-010",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "threshold_shift",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is less than five, add five to it; otherwise subtract five from it.",
+      "probes": [
+        [
+          [
+            2,
+            8
+          ],
+          [
+            7,
+            3
+          ]
+        ],
+        [
+          [
+            5
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            6
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Threshold conditional with a different bound and reversed shifts."
+    }
+  ]
+}

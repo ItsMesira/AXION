@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "category": "deduction",
+  "prompts": [
+    {
+      "id": "deduction-001",
+      "category": "deduction",
+      "split": "dev",
+      "family": "inclusion_chain",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "All squares are rectangles. All rectangles are shapes. A is a square. Is A a shape?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Two-link class inclusion: membership in the lowest class entails membership in the top class."
+    },
+    {
+      "id": "deduction-002",
+      "category": "deduction",
+      "split": "dev",
+      "family": "inclusion_chain",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every tulip is a flower. Every flower is a plant. Tilly is a tulip. Is Tilly a plant?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same chain shape with different class words: tulip to flower to plant."
+    },
+    {
+      "id": "deduction-003",
+      "category": "deduction",
+      "split": "dev",
+      "family": "exclusion_chain",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "All squares are rectangles. No rectangles are circles. Bee is a square. Is Bee a circle?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Inclusion followed by exclusion: the entity reaches the excluded class, so the answer is false."
+    },
+    {
+      "id": "deduction-004",
+      "category": "deduction",
+      "split": "dev",
+      "family": "exclusion_chain",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every frog is an animal. No animal is a mineral. Hopper is a frog. Is Hopper a mineral?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same exclusion chain with different classes: frog to animal, and no animal is a mineral."
+    },
+    {
+      "id": "deduction-005",
+      "category": "deduction",
+      "split": "dev",
+      "family": "distractor_inclusion",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "All hammers are tools. All wrenches are tools. Hilda is a hammer. Is Hilda a tool?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Two classes share a superclass; the second premise is irrelevant to the queried entity."
+    },
+    {
+      "id": "deduction-006",
+      "category": "deduction",
+      "split": "dev",
+      "family": "distractor_inclusion",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every robin is a bird. Every sparrow is a bird. Rob is a robin. Is Rob a bird?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same shared-superclass shape; the sparrow premise does not affect the answer."
+    },
+    {
+      "id": "deduction-007",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "contrapositive_nonmembership",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "All elms are trees. Elly is not a tree. Is Elly an elm?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Contrapositive of an inclusion: not being in the superclass rules out the subclass."
+    },
+    {
+      "id": "deduction-008",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "contrapositive_nonmembership",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every heron is a bird. Pip is not a bird. Is Pip a heron?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same contrapositive shape with different class words."
+    },
+    {
+      "id": "deduction-009",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "exclusion_then_positive",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "No oaks are pines. Every pine is a tree. Cedar is a pine. Is Cedar a tree?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "An exclusion premise is a distractor; the inclusion premise decides the positive query."
+    },
+    {
+      "id": "deduction-010",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "exclusion_then_positive",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "No whales are insects. Every insect is an animal. Midge is an insect. Is Midge an animal?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same shape with different class words; the exclusion premise is irrelevant."
+    }
+  ]
+}

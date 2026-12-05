@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "category": "word_problem",
+  "prompts": [
+    {
+      "id": "word_problem-001",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "fewer_then_more",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Pia has 46 ribbons. Dax has 17 fewer ribbons than Pia. Wren has 8 more ribbons than Dax. How many ribbons does Wren have?",
+      "probes": [
+        [
+          null,
+          37
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "two relational steps: 46 - 17 = 29 for Dax, then 29 + 8 = 37 for Wren"
+    },
+    {
+      "id": "word_problem-002",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "fewer_then_more",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Milo has 73 magnets. Nia has 26 fewer magnets than Milo. Sana has 12 more magnets than Nia. How many magnets does Sana have?",
+      "probes": [
+        [
+          null,
+          59
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "73 - 26 = 47 for Nia, then 47 + 12 = 59 for Sana"
+    },
+    {
+      "id": "word_problem-003",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "times_then_fewer",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Tobi has 15 flags. Uma has 4 times as many flags as Tobi. Ivo has 9 fewer flags than Uma. How many flags does Ivo have?",
+      "probes": [
+        [
+          null,
+          51
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "15 * 4 = 60 for Uma, then 60 - 9 = 51 for Ivo"
+    },
+    {
+      "id": "word_problem-004",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "times_then_fewer",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Cora has 23 bells. Finn has 3 times as many bells as Cora. Greta has 14 fewer bells than Finn. How many bells does Greta have?",
+      "probes": [
+        [
+          null,
+          55
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "23 * 3 = 69 for Finn, then 69 - 14 = 55 for Greta"
+    },
+    {
+      "id": "word_problem-005",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "rate_then_spoil",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A bakery produces 9 loaves in each of 6 batches. 11 loaves are thrown away. How many loaves are left?",
+      "probes": [
+        [
+          null,
+          43
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "9 * 6 = 54 baked, then 54 - 11 = 43 left"
+    },
+    {
+      "id": "word_problem-006",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "rate_then_spoil",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A workshop produces 14 frames in each of 5 days. 9 frames are thrown away. How many frames are left?",
+      "probes": [
+        [
+          null,
+          61
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "14 * 5 = 70 made, then 70 - 9 = 61 left"
+    },
+    {
+      "id": "word_problem-007",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "share_then_sell",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A stall has 84 oranges and puts them equally into 7 bags. The seller sells 3 oranges from each bag. How many oranges are in each bag now?",
+      "probes": [
+        [
+          null,
+          9
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "84 / 7 = 12 per bag, then 12 - 3 = 9 per bag; the division is exact"
+    },
+    {
+      "id": "word_problem-008",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "share_then_sell",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A merchant has 90 seeds and divides them equally into 9 jars. She sells 4 seeds from each jar. How many seeds are in each jar now?",
+      "probes": [
+        [
+          null,
+          6
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "90 / 9 = 10 per jar, then 10 - 4 = 6 per jar"
+    },
+    {
+      "id": "word_problem-009",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "altogether_total",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Hana has 34 buttons. Ivan has 27 buttons. How many buttons do they have altogether?",
+      "probes": [
+        [
+          null,
+          61
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "two given quantities combined: 34 + 27 = 61"
+    },
+    {
+      "id": "word_problem-010",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "altogether_total",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Juno has 48 tiles. Kira has 39 tiles. How many tiles do they have altogether?",
+      "probes": [
+        [
+          null,
+          87
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "48 + 39 = 87"
+    },
+    {
+      "id": "word_problem-011",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "give_away_left",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Lior has 68 acorns. He gives 29 acorns to a friend. How many acorns does Lior have left?",
+      "probes": [
+        [
+          null,
+          39
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "one subtraction: 68 - 29 = 39"
+    },
+    {
+      "id": "word_problem-012",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "give_away_left",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Marnie has 91 pins. She gives 34 pins to a friend. How many pins does Marnie have left?",
+      "probes": [
+        [
+          null,
+          57
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "91 - 34 = 57"
+    },
+    {
+      "id": "word_problem-013",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "times_then_give",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Tariq has 18 cones. Vina has 3 times as many cones as Tariq. Vina gives 11 cones to a friend. How many cones does Vina have left?",
+      "probes": [
+        [
+          null,
+          43
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "18 * 3 = 54 for Vina, then 54 - 11 = 43 left"
+    },
+    {
+      "id": "word_problem-014",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "times_then_give",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Willa has 24 whistles. Xavi has 4 times as many whistles as Willa. Xavi gives 17 whistles to a friend. How many whistles does Xavi have left?",
+      "probes": [
+        [
+          null,
+          79
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "24 * 4 = 96 for Xavi, then 96 - 17 = 79 left"
+    },
+    {
+      "id": "word_problem-015",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "holds_then_spoil",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A cart holds 9 books. There are 7 carts. 14 books are thrown away. How many books are left?",
+      "probes": [
+        [
+          null,
+          49
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "capacity times count: 9 * 7 = 63, then 63 - 14 = 49 left"
+    },
+    {
+      "id": "word_problem-016",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "holds_then_spoil",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A shelf holds 8 jars. There are 6 shelves. 13 jars are thrown away. How many jars are left?",
+      "probes": [
+        [
+          null,
+          35
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "8 * 6 = 48, then 48 - 13 = 35 left"
+    },
+    {
+      "id": "word_problem-017",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "loses_twice",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Yara has 61 tickets. She loses 18 tickets. Later she loses 9 tickets. How many tickets does Yara have left?",
+      "probes": [
+        [
+          null,
+          34
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "two successive losses: 61 - 18 = 43, then 43 - 9 = 34"
+    },
+    {
+      "id": "word_problem-018",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "loses_twice",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Zane has 85 maps. He loses 27 maps. Later he loses 16 maps. How many maps does Zane have left?",
+      "probes": [
+        [
+          null,
+          42
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "85 - 27 = 58, then 58 - 16 = 42"
+    },
+    {
+      "id": "word_problem-019",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "more_then_total",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Aria has 38 medals. Bilal has 15 more medals than Aria. How many medals do Aria and Bilal have altogether?",
+      "probes": [
+        [
+          null,
+          91
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "38 + 15 = 53 for Bilal, then the combined total 38 + 53 = 91"
+    },
+    {
+      "id": "word_problem-020",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "more_then_total",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Cleo has 29 caps. Dev has 22 more caps than Cleo. How many caps do Cleo and Dev have altogether?",
+      "probes": [
+        [
+          null,
+          80
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "29 + 22 = 51 for Dev, then the combined total 29 + 51 = 80"
+    }
+  ]
+}

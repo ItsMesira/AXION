@@ -1,0 +1,674 @@
+{
+  "version": 1,
+  "category": "instruction",
+  "prompts": [
+    {
+      "id": "instruction-001",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_scalar_verb",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Triple the number.",
+      "probes": [
+        [
+          4,
+          12
+        ],
+        [
+          -3,
+          -9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "scalar Int input mapped by the declared verb 'triple'; v0 used double and square"
+    },
+    {
+      "id": "instruction-002",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_scalar_verb",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Decrement the number.",
+      "probes": [
+        [
+          4,
+          3
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "scalar decrement by one; new verb and a negative probe"
+    },
+    {
+      "id": "instruction-003",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_list_verb",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Triple the values.",
+      "probes": [
+        [
+          [
+            2,
+            -1,
+            4
+          ],
+          [
+            6,
+            -3,
+            12
+          ]
+        ],
+        [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            15
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "direct verb over a list, without v0's 'each of' frame"
+    },
+    {
+      "id": "instruction-004",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_list_verb",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Negate the items.",
+      "probes": [
+        [
+          [
+            3,
+            -2,
+            0
+          ],
+          [
+            -3,
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            7
+          ],
+          [
+            -7
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "list map with 'negate', the noun 'items' and a zero probe"
+    },
+    {
+      "id": "instruction-005",
+      "category": "instruction",
+      "split": "dev",
+      "family": "retain_relative_pred",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Retain the values that are negative.",
+      "probes": [
+        [
+          [
+            2,
+            -5,
+            0,
+            -1
+          ],
+          [
+            -5,
+            -1
+          ]
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "relative-clause filter with 'retain' and 'values'; empty selection probe"
+    },
+    {
+      "id": "instruction-006",
+      "category": "instruction",
+      "split": "dev",
+      "family": "retain_relative_pred",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Retain the words that are palindromes.",
+      "probes": [
+        [
+          [
+            "kayak",
+            "tree",
+            "noon"
+          ],
+          [
+            "kayak",
+            "noon"
+          ]
+        ],
+        [
+          [
+            "sky"
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "word filter through a relative clause; fresh words and an empty result"
+    },
+    {
+      "id": "instruction-007",
+      "category": "instruction",
+      "split": "dev",
+      "family": "sort_with_pp",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Sort the integers in decreasing order.",
+      "probes": [
+        [
+          [
+            4,
+            1,
+            9
+          ],
+          [
+            9,
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            -2,
+            0,
+            3
+          ],
+          [
+            3,
+            0,
+            -2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "descending sort expressed with an explicit order PP; negative probe"
+    },
+    {
+      "id": "instruction-008",
+      "category": "instruction",
+      "split": "dev",
+      "family": "sort_with_pp",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Sort the names in alphabetical order.",
+      "probes": [
+        [
+          [
+            "ivy",
+            "ada",
+            "bo"
+          ],
+          [
+            "ada",
+            "bo",
+            "ivy"
+          ]
+        ],
+        [
+          [
+            "zoe",
+            "max"
+          ],
+          [
+            "max",
+            "zoe"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "lexicographic ascending sort of a word list"
+    },
+    {
+      "id": "instruction-009",
+      "category": "instruction",
+      "split": "dev",
+      "family": "slice_last",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Take the last three values.",
+      "probes": [
+        [
+          [
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            8
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "suffix slice of three; the second probe is shorter than the slice"
+    },
+    {
+      "id": "instruction-010",
+      "category": "instruction",
+      "split": "dev",
+      "family": "slice_last",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Drop the last two items.",
+      "probes": [
+        [
+          [
+            6,
+            5,
+            4,
+            3
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            2
+          ],
+          [
+            9
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "drop a suffix; fresh noun and values"
+    },
+    {
+      "id": "instruction-011",
+      "category": "instruction",
+      "split": "dev",
+      "family": "sum_question_noun",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "What do the items add up to?",
+      "probes": [
+        [
+          [
+            4,
+            6,
+            1
+          ],
+          11
+        ],
+        [
+          [
+            -3,
+            3,
+            5
+          ],
+          5
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sum asked as 'add up to' with the noun 'items'"
+    },
+    {
+      "id": "instruction-012",
+      "category": "instruction",
+      "split": "dev",
+      "family": "sum_question_noun",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "What do the elements add up to?",
+      "probes": [
+        [
+          [
+            10,
+            -4
+          ],
+          6
+        ],
+        [
+          [
+            0
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same aggregate question with 'elements' and a zero probe"
+    },
+    {
+      "id": "instruction-013",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "count_bare_noun",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many values are odd?",
+      "probes": [
+        [
+          [
+            2,
+            3,
+            5,
+            8
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            6
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "count expressed without 'of the', over the input list"
+    },
+    {
+      "id": "instruction-014",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "count_bare_noun",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many items are zero?",
+      "probes": [
+        [
+          [
+            0,
+            1,
+            0,
+            -2
+          ],
+          2
+        ],
+        [
+          [
+            3
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "count of zeros with the bare-noun count frame"
+    },
+    {
+      "id": "instruction-015",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "reverse_order_noun",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Reverse the order of the integers.",
+      "probes": [
+        [
+          [
+            2,
+            7,
+            1
+          ],
+          [
+            1,
+            7,
+            2
+          ]
+        ],
+        [
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "reversal with 'the order of'; single-element probe"
+    },
+    {
+      "id": "instruction-016",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "reverse_order_noun",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Reverse the order of the names.",
+      "probes": [
+        [
+          [
+            "ada",
+            "bo"
+          ],
+          [
+            "bo",
+            "ada"
+          ]
+        ],
+        [
+          [
+            "x",
+            "y",
+            "z"
+          ],
+          [
+            "z",
+            "y",
+            "x"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same reversal over a word list with fresh names"
+    },
+    {
+      "id": "instruction-017",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "string_reverse_verb",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Reverse the string.",
+      "probes": [
+        [
+          "planet",
+          "tenalp"
+        ],
+        [
+          "ab",
+          "ba"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "direct string reversal instead of v0's 'read the text in reverse'"
+    },
+    {
+      "id": "instruction-018",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "string_reverse_verb",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Put the string in reverse.",
+      "probes": [
+        [
+          "civic",
+          "civic"
+        ],
+        [
+          "robot",
+          "tobor"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "string reversal through the 'put ... in' frame; palindrome probe"
+    },
+    {
+      "id": "instruction-019",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "case_verb_list",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Uppercase the words.",
+      "probes": [
+        [
+          [
+            "mint",
+            "kiwi"
+          ],
+          [
+            "MINT",
+            "KIWI"
+          ]
+        ],
+        [
+          [
+            "a"
+          ],
+          [
+            "A"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "direct case verb over a word list; v0 used 'put the text in uppercase'"
+    },
+    {
+      "id": "instruction-020",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "case_verb_list",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Lowercase the names.",
+      "probes": [
+        [
+          [
+            "Ada",
+            "BO"
+          ],
+          [
+            "ada",
+            "bo"
+          ]
+        ],
+        [
+          [
+            "Z"
+          ],
+          [
+            "z"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "direct lowercase map over mixed-case words"
+    }
+  ]
+}

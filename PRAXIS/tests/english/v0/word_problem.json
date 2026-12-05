@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "category": "word_problem",
+  "prompts": [
+    {
+      "id": "word_problem-001",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "more_than_baseline",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Maya has 14 shells. Theo has 9 more shells than Maya. How many shells does Theo have?",
+      "probes": [
+        [
+          null,
+          23
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "one-step 'more than' frame from two given quantities"
+    },
+    {
+      "id": "word_problem-002",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "more_than_baseline",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Nina has 21 beads. Omar has 8 more beads than Nina. How many beads does Omar have?",
+      "probes": [
+        [
+          null,
+          29
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same 'more than' frame with different names and values"
+    },
+    {
+      "id": "word_problem-003",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "times_as_many",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Bea has 6 stickers. Ali has 4 times as many stickers as Bea. How many stickers does Ali have?",
+      "probes": [
+        [
+          null,
+          24
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'times as many' frame, one multiplication"
+    },
+    {
+      "id": "word_problem-004",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "times_as_many",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Lena has 7 coins. Ravi has 3 times as many coins as Lena. How many coins does Ravi have?",
+      "probes": [
+        [
+          null,
+          21
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same frame with a different multiplier and quantity"
+    },
+    {
+      "id": "word_problem-005",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "lose_then_give",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Sam has 40 marbles. He loses 12 marbles and then gives 9 marbles to a friend. How many marbles does Sam have left?",
+      "probes": [
+        [
+          null,
+          19
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "two chained subtractions: loses then gives away"
+    },
+    {
+      "id": "word_problem-006",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "lose_then_give",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Ivy has 35 cards. She loses 8 cards and then gives 7 cards away. How many cards does Ivy have left?",
+      "probes": [
+        [
+          null,
+          20
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same shape with different quantities"
+    },
+    {
+      "id": "word_problem-007",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "per_container_total",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A box holds 8 pens. There are 5 boxes. How many pens are there in total?",
+      "probes": [
+        [
+          null,
+          40
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'holds N per box' times the number of boxes"
+    },
+    {
+      "id": "word_problem-008",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "per_container_total",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A crate holds 7 bottles. There are 6 crates. How many bottles are there in total?",
+      "probes": [
+        [
+          null,
+          42
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same shape with a different container and counts"
+    },
+    {
+      "id": "word_problem-009",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "split_equally",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "A farmer has 48 apples and puts them equally into 6 baskets. How many apples are in each basket?",
+      "probes": [
+        [
+          null,
+          8
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "equal sharing with an exact integer quotient"
+    },
+    {
+      "id": "word_problem-010",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "split_equally",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "A baker has 56 rolls and puts them equally onto 8 trays. How many rolls are on each tray?",
+      "probes": [
+        [
+          null,
+          7
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same shape with different totals"
+    },
+    {
+      "id": "word_problem-011",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "fewer_than",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Zoe has 30 stamps. Kai has 12 fewer stamps than Zoe. How many stamps does Kai have?",
+      "probes": [
+        [
+          null,
+          18
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'fewer than' frame, one subtraction"
+    },
+    {
+      "id": "word_problem-012",
+      "category": "word_problem",
+      "split": "dev",
+      "family": "fewer_than",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Elle has 45 points. Max has 17 fewer points than Elle. How many points does Max have?",
+      "probes": [
+        [
+          null,
+          28
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same frame with different names and values"
+    },
+    {
+      "id": "word_problem-013",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "twice_then_more",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Tom has 9 kites. Ana has twice as many kites as Tom. Ali has 5 more kites than Ana. How many kites does Ali have?",
+      "probes": [
+        [
+          null,
+          23
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "chained relations: twice as many, then more than"
+    },
+    {
+      "id": "word_problem-014",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "twice_then_more",
+      "tags": [
+        "word-problem",
+        "paraphrase"
+      ],
+      "text": "Rosa has 12 shells. Jade has twice as many shells as Rosa. Bo has 7 more shells than Jade. How many shells does Bo have?",
+      "probes": [
+        [
+          null,
+          31
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same chain with different names and values"
+    },
+    {
+      "id": "word_problem-015",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "sum_of_two",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Ava has 18 pears. Ben has 11 pears. How many pears do they have together?",
+      "probes": [
+        [
+          null,
+          29
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "combine two given quantities into a total"
+    },
+    {
+      "id": "word_problem-016",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "sum_of_two",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "Jon has 24 grapes. Kim has 17 grapes. How many grapes do they have together?",
+      "probes": [
+        [
+          null,
+          41
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same shape with different quantities"
+    },
+    {
+      "id": "word_problem-017",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "times_then_deduct",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A team scores 12 points in each of 3 rounds. Then 5 points are deducted. How many points does the team have?",
+      "probes": [
+        [
+          null,
+          31
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "per-round quantity times rounds, then a deduction"
+    },
+    {
+      "id": "word_problem-018",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "times_then_deduct",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A printer prints 15 pages in each of 4 batches. Then 6 pages are spoiled and thrown away. How many pages are left?",
+      "probes": [
+        [
+          null,
+          54
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same shape with different quantities"
+    },
+    {
+      "id": "word_problem-019",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "share_then_use",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A teacher has 45 pencils and gives them equally to 9 pupils. Each pupil uses 2 pencils. How many pencils does each pupil have left?",
+      "probes": [
+        [
+          null,
+          3
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "divide equally, then subtract a per-person use"
+    },
+    {
+      "id": "word_problem-020",
+      "category": "word_problem",
+      "split": "heldout",
+      "family": "share_then_use",
+      "tags": [
+        "word-problem",
+        "novel-template"
+      ],
+      "text": "A gardener has 42 carrots and bundles them equally into 6 bundles. He sells 2 carrots from each bundle. How many carrots are in each bundle now?",
+      "probes": [
+        [
+          null,
+          5
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same shape with different quantities"
+    }
+  ]
+}

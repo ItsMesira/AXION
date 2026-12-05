@@ -1,0 +1,671 @@
+{
+  "version": 1,
+  "category": "comparison",
+  "prompts": [
+    {
+      "id": "comparison-001",
+      "category": "comparison",
+      "split": "dev",
+      "family": "keep_bound_filter",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the numbers that are at least five.",
+      "probes": [
+        [
+          [
+            2,
+            5,
+            7,
+            9
+          ],
+          [
+            5,
+            7,
+            9
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          []
+        ],
+        [
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Relative-clause filter with an inclusive lower bound; order is preserved."
+    },
+    {
+      "id": "comparison-002",
+      "category": "comparison",
+      "split": "dev",
+      "family": "keep_bound_filter",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the values that are at most two.",
+      "probes": [
+        [
+          [
+            -1,
+            0,
+            2,
+            3
+          ],
+          [
+            -1,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          []
+        ],
+        [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Inclusive upper-bound filter; negatives and zero are kept."
+    },
+    {
+      "id": "comparison-003",
+      "category": "comparison",
+      "split": "dev",
+      "family": "drop_sign_filter",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Drop the negative numbers.",
+      "probes": [
+        [
+          [
+            -3,
+            4,
+            -1,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        [
+          [
+            -2,
+            -5
+          ],
+          []
+        ],
+        [
+          [
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Remove filter keyed on sign; zero is not negative and survives."
+    },
+    {
+      "id": "comparison-004",
+      "category": "comparison",
+      "split": "dev",
+      "family": "drop_sign_filter",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Remove the zero values.",
+      "probes": [
+        [
+          [
+            0,
+            3,
+            0,
+            7
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          []
+        ],
+        [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Remove filter keyed on equality with zero; duplicates are all removed."
+    },
+    {
+      "id": "comparison-005",
+      "category": "comparison",
+      "split": "dev",
+      "family": "triple_superlative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Triple the smallest number.",
+      "probes": [
+        [
+          [
+            4,
+            7,
+            2
+          ],
+          6
+        ],
+        [
+          [
+            5,
+            3
+          ],
+          9
+        ],
+        [
+          [
+            -2,
+            1
+          ],
+          -6
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Scalar multiplication applied to a superlative; min first, then times three."
+    },
+    {
+      "id": "comparison-006",
+      "category": "comparison",
+      "split": "dev",
+      "family": "triple_superlative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Triple the largest value.",
+      "probes": [
+        [
+          [
+            2,
+            8,
+            5
+          ],
+          24
+        ],
+        [
+          [
+            3
+          ],
+          9
+        ],
+        [
+          [
+            -4,
+            -1
+          ],
+          -3
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Scalar multiplication over the maximum, including a negative maximum."
+    },
+    {
+      "id": "comparison-007",
+      "category": "comparison",
+      "split": "dev",
+      "family": "fourth_ordinal",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Return the fourth smallest number.",
+      "probes": [
+        [
+          [
+            5,
+            2,
+            8,
+            1,
+            9
+          ],
+          8
+        ],
+        [
+          [
+            10,
+            4,
+            6,
+            2,
+            7,
+            1
+          ],
+          6
+        ],
+        [
+          [
+            3,
+            3,
+            1,
+            2,
+            4
+          ],
+          3
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Fourth order statistic after an ascending sort; duplicates occupy distinct ranks."
+    },
+    {
+      "id": "comparison-008",
+      "category": "comparison",
+      "split": "dev",
+      "family": "fourth_ordinal",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Return the fourth largest number.",
+      "probes": [
+        [
+          [
+            5,
+            2,
+            8,
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            10,
+            4,
+            6,
+            2,
+            7,
+            1
+          ],
+          4
+        ],
+        [
+          [
+            3,
+            3,
+            1,
+            2,
+            4
+          ],
+          2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Fourth order statistic after a descending sort; duplicates occupy distinct ranks."
+    },
+    {
+      "id": "comparison-009",
+      "category": "comparison",
+      "split": "dev",
+      "family": "arrange_ascending",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Arrange the numbers in increasing order.",
+      "probes": [
+        [
+          [
+            4,
+            1,
+            3
+          ],
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            2,
+            5
+          ],
+          [
+            2,
+            2,
+            5
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Ascending sort requested with \"arrange\" and \"increasing order\"; duplicates stable."
+    },
+    {
+      "id": "comparison-010",
+      "category": "comparison",
+      "split": "heldout",
+      "family": "keep_long_words",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the words longer than three letters.",
+      "probes": [
+        [
+          [
+            "fig",
+            "plum",
+            "kiwi",
+            "ant"
+          ],
+          [
+            "plum",
+            "kiwi"
+          ]
+        ],
+        [
+          [
+            "a",
+            "door"
+          ],
+          [
+            "door"
+          ]
+        ],
+        [
+          [
+            "cat",
+            "dog"
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "String-length filter with a strict bound; three-letter words are dropped."
+    },
+    {
+      "id": "comparison-011",
+      "category": "comparison",
+      "split": "heldout",
+      "family": "keep_long_words",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the names longer than five letters.",
+      "probes": [
+        [
+          [
+            "alice",
+            "bob",
+            "charlie",
+            "dana"
+          ],
+          [
+            "charlie"
+          ]
+        ],
+        [
+          [
+            "ana",
+            "isabel",
+            "raj"
+          ],
+          [
+            "isabel"
+          ]
+        ],
+        [
+          [
+            "maria",
+            "tom"
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same length filter with a higher bound and a different noun; five-letter names are dropped."
+    },
+    {
+      "id": "comparison-012",
+      "category": "comparison",
+      "split": "heldout",
+      "family": "remove_divisible",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Remove the numbers divisible by four.",
+      "probes": [
+        [
+          [
+            4,
+            6,
+            8,
+            10
+          ],
+          [
+            6,
+            10
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            12
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Remove filter with a divisibility predicate; every multiple of four is dropped."
+    },
+    {
+      "id": "comparison-013",
+      "category": "comparison",
+      "split": "heldout",
+      "family": "remove_divisible",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Remove the values that are multiples of three.",
+      "probes": [
+        [
+          [
+            3,
+            4,
+            9,
+            10
+          ],
+          [
+            4,
+            10
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        [
+          [
+            6,
+            12
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Relative-clause form of the divisibility filter; the complement survives in order."
+    },
+    {
+      "id": "comparison-014",
+      "category": "comparison",
+      "split": "heldout",
+      "family": "sort_strings_alpha",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Sort the strings in alphabetical order.",
+      "probes": [
+        [
+          [
+            "pear",
+            "apple",
+            "fig"
+          ],
+          [
+            "apple",
+            "fig",
+            "pear"
+          ]
+        ],
+        [
+          [
+            "b",
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        [
+          [
+            "z",
+            "z",
+            "a"
+          ],
+          [
+            "a",
+            "z",
+            "z"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Alphabetical sort over strings; duplicates are preserved."
+    },
+    {
+      "id": "comparison-015",
+      "category": "comparison",
+      "split": "heldout",
+      "family": "negate_superlative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Negate the largest number.",
+      "probes": [
+        [
+          [
+            3,
+            9,
+            4
+          ],
+          -9
+        ],
+        [
+          [
+            -5,
+            -2
+          ],
+          2
+        ],
+        [
+          [
+            7
+          ],
+          -7
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Sign flip applied to a superlative; a negative maximum becomes positive."
+    }
+  ]
+}

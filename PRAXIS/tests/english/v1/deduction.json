@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "category": "deduction",
+  "prompts": [
+    {
+      "id": "deduction-001",
+      "category": "deduction",
+      "split": "dev",
+      "family": "three_link_chain",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every spark is an ember. Every ember is a cinder. Every cinder is a remnant. Sera is a spark. Is Sera a remnant?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Three-link class inclusion; membership propagates across two unseen intermediate classes."
+    },
+    {
+      "id": "deduction-002",
+      "category": "deduction",
+      "split": "dev",
+      "family": "three_link_chain",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every pebble is a stone. Every stone is a rock. Every rock is a mineral. Toma is a pebble. Is Toma a mineral?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same three-link chain over fresh material classes; the top class is not the immediate superclass."
+    },
+    {
+      "id": "deduction-003",
+      "category": "deduction",
+      "split": "dev",
+      "family": "shared_superclass_contrapositive",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every pear is a fruit. Every plum is a fruit. Vito is not a fruit. Is Vito a pear?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Two classes share a superclass; non-membership in the superclass rules out either subclass, and the plum premise is a distractor."
+    },
+    {
+      "id": "deduction-004",
+      "category": "deduction",
+      "split": "dev",
+      "family": "shared_superclass_contrapositive",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every dagger is a blade. Every axe is a blade. Rook is not a blade. Is Rook a dagger?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same shared-superclass contrapositive with fresh classes; the axe premise never touches the queried entity."
+    },
+    {
+      "id": "deduction-005",
+      "category": "deduction",
+      "split": "dev",
+      "family": "direct_exclusion",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "No planet is a star. Vela is a planet. Is Vela a star?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "A single exclusion premise plus a positive membership: the excluded class is refuted directly."
+    },
+    {
+      "id": "deduction-006",
+      "category": "deduction",
+      "split": "dev",
+      "family": "direct_exclusion",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "No fern is a tree. Orla is a fern. Is Orla a tree?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same direct exclusion with fresh class words; no chain step is required."
+    },
+    {
+      "id": "deduction-007",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "equivalence_class",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "All lanterns are lamps. All lamps are lanterns. Fen is not a lamp. Is Fen a lantern?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Two inclusions form an equivalence class; a negated member of one side is a negated member of the other."
+    },
+    {
+      "id": "deduction-008",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "equivalence_class",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every compass is a pointer. Every pointer is a compass. Mara is a compass. Is Mara a pointer?",
+      "probes": [
+        [
+          null,
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same equivalence pair with a positive membership: the other direction of the equivalence carries the answer."
+    },
+    {
+      "id": "deduction-009",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "two_link_contrapositive",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every canoe is a boat. Every boat is a vessel. Rilla is not a vessel. Is Rilla a canoe?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Contrapositive applied twice: not a vessel implies not a boat, which implies not a canoe."
+    },
+    {
+      "id": "deduction-010",
+      "category": "deduction",
+      "split": "heldout",
+      "family": "two_link_contrapositive",
+      "tags": [
+        "novel-template",
+        "derivation"
+      ],
+      "text": "Every mosaic is a picture. Every picture is an artwork. Dax is not an artwork. Is Dax a mosaic?",
+      "probes": [
+        [
+          null,
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same two-step contrapositive over fresh classes; the query class is the bottom of the chain."
+    }
+  ]
+}

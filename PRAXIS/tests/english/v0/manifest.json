@@ -1,0 +1,71 @@
+{
+  "version": "v0",
+  "created": "2026-12-04",
+  "count": 160,
+  "categories": {
+    "instruction": 20,
+    "composition": 25,
+    "quantity": 15,
+    "comparison": 15,
+    "anaphora": 15,
+    "word_problem": 20,
+    "conditional": 10,
+    "deduction": 10,
+    "ambiguity": 15,
+    "out_of_envelope": 15
+  },
+  "splits": {
+    "instruction": {
+      "dev": 12,
+      "heldout": 8
+    },
+    "composition": {
+      "dev": 15,
+      "heldout": 10
+    },
+    "quantity": {
+      "dev": 9,
+      "heldout": 6
+    },
+    "comparison": {
+      "dev": 9,
+      "heldout": 6
+    },
+    "anaphora": {
+      "dev": 9,
+      "heldout": 6
+    },
+    "word_problem": {
+      "dev": 12,
+      "heldout": 8
+    },
+    "conditional": {
+      "dev": 6,
+      "heldout": 4
+    },
+    "deduction": {
+      "dev": 6,
+      "heldout": 4
+    },
+    "ambiguity": {
+      "dev": 9,
+      "heldout": 6
+    },
+    "out_of_envelope": {
+      "dev": 9,
+      "heldout": 6
+    }
+  },
+  "files": {
+    "ambiguity.json": "sha256:37037224929250769ad2de80eb46ac22ccb1ef6d15a805d70de970fd5806c099",
+    "anaphora.json": "sha256:4bbbe8b2aecd56efc550875cac41518823cdfdfe8df33abe9fe80486f629fcd7",
+    "comparison.json": "sha256:5a5bf4fa86d4e5d4574a1ad67645b8153095401cba7b011240ca6333c81a2748",
+    "composition.json": "sha256:c17388136e59831c2a7c283a5a733e21e437887afc3b4915703ac3301028bd9e",
+    "conditional.json": "sha256:508df5a1872f73cb9712e113429bf0ecbcbcff99d2da2a8986f5020d9eafc8a7",
+    "deduction.json": "sha256:c68548c42463d2ad2575a30f067ee2eb08c01bf427484e52a4fd0413f52935d5",
+    "instruction.json": "sha256:a0234683275fdf8d331f3f197d0860f42b0c51a0e5e55f6b5adbddcb56dc1273",
+    "out_of_envelope.json": "sha256:a11dc47e79a2a4214fb4754083b94112af1f9ad7457593b8f4a1d48db60062aa",
+    "quantity.json": "sha256:c1e71e9c32d68f0fa9d8cdeec82227e4528b4c8cc2b9528d8d5a3c5f497e1f28",
+    "word_problem.json": "sha256:85affcb8429628cef4a837328669eadc7f4deb7e706527c07475ba1e6ca14e52"
+  }
+}

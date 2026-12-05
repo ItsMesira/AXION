@@ -1,6 +1,6 @@
-# PRAXIS 2.1.0 — "Navigator"
+# PRAXIS 3.1.0 — "English"
 
-**A self-learning coding engine that runs on a laptop — no transformer, no pretraining, no cloud.**
+**A self-learning engine that reads a bounded fragment of English and answers from verified execution — no transformer, no pretraining, no cloud.**
 
 PRAXIS writes small typed programs from input/output examples, executes them to
 check correctness, and *learns from its own practice*: it mines reusable
@@ -13,7 +13,10 @@ transfer study), expands the natural-language front end to 85 verified
 phrases, and adds a self-contained evidence dashboard and reproducible demo
 artifact. V2.1 adds a calibrated transfer audit, a real-code repair benchmark
 and deterministic evaluation tooling; both headline results are negative and
-are reported as such.
+are reported as such. V3.1 adds the English wave: a compositional parser from
+English to typed executable terms, a sealed comprehension instrument, a
+calibrated honesty policy, discourse, closed-world reasoning, and verified
+vocabulary learning. The measured claim is on the language card.
 
 > This is not a foundation model and does not pretend to be one. It is a
 > different bet: for domains with a verifiable outcome (code), learning should
@@ -67,6 +70,36 @@ python scripts/demo_artifact.py --out runs/demo_artifact
 tests 14 -> 14 passing=14 fixes=10 rounds=10 elapsed=4.54s
 ```
 
+## English understanding (3.1.0)
+
+PRAXIS reads a declared fragment of English (`docs/LANGUAGE.md` v1.0) into
+typed terms and answers by executing them. The fragment covers instructions,
+questions, multi-sentence tasks, rules, arithmetic word problems with given
+quantities, and unary finite-domain deduction; every answer is executed, a
+wrong value is never guessed (ambiguity asks one question, out-of-fragment
+requests are refused with a named boundary), and reasoning answers carry a
+derivation.
+
+The official claim is generated from a **sealed** 160-prompt instrument,
+ECT v1 (10 categories, 96 dev / 64 heldout), and checked by `release-check`:
+
+- **150/160 verified answers (0.938)**; heldout **58/64 (0.906)**
+- **0 wrong answers** on 130 produced answers (false-answer rate 0.000)
+- ambiguity 11/15 clarified, out-of-envelope 9/15 refused
+- per category: instruction, composition, quantity, comparison, anaphora,
+  word problems, conditionals and deduction are all 20/20, 25/25, 15/15,
+  15/15, 15/15, 20/20, 10/10, 10/10
+
+Instrument and builder share an author, so the number is an **upper bound**,
+not blind generalization; the card says so. The full card, Wilson interval and
+per-category tables are in [docs/LANGUAGE_CARD.md](docs/LANGUAGE_CARD.md).
+
+```bash
+python -m praxis.cli language parse "keep the numbers that are odd"
+python -m praxis.cli language coverage
+python -m praxis.cli language card --check
+```
+
 ## PRAXIS Studio (TUI)
 
 ~~~bash
@@ -77,7 +110,8 @@ A terminal cockpit with four tabs — **TRAIN** (configure the loop and watch
 live telemetry: rounds, practice solve rate, held-out eval, library and memory
 growth, sparkline, round table, log), **USE** (ask in English, solve curated
 tasks, repair buggy files, benchmark — with highlighted Python and pytest
-verdicts — 85 verified English phrases plus locally taught paraphrases),
+verdicts — the 3.1.0 English fragment plus the legacy 85-phrase front end
+and locally taught paraphrases),
 **LIBRARY** (the learned Python vocabulary), and **HELP**.
 
 ![TRAIN](docs/figures/tui_train.png)
@@ -117,6 +151,7 @@ python -m praxis.cli tui
 python -m praxis.cli demo
 python scripts/self_learn_demo.py   # fresh vs practised learner on held-out tasks
 python -m praxis.cli ask "sum of squares"
+python -m praxis.cli language parse "keep the numbers that are odd"
 python -m praxis.cli build
 python -m praxis.cli fix --file buggy.py --tests test_buggy.py
 python -m praxis.cli repo experiments/fixtures/mini_ledger
@@ -234,22 +269,32 @@ Domain-specific small typed functions; synthetic compositional distribution;
 the learned library does not transfer to disjoint families (measured null, see
 FINDINGS_V3); repository repair is unary-function only and needs literal `==`
 assertions and at least 4 examples; the repair benchmark repo is synthetic
-(see docs/REPO.md); natural language is limited to the 85 built-in phrases
-plus locally taught paraphrases and demonstration-synthesized programs
-(there is no general parser); search is
-budget-bounded; depth-4 is 0.84 on this split, not
-solved in general; the transformer foil is small and same-data; five seeds is a
-small sample, so the confidence intervals are wide.
+(see docs/REPO.md).
+
+**English is a declared fragment, not open-domain understanding.** 3.1.0 reads
+`docs/LANGUAGE.md` v1.0 and was measured on the sealed ECT v1: **150/160
+verified answers, zero wrong answers on 130 produced answers, heldout 58/64**.
+The instrument and the builder share an author, so this is an upper bound, not
+blind generalization; ambiguity is 11/15 clarified and out-of-envelope 9/15
+refused. There is no world knowledge, no translation, no free prose, and no
+model in the runtime path. Learned vocabulary is a verified word substitution,
+not inferred word meaning. The legacy 85-phrase front end still exists behind
+`praxis ask`; see [docs/LANGUAGE_CARD.md](docs/LANGUAGE_CARD.md) and
+[docs/LANGUAGE.md](docs/LANGUAGE.md).
+
+Search is budget-bounded; depth-4 is 0.84 on this split, not solved in general;
+the transformer foil is small and same-data; five seeds is a small sample, so
+the confidence intervals are wide.
 
 ## License / status
 
-Research prototype, not a product. Version 2.1.0 ("Navigator"), released 2026-12-03.
+Research prototype, not a product. Version 3.1.0 ("English"), 2026-12-04.
 
 ---
 
 ## Project progress
 
-`[████████████████████]` **10 / 10 · 100%** — PRAXIS 2.1.0 "Navigator" shipped
+`[████████████████████]` **11 / 11 · 100%** — PRAXIS 3.1.0 "English" shipped
 
 | milestone | version | status |
 |---|---|---|
@@ -263,6 +308,7 @@ Research prototype, not a product. Version 2.1.0 ("Navigator"), released 2026-12
 | public evidence dashboard + reproducible demo artifact | v2.0.0 | ✅ done |
 | packaging, docs polish, contribution guide, release process | v2.0.0 | ✅ done |
 | AXION Praxis 2.0 "Phoenix" | v2.0.0 | ✅ done (2.0.1 correction) |
+| English understanding: compositional parser, sealed ECT v1, language card | v3.1.0 | ✅ done (150/160 sealed; 0 wrong answers) |
 
 v2.1.0 adds the calibrated transfer audit, real-code repair benchmark and
 deterministic evaluation tooling on top of the same milestone set.
@@ -275,3 +321,4 @@ deterministic evaluation tooling on top of the same milestone set.
 - [ ] type-schematic abstractions — deferred: element vocabularies are disjoint and the pool has only 2 attainable tasks
 - [x] real-repository repair benchmark — mutation harness on real stdlib functions (0/6); synthetic control 10/10
 - [x] evaluation rigor — explicit eval pools, deterministic candidate budgets, chain_only ablation, pre-registration
+- [x] English understanding — compositional parser, sealed ECT v1 (150/160, 0 wrong answers), language card, v3.1.0

@@ -1,0 +1,875 @@
+{
+  "version": 1,
+  "category": "composition",
+  "prompts": [
+    {
+      "id": "composition-001",
+      "category": "composition",
+      "split": "dev",
+      "family": "sum_squares_relative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Add up the squares of the numbers that are even.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          20
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          4
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "relative clause inside a nested 'of' pipeline: filter, square, sum"
+    },
+    {
+      "id": "composition-002",
+      "category": "composition",
+      "split": "dev",
+      "family": "sum_squares_relative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Add up the squares of the numbers that are odd.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          10
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same nesting with the odd predicate"
+    },
+    {
+      "id": "composition-003",
+      "category": "composition",
+      "split": "dev",
+      "family": "sum_squares_relative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Add up the squares of the numbers that are negative.",
+      "probes": [
+        [
+          [
+            -1,
+            2,
+            -3
+          ],
+          10
+        ],
+        [
+          [
+            3
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same nesting; squares of negatives are positive"
+    },
+    {
+      "id": "composition-004",
+      "category": "composition",
+      "split": "dev",
+      "family": "sum_squares_relative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Add up the squares of the numbers that are greater than two.",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            4
+          ],
+          25
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same nesting with a comparative predicate"
+    },
+    {
+      "id": "composition-005",
+      "category": "composition",
+      "split": "dev",
+      "family": "sum_squares_relative",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Add up the squares of the numbers that are multiples of three.",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            6
+          ],
+          45
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same nesting with the 'multiple of' predicate"
+    },
+    {
+      "id": "composition-006",
+      "category": "composition",
+      "split": "dev",
+      "family": "filter_coordinate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the numbers that are greater than two and double them.",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            6,
+            10
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            4
+          ],
+          [
+            8
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "two coordinated clauses: filter then map, pronoun 'them'"
+    },
+    {
+      "id": "composition-007",
+      "category": "composition",
+      "split": "dev",
+      "family": "filter_coordinate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the words that are longer than three letters and sort them.",
+      "probes": [
+        [
+          [
+            "pear",
+            "fig",
+            "plum"
+          ],
+          [
+            "pear",
+            "plum"
+          ]
+        ],
+        [
+          [
+            "cat",
+            "doggy"
+          ],
+          [
+            "doggy"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "filter then sort over words, coordinated with 'and'"
+    },
+    {
+      "id": "composition-008",
+      "category": "composition",
+      "split": "dev",
+      "family": "filter_coordinate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the numbers that are odd and sort them.",
+      "probes": [
+        [
+          [
+            3,
+            2,
+            5,
+            1
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        [
+          [
+            9,
+            7
+          ],
+          [
+            7,
+            9
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "filter odd then ascending sort, two clauses"
+    },
+    {
+      "id": "composition-009",
+      "category": "composition",
+      "split": "dev",
+      "family": "filter_coordinate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the numbers that are negative and reverse them.",
+      "probes": [
+        [
+          [
+            -1,
+            2,
+            -3
+          ],
+          [
+            -3,
+            -1
+          ]
+        ],
+        [
+          [
+            5,
+            -2
+          ],
+          [
+            -2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "filter negatives then reverse, order after filtering preserved"
+    },
+    {
+      "id": "composition-010",
+      "category": "composition",
+      "split": "dev",
+      "family": "filter_coordinate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Keep the words that are palindromes and reverse them.",
+      "probes": [
+        [
+          [
+            "abba",
+            "xy",
+            "yy"
+          ],
+          [
+            "yy",
+            "abba"
+          ]
+        ],
+        [
+          [
+            "xy",
+            "zz"
+          ],
+          [
+            "zz"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "filter word palindromes then reverse the kept list"
+    },
+    {
+      "id": "composition-011",
+      "category": "composition",
+      "split": "dev",
+      "family": "reverse_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Reverse the list after sorting it.",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            2,
+            9
+          ],
+          [
+            9,
+            5,
+            2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'after' sequencing: sort first, then reverse the sorted result"
+    },
+    {
+      "id": "composition-012",
+      "category": "composition",
+      "split": "dev",
+      "family": "reverse_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Reverse the list after dropping the first two numbers.",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2,
+            5
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        [
+          [
+            8,
+            7,
+            6
+          ],
+          [
+            6
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'after' sequencing with a drop clause"
+    },
+    {
+      "id": "composition-013",
+      "category": "composition",
+      "split": "dev",
+      "family": "reverse_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Reverse the list after doubling each number.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            6,
+            4,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            0
+          ],
+          [
+            0,
+            10
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'after' sequencing with a map clause"
+    },
+    {
+      "id": "composition-014",
+      "category": "composition",
+      "split": "dev",
+      "family": "reverse_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Reverse the list after keeping the positive numbers.",
+      "probes": [
+        [
+          [
+            -1,
+            4,
+            -2,
+            7
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        [
+          [
+            -3,
+            -5
+          ],
+          []
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'after' sequencing with a filter clause; empty result case"
+    },
+    {
+      "id": "composition-015",
+      "category": "composition",
+      "split": "dev",
+      "family": "reverse_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Reverse the list after squaring the numbers.",
+      "probes": [
+        [
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            9,
+            4
+          ]
+        ],
+        [
+          [
+            -1,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'after' sequencing with a square map clause"
+    },
+    {
+      "id": "composition-016",
+      "category": "composition",
+      "split": "heldout",
+      "family": "slice_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Take the first two numbers after sorting them.",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            4,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            9,
+            5
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sort then prefix slice; 'after' orders the clauses"
+    },
+    {
+      "id": "composition-017",
+      "category": "composition",
+      "split": "heldout",
+      "family": "slice_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Take the last two numbers after sorting them.",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            4,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            9,
+            5
+          ],
+          [
+            5,
+            9
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sort then suffix slice"
+    },
+    {
+      "id": "composition-018",
+      "category": "composition",
+      "split": "heldout",
+      "family": "slice_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Take the first two words after sorting them.",
+      "probes": [
+        [
+          [
+            "pear",
+            "fig",
+            "plum",
+            "apple"
+          ],
+          [
+            "apple",
+            "fig"
+          ]
+        ],
+        [
+          [
+            "cat",
+            "dog",
+            "eel",
+            "fox"
+          ],
+          [
+            "cat",
+            "dog"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sort words then prefix slice of two"
+    },
+    {
+      "id": "composition-019",
+      "category": "composition",
+      "split": "heldout",
+      "family": "slice_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Take the last two numbers after doubling them.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        [
+          [
+            5,
+            0
+          ],
+          [
+            10,
+            0
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "map then suffix slice"
+    },
+    {
+      "id": "composition-020",
+      "category": "composition",
+      "split": "heldout",
+      "family": "slice_after_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Take the first two numbers after dropping the negatives.",
+      "probes": [
+        [
+          [
+            -1,
+            4,
+            2,
+            -3
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        [
+          [
+            -5,
+            6,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "filter out negatives then prefix slice"
+    },
+    {
+      "id": "composition-021",
+      "category": "composition",
+      "split": "heldout",
+      "family": "aggregate_then_map",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Add up the numbers, then double the total.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          12
+        ],
+        [
+          [
+            -1,
+            5
+          ],
+          8
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "aggregate first, then map the scalar result via 'the total'"
+    },
+    {
+      "id": "composition-022",
+      "category": "composition",
+      "split": "heldout",
+      "family": "aggregate_then_map",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Add up the numbers, then triple the total.",
+      "probes": [
+        [
+          [
+            2,
+            3
+          ],
+          15
+        ],
+        [
+          [
+            0,
+            -2
+          ],
+          -6
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sum then triple, negative total probe"
+    },
+    {
+      "id": "composition-023",
+      "category": "composition",
+      "split": "heldout",
+      "family": "aggregate_then_map",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Add up the numbers, then square the total.",
+      "probes": [
+        [
+          [
+            2,
+            3
+          ],
+          25
+        ],
+        [
+          [
+            -1,
+            2
+          ],
+          1
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sum then square; negative total squared is positive"
+    },
+    {
+      "id": "composition-024",
+      "category": "composition",
+      "split": "heldout",
+      "family": "aggregate_then_map",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Count the numbers, then double the count.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          6
+        ],
+        [
+          [],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "count aggregate then double; empty input counts as zero"
+    },
+    {
+      "id": "composition-025",
+      "category": "composition",
+      "split": "heldout",
+      "family": "aggregate_then_map",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Add up the numbers, then negate the total.",
+      "probes": [
+        [
+          [
+            2,
+            5
+          ],
+          -7
+        ],
+        [
+          [
+            -3,
+            1
+          ],
+          2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sum then negate, sign flips both ways"
+    }
+  ]
+}

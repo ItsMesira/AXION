@@ -1,0 +1,669 @@
+{
+  "version": 1,
+  "description": "E1 golden parse set: authored sentences outside ECT, probes are behaviour.",
+  "cases": [
+    {
+      "text": "triple the numbers",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            -1
+          ],
+          [
+            3,
+            6,
+            -3
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "increment every number",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "decrement every element",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "lowercase the text",
+      "probes": [
+        [
+          "ABC",
+          "abc"
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "reverse the text",
+      "probes": [
+        [
+          "abc",
+          "cba"
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "sort the items",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "keep the positives",
+      "probes": [
+        [
+          [
+            -1,
+            2,
+            0,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "remove the zeros",
+      "probes": [
+        [
+          [
+            0,
+            2,
+            0,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "add up the squares of the numbers greater than one",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          13
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "keep the even numbers and double them",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "sort the numbers then reverse the list",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "take the first two numbers after doubling them",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "add up the numbers then negate the total",
+      "probes": [
+        [
+          [
+            2,
+            5
+          ],
+          -7
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "keep the words longer than two letters and sort them",
+      "probes": [
+        [
+          [
+            "ab",
+            "cde",
+            "f"
+          ],
+          [
+            "cde"
+          ]
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "square every number after keeping the positives",
+      "probes": [
+        [
+          [
+            -2,
+            3
+          ],
+          [
+            9
+          ]
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "how many numbers are odd",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          2
+        ]
+      ],
+      "kind": "quantity"
+    },
+    {
+      "text": "are exactly two of the numbers positive",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            -3
+          ],
+          true
+        ],
+        [
+          [
+            1,
+            -2,
+            -3
+          ],
+          false
+        ]
+      ],
+      "kind": "quantity"
+    },
+    {
+      "text": "is none of the numbers negative",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          true
+        ],
+        [
+          [
+            -1,
+            2
+          ],
+          false
+        ]
+      ],
+      "kind": "quantity"
+    },
+    {
+      "text": "are all of the numbers nonzero",
+      "probes": [
+        [
+          [
+            1,
+            2
+          ],
+          true
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          false
+        ]
+      ],
+      "kind": "quantity"
+    },
+    {
+      "text": "are at least three of the numbers odd",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            5,
+            2
+          ],
+          true
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          false
+        ]
+      ],
+      "kind": "quantity"
+    },
+    {
+      "text": "keep the numbers less than five",
+      "probes": [
+        [
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "return twice the largest number",
+      "probes": [
+        [
+          [
+            3,
+            7
+          ],
+          14
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "return half of the smallest number",
+      "probes": [
+        [
+          [
+            4,
+            9
+          ],
+          2
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "return the third smallest number",
+      "probes": [
+        [
+          [
+            5,
+            1,
+            4,
+            2,
+            8
+          ],
+          4
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "sort the numbers in ascending order",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "arrange the numbers from largest to smallest",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "keep the numbers within three of the largest",
+      "probes": [
+        [
+          [
+            1,
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "if a number is positive, negate it; otherwise square it",
+      "probes": [
+        [
+          [
+            2,
+            -3
+          ],
+          [
+            -2,
+            9
+          ]
+        ]
+      ],
+      "kind": "conditional"
+    },
+    {
+      "text": "if a word is a palindrome, lowercase it; otherwise uppercase it",
+      "probes": [
+        [
+          [
+            "abba",
+            "cat"
+          ],
+          [
+            "abba",
+            "CAT"
+          ]
+        ]
+      ],
+      "kind": "conditional"
+    },
+    {
+      "text": "if a number is less than three, add three to it; otherwise subtract three from it",
+      "probes": [
+        [
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      ],
+      "kind": "conditional"
+    },
+    {
+      "text": "reverse the list after keeping the odd numbers",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "add up the numbers then double the total",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          12
+        ]
+      ],
+      "kind": "composition"
+    },
+    {
+      "text": "keep the numbers that are greater than two",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "remove the negative numbers",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "count the words",
+      "probes": [
+        [
+          [
+            "a",
+            "bb"
+          ],
+          2
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "uppercase every word",
+      "probes": [
+        [
+          [
+            "ab",
+            "cd"
+          ],
+          [
+            "AB",
+            "CD"
+          ]
+        ]
+      ],
+      "kind": "instruction"
+    },
+    {
+      "text": "keep the numbers greater than twice the smallest number",
+      "probes": [
+        [
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "keep the numbers less than half of the largest number",
+      "probes": [
+        [
+          [
+            1,
+            5,
+            9
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "keep the numbers at least three",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "kind": "comparison"
+    },
+    {
+      "text": "return the fourth smallest number",
+      "probes": [
+        [
+          [
+            5,
+            1,
+            4,
+            2,
+            8
+          ],
+          5
+        ]
+      ],
+      "kind": "comparison"
+    }
+  ]
+}

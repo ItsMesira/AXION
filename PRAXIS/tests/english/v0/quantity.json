@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "category": "quantity",
+  "prompts": [
+    {
+      "id": "quantity-001",
+      "category": "quantity",
+      "split": "dev",
+      "family": "count_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the numbers are odd?",
+      "probes": [
+        [
+          [
+            2,
+            3,
+            5,
+            8
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            4,
+            6
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "How-many count over a predicate; counts odds, including zero matches."
+    },
+    {
+      "id": "quantity-002",
+      "category": "quantity",
+      "split": "dev",
+      "family": "count_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the words are palindromes?",
+      "probes": [
+        [
+          [
+            "abba",
+            "cat",
+            "xy",
+            "yy"
+          ],
+          2
+        ],
+        [
+          [
+            "fig",
+            "plum"
+          ],
+          0
+        ],
+        [
+          [
+            "a",
+            "bb",
+            "cd"
+          ],
+          2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Same count template over strings, using the palindrome predicate."
+    },
+    {
+      "id": "quantity-003",
+      "category": "quantity",
+      "split": "dev",
+      "family": "exactly_n_predicate",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are exactly two of the numbers negative?",
+      "probes": [
+        [
+          [
+            -1,
+            -2,
+            3
+          ],
+          true
+        ],
+        [
+          [
+            -1,
+            2,
+            3
+          ],
+          false
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Exact-count quantifier as a polar question; probes test below, at, and above two."
+    },
+    {
+      "id": "quantity-004",
+      "category": "quantity",
+      "split": "dev",
+      "family": "exactly_n_predicate",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are exactly three of the words palindromes?",
+      "probes": [
+        [
+          [
+            "abba",
+            "xyx",
+            "yy",
+            "cat"
+          ],
+          true
+        ],
+        [
+          [
+            "abba",
+            "yy",
+            "cat",
+            "dog"
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Exact-count over string predicates; distinguishes exactly three from two."
+    },
+    {
+      "id": "quantity-005",
+      "category": "quantity",
+      "split": "dev",
+      "family": "at_least_n_predicate",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are at least two of the numbers even?",
+      "probes": [
+        [
+          [
+            2,
+            4,
+            5
+          ],
+          true
+        ],
+        [
+          [
+            1,
+            3,
+            5
+          ],
+          false
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Lower-bound quantifier; probes sit above, below, and exactly on the bound."
+    },
+    {
+      "id": "quantity-006",
+      "category": "quantity",
+      "split": "dev",
+      "family": "at_least_n_predicate",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are at least three of the numbers positive?",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            -4
+          ],
+          true
+        ],
+        [
+          [
+            1,
+            2,
+            -3,
+            -4
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Lower-bound count with a different bound and predicate."
+    },
+    {
+      "id": "quantity-007",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_not_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the numbers are not even?",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            3,
+            5
+          ],
+          3
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Negated predicate inside a count; must complement the even filter."
+    },
+    {
+      "id": "quantity-008",
+      "category": "quantity",
+      "split": "dev",
+      "family": "how_many_not_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "How many of the words are not palindromes?",
+      "probes": [
+        [
+          [
+            "abba",
+            "cat",
+            "yy"
+          ],
+          1
+        ],
+        [
+          [
+            "abba",
+            "yy"
+          ],
+          0
+        ],
+        [
+          [
+            "cat",
+            "dog",
+            "fig"
+          ],
+          3
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Negated string predicate inside a count; separates it from palindrome counting."
+    },
+    {
+      "id": "quantity-009",
+      "category": "quantity",
+      "split": "dev",
+      "family": "none_predicate",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Is none of the numbers zero?",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          true
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          false
+        ],
+        [
+          [
+            -1,
+            5
+          ],
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "None quantifier as a polar question; false as soon as one zero appears."
+    },
+    {
+      "id": "quantity-010",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "at_most_n_predicate",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are at most two of the numbers negative?",
+      "probes": [
+        [
+          [
+            -1,
+            -2,
+            3
+          ],
+          true
+        ],
+        [
+          [
+            -1,
+            -2,
+            -3
+          ],
+          false
+        ],
+        [
+          [
+            0,
+            5
+          ],
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Upper-bound quantifier; probes sit on the bound and one above it."
+    },
+    {
+      "id": "quantity-011",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "at_most_n_predicate",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Are at most three of the numbers positive?",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            -4
+          ],
+          true
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Upper-bound count with a different bound and predicate."
+    },
+    {
+      "id": "quantity-012",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "any_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Is any of the numbers odd?",
+      "probes": [
+        [
+          [
+            2,
+            4,
+            6
+          ],
+          false
+        ],
+        [
+          [
+            2,
+            3,
+            6
+          ],
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Existential quantifier; a false probe and a true probe."
+    },
+    {
+      "id": "quantity-013",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "any_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Is any of the words a palindrome?",
+      "probes": [
+        [
+          [
+            "cat",
+            "fig"
+          ],
+          false
+        ],
+        [
+          [
+            "cat",
+            "abba"
+          ],
+          true
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Existential quantifier over a string predicate."
+    },
+    {
+      "id": "quantity-014",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "all_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Are all of the numbers even?",
+      "probes": [
+        [
+          [
+            2,
+            4,
+            6
+          ],
+          true
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Universal quantifier; a single odd witness makes it false."
+    },
+    {
+      "id": "quantity-015",
+      "category": "quantity",
+      "split": "heldout",
+      "family": "all_predicate",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Are all of the words palindromes?",
+      "probes": [
+        [
+          [
+            "abba",
+            "yy"
+          ],
+          true
+        ],
+        [
+          [
+            "abba",
+            "cat"
+          ],
+          false
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Universal quantifier over string palindromes."
+    }
+  ]
+}

@@ -1,0 +1,673 @@
+{
+  "version": 1,
+  "category": "instruction",
+  "prompts": [
+    {
+      "id": "instruction-001",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_each_value",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Double each of the numbers.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        [
+          [
+            -2,
+            0,
+            5
+          ],
+          [
+            -4,
+            0,
+            10
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "map over a list with 'each of the', not the advertised 'double the numbers'"
+    },
+    {
+      "id": "instruction-002",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_each_value",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Square each of the values.",
+      "probes": [
+        [
+          [
+            2,
+            3,
+            -1
+          ],
+          [
+            4,
+            9,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            16
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "square map with the noun 'values' instead of 'numbers'"
+    },
+    {
+      "id": "instruction-003",
+      "category": "instruction",
+      "split": "dev",
+      "family": "keep_relative_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Keep the numbers that are odd.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            5,
+            7,
+            8
+          ],
+          [
+            5,
+            7
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "filter expressed with a relative clause instead of an adjective"
+    },
+    {
+      "id": "instruction-004",
+      "category": "instruction",
+      "split": "dev",
+      "family": "keep_relative_clause",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "Keep the words that are longer than three letters.",
+      "probes": [
+        [
+          [
+            "pear",
+            "fig",
+            "plum"
+          ],
+          [
+            "pear",
+            "plum"
+          ]
+        ],
+        [
+          [
+            "cat",
+            "doggy"
+          ],
+          [
+            "doggy"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "relative clause with a string-length predicate over words"
+    },
+    {
+      "id": "instruction-005",
+      "category": "instruction",
+      "split": "dev",
+      "family": "arrange_order",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Arrange the numbers from smallest to largest.",
+      "probes": [
+        [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            9,
+            -4,
+            0
+          ],
+          [
+            -4,
+            0,
+            9
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "ascending sort phrased as an arrangement, no 'sort' keyword"
+    },
+    {
+      "id": "instruction-006",
+      "category": "instruction",
+      "split": "dev",
+      "family": "arrange_order",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Arrange the words in alphabetical order.",
+      "probes": [
+        [
+          [
+            "pear",
+            "apple",
+            "fig"
+          ],
+          [
+            "apple",
+            "fig",
+            "pear"
+          ]
+        ],
+        [
+          [
+            "zoo",
+            "ant"
+          ],
+          [
+            "ant",
+            "zoo"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "lexicographic ascending sort of words by an indirect phrase"
+    },
+    {
+      "id": "instruction-007",
+      "category": "instruction",
+      "split": "dev",
+      "family": "slice_n",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Take the first two numbers.",
+      "probes": [
+        [
+          [
+            5,
+            4,
+            3,
+            2
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        [
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            8
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "prefix slice of length two in input order"
+    },
+    {
+      "id": "instruction-008",
+      "category": "instruction",
+      "split": "dev",
+      "family": "slice_n",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Drop the first three numbers.",
+      "probes": [
+        [
+          [
+            5,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            10,
+            20,
+            30,
+            40
+          ],
+          [
+            40
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "drop a fixed prefix; the remaining order is preserved"
+    },
+    {
+      "id": "instruction-009",
+      "category": "instruction",
+      "split": "dev",
+      "family": "sum_question",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "What do the numbers add up to?",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          6
+        ],
+        [
+          [
+            -4,
+            4,
+            10
+          ],
+          10
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "sum aggregate asked as a question with 'add up to'"
+    },
+    {
+      "id": "instruction-010",
+      "category": "instruction",
+      "split": "dev",
+      "family": "sum_question",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "What do the values add up to?",
+      "probes": [
+        [
+          [
+            7,
+            2
+          ],
+          9
+        ],
+        [
+          [
+            -1,
+            -2
+          ],
+          -3
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same aggregate with 'values' and negative numbers"
+    },
+    {
+      "id": "instruction-011",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_int_input",
+      "tags": [
+        "advertised"
+      ],
+      "text": "Double the number.",
+      "probes": [
+        [
+          7,
+          14
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -3,
+          -6
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "scalar Int input mapped by the advertised 'double the number'"
+    },
+    {
+      "id": "instruction-012",
+      "category": "instruction",
+      "split": "dev",
+      "family": "map_int_input",
+      "tags": [
+        "advertised"
+      ],
+      "text": "Square the number.",
+      "probes": [
+        [
+          5,
+          25
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -2,
+          4
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "scalar Int input mapped by the advertised 'square the number'"
+    },
+    {
+      "id": "instruction-013",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "count_how_many",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many of the numbers are negative?",
+      "probes": [
+        [
+          [
+            1,
+            -2,
+            -3
+          ],
+          2
+        ],
+        [
+          [
+            5,
+            0
+          ],
+          0
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "count of a filter expressed as 'how many of the'"
+    },
+    {
+      "id": "instruction-014",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "count_how_many",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "How many of the words are palindromes?",
+      "probes": [
+        [
+          [
+            "abba",
+            "xy",
+            "yy"
+          ],
+          2
+        ],
+        [
+          [
+            "no"
+          ],
+          0
+        ],
+        [
+          [
+            "level",
+            "noon"
+          ],
+          2
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "count of word palindromes; mixed positive and negative probes"
+    },
+    {
+      "id": "instruction-015",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "reverse_order",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Reverse the order of the numbers.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            9
+          ],
+          [
+            9,
+            5
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "reversal phrased as 'reverse the order of'"
+    },
+    {
+      "id": "instruction-016",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "reverse_order",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Reverse the order of the words.",
+      "probes": [
+        [
+          [
+            "red",
+            "blue"
+          ],
+          [
+            "blue",
+            "red"
+          ]
+        ],
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "b",
+            "a"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same reversal template over a word list"
+    },
+    {
+      "id": "instruction-017",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "string_reverse_phrase",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Read the text in reverse.",
+      "probes": [
+        [
+          "hello",
+          "olleh"
+        ],
+        [
+          "robot",
+          "tobor"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "string reversal by a natural synonym phrase, input is a string"
+    },
+    {
+      "id": "instruction-018",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "string_reverse_phrase",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Write the text in reverse.",
+      "probes": [
+        [
+          "lemon",
+          "nomel"
+        ],
+        [
+          "xy",
+          "yx"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same string reversal shape with a different verb"
+    },
+    {
+      "id": "instruction-019",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "string_case_phrase",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Put the text in uppercase.",
+      "probes": [
+        [
+          "Hello World",
+          "HELLO WORLD"
+        ],
+        [
+          "abc",
+          "ABC"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "uppercase map phrased with 'put ... in', keeps spaces"
+    },
+    {
+      "id": "instruction-020",
+      "category": "instruction",
+      "split": "heldout",
+      "family": "string_case_phrase",
+      "tags": [
+        "paraphrase"
+      ],
+      "text": "Put the text in lowercase.",
+      "probes": [
+        [
+          "MiXeD",
+          "mixed"
+        ],
+        [
+          "ABC",
+          "abc"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "lowercase map on mixed-case input"
+    }
+  ]
+}

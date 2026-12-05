@@ -1,0 +1,594 @@
+{
+  "version": 1,
+  "category": "anaphora",
+  "prompts": [
+    {
+      "id": "anaphora-001",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "reduce_after_map",
+      "tags": [
+        "multi-turn",
+        "paraphrase"
+      ],
+      "turns": [
+        "Double every element.",
+        "Then add them up."
+      ],
+      "probes": [
+        [
+          [
+            6,
+            3,
+            9
+          ],
+          36
+        ],
+        [
+          [
+            5,
+            -2
+          ],
+          6
+        ],
+        [
+          [
+            12,
+            0,
+            4
+          ],
+          32
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "two-turn map then aggregate; 'them' resolves to the doubled list"
+    },
+    {
+      "id": "anaphora-002",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "reduce_after_map",
+      "tags": [
+        "multi-turn",
+        "paraphrase"
+      ],
+      "turns": [
+        "Triple each value.",
+        "Then add them up."
+      ],
+      "probes": [
+        [
+          [
+            4,
+            7
+          ],
+          33
+        ],
+        [
+          [
+            2,
+            -5
+          ],
+          -9
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "same family with 'triple' and a different noun; sum over the tripled values"
+    },
+    {
+      "id": "anaphora-003",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "reduce_after_map",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Double each value.",
+        "Now increment them.",
+        "Then add them up."
+      ],
+      "probes": [
+        [
+          [
+            3,
+            -1
+          ],
+          6
+        ],
+        [
+          [
+            5,
+            2
+          ],
+          16
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "three turns: two maps then an aggregate over the final list"
+    },
+    {
+      "id": "anaphora-004",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "predicate_then_order",
+      "tags": [
+        "multi-turn",
+        "paraphrase"
+      ],
+      "turns": [
+        "Keep the negative numbers.",
+        "Now sort them in ascending order."
+      ],
+      "probes": [
+        [
+          [
+            5,
+            -3,
+            8,
+            -7,
+            0
+          ],
+          [
+            -7,
+            -3
+          ]
+        ],
+        [
+          [
+            2,
+            -1,
+            -4,
+            6
+          ],
+          [
+            -4,
+            -1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "filter then ascending order; 'them' is the kept negatives, not the input"
+    },
+    {
+      "id": "anaphora-005",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "predicate_then_order",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Drop the odd numbers.",
+        "Then sort them in descending order."
+      ],
+      "probes": [
+        [
+          [
+            12,
+            7,
+            3,
+            10,
+            5
+          ],
+          [
+            12,
+            10
+          ]
+        ],
+        [
+          [
+            8,
+            9,
+            2,
+            4
+          ],
+          [
+            8,
+            4,
+            2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "removal then descending order via 'arrange'; second probe reorders the kept evens"
+    },
+    {
+      "id": "anaphora-006",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "predicate_then_order",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Keep the positive values.",
+        "Now the odd ones.",
+        "Then sort them in ascending order."
+      ],
+      "probes": [
+        [
+          [
+            7,
+            -2,
+            9,
+            4,
+            -6,
+            3
+          ],
+          [
+            3,
+            7,
+            9
+          ]
+        ],
+        [
+          [
+            8,
+            -5,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "bare definite ellipsis 'the odd ones' filters the current positives, then a sort"
+    },
+    {
+      "id": "anaphora-007",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "remainder_after_removal",
+      "tags": [
+        "multi-turn",
+        "paraphrase"
+      ],
+      "turns": [
+        "Remove every negative value.",
+        "Triple the rest."
+      ],
+      "probes": [
+        [
+          [
+            5,
+            -2,
+            4,
+            -6
+          ],
+          [
+            15,
+            12
+          ]
+        ],
+        [
+          [
+            -3,
+            7,
+            0
+          ],
+          [
+            21,
+            0
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "definite ellipsis 'the rest' after removing negatives; zero is not negative and survives"
+    },
+    {
+      "id": "anaphora-008",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "remainder_after_removal",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Drop the zeros.",
+        "Increment the rest."
+      ],
+      "probes": [
+        [
+          [
+            4,
+            0,
+            -3,
+            0,
+            2
+          ],
+          [
+            5,
+            -2,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            -5
+          ],
+          [
+            -4
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "'the rest' after dropping zeros, then an element-wise increment"
+    },
+    {
+      "id": "anaphora-009",
+      "category": "anaphora",
+      "split": "dev",
+      "family": "remainder_after_removal",
+      "tags": [
+        "multi-turn",
+        "paraphrase"
+      ],
+      "turns": [
+        "Remove the even items.",
+        "Negate the rest."
+      ],
+      "probes": [
+        [
+          [
+            7,
+            4,
+            9,
+            2
+          ],
+          [
+            -7,
+            -9
+          ]
+        ],
+        [
+          [
+            3,
+            8
+          ],
+          [
+            -3
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "remove evens; 'the rest' are the surviving odds, then they are negated"
+    },
+    {
+      "id": "anaphora-010",
+      "category": "anaphora",
+      "split": "heldout",
+      "family": "restated_instruction",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Double every item.",
+        "No, multiply them by four instead."
+      ],
+      "probes": [
+        [
+          [
+            2,
+            5
+          ],
+          [
+            8,
+            20
+          ]
+        ],
+        [
+          [
+            3,
+            -1
+          ],
+          [
+            12,
+            -4
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "repair: 'No, ... instead' replaces the doubling and re-runs on the base input"
+    },
+    {
+      "id": "anaphora-011",
+      "category": "anaphora",
+      "split": "heldout",
+      "family": "restated_instruction",
+      "tags": [
+        "multi-turn",
+        "paraphrase"
+      ],
+      "turns": [
+        "Sort the numbers in ascending order.",
+        "On second thought, sort them in descending order."
+      ],
+      "probes": [
+        [
+          [
+            6,
+            2,
+            9
+          ],
+          [
+            9,
+            6,
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            8,
+            1,
+            5
+          ],
+          [
+            8,
+            5,
+            4,
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "repair: 'Actually' replaces the sort order on the same base list"
+    },
+    {
+      "id": "anaphora-012",
+      "category": "anaphora",
+      "split": "heldout",
+      "family": "restated_instruction",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Keep the even values.",
+        "No, the odd ones."
+      ],
+      "probes": [
+        [
+          [
+            4,
+            7,
+            2,
+            9
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        [
+          [
+            6,
+            3
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "repair: the bare description 'the odd ones' replaces the filter predicate"
+    },
+    {
+      "id": "anaphora-013",
+      "category": "anaphora",
+      "split": "heldout",
+      "family": "string_two_step",
+      "tags": [
+        "multi-turn",
+        "paraphrase"
+      ],
+      "turns": [
+        "Uppercase the text.",
+        "Now reverse the string."
+      ],
+      "probes": [
+        [
+          "abc",
+          "CBA"
+        ],
+        [
+          "Hello",
+          "OLLEH"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "text chain; the string that gets reversed is the uppercased result"
+    },
+    {
+      "id": "anaphora-014",
+      "category": "anaphora",
+      "split": "heldout",
+      "family": "string_two_step",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Reverse the string.",
+        "Then uppercase it."
+      ],
+      "probes": [
+        [
+          "cat",
+          "TAC"
+        ],
+        [
+          "Zoo",
+          "OOZ"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "post-modifier 'in reverse' then 'it' resolves to the reversed string"
+    },
+    {
+      "id": "anaphora-015",
+      "category": "anaphora",
+      "split": "heldout",
+      "family": "string_two_step",
+      "tags": [
+        "multi-turn",
+        "novel-template"
+      ],
+      "turns": [
+        "Make the text lowercase.",
+        "Then uppercase it.",
+        "Then reverse the string."
+      ],
+      "probes": [
+        [
+          "Tea",
+          "AET"
+        ],
+        [
+          "aBc",
+          "CBA"
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "three-turn text chain: lowercase, uppercase, then reverse; each 'it' is the previous result"
+    }
+  ]
+}

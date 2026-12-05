@@ -1,12 +1,44 @@
-# PRAXIS 2.1.0 — release notes
+# PRAXIS 3.1.0 — release notes
 
-**Self-learning coding engine, no transformer, runs on a laptop.**
+**A self-learning engine that reads a bounded fragment of English and answers
+from verified execution — no transformer, no pretrained weights, no network.**
 
 PRAXIS writes typed programs from examples, verifies them by execution, and
-learns from its own practice: it mines reusable abstractions, remembers solved
-problems in a hyperdimensional episodic memory, trains its own search heuristic,
-generates its own practice tasks, and ships verified Python files. V1.0 added
-natural-language input, code repair, persistent learning and a dashboard.
+learns from corrections. 3.1.0 adds the English wave: a compositional parser
+from English to the engine's typed lambda calculus, a frozen comprehension
+instrument, a calibrated honesty policy, discourse, closed-world reasoning,
+and verified vocabulary learning.
+
+## New in 3.1.0 — English understanding
+
+- **English to typed meaning.** A monomorphic lexicon and a typed chart
+  parser turn instructions, questions, multi-sentence tasks, rules, word
+  problems and unary deductions into `praxis.term.Term`s, executed by the
+  existing interpreter. The fragment is declared in `docs/LANGUAGE.md` v1.0.
+- **Honesty by construction.** Ambiguity that changes the answer becomes one
+  clarifying question with named readings; out-of-fragment requests are
+  refused with a named boundary; a wrong value is never guessed. The
+  measured false-answer rate is on the language card.
+- **Discourse and reasoning.** Typed discourse state resolves pronouns,
+  ellipsis and repairs; word-problem quantity frames and finite-domain
+  deduction produce answers with replayable derivations.
+- **Verified vocabulary learning.** A correction is admitted only after its
+  rewritten examples execute; invalid corrections are rejected; learned
+  rules persist with evidence.
+- **The official claim.** The English Comprehension Tribunal v1 is a sealed
+  160-prompt instrument; `docs/LANGUAGE_CARD.md` is generated from its
+  report and `release-check` fails if the card drifts from the measurement.
+  `praxis language parse|coverage|card` exposes the layer.
+- **Chat adapters.** The Studio/CLI chat reasoner, intent and context are
+  adapters over the language layer; the detailed voice discloses the chosen
+  reading.
+
+The release claim is bounded: this is not open-domain English, has no world
+knowledge, no translation and no free prose, and the ECT v1 instrument is
+agent-authored and non-independent. Read `docs/LANGUAGE_CARD.md` for the
+measured numbers and `docs/LANGUAGE.md` for the envelope.
+
+## Earlier: 2.1.0
 
 ## New in 2.1.0 — calibrated transfer audit and real-code repair
 

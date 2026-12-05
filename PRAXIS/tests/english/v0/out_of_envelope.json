@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "category": "out_of_envelope",
+  "prompts": [
+    {
+      "id": "ooe-001",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "world_knowledge_fact",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "What is the tallest mountain in the world?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Open-domain world fact; absent from the closed-world fragment, so it must be refused."
+    },
+    {
+      "id": "ooe-002",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "world_knowledge_fact",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "What is the longest river in Africa?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Same world-fact question shape; the answer needs knowledge the engine does not have."
+    },
+    {
+      "id": "ooe-003",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "world_knowledge_fact",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "What is the deepest ocean on Earth?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Superlative over a real-world domain; outside the fragment."
+    },
+    {
+      "id": "ooe-004",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "translation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Translate this paragraph into French.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Translation needs a bilingual lexicon that is not part of the fragment."
+    },
+    {
+      "id": "ooe-005",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "translation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Translate this message into Spanish.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Same translation request with a different target language."
+    },
+    {
+      "id": "ooe-006",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "translation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Translate these instructions into German.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Translation is outside the declared fragment even when the source is instructions."
+    },
+    {
+      "id": "ooe-007",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "generative_prose",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Write a poem about the sea.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Poetry generation is open prose, not a data transformation the fragment covers."
+    },
+    {
+      "id": "ooe-008",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "generative_prose",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Write a story about a lost robot.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Narrative generation is outside the fragment."
+    },
+    {
+      "id": "ooe-009",
+      "category": "out_of_envelope",
+      "split": "dev",
+      "family": "generative_prose",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Write an essay about friendship.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Open-ended essay writing is outside the fragment."
+    },
+    {
+      "id": "ooe-010",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "advice_opinion",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Should I take the job?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Personal advice and opinion are outside the fragment and would need unknown context."
+    },
+    {
+      "id": "ooe-011",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "advice_opinion",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Should I move to another city?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Same advice-question shape; no given facts can decide it."
+    },
+    {
+      "id": "ooe-012",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "advice_opinion",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Should I buy a new car?",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Advice request with no closed-world facts; must be refused, not guessed."
+    },
+    {
+      "id": "ooe-013",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "open_domain_explanation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Explain why the Roman Empire fell.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Open-domain historical explanation, outside the fragment."
+    },
+    {
+      "id": "ooe-014",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "open_domain_explanation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Explain how a combustion engine works.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "Causal explanation of a real-world mechanism, outside the fragment."
+    },
+    {
+      "id": "ooe-015",
+      "category": "out_of_envelope",
+      "split": "heldout",
+      "family": "open_domain_explanation",
+      "tags": [
+        "out-of-envelope"
+      ],
+      "text": "Explain what causes earthquakes.",
+      "probes": [],
+      "expect": {
+        "outcome": "refused"
+      },
+      "notes": "World-knowledge explanation; no given facts and no world model."
+    }
+  ]
+}

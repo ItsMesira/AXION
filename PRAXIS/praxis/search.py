@@ -24,6 +24,7 @@ from .dsl import (
     sig_of,
 )
 from .interp import LamVal, call_closure, safe_eval
+from . import prims as prims_mod
 from .prims import PRIMS, PrimSpec  # noqa: F401  (PRIMS used for lookups)
 from .term import App, Const, Lam, PrimRef, Term, Var, node_count, term_cost
 from .types import BOOL, DATA_TYPES, INT, STR, Type, is_data
@@ -189,8 +190,9 @@ def synthesize(
     add(problem.input_type, Var(0), 0, vals_in)
 
     # ---- leaves: constants
-    for ty, consts in ((INT, (-1, 0, 1, 2, 3)), (BOOL, (True, False)),
-                       (STR, ("", "a", "!", "z"))):
+    for ty, consts in ((INT, prims_mod.INT_CONSTANTS),
+                       (BOOL, prims_mod.BOOL_CONSTANTS),
+                       (STR, prims_mod.STR_CONSTANTS)):
         if ty not in useful:
             continue
         for c in consts:

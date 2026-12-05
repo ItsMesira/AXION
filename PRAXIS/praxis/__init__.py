@@ -13,4 +13,4 @@ from .term import (  # noqa: F401
 from .interp import run_program, EvalError  # noqa: F401
 from .prims import PRIMS  # noqa: F401
 
-__version__ = "2.1.0"
+__version__ = "3.1.0"

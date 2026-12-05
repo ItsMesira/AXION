@@ -1,0 +1,15 @@
+[project]
+name = "proxie"
+version = "0.1.0"
+description = "Documentation-grounded coding: cards, tasks, composition search and real-repo repair"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "matplotlib>=3.8", "textual>=0.80", "rich>=13.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "hypothesis>=6.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[project.scripts]
+proxie = "proxie.cli:main"

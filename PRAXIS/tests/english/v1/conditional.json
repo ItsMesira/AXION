@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "category": "conditional",
+  "prompts": [
+    {
+      "id": "conditional-001",
+      "category": "conditional",
+      "split": "dev",
+      "family": "parity_branch_map",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is odd, triple it; otherwise negate it.",
+      "probes": [
+        [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            -2,
+            9,
+            -4
+          ]
+        ],
+        [
+          [
+            5,
+            -2
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            21
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Two-branch map on parity; a negative even input flips sign in the otherwise branch."
+    },
+    {
+      "id": "conditional-002",
+      "category": "conditional",
+      "split": "dev",
+      "family": "parity_branch_map",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is even, square it; otherwise add three to it.",
+      "probes": [
+        [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            6,
+            16
+          ]
+        ],
+        [
+          [
+            -1,
+            5
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        [
+          [
+            -2,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Parity map with squaring and a constant shift; odd inputs take the otherwise branch."
+    },
+    {
+      "id": "conditional-003",
+      "category": "conditional",
+      "split": "dev",
+      "family": "divisible_branch",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is divisible by three, halve it; otherwise double it.",
+      "probes": [
+        [
+          [
+            9,
+            4,
+            6,
+            5
+          ],
+          [
+            4,
+            8,
+            3,
+            10
+          ]
+        ],
+        [
+          [
+            12,
+            7
+          ],
+          [
+            6,
+            14
+          ]
+        ],
+        [
+          [
+            3
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Divisibility guard with floor halving in the then-branch and doubling otherwise."
+    },
+    {
+      "id": "conditional-004",
+      "category": "conditional",
+      "split": "dev",
+      "family": "divisible_branch",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is divisible by four, add two to it; otherwise subtract two from it.",
+      "probes": [
+        [
+          [
+            4,
+            5,
+            8
+          ],
+          [
+            6,
+            3,
+            10
+          ]
+        ],
+        [
+          [
+            10,
+            12
+          ],
+          [
+            8,
+            14
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Divisibility guard with opposite shifts; zero is divisible by four, so it takes the then-branch."
+    },
+    {
+      "id": "conditional-005",
+      "category": "conditional",
+      "split": "dev",
+      "family": "string_predicate_case",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a word is empty, uppercase it; otherwise lowercase it.",
+      "probes": [
+        [
+          [
+            "",
+            "A",
+            "cat"
+          ],
+          [
+            "",
+            "a",
+            "cat"
+          ]
+        ],
+        [
+          [
+            "Hi",
+            ""
+          ],
+          [
+            "hi",
+            ""
+          ]
+        ],
+        [
+          [
+            "fig"
+          ],
+          [
+            "fig"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Conditional over an empty-string predicate with case maps in both branches."
+    },
+    {
+      "id": "conditional-006",
+      "category": "conditional",
+      "split": "dev",
+      "family": "string_predicate_case",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a word is longer than two letters, uppercase it; otherwise leave it alone.",
+      "probes": [
+        [
+          [
+            "cat",
+            "an",
+            "fig"
+          ],
+          [
+            "CAT",
+            "an",
+            "FIG"
+          ]
+        ],
+        [
+          [
+            "a",
+            "door"
+          ],
+          [
+            "a",
+            "DOOR"
+          ]
+        ],
+        [
+          [
+            "hi"
+          ],
+          [
+            "hi"
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "String-length conditional whose otherwise branch is the identity."
+    },
+    {
+      "id": "conditional-007",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "bound_shift",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is at least ten, subtract four from it; otherwise add four to it.",
+      "probes": [
+        [
+          [
+            7,
+            10,
+            15
+          ],
+          [
+            11,
+            6,
+            11
+          ]
+        ],
+        [
+          [
+            2,
+            9
+          ],
+          [
+            6,
+            13
+          ]
+        ],
+        [
+          [
+            10
+          ],
+          [
+            6
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Inclusive threshold conditional; the boundary value takes the then-branch."
+    },
+    {
+      "id": "conditional-008",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "bound_shift",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is at most three, add six to it; otherwise subtract six from it.",
+      "probes": [
+        [
+          [
+            1,
+            3,
+            8
+          ],
+          [
+            7,
+            9,
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            5
+          ],
+          [
+            -2,
+            -1
+          ]
+        ],
+        [
+          [
+            -2
+          ],
+          [
+            4
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Upper-bound threshold with reversed shifts; the boundary value takes the then-branch."
+    },
+    {
+      "id": "conditional-009",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "zero_replace_other",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a number is zero, replace it with seven; otherwise double it.",
+      "probes": [
+        [
+          [
+            0,
+            2,
+            -3
+          ],
+          [
+            7,
+            4,
+            -6
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            7
+          ]
+        ],
+        [
+          [
+            5,
+            0
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Replace-or-transform conditional keyed on zero; the otherwise branch doubles."
+    },
+    {
+      "id": "conditional-010",
+      "category": "conditional",
+      "split": "heldout",
+      "family": "zero_replace_other",
+      "tags": [
+        "novel-template"
+      ],
+      "text": "If a value is nonzero, replace it with two; otherwise leave it alone.",
+      "probes": [
+        [
+          [
+            4,
+            0,
+            -2
+          ],
+          [
+            2,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            7
+          ],
+          [
+            2
+          ]
+        ]
+      ],
+      "expect": {
+        "outcome": "solved"
+      },
+      "notes": "Nonzero guard with a constant replacement and identity otherwise; zero is the fixed point."
+    }
+  ]
+}

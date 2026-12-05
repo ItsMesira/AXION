@@ -46,4 +46,12 @@ def classify(text: str) -> Intent:
         return Intent("teach", 0.80)
     if _REFUSE.search(norm):
         return Intent("refuse", 0.75)
+    # E3b adapter: the language layer can name a boundary the regex misses.
+    try:
+        from praxis import lang
+        understanding = lang.understand(norm)
+        if understanding.outcome == "refused":
+            return Intent("refuse", 0.85, {"reason": understanding.reason})
+    except Exception:
+        pass
     return Intent("solve", 0.60)
